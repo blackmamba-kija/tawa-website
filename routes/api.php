@@ -3,14 +3,19 @@
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Models\HomeSlider;
+use App\Models\AboutPageContent;
+use App\Models\BoardMember;
 use App\Models\Destination;
-use App\Models\Publication;
+use App\Models\FooterDetail;
+use App\Models\ManagementMember;
 use App\Models\MediaPhoto;
+use App\Models\Publication;
 
 Route::get('/home', function () {
     return response()->json([
         'success' => true,
         'sliders' => HomeSlider::where('is_active', true)->orderBy('sort_order')->get(),
+        'about' => \App\Models\HomeAbout::first(),
         'publications' => Publication::where('is_active', true)->latest()->take(3)->get(),
         'media' => MediaPhoto::latest()->take(6)->get(),
     ]);
@@ -34,4 +39,14 @@ Route::get('/publications', function (Request $request) {
 
 Route::get('/media', function () {
     return response()->json(MediaPhoto::orderBy('sort_order')->get());
+});
+
+
+Route::get('/about-page', function () {
+    return response()->json([
+        'content' => AboutPageContent::first(),
+        'board' => BoardMember::orderBy('is_chairperson', 'desc')->orderBy('sort_order')->get(),
+        'management' => ManagementMember::orderBy('category')->orderBy('sort_order')->get(),
+        'footer' => FooterDetail::first(),
+    ]);
 });

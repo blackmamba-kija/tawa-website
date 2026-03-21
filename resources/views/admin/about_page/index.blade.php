@@ -1,0 +1,402 @@
+@extends('layouts.admin')
+
+@section('header', 'About Us Page Management')
+
+@section('content')
+<div class="mb-8 border-b flex justify-between items-center">
+    <nav class="flex space-x-8" aria-label="Tabs">
+        <button onclick="showTab('content')" id="tab-content" class="tab-btn border-b-2 border-blue-600 text-blue-600 px-1 py-4 text-sm font-medium">General Content</button>
+        <button onclick="showTab('board')" id="tab-board" class="tab-btn border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 px-1 py-4 text-sm font-medium">Board of Directors</button>
+        <button onclick="showTab('management')" id="tab-management" class="tab-btn border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 px-1 py-4 text-sm font-medium">Executive Management</button>
+        <button onclick="showTab('footer')" id="tab-footer" class="tab-btn border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 px-1 py-4 text-sm font-medium">Footer & Contacts</button>
+    </nav>
+    <div class="flex items-center gap-4">
+        <button onclick="submitActiveForm()" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2.5 rounded-xl font-black shadow-xl shadow-blue-200 transition-all flex items-center gap-2 active:scale-95">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4" /></svg>
+            SAVE ALL CHANGES
+        </button>
+    </div>
+</div>
+
+<!-- General Content Tab -->
+<div id="content-tab" class="tab-pane">
+    <div class="bg-white p-6 rounded-lg shadow-sm border mb-8">
+        <h3 class="text-lg font-bold mb-4">Vision, Mission & History</h3>
+        <form action="{{ route('admin.about-page.update-content') }}" method="POST">
+            @csrf @method('PUT')
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                <div class="md:col-span-2">
+                    <label class="block text-sm font-bold text-gray-700 mb-1">Introduction (Subtitle)</label>
+                    <textarea name="intro_text" rows="2" class="w-full rounded border-gray-300 px-3 py-2 border outline-none">{{ $content->intro_text ?? "Learn about our history, mission, vision, and the diverse conservation efforts across the United Republic of Tanzania." }}</textarea>
+                </div>
+                <div>
+                    <label class="block text-sm font-bold text-gray-700 mb-1">Our Vision</label>
+                    <textarea name="vision_text" rows="3" class="w-full rounded border-gray-300 px-3 py-2 border outline-none">{{ $content->vision_text ?? "To become a leading institution in the sustainable management of wildlife resources for the benefit of present and future generations of Tanzanians and the global community." }}</textarea>
+                </div>
+                <div>
+                    <label class="block text-sm font-bold text-gray-700 mb-1">Our Mission</label>
+                    <textarea name="mission_text" rows="3" class="w-full rounded border-gray-300 px-3 py-2 border outline-none">{{ $content->mission_text ?? "To conserve and sustainably manage wildlife resources in Game Reserves, Game Controlled Areas, and wildlife corridors through effective partnerships, anti-poaching operations, and community engagement." }}</textarea>
+                </div>
+                <div class="md:col-span-2">
+                    <label class="block text-sm font-bold text-gray-700 mb-1">History & Establishment Text</label>
+                    <textarea name="history_text" rows="5" class="w-full rounded border-gray-300 px-3 py-2 border outline-none">{{ $content->history_text ?? "Tanzania Wildlife Management Authority (TAWA) was established as a body corporate with perpetual succession and a common seal..." }}</textarea>
+                </div>
+            </div>
+
+            <h4 class="font-bold border-b pb-2 mb-4">Establishment Stats</h4>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+                <div>
+                    <label class="block text-sm font-bold text-gray-700 mb-1">Established Date</label>
+                    <input type="text" name="established_year" value="{{ $content->established_year ?? 'May 2014' }}" class="w-full rounded border-gray-300 px-3 py-2 border outline-none">
+                </div>
+                <div>
+                    <label class="block text-sm font-bold text-gray-700 mb-1">Legal Status</label>
+                    <input type="text" name="legal_status" value="{{ $content->legal_status ?? 'Body Corporate' }}" class="w-full rounded border-gray-300 px-3 py-2 border outline-none">
+                </div>
+                <div>
+                    <label class="block text-sm font-bold text-gray-700 mb-1">Managed Area</label>
+                    <input type="text" name="managed_area" value="{{ $content->managed_area ?? '163,056.96 km²' }}" class="w-full rounded border-gray-300 px-3 py-2 border outline-none">
+                </div>
+            </div>
+            
+            <button type="submit" class="px-6 py-2 bg-blue-600 text-white rounded font-bold shadow hover:bg-blue-700">Save Content</button>
+        </form>
+    </div>
+</div>
+
+<!-- Board of Directors Tab -->
+<div id="board-tab" class="tab-pane hidden">
+    <div class="bg-white p-6 rounded-lg shadow-sm border mb-8">
+        <h3 class="text-lg font-bold mb-4">Add Board Member</h3>
+        <form action="{{ route('admin.about-page.add-board') }}" method="POST" enctype="multipart/form-data">
+            @csrf
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4 items-end">
+                <div class="md:col-span-2">
+                    <label class="block text-sm font-bold text-gray-700 mb-1">Full Name</label>
+                    <input type="text" name="name" required class="w-full rounded border-gray-300 px-3 py-2 border outline-none">
+                </div>
+                <div>
+                    <label class="block text-sm font-bold text-gray-700 mb-1">Role/Title</label>
+                    <input type="text" name="role" required class="w-full rounded border-gray-300 px-3 py-2 border outline-none" placeholder="Board Member">
+                </div>
+                <div>
+                    <label class="block text-sm font-bold text-gray-700 mb-1">Image</label>
+                    <input type="file" name="image" class="text-sm">
+                </div>
+                <div class="flex items-center space-x-4 mb-2">
+                    <label class="flex items-center"><input type="checkbox" name="is_chairperson" value="1" class="mr-2"> Chair</label>
+                    <label class="flex items-center"><input type="checkbox" name="is_secretary" value="1" class="mr-2"> Secretary</label>
+                </div>
+                <button type="submit" class="bg-green-600 text-white px-4 py-2 rounded font-bold">Add Member</button>
+            </div>
+        </form>
+    </div>
+
+    <form action="{{ route('admin.about-page.index') }}" id="bulk-board-form" method="POST" class="hidden">@csrf @method('PUT')</form>
+
+    <div class="bg-white rounded-lg border shadow-sm flex flex-col">
+        <div class="px-6 py-4 border-b font-bold flex justify-between items-center">
+            <span>Current Board Members</span>
+            <span class="text-xs text-gray-500 font-normal">Edit details and click "Save Changes" at the bottom</span>
+        </div>
+        <form action="{{ route('admin.about-page.update-content') }}" method="POST"> <!-- Note: reusing update-content for simplicity if we had a bulk update route, but I will create bulk update routes -->
+            <div class="p-6 grid grid-cols-1 md:grid-cols-4 gap-6">
+                <!-- We will use individual forms for now but make Save more prominent -->
+                @foreach($board as $member)
+                    @php
+                        $displayImage = $member->image_path;
+                        if ($displayImage && !str_starts_with($displayImage, 'http')) {
+                            $displayImage = (str_starts_with($displayImage, '/') ? '' : '/') . $displayImage;
+                        }
+                    @endphp
+                    <div class="border rounded-xl p-6 flex flex-col items-center bg-gray-50/50 hover:bg-white hover:shadow-md transition-all border-gray-100">
+                        <div class="relative mb-4">
+                            <img src="{{ $displayImage ?? 'https://via.placeholder.com/150' }}" class="w-24 h-24 rounded-full object-cover border-4 border-white shadow-lg">
+                        </div>
+                        
+                        <form action="{{ route('admin.about-page.update-board', $member) }}" method="POST" enctype="multipart/form-data" class="w-full space-y-4">
+                            @csrf @method('PUT')
+                            
+                            <div>
+                                <label class="text-[10px] uppercase text-gray-400 font-bold block mb-1 px-1">Full Name</label>
+                                <input type="text" name="name" value="{{ $member->name }}" class="w-full text-sm rounded-lg border-gray-200 px-3 py-2 border outline-none focus:ring-2 focus:ring-blue-100 focus:border-blue-400 transition-all">
+                            </div>
+
+                            <div>
+                                <label class="text-[10px] uppercase text-gray-400 font-bold block mb-1 px-1">Role / Job Title</label>
+                                <input type="text" name="role" value="{{ $member->role }}" class="w-full text-sm rounded-lg border-gray-200 px-3 py-2 border outline-none text-blue-700 font-medium focus:ring-2 focus:ring-blue-100 focus:border-blue-400 transition-all">
+                            </div>
+
+                            <div class="flex items-center justify-around bg-white p-2 rounded-lg border border-gray-100">
+                                <label class="flex items-center text-xs text-gray-600 font-semibold cursor-pointer"><input type="checkbox" name="is_chairperson" value="1" {{ $member->is_chairperson ? 'checked' : '' }} class="mr-2 rounded"> Chair</label>
+                                <label class="flex items-center text-xs text-gray-600 font-semibold cursor-pointer"><input type="checkbox" name="is_secretary" value="1" {{ $member->is_secretary ? 'checked' : '' }} class="mr-2 rounded"> Sec</label>
+                            </div>
+
+                            <div>
+                                <label class="text-[10px] uppercase text-gray-400 font-bold block mb-1 px-1">Update Photo</label>
+                                <input type="file" name="image" class="w-full text-[10px] text-gray-500 file:mr-2 file:py-1 file:px-2 file:rounded file:border-0 file:bg-gray-100 hover:file:bg-gray-200">
+                            </div>
+
+                            <div class="flex gap-2 pt-2">
+                                <button type="submit" class="flex-1 py-2.5 bg-blue-600 text-white text-xs font-black rounded-lg hover:bg-blue-700 shadow-sm transition-all active:scale-95">Update Member</button>
+                                <button type="button" onclick="if(confirm('Delete {{ $member->name }}?')) this.nextElementSibling.submit()" class="px-3 py-2.5 bg-red-50 text-red-500 font-bold text-xs rounded-lg hover:bg-red-100 transition-all">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
+                                </button>
+                            </div>
+                        </form>
+                        <form action="{{ route('admin.about-page.delete-board', $member) }}" method="POST" class="hidden">
+                            @csrf @method('DELETE')
+                        </form>
+                    </div>
+                @endforeach
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Management Tab -->
+<div id="management-tab" class="tab-pane hidden">
+    <div class="bg-white p-6 rounded-lg shadow-sm border mb-8">
+        <h3 class="text-lg font-bold mb-4">Add Management Member</h3>
+        <form action="{{ route('admin.about-page.add-management') }}" method="POST" enctype="multipart/form-data">
+            @csrf
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4 items-end">
+                <div>
+                    <label class="block text-sm font-bold text-gray-700 mb-1">Full Name</label>
+                    <input type="text" name="name" required class="w-full rounded border-gray-300 px-3 py-2 border outline-none">
+                </div>
+                <div>
+                    <label class="block text-sm font-bold text-gray-700 mb-1">Role/Title</label>
+                    <input type="text" name="role" required class="w-full rounded border-gray-300 px-3 py-2 border outline-none">
+                </div>
+                <div>
+                    <label class="block text-sm font-bold text-gray-700 mb-1">Category</label>
+                    <select name="category" class="w-full rounded border-gray-300 px-3 py-2 border outline-none">
+                        <option value="commissioner">Commissioner</option>
+                        <option value="deputy">Deputy Commissioner</option>
+                        <option value="assistant">Assistant Commissioner</option>
+                        <option value="director">Director/Manager</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-sm font-bold text-gray-700 mb-1">Image</label>
+                    <input type="file" name="image" class="text-sm">
+                </div>
+                <button type="submit" class="bg-green-600 text-white px-4 py-2 rounded font-bold">Add Member</button>
+            </div>
+        </form>
+    </div>
+
+    <div class="bg-white rounded-lg border shadow-sm">
+        <div class="px-6 py-4 border-b font-bold flex justify-between items-center">
+            <span>Executive Management</span>
+            <span class="text-xs text-gray-500 font-normal">Edit details and click "Save This Member"</span>
+        </div>
+        <div class="p-6 grid grid-cols-1 md:grid-cols-4 gap-6">
+            @foreach($management as $member)
+                @php
+                    $displayMImage = $member->image_path;
+                    if ($displayMImage && !str_starts_with($displayMImage, 'http')) {
+                        $displayMImage = (str_starts_with($displayMImage, '/') ? '' : '/') . $displayMImage;
+                    }
+                @endphp
+                <div class="border rounded-xl p-6 flex flex-col items-center bg-gray-50/50 hover:bg-white hover:shadow-md transition-all border-gray-100">
+                    <div class="relative mb-4">
+                        <img src="{{ $displayMImage ?? 'https://via.placeholder.com/150' }}" class="w-24 h-24 rounded-full object-cover border-4 border-white shadow-lg">
+                    </div>
+                    
+                    <div class="w-full">
+                        <form action="{{ route('admin.about-page.update-management', $member) }}" method="POST" enctype="multipart/form-data" class="space-y-4">
+                            @csrf @method('PUT')
+                            
+                            <div>
+                                <label class="text-[10px] uppercase text-gray-400 font-bold block mb-1 px-1">Full Name</label>
+                                <input type="text" name="name" value="{{ $member->name }}" class="w-full text-sm rounded-lg border-gray-200 px-3 py-2 border outline-none focus:ring-2 focus:ring-green-100 focus:border-green-400 transition-all">
+                            </div>
+
+                            <div>
+                                <label class="text-[10px] uppercase text-gray-400 font-bold block mb-1 px-1">Role / Job Title</label>
+                                <input type="text" name="role" value="{{ $member->role }}" class="w-full text-sm rounded-lg border-gray-200 px-3 py-2 border outline-none text-green-700 font-medium focus:ring-2 focus:ring-green-100 focus:border-green-400 transition-all">
+                            </div>
+
+                            <div>
+                                <label class="text-[10px] uppercase text-gray-400 font-bold block mb-1 px-1">Category</label>
+                                <select name="category" class="w-full text-xs rounded-lg border-gray-200 px-3 py-2 border outline-none focus:ring-2 focus:ring-green-100 focus:border-green-400 transition-all">
+                                    <option value="commissioner" {{ $member->category == 'commissioner' ? 'selected' : '' }}>Commissioner</option>
+                                    <option value="deputy" {{ $member->category == 'deputy' ? 'selected' : '' }}>Deputy Commissioner</option>
+                                    <option value="assistant" {{ $member->category == 'assistant' ? 'selected' : '' }}>Assistant Commissioner</option>
+                                    <option value="director" {{ $member->category == 'director' ? 'selected' : '' }}>Director/Manager</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="text-[10px] uppercase text-gray-400 font-bold block mb-1 px-1">Update Photo</label>
+                                <input type="file" name="image" class="w-full text-[10px] text-gray-500 file:mr-2 file:py-1 file:px-2 file:rounded file:border-0 file:bg-gray-100 hover:file:bg-gray-200">
+                            </div>
+
+                            <div class="flex gap-2 pt-2">
+                                <button type="submit" class="flex-1 py-2.5 bg-green-600 text-white text-xs font-black rounded-lg hover:bg-green-700 shadow-sm transition-all active:scale-95">Update Management</button>
+                                <button type="button" onclick="if(confirm('Delete {{ $member->name }}?')) this.nextElementSibling.submit()" class="px-3 py-2.5 bg-red-50 text-red-500 font-bold text-xs rounded-lg hover:bg-red-100 transition-all">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
+                                </button>
+                            </div>
+                        </form>
+                        
+                        <form action="{{ route('admin.about-page.delete-management', $member) }}" method="POST" class="hidden">
+                            @csrf @method('DELETE')
+                        </form>
+                    </div>
+                </div>
+            @endforeach
+        </div>
+    </div>
+</div>
+
+<!-- Footer Tab -->
+<div id="footer-tab" class="tab-pane hidden">
+    <div class="bg-white p-8 rounded-xl shadow-sm border border-gray-100 mb-8">
+        <h3 class="text-xl font-black mb-6 flex items-center gap-2">
+            <span class="p-2 bg-purple-100 text-purple-600 rounded-lg">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-11a1 1 0 10-2 0v2H7a1 1 0 100 2h2v2a1 1 0 102 0v-2h2a1 1 0 100-2h-2V7z" clip-rule="evenodd" /></svg>
+            </span>
+            Footer & Social Media
+        </h3>
+        
+        <form action="{{ route('admin.about-page.update-footer') }}" method="POST" enctype="multipart/form-data" class="space-y-8">
+            @csrf @method('PUT')
+
+            <div class="bg-gray-50 p-6 rounded-xl border border-gray-100 flex items-center justify-between gap-8 mb-8">
+                <div class="flex-1">
+                    <h4 class="font-bold text-gray-700 mb-2">Footer Background Image</h4>
+                    <p class="text-xs text-gray-500 mb-4 tracking-tight">Upload a landscape image (suggested 1920x600). This will appear faintly behind your footer text.</p>
+                    <input type="file" name="footer_image" class="w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-sm file:font-black file:bg-purple-600 file:text-white hover:file:bg-purple-700 cursor-pointer">
+                </div>
+                <div class="w-48 h-32 rounded-xl border-4 border-white shadow-xl overflow-hidden bg-slate-800 flex items-center justify-center">
+                    @if($footer && $footer->footer_image_path)
+                        @php
+                            $footerImg = $footer->footer_image_path;
+                            if ($footerImg && !str_starts_with($footerImg, 'http')) {
+                                $footerImg = (str_starts_with($footerImg, '/') ? '' : '/') . $footerImg;
+                            }
+                        @endphp
+                        <img src="{{ $footerImg }}" class="w-full h-full object-cover">
+                    @else
+                        <div class="text-white/20 text-center p-2"><svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 mx-auto" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg><p class="text-[10px] mt-1">NO IMAGE</p></div>
+                    @endif
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="space-y-4">
+                    <h4 class="font-bold text-gray-700 border-b pb-2">Contact Details</h4>
+                    <div>
+                        <label class="block text-sm font-bold text-gray-700 mb-1 px-1">Headquarters Address</label>
+                        <textarea name="address" rows="2" class="w-full rounded-lg border-gray-200 px-4 py-3 border outline-none focus:ring-4 focus:ring-purple-50 transition-all">{{ $footer->address ?? 'P.O. Box 4606, Morogoro, Tanzania' }}</textarea>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-gray-700 mb-1 px-1">Phone Number</label>
+                        <input type="text" name="phone" value="{{ $footer->phone ?? '+255 23 293 3300' }}" class="w-full rounded-lg border-gray-200 px-4 py-3 border outline-none focus:ring-4 focus:ring-purple-50 transition-all">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-gray-700 mb-1 px-1">Email Address</label>
+                        <input type="email" name="email" value="{{ $footer->email ?? 'info@tawa.go.tz' }}" class="w-full rounded-lg border-gray-200 px-4 py-3 border outline-none focus:ring-4 focus:ring-purple-50 transition-all">
+                    </div>
+                </div>
+
+                <div class="space-y-4">
+                    <h4 class="font-bold text-gray-700 border-b pb-2">Social Hub</h4>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-[10px] font-bold text-gray-400 uppercase mb-1 px-1">Facebook</label>
+                            <input type="text" name="facebook" value="{{ $footer->facebook ?? '#' }}" class="w-full rounded-lg border-gray-200 px-4 py-3 border outline-none focus:ring-4 focus:ring-purple-50 transition-all">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-bold text-gray-400 uppercase mb-1 px-1">Twitter</label>
+                            <input type="text" name="twitter" value="{{ $footer->twitter ?? '#' }}" class="w-full rounded-lg border-gray-200 px-4 py-3 border outline-none focus:ring-4 focus:ring-purple-50 transition-all">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-bold text-gray-400 uppercase mb-1 px-1">Instagram</label>
+                            <input type="text" name="instagram" value="{{ $footer->instagram ?? '#' }}" class="w-full rounded-lg border-gray-200 px-4 py-3 border outline-none focus:ring-4 focus:ring-purple-50 transition-all">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-bold text-gray-400 uppercase mb-1 px-1">YouTube</label>
+                            <input type="text" name="youtube" value="{{ $footer->youtube ?? '#' }}" class="w-full rounded-lg border-gray-200 px-4 py-3 border outline-none focus:ring-4 focus:ring-purple-50 transition-all">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div>
+                    <label class="block text-sm font-bold text-gray-700 mb-1 px-1">Quick Links (Format: Name|URL — one per line)</label>
+                    <textarea name="quick_links_text" rows="5" class="w-full rounded-lg border-gray-200 px-4 py-3 border font-mono text-sm outline-none focus:ring-4 focus:ring-purple-50 transition-all" placeholder="About TAWA|/about&#10;Destinations|/destinations">@if($footer && $footer->quick_links)@foreach($footer->quick_links as $link){{ $link['label'] }}|{{ $link['url'] }}&#10;@endforeach @else About TAWA|/about
+Destinations|/destinations
+Gallery|/gallery
+News|/news @endif</textarea>
+                </div>
+                <div>
+                    <label class="block text-sm font-bold text-gray-700 mb-1 px-1">Top Reserves (Format: Name|URL — one per line)</label>
+                    <textarea name="top_reserves_text" rows="5" class="w-full rounded-lg border-gray-200 px-4 py-3 border font-mono text-sm outline-none focus:ring-4 focus:ring-purple-50 transition-all" placeholder="Selous|/destinations&#10;Maswa|/destinations">@if($footer && $footer->top_reserves)@foreach($footer->top_reserves as $link){{ $link['label'] }}|{{ $link['url'] }}&#10;@endforeach @else Selous Game Reserve|/destinations
+Maswa Game Reserve|/destinations
+Pande Game Reserve|/destinations @endif</textarea>
+                </div>
+            </div>
+
+            <div>
+                <label class="block text-sm font-bold text-gray-700 mb-1 px-1">Footer Description Text</label>
+                <textarea name="footer_text" rows="3" class="w-full rounded-lg border-gray-200 px-4 py-3 border outline-none focus:ring-4 focus:ring-purple-50 transition-all">{{ $footer->footer_text ?? 'Conserving wildlife for the benefit of present and future generations.' }}</textarea>
+            </div>
+            <div class="pt-6">
+                <button type="submit" class="w-full bg-purple-600 hover:bg-purple-700 text-white font-black py-5 rounded-2xl shadow-2xl shadow-purple-200 transition-all active:scale-95 flex items-center justify-center gap-4 text-xl">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4" /></svg>
+                    SAVE FOOTER DETAILS
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Success Message Toast -->
+@if(session('success'))
+<div id="success-toast" class="fixed top-20 right-10 z-[100] animate-bounce">
+    <div class="bg-green-600 text-white px-8 py-4 rounded-2xl shadow-2xl font-black flex items-center gap-3 text-lg">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" /></svg>
+        {{ session('success') }}
+    </div>
+</div>
+<script>setTimeout(() => document.getElementById('success-toast').remove(), 3000);</script>
+@endif
+
+<!-- Floating Save Button (Always Visible) -->
+<div class="fixed bottom-10 right-10 z-[100]">
+    <button onclick="submitActiveForm()" class="group bg-blue-600 hover:bg-blue-700 text-white p-5 rounded-full shadow-[0_20px_50px_rgba(37,99,235,0.4)] transition-all hover:scale-110 active:scale-95 flex items-center gap-3">
+        <span class="max-w-0 overflow-hidden group-hover:max-w-xs transition-all duration-500 font-black whitespace-nowrap text-lg">SAVE ALL CHANGES</span>
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-9 w-9" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4" /></svg>
+    </button>
+</div>
+
+<script>
+function submitActiveForm() {
+    // Find the currently visible tab content and submit its primary form
+    const activeTab = document.querySelector('.tab-pane:not(.hidden)');
+    if (!activeTab) return;
+    
+    const form = activeTab.querySelector('form');
+    if (form) {
+        form.submit();
+    }
+}
+
+function showTab(tab) {
+    document.querySelectorAll('.tab-pane').forEach(el => el.classList.add('hidden'));
+    document.getElementById(tab + '-tab').classList.remove('hidden');
+    
+    document.querySelectorAll('.tab-btn').forEach(el => {
+        el.classList.remove('border-blue-600', 'text-blue-600');
+        el.classList.add('border-transparent', 'text-gray-500');
+    });
+    
+    document.getElementById('tab-' + tab).classList.add('border-blue-600', 'text-blue-600');
+}
+</script>
+@endsection

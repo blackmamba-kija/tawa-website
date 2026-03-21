@@ -24,8 +24,10 @@ class DashboardController extends Controller
             
             $recent_destinations = Destination::latest()->take(5)->get();
             $recent_publications = Publication::latest()->take(5)->get();
+            $board_members = \App\Models\BoardMember::orderBy('is_chairperson', 'desc')->take(20)->get();
+            $management_members = \App\Models\ManagementMember::orderBy('id', 'asc')->take(20)->get();
 
-            return view('admin.dashboard.admin', compact('stats', 'recent_destinations', 'recent_publications'));
+            return view('admin.dashboard.admin', compact('stats', 'recent_destinations', 'recent_publications', 'board_members', 'management_members'));
         }
 
         // Target Destinations for destination_user
