@@ -1,0 +1,182 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\AboutPageContent;
+use App\Models\BoardMember;
+use App\Models\ManagementMember;
+use App\Models\FooterDetail;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
+
+class AboutPageController extends Controller
+{
+    public function index()
+    {
+        $content = AboutPageContent::first();
+        $board = BoardMember::orderBy('sort_order')->get();
+        $management = ManagementMember::orderBy('sort_order')->get();
+        $footer = FooterDetail::first();
+
+        return view('admin.about_page.index', compact('content', 'board', 'management', 'footer'));
+    }
+
+    public function updateContent(Request $request)
+    {
+        $content = AboutPageContent::first() ?? new AboutPageContent();
+        
+        $data = $request->validate([
+            'intro_text' => 'nullable|string',
+            'vision_text' => 'nullable|string',
+            'mission_text' => 'nullable|string',
+            'history_text' => 'nullable|string',
+            'established_year' => 'nullable|string',
+            'legal_status' => 'nullable|string',
+            'managed_area' => 'nullable|string',
+        ]);
+        
+        $content->fill($data)->save();
+        
+        return redirect()->back()->with('success', 'About page content updated.');
+    }
+
+    public function addBoardMember(Request $request)
+    {
+        $data = $request->validate([
+            'name' => 'required|string',
+            'role' => 'required|string',
+            'image' => 'nullable|image|max:5120',
+            'is_chairperson' => 'boolean',
+            'is_secretary' => 'boolean',
+        ]);
+        
+        if ($request->hasFile('image')) {
+            $path = $request->file('image')->store('board', 'public');
+            $data['image_path'] = Storage::url($path);
+        }
+        
+        BoardMember::create($data);
+        return redirect()->back()->with('success', 'Board member added.');
+    }
+
+    public function deleteBoardMember(BoardMember $member)
+    {
+        if ($member->image_path && Storage::disk('public')->exists(str_replace('/storage/', '', $member->image_path))) {
+            Storage::disk('public')->delete(str_replace('/storage/', '', $member->image_path));
+        }
+        $member->delete();
+        return back()->with('success', 'Member removed.');
+    }
+
+    public function updateBoardMember(Request $request, BoardMember $member)
+    {
+        $request->validate([
+            'name' => 'required|string',
+            'role' => 'required|string',
+            'image' => 'nullable|image|max:5120'
+        ]);
+
+        $data = $request->only('name', 'role');
+        $data['is_chairperson'] = $request->has('is_chairperson');
+        $data['is_secretary'] = $request->has('is_secretary');
+
+        if ($request->hasFile('image')) {
+            if ($member->image_path && Storage::disk('public')->exists(str_replace('/storage/', '', $member->image_path))) {
+                Storage::disk('public')->delete(str_replace('/storage/', '', $member->image_path));
+            }
+            $path = $request->file('image')->store('board', 'public');
+            $data['image_path'] = Storage::url($path);
+        }
+
+        $member->update($data);
+        return back()->with('success', 'Member updated.');
+    }
+
+    public function addManagementMember(Request $request)
+    {
+        $request->validate(['name' => 'required', 'role' => 'required', 'category' => 'required']);
+        $path = $request->hasFile('image') ? $request->file('image')->store('management', 'public') : null;
+        ManagementMember::create([
+            'name' => $request->name,
+            'role' => $request->role,
+            'category' => $request->category,
+            'image_path' => $path ? Storage::url($path) : null,
+        ]);
+        return back()->with('success', 'Management member added.');
+    }
+
+    public function deleteManagementMember(ManagementMember $member)
+    {
+        if ($member->image_path && Storage::disk('public')->exists(str_replace('/storage/', '', $member->image_path))) {
+            Storage::disk('public')->delete(str_replace('/storage/', '', $member->image_path));
+        }
+        $member->delete();
+        return back()->with('success', 'Member removed.');
+    }
+
+    public function updateManagementMember(Request $request, ManagementMember $member)
+    {
+        $request->validate(['name' => 'required', 'role' => 'required', 'category' => 'required']);
+        $data = $request->only('name', 'role', 'category');
+
+        if ($request->hasFile('image')) {
+            if ($member->image_path && Storage::disk('public')->exists(str_replace('/storage/', '', $member->image_path))) {
+                Storage::disk('public')->delete(str_replace('/storage/', '', $member->image_path));
+            }
+            $path = $request->file('image')->store('management', 'public');
+            $data['image_path'] = Storage::url($path);
+        }
+
+        $member->update($data);
+        return back()->with('success', 'Member updated.');
+    }
+
+    public function updateFooter(Request $request)
+    {
+        $data = $request->validate([
+            'address' => 'nullable|string',
+            'phone' => 'nullable|string',
+            'email' => 'nullable|string',
+            'facebook' => 'nullable|string',
+            'twitter' => 'nullable|string',
+            'instagram' => 'nullable|string',
+            'youtube' => 'nullable|string',
+            'footer_text' => 'nullable|string',
+            'quick_links_text' => 'nullable|string',
+            'top_reserves_text' => 'nullable|string',
+            'footer_image' => 'nullable|image|max:5120',
+        ]);
+
+        $footer = FooterDetail::first() ?? new FooterDetail();
+
+        if ($request->hasFile('footer_image')) {
+            if ($footer->footer_image_path && Storage::disk('public')->exists(str_replace('/storage/', '', $footer->footer_image_path))) {
+                Storage::disk('public')->delete(str_replace('/storage/', '', $footer->footer_image_path));
+            }
+            $path = $request->file('footer_image')->store('footer', 'public');
+            $data['footer_image_path'] = Storage::url($path);
+        }
+
+        // Parse Quick Links (Format: Name|URL)
+        if ($request->filled('quick_links_text')) {
+            $links = collect(explode("\n", $request->quick_links_text))->map(function($line) {
+                $parts = explode('|', trim($line));
+                return ['label' => $parts[0], 'url' => $parts[1] ?? '#'];
+            })->filter(fn($l) => !empty($l['label']))->values()->all();
+            $data['quick_links'] = $links;
+        }
+
+        // Parse Top Reserves (Format: Name|URL)
+        if ($request->filled('top_reserves_text')) {
+            $reserves = collect(explode("\n", $request->top_reserves_text))->map(function($line) {
+                $parts = explode('|', trim($line));
+                return ['label' => $parts[0], 'url' => $parts[1] ?? '#'];
+            })->filter(fn($l) => !empty($l['label']))->values()->all();
+            $data['top_reserves'] = $reserves;
+        }
+
+        $footer->fill($data)->save();
+
+        return back()->with('success', 'Footer updated.');
+    }
+}

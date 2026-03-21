@@ -1,64 +1,122 @@
 @extends('layouts.admin')
 
-@section('header', 'Your Destinations')
+@section('header', 'Content Architecture')
 
 @section('content')
-<div class="mb-4">
-    <a href="{{ route('admin.destinations.index') }}" class="text-blue-600 hover:underline flex items-center gap-1 font-semibold">&larr; Back to Destinations</a>
+<div class="mb-10 flex flex-col md:flex-row items-center justify-between gap-6 p-8 bg-white border border-gray-100 rounded-[2rem] shadow-xl shadow-gray-200/50 relative overflow-hidden">
+    <div class="absolute top-0 right-0 w-64 h-64 bg-tawa-green/5 blur-3xl rounded-full"></div>
+    <div class="relative z-10 flex items-center gap-6">
+        <div class="w-16 h-16 rounded-3xl bg-tawa-green/10 flex items-center justify-center text-tawa-green">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" /></svg>
+        </div>
+        <div>
+            <h2 class="text-3xl font-display font-black text-tawa-green tracking-tight">Property Intelligence</h2>
+            <p class="text-sm font-semibold text-gray-500 mt-1">Refine and structure property metrics and public descriptions.</p>
+        </div>
+    </div>
+    <div class="flex items-center gap-3 relative z-10">
+        <a href="{{ route('admin.destinations.index') }}" class="px-6 py-3 bg-gray-100 text-gray-600 font-black text-xs uppercase tracking-widest rounded-2xl hover:bg-gray-200 transition-all flex items-center gap-2">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" /></svg>
+            Exit Terminal
+        </a>
+    </div>
 </div>
 
-<div class="bg-white p-6 rounded-lg shadow-sm border">
-    <h2 class="text-xl font-bold mb-4 text-gray-800">Editing: {{ $destination->name }}</h2>
+<form action="{{ route('admin.destinations.update', $destination) }}" method="POST" enctype="multipart/form-data">
+    @csrf
+    @method('PUT')
     
-    <form action="{{ route('admin.destinations.update', $destination) }}" method="POST" enctype="multipart/form-data">
-        @csrf
-        @method('PUT')
-        
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-            <div>
-                <label class="block text-sm font-bold text-gray-700 mb-1">Name</label>
-                <input type="text" name="name" value="{{ old('name', $destination->name) }}" class="w-full rounded border-gray-300 px-3 py-2 border focus:ring-2 focus:ring-blue-500 outline-none">
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <!-- Main Form -->
+        <div class="lg:col-span-2 space-y-8">
+            <div class="bg-white p-10 rounded-[2.5rem] shadow-xl border border-gray-100">
+                <div class="flex flex-col md:grid md:grid-cols-2 gap-8">
+                    <div class="md:col-span-2 border-b border-gray-50 pb-4 mb-4">
+                        <h3 class="text-lg font-display font-black text-tawa-green tracking-tight uppercase">Public Profile</h3>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-[10px] font-black text-gray-400 uppercase tracking-widest mb-3">Institutional Name</label>
+                        <input type="text" name="name" value="{{ old('name', $destination->name) }}" class="w-full bg-tawa-cream/50 rounded-2xl border border-gray-200 px-6 py-4 text-sm font-bold text-gray-800 focus:ring-4 focus:ring-tawa-gold/20 focus:border-tawa-gold outline-none transition-all shadow-inner" required>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-[10px] font-black text-gray-400 uppercase tracking-widest mb-3">Classification</label>
+                        <input type="text" name="category" value="{{ old('category', $destination->category) }}" class="w-full bg-tawa-cream/50 rounded-2xl border border-gray-200 px-6 py-4 text-sm font-bold text-gray-800 focus:ring-4 focus:ring-tawa-gold/20 focus:border-tawa-gold outline-none transition-all shadow-inner" placeholder="e.g. Game Reserve">
+                    </div>
+
+                    <div class="md:col-span-2">
+                        <label class="block text-[10px] font-black text-gray-400 uppercase tracking-widest mb-3">Executive Summary (Brief Description)</label>
+                        <textarea name="description" rows="3" class="w-full bg-tawa-cream/50 rounded-2xl border border-gray-200 px-6 py-4 text-sm font-bold text-gray-800 focus:ring-4 focus:ring-tawa-gold/20 focus:border-tawa-gold outline-none transition-all shadow-inner resize-none">{{ old('description', $destination->description) }}</textarea>
+                    </div>
+                    
+                    <div class="md:col-span-2">
+                        <label class="block text-[10px] font-black text-gray-400 uppercase tracking-widest mb-3">Comprehensive History & Environment</label>
+                        <textarea name="about_content" rows="8" class="w-full bg-tawa-cream/50 rounded-2xl border border-gray-200 px-6 py-4 text-sm font-bold text-gray-800 focus:ring-4 focus:ring-tawa-gold/20 focus:border-tawa-gold outline-none transition-all shadow-inner custom-scrollbar">{{ old('about_content', $destination->about_content) }}</textarea>
+                    </div>
+                </div>
             </div>
             
-            <div>
-                <label class="block text-sm font-bold text-gray-700 mb-1">Category / Type</label>
-                <input type="text" name="category" value="{{ old('category', $destination->category) }}" class="w-full rounded border-gray-300 px-3 py-2 border focus:ring-2 focus:ring-blue-500 outline-none" placeholder="e.g. Game Reserve">
-            </div>
-
-            <div>
-                <label class="block text-sm font-bold text-gray-700 mb-1">Highlight</label>
-                <input type="text" name="highlight" value="{{ old('highlight', $destination->highlight) }}" class="w-full rounded border-gray-300 px-3 py-2 border focus:ring-2 focus:ring-blue-500 outline-none">
-            </div>
-
-            <div>
-                <label class="block text-sm font-bold text-gray-700 mb-1">Area Size</label>
-                <input type="text" name="area" value="{{ old('area', $destination->area) }}" class="w-full rounded border-gray-300 px-3 py-2 border focus:ring-2 focus:ring-blue-500 outline-none">
-            </div>
-
-            <div class="md:col-span-2">
-                <label class="block text-sm font-bold text-gray-700 mb-1">Short Description</label>
-                <textarea name="description" rows="3" class="w-full rounded border-gray-300 px-3 py-2 border focus:ring-2 focus:ring-blue-500 outline-none">{{ old('description', $destination->description) }}</textarea>
-            </div>
-            
-            <div class="md:col-span-2">
-                <label class="block text-sm font-bold text-gray-700 mb-1">About Content (Long)</label>
-                <textarea name="about_content" rows="6" class="w-full rounded border-gray-300 px-3 py-2 border focus:ring-2 focus:ring-blue-500 outline-none">{{ old('about_content', $destination->about_content) }}</textarea>
-            </div>
-
-            <div class="md:col-span-2">
-                <label class="block text-sm font-bold text-gray-700 mb-2">Main Image</label>
-                @if($destination->image)
-                    <img src="{{ $destination->image }}" alt="Current Image" class="w-48 h-32 object-cover rounded shadow mb-3">
-                @endif
-                <input type="file" name="image" class="block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-bold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100">
-                <p class="text-xs text-gray-500 mt-1">Leave blank to keep the current image.</p>
+            <div class="flex items-center gap-6 bg-tawa-green rounded-3xl p-10 shadow-2xl relative overflow-hidden group">
+                <div class="absolute top-0 right-0 w-32 h-32 bg-white/5 rounded-full -translate-y-1/2 translate-x-1/2 blur-2xl group-hover:bg-white/10 transition-all"></div>
+                <div class="relative z-10 flex-1">
+                    <h4 class="text-xl font-display font-black text-white tracking-tight uppercase">Update Architecture</h4>
+                    <p class="text-sm font-medium text-white/60">Finalize changes and synchronize with main website database.</p>
+                </div>
+                <div class="relative z-10">
+                    <button type="submit" class="px-10 py-5 bg-tawa-gold text-tawa-green font-black text-xs uppercase tracking-[0.2em] rounded-2xl hover:bg-tawa-gold-light transition-all shadow-xl shadow-black/20 transform active:scale-95">Synchronize Now</button>
+                </div>
             </div>
         </div>
 
-        <div class="flex items-center gap-3 border-t pt-4">
-            <button type="submit" class="px-6 py-2 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded shadow transition-colors">Save Changes</button>
-            <a href="{{ route('admin.destinations.index') }}" class="px-6 py-2 bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold rounded shadow transition-colors">Cancel</a>
+        <!-- Sidebar / Media Area -->
+        <div class="space-y-8">
+            <div class="bg-white p-8 rounded-[2.5rem] shadow-xl border border-gray-100">
+                <div class="border-b border-gray-50 pb-4 mb-6 flex items-center gap-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-tawa-gold" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                    <h3 class="text-xs font-black text-gray-400 tracking-[0.2em] uppercase">Metrics & Assets</h3>
+                </div>
+                
+                <div class="space-y-6">
+                    <div>
+                        <label class="block text-[10px] font-black text-gray-400 uppercase tracking-widest mb-2">Conservation Area Metric</label>
+                        <input type="text" name="area" value="{{ old('area', $destination->area) }}" class="w-full bg-tawa-cream/50 rounded-xl border border-gray-200 px-5 py-3 text-xs font-black text-gray-800 focus:ring-4 focus:ring-tawa-gold/20 focus:border-tawa-gold outline-none transition-all shadow-inner" placeholder="e.g. 50,000 km²">
+                    </div>
+
+                    <div>
+                        <label class="block text-[10px] font-black text-gray-400 uppercase tracking-widest mb-2">Primary Highlight</label>
+                        <input type="text" name="highlight" value="{{ old('highlight', $destination->highlight) }}" class="w-full bg-tawa-cream/50 rounded-xl border border-gray-200 px-5 py-3 text-xs font-black text-gray-800 focus:ring-4 focus:ring-tawa-gold/20 focus:border-tawa-gold outline-none transition-all shadow-inner" placeholder="e.g. Africa's Largest">
+                    </div>
+
+                    <div class="pt-6 border-t border-gray-50">
+                        <label class="block text-[10px] font-black text-gray-400 uppercase tracking-widest mb-4">Hero Visual Asset</label>
+                        <div class="relative h-48 rounded-2xl bg-gray-100 overflow-hidden group/img border border-gray-100 shadow-sm mb-4">
+                            @if($destination->image)
+                                <img src="{{ $destination->image }}" alt="Current Image" class="w-full h-full object-cover group-hover/img:scale-105 transition-all duration-700">
+                            @else
+                                <div class="w-full h-full flex items-center justify-center text-gray-200 font-black italic">NO ASSETS</div>
+                            @endif
+                            <!-- Overlay -->
+                            <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover/img:opacity-100 transition-all">
+                                <span class="px-5 py-2 rounded-full bg-white/20 backdrop-blur-md text-white text-[10px] font-black uppercase tracking-widest border border-white/30">Replace Resource</span>
+                            </div>
+                            <input type="file" name="image" class="absolute inset-0 opacity-0 cursor-pointer w-full h-full">
+                        </div>
+                        <p class="text-[9px] font-bold text-gray-400 text-center leading-relaxed">High-resolution assets recommended. Supported formats: JPG, PNG, WEBP (Max 5MB).</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Context Info -->
+            <div class="bg-tawa-gold p-8 rounded-[2.5rem] shadow-xl relative overflow-hidden">
+                <div class="absolute -bottom-8 -right-8 w-32 h-32 bg-white/10 rounded-full blur-xl"></div>
+                <h4 class="text-xs font-black text-white uppercase tracking-widest mb-3 flex items-center gap-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" /></svg>
+                    Data Governance
+                </h4>
+                <p class="text-[11px] font-bold text-tawa-green/80 leading-relaxed italic">Changes made to this terminal will be audited. Please ensure factual accuracy before synchronization.</p>
+            </div>
         </div>
-    </form>
-</div>
+    </div>
+</form>
 @endsection

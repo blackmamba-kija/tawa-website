@@ -8,11 +8,6 @@ use Illuminate\Support\Facades\Storage;
 
 class HomeSliderController extends Controller
 {
-    public function __construct()
-    {
-        // Require admin access for sliders
-        $this->middleware('admin');
-    }
 
     public function index()
     {
@@ -28,7 +23,7 @@ class HomeSliderController extends Controller
             'subtitle' => 'nullable|string|max:255',
         ]);
 
-        $path = $request->file('image_path')->store('public/sliders');
+        $path = $request->file('image_path')->store('sliders', 'public');
 
         HomeSlider::create([
             'image_path' => Storage::url($path),
@@ -43,8 +38,8 @@ class HomeSliderController extends Controller
     public function destroy(HomeSlider $slider)
     {
         // Remove file
-        $file = str_replace('/storage', 'public', $slider->image_path);
-        Storage::delete($file);
+        $file = str_replace('/storage/', '', $slider->image_path);
+        Storage::disk('public')->delete($file);
         
         $slider->delete();
 

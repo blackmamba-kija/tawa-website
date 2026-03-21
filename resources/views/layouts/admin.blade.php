@@ -3,57 +3,234 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TAWA CMS</title>
+    <title>TAWA CMS | Central Management</title>
+    <!-- Google Fonts: Inter & Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;800;900&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'tawa-green': '#2e4a30',
+                        'tawa-green-light': '#3d6140',
+                        'tawa-gold': '#d4af37',
+                        'tawa-gold-light': '#e5c05e',
+                        'tawa-earth': '#594436',
+                        'tawa-cream': '#f4f4f0',
+                        'tawa-slate': '#4a5568',
+                    },
+                    fontFamily: {
+                        'sans': ['Inter', 'sans-serif'],
+                        'display': ['Outfit', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
     <style>
-        .safari-green { background-color: #2e4a30; }
-        .safari-gold { background-color: #d4af37; }
+        .glass-sidebar {
+            background: linear-gradient(180deg, #1a2a1b 0%, #101810 100%);
+            border-right: 1px solid rgba(212, 175, 55, 0.2);
+        }
+        .nav-item-active {
+            background: linear-gradient(90deg, rgba(212, 175, 55, 0.1) 0%, rgba(212, 175, 55, 0) 100%);
+            border-left: 4px solid #d4af37;
+            color: #d4af37 !important;
+        }
+        .dashboard-card {
+            background: white;
+            border: 1px solid #e2e8f0;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .dashboard-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 20px -5px rgba(0, 0, 0, 0.1);
+            border-color: #d4af37;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 5px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: rgba(212, 175, 55, 0.3);
+            border-radius: 10px;
+        }
+        .premium-btn {
+            background: linear-gradient(135deg, #2e4a30 0%, #1a2a1b 100%);
+            transition: all 0.3s;
+        }
+        .premium-btn:hover {
+            background: linear-gradient(135deg, #3d6140 0%, #2e4a30 100%);
+            box-shadow: 0 4px 12px rgba(46, 74, 48, 0.3);
+        }
     </style>
 </head>
-<body class="bg-gray-100 flex h-screen overflow-hidden">
+<body class="bg-tawa-cream font-sans text-gray-800 antialiased flex h-screen overflow-hidden">
     <!-- Sidebar -->
-    <aside class="w-64 bg-gray-900 text-white flex flex-col hidden md:flex">
-        <div class="h-16 flex items-center justify-center font-bold text-xl border-b border-gray-800">
-            TAWA CMS
+    <aside class="w-72 glass-sidebar text-white flex flex-col hidden lg:flex relative z-50">
+        <!-- Logo Area -->
+        <div class="h-24 flex flex-col items-center justify-center border-b border-white/5 px-6">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-tawa-gold rounded-lg flex items-center justify-center shadow-lg transform rotate-3">
+                    <span class="text-tawa-green font-black text-xl italic">T</span>
+                </div>
+                <div>
+                    <h2 class="font-display font-black text-lg leading-none tracking-tight">TAWA <span class="text-tawa-gold">CMS</span></h2>
+                    <p class="text-[10px] text-white/40 font-bold uppercase tracking-[0.2em]">Management Suite</p>
+                </div>
+            </div>
         </div>
-        <nav class="flex-1 overflow-y-auto py-4 px-3 space-y-1">
-            <a href="{{ route('admin.dashboard') }}" class="block px-3 py-2 rounded text-gray-300 hover:bg-gray-800 hover:text-white">Dashboard</a>
-            <a href="{{ route('admin.destinations.index') }}" class="block px-3 py-2 rounded text-gray-300 hover:bg-gray-800 hover:text-white">Destinations</a>
+
+        <!-- Navigation -->
+        <nav class="flex-1 overflow-y-auto py-8 px-4 space-y-2 custom-scrollbar">
+            <p class="px-4 text-[10px] font-black text-white/30 uppercase tracking-[0.2em] mb-4">Core Console</p>
+            
+            <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 group {{ request()->routeIs('admin.dashboard') ? 'nav-item-active' : 'text-white/60 hover:text-white hover:bg-white/5' }}">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 {{ request()->routeIs('admin.dashboard') ? 'text-tawa-gold' : 'text-white/30 group-hover:text-tawa-gold' }}" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+                </svg>
+                <span class="font-semibold text-sm">Dashboard</span>
+            </a>
+
+            <a href="{{ route('admin.destinations.index') }}" class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 group {{ request()->routeIs('admin.destinations.*') ? 'nav-item-active' : 'text-white/60 hover:text-white hover:bg-white/5' }}">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 {{ request()->routeIs('admin.destinations.*') ? 'text-tawa-gold' : 'text-white/30 group-hover:text-tawa-gold' }}" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+                <span class="font-semibold text-sm">Destinations</span>
+            </a>
             
             @if(auth()->user()->isAdmin())
-            <a href="{{ route('admin.sliders.index') }}" class="block px-3 py-2 rounded text-gray-300 hover:bg-gray-800 hover:text-white">Home Sliders</a>
-            <a href="{{ route('admin.publications.index') }}" class="block px-3 py-2 rounded text-gray-300 hover:bg-gray-800 hover:text-white">Publications</a>
+            <p class="px-4 text-[10px] font-black text-white/30 uppercase tracking-[0.2em] mt-8 mb-4">Content Library</p>
+            
+            <a href="{{ route('admin.sliders.index') }}" class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 group {{ request()->routeIs('admin.sliders.*') ? 'nav-item-active' : 'text-white/60 hover:text-white hover:bg-white/5' }}">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 {{ request()->routeIs('admin.sliders.*') ? 'text-tawa-gold' : 'text-white/30 group-hover:text-tawa-gold' }}" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                </svg>
+                <span class="font-semibold text-sm">Home Sliders</span>
+            </a>
+
+            <a href="{{ route('admin.publications.index') }}" class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 group {{ request()->routeIs('admin.publications.*') ? 'nav-item-active' : 'text-white/60 hover:text-white hover:bg-white/5' }}">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 {{ request()->routeIs('admin.publications.*') ? 'text-tawa-gold' : 'text-white/30 group-hover:text-tawa-gold' }}" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h12M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                </svg>
+                <span class="font-semibold text-sm">Publications</span>
+            </a>
+
+            <p class="px-4 text-[10px] font-black text-white/30 uppercase tracking-[0.2em] mt-8 mb-4">Institutional</p>
+            
+            <a href="{{ route('admin.about.index') }}" class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 group {{ request()->routeIs('admin.about.*') ? 'nav-item-active' : 'text-white/60 hover:text-white hover:bg-white/5' }}">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 {{ request()->routeIs('admin.about.*') ? 'text-tawa-gold' : 'text-white/30 group-hover:text-tawa-gold' }}" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <span class="font-semibold text-sm">Home About (Mini)</span>
+            </a>
+
+            <a href="{{ route('admin.about-page.index') }}" class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 group {{ request()->routeIs('admin.about-page.*') ? 'nav-item-active' : 'text-white/60 hover:text-white hover:bg-white/5' }}">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 {{ request()->routeIs('admin.about-page.*') ? 'text-tawa-gold' : 'text-white/30 group-hover:text-tawa-gold' }}" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.168 0.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332 0.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332 0.477-4.5 1.253" />
+                </svg>
+                <span class="font-semibold text-sm">Full About & History</span>
+            </a>
+
+            <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 group text-white/60 hover:text-white hover:bg-white/5">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-white/30 group-hover:text-tawa-gold" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 01-12 0v1zm0 0h6v-1a6 6 0 0112 0v1z" />
+                </svg>
+                <span class="font-semibold text-sm">User Access</span>
+            </a>
             @endif
         </nav>
-        <div class="p-4 border-t border-gray-800 text-sm font-semibold">
-            {{ auth()->user()->name ?? 'User' }}
-            <form method="POST" action="/logout" class="mt-2 text-red-400">
+
+        <!-- User Profile -->
+        <div class="p-6 border-t border-white/5 bg-black/20">
+            <div class="flex items-center gap-3 mb-4">
+                <div class="w-10 h-10 rounded-full bg-tawa-green-light flex items-center justify-center text-tawa-gold font-black shadow-inner border border-tawa-gold/20">
+                    {{ substr(auth()->user()->name ?? 'A', 0, 1) }}
+                </div>
+                <div class="flex-1 min-w-0">
+                    <p class="text-sm font-bold text-white truncate">{{ auth()->user()->name ?? 'Administrator' }}</p>
+                    <p class="text-[10px] font-black text-tawa-gold uppercase tracking-wider">{{ auth()->user()->role ?? 'Super Admin' }}</p>
+                </div>
+            </div>
+            <form method="POST" action="/logout">
                 @csrf
-                <button type="submit" class="hover:underline">Logout</button>
+                <button type="submit" class="w-full py-2.5 rounded-lg border border-white/10 text-white/60 text-xs font-bold uppercase tracking-widest hover:bg-red-500/10 hover:text-red-400 hover:border-red-500/20 transition-all">
+                    Sign Out
+                </button>
             </form>
         </div>
     </aside>
 
     <!-- Main Content -->
-    <main class="flex-1 flex flex-col overflow-hidden">
-        <header class="h-16 bg-white border-b flex items-center px-6">
-            <h1 class="text-xl font-bold text-gray-800">@yield('header', 'Dashboard')</h1>
+    <main class="flex-1 flex flex-col overflow-hidden relative">
+        <!-- Background Decoration -->
+        <div class="absolute top-0 right-0 w-1/3 h-64 bg-tawa-gold/5 blur-[120px] pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 w-1/4 h-64 bg-tawa-green/5 blur-[100px] pointer-events-none"></div>
+
+        <!-- Top Header -->
+        <header class="h-24 bg-white/70 backdrop-blur-md border-b border-tawa-earth/10 flex items-center justify-between px-8 relative z-40">
+            <div>
+                <h1 class="text-2xl font-display font-black text-tawa-green tracking-tight">@yield('header', 'Dashboard Console')</h1>
+                <p class="text-xs font-semibold text-gray-500 mt-0.5">Welcome back to your command center.</p>
+            </div>
+            
+            <div class="flex items-center gap-4">
+                <button class="w-10 h-10 rounded-full bg-tawa-cream border border-gray-200 flex items-center justify-center text-gray-400 hover:text-tawa-green hover:border-tawa-green/30 transition-all">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
+                    </svg>
+                </button>
+                <div class="h-8 w-px bg-gray-200 mx-2"></div>
+                <div class="text-right hidden sm:block">
+                    <p class="text-[10px] font-black text-gray-400 uppercase tracking-widest">Local Server Time</p>
+                    <p class="text-xs font-bold text-tawa-green">{{ now()->format('H:i') }} • {{ now()->format('d M, Y') }}</p>
+                </div>
+            </div>
         </header>
 
-        <div class="flex-1 overflow-y-auto p-6 bg-gray-50">
+        <!-- Scrollable Area -->
+        <div class="flex-1 overflow-y-auto p-8 custom-scrollbar relative z-30">
             @if(session('success'))
-                <div class="mb-4 bg-green-100 text-green-700 p-3 rounded shadow-sm border border-green-200">
-                    {{ session('success') }}
+                <div class="mb-6 flex items-center gap-4 bg-green-50 border border-green-200 text-green-800 px-6 py-4 rounded-2xl shadow-sm animate-in fade-in slide-in-from-top-4 duration-500">
+                    <div class="w-8 h-8 rounded-full bg-green-500 flex items-center justify-center text-white">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" /></svg>
+                    </div>
+                    <div>
+                        <p class="font-bold text-sm">Success Resolution</p>
+                        <p class="text-xs font-medium opacity-80">{{ session('success') }}</p>
+                    </div>
                 </div>
             @endif
+
             @if(session('error'))
-                <div class="mb-4 bg-red-100 text-red-700 p-3 rounded shadow-sm border border-red-200">
-                    {{ session('error') }}
+                <div class="mb-6 flex items-center gap-4 bg-red-50 border border-red-200 text-red-800 px-6 py-4 rounded-2xl shadow-sm">
+                    <div class="w-8 h-8 rounded-full bg-red-500 flex items-center justify-center text-white">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd" /></svg>
+                    </div>
+                    <div>
+                        <p class="font-bold text-sm">Security Alert</p>
+                        <p class="text-xs font-medium opacity-80">{{ session('error') }}</p>
+                    </div>
                 </div>
             @endif
             
             @yield('content')
         </div>
+        
+        <!-- Subtle Footer -->
+        <footer class="h-12 px-8 flex items-center justify-between text-[10px] font-bold text-gray-400 border-t border-tawa-earth/5 bg-white/50 relative z-40">
+            <span class="uppercase tracking-widest">&copy; {{ date('Y') }} TAWA - CMS V2.0</span>
+            <div class="flex gap-4">
+                <span class="text-tawa-gold uppercase tracking-widest uppercase tracking-widest">Protected Environment</span>
+                <span class="uppercase tracking-widest">Digital Conservation Support</span>
+            </div>
+        </footer>
     </main>
 </body>
 </html>

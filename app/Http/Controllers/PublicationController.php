@@ -8,10 +8,6 @@ use Illuminate\Support\Facades\Storage;
 
 class PublicationController extends Controller
 {
-    public function __construct()
-    {
-        $this->middleware('admin');
-    }
 
     public function index(Request $request)
     {
@@ -40,7 +36,7 @@ class PublicationController extends Controller
         ]);
 
         $file = $request->file('file');
-        $path = $file->store('public/publications');
+        $path = $file->store('publications', 'public');
         $sizeBytes = $file->getSize();
         $sizeStr = round($sizeBytes / 1048576, 1) . ' MB';
 
@@ -62,8 +58,8 @@ class PublicationController extends Controller
 
     public function destroy(Publication $publication)
     {
-        $file = str_replace('/storage', 'public', $publication->file_path);
-        Storage::delete($file);
+        $file = str_replace('/storage/', '', $publication->file_path);
+        Storage::disk('public')->delete($file);
         $publication->delete();
 
         return redirect()->back()->with('success', 'Publication deleted.');

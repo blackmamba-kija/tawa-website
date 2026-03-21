@@ -4,6 +4,9 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\HomeSliderController;
 use App\Http\Controllers\PublicationController;
 use App\Http\Controllers\DestinationController;
+use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\HomeAboutController;
+use App\Http\Controllers\AboutPageController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -23,6 +26,23 @@ Route::middleware(['auth', 'verified'])->prefix('admin')->name('admin.')->group(
         
         // Publications
         Route::resource('publications', PublicationController::class)->except(['show', 'edit', 'update']);
+
+        // Home About
+        Route::get('/about', [HomeAboutController::class, 'index'])->name('about.index');
+        Route::put('/about', [HomeAboutController::class, 'update'])->name('about.update');
+
+        // Full About Page
+        Route::prefix('about-page')->name('about-page.')->group(function () {
+            Route::get('/', [AboutPageController::class, 'index'])->name('index');
+            Route::put('/content', [AboutPageController::class, 'updateContent'])->name('update-content');
+            Route::post('/board', [AboutPageController::class, 'addBoardMember'])->name('add-board');
+            Route::put('/board/{member}', [AboutPageController::class, 'updateBoardMember'])->name('update-board');
+            Route::delete('/board/{member}', [AboutPageController::class, 'deleteBoardMember'])->name('delete-board');
+            Route::post('/management', [AboutPageController::class, 'addManagementMember'])->name('add-management');
+            Route::put('/management/{member}', [AboutPageController::class, 'updateManagementMember'])->name('update-management');
+            Route::delete('/management/{member}', [AboutPageController::class, 'deleteManagementMember'])->name('delete-management');
+            Route::put('/footer', [AboutPageController::class, 'updateFooter'])->name('update-footer');
+        });
         
         // Users
         // Route::resource('users', UserController::class);
@@ -32,6 +52,15 @@ Route::middleware(['auth', 'verified'])->prefix('admin')->name('admin.')->group(
     });
 });
 
-if (file_exists(__DIR__.'/auth.php')) {
-    require __DIR__.'/auth.php';
-}
+// Redirect the default Breeze dashboard directly to your CMS dashboard
+Route::get('/dashboard', function () {
+    return redirect()->route('admin.dashboard');
+})->middleware(['auth', 'verified'])->name('dashboard');
+
+Route::middleware('auth')->group(function () {
+    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
+    Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+});
+
+require __DIR__.'/auth.php';
