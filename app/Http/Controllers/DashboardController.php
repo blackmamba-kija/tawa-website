@@ -1,0 +1,40 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use Illuminate\Http\Request;
+use App\Models\Destination;
+use App\Models\Publication;
+use App\Models\MediaPhoto;
+use App\Models\User;
+
+class DashboardController extends Controller
+{
+    public function index()
+    {
+        $user = auth()->user();
+
+        if ($user->isAdmin()) {
+            $stats = [
+                'destinations' => Destination::count(),
+                'publications' => Publication::count(),
+                'media' => MediaPhoto::count(),
+                'users' => User::count(),
+            ];
+            
+            $recent_destinations = Destination::latest()->take(5)->get();
+            $recent_publications = Publication::latest()->take(5)->get();
+
+            return view('admin.dashboard.admin', compact('stats', 'recent_destinations', 'recent_publications'));
+        }
+
+        // Target Destinations for destination_user
+        $destinations = $user->destinations;
+        $stats = [
+            'destinations' => $destinations->count(),
+            'gallery_items' => $destinations->sum(function($d) { return $d->gallery()->count(); }),
+        ];
+
+        return view('admin.dashboard.user', compact('stats', 'destinations'));
+    }
+}
