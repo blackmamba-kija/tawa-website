@@ -8,7 +8,6 @@ use Illuminate\Support\Facades\Storage;
 
 class HomeSliderController extends Controller
 {
-
     public function index()
     {
         $sliders = HomeSlider::orderBy('sort_order')->get();
@@ -17,32 +16,77 @@ class HomeSliderController extends Controller
 
     public function store(Request $request)
     {
-        $request->validate([
-            'image_path' => 'required|image|max:5120',
-            'title' => 'nullable|string|max:255',
-            'subtitle' => 'nullable|string|max:255',
-        ]);
+        $type = $request->input('type', 'image');
 
-        $path = $request->file('image_path')->store('sliders', 'public');
+        if ($type === 'youtube') {
+            $request->validate([
+                'youtube_url' => 'required|url',
+                'title'       => 'nullable|string|max:255',
+                'subtitle'    => 'nullable|string|max:255',
+            ]);
 
-        HomeSlider::create([
-            'image_path' => Storage::url($path),
-            'title' => $request->title,
-            'subtitle' => $request->subtitle,
-            'link' => $request->link,
-        ]);
+            HomeSlider::create([
+                'type'        => 'youtube',
+                'youtube_url' => $request->youtube_url,
+                'title'       => $request->title,
+                'subtitle'    => $request->subtitle,
+                'link'        => $request->link,
+                'sort_order'  => HomeSlider::count(),
+            ]);
 
-        return redirect()->back()->with('success', 'Slider image added.');
+        } elseif ($type === 'video') {
+            $request->validate([
+                'video_path' => 'required|mimetypes:video/mp4,video/webm,video/quicktime,video/x-msvideo|max:204800', // 200 MB
+                'title'      => 'nullable|string|max:255',
+                'subtitle'   => 'nullable|string|max:255',
+            ]);
+
+            $path = $request->file('video_path')->store('sliders/videos', 'public');
+
+            HomeSlider::create([
+                'type'       => 'video',
+                'video_path' => Storage::url($path),
+                'title'      => $request->title,
+                'subtitle'   => $request->subtitle,
+                'link'       => $request->link,
+                'sort_order' => HomeSlider::count(),
+            ]);
+
+        } else {
+            // image
+            $request->validate([
+                'image_path' => 'required|image|max:10240',
+                'title'      => 'nullable|string|max:255',
+                'subtitle'   => 'nullable|string|max:255',
+            ]);
+
+            $path = $request->file('image_path')->store('sliders', 'public');
+
+            HomeSlider::create([
+                'type'       => 'image',
+                'image_path' => Storage::url($path),
+                'title'      => $request->title,
+                'subtitle'   => $request->subtitle,
+                'link'       => $request->link,
+                'sort_order' => HomeSlider::count(),
+            ]);
+        }
+
+        return redirect()->back()->with('success', 'Slide added successfully.');
     }
 
     public function destroy(HomeSlider $slider)
     {
-        // Remove file
-        $file = str_replace('/storage/', '', $slider->image_path);
-        Storage::disk('public')->delete($file);
-        
+        // Delete stored file(s)
+        foreach (['image_path', 'video_path'] as $field) {
+            if ($slider->$field) {
+                $file = str_replace('/storage/', '', $slider->$field);
+                Storage::disk('public')->delete($file);
+            }
+        }
+
         $slider->delete();
 
-        return redirect()->back()->with('success', 'Slider image removed.');
+        return redirect()->back()->with('success', 'Slide removed.');
     }
 }

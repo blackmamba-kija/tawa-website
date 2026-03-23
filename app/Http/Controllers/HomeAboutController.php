@@ -18,10 +18,10 @@ class HomeAboutController extends Controller
     {
         $about = HomeAbout::first() ?? new HomeAbout();
 
-        $data = $request->validate([
+        $request->validate([
             'title' => 'nullable|string|max:255',
             'content' => 'nullable|string',
-            'image_1' => 'nullable|image|max:10240', // 10MB
+            'image_1_slider.*' => 'nullable|image|max:10240', // Multiple images
             'image_2' => 'nullable|image|max:10240',
             'image_3' => 'nullable|image|max:10240',
         ]);
@@ -29,9 +29,32 @@ class HomeAboutController extends Controller
         $about->title = $request->title;
         $about->content = $request->content;
 
-        foreach(['image_1', 'image_2', 'image_3'] as $imgField) {
+        // Handle Image 1 Slider (Multiple Uploads)
+        if ($request->hasFile('image_1_slider')) {
+            // Option: Clear old slider images if you want to replace them
+            if ($about->image_1_slider) {
+                foreach($about->image_1_slider as $oldImg) {
+                    $oldPath = str_replace('/storage/', '', $oldImg);
+                    Storage::disk('public')->delete($oldPath);
+                }
+            }
+            
+            $sliderPaths = [];
+            foreach($request->file('image_1_slider') as $file) {
+                $path = $file->store('about', 'public');
+                $sliderPaths[] = Storage::url($path);
+            }
+            $about->image_1_slider = $sliderPaths;
+            
+            // Sync image_1 with the first slider image for safety/compatibility
+            if (!empty($sliderPaths)) {
+                $about->image_1 = $sliderPaths[0];
+            }
+        }
+
+        // Handle Image 2 & 3
+        foreach(['image_2', 'image_3'] as $imgField) {
             if ($request->hasFile($imgField)) {
-                // Delete old image if it exists
                 if ($about->$imgField) {
                     $oldPath = str_replace('/storage/', '', $about->$imgField);
                     Storage::disk('public')->delete($oldPath);

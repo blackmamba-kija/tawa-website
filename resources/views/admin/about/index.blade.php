@@ -25,17 +25,37 @@
 
         <h3 class="font-bold text-gray-800 mb-4">Image Grid Uploads</h3>
         
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <!-- Image 1 -->
-            <div class="flex flex-col">
-                <label class="block text-sm font-bold text-gray-700 mb-2">1. Wildlife Scene (Large)</label>
-                @if($about->image_1)
-                <div class="mb-4 aspect-video rounded-lg overflow-hidden border shadow-sm">
-                    <img src="{{ $about->image_1 }}" class="w-full h-full object-cover">
+        <div class="grid grid-cols-1 md:grid-cols-1 gap-8 mb-8">
+            <!-- Image 1 - NOW A SLIDER -->
+            <div class="flex flex-col bg-gray-50 p-4 rounded-xl border border-gray-200">
+                <label class="block text-sm font-bold text-gray-700 mb-2">1. Wildlife Scene (Large) - Slider Supported</label>
+                <div class="mb-4">
+                    @if($about->image_1_slider && count($about->image_1_slider) > 0)
+                        <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-3 mb-4">
+                            @foreach($about->image_1_slider as $index => $img)
+                                <div class="relative group aspect-square rounded-lg overflow-hidden border bg-white">
+                                    <img src="{{ $img }}" class="w-full h-full object-cover">
+                                    <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity">
+                                        <span class="text-white text-[10px] font-bold">Image {{ $index + 1 }}</span>
+                                    </div>
+                                </div>
+                            @endforeach
+                        </div>
+                    @elseif($about->image_1)
+                        <div class="mb-4 aspect-video rounded-lg overflow-hidden border shadow-sm max-w-sm">
+                            <img src="{{ $about->image_1 }}" class="w-full h-full object-cover">
+                        </div>
+                    @endif
                 </div>
-                @endif
-                <input type="file" name="image_1" class="text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded file:border-0 file:text-sm file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100">
+                <div class="flex flex-col gap-2">
+                    <input type="file" name="image_1_slider[]" multiple class="text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded file:border-0 file:text-sm file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100">
+                    <p class="text-[10px] text-gray-500 italic font-medium mt-1">Select multiple images to create a slider (Replaces existing)</p>
+                </div>
             </div>
+        </div>
+
+        <h3 class="font-bold text-gray-800 mb-4">Secondary Images</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
 
             <!-- Image 2 -->
             <div class="flex flex-col">
