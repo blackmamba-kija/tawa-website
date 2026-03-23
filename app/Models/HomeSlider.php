@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 class HomeSlider extends Model
 {
     protected $fillable = [
-        'image_path', 'title', 'subtitle', 'link', 'sort_order', 'is_active'
+        'image_path', 'title', 'subtitle', 'link', 'sort_order', 'is_active', 'type', 'youtube_url', 'video_path'
     ];
 
     protected $casts = [
