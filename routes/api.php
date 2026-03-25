@@ -19,6 +19,15 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('/logout', [ApiAuthController::class, 'logout']);
 });
 
+// Dummy pages route to prevent frontend 404s
+Route::get('/pages/{slug}', function ($slug) {
+    return response()->json([
+        'success' => true,
+        'slug' => $slug,
+        'content' => null // Fallback to getHome() data
+    ]);
+});
+
 
 Route::get('/home', function () {
     return response()->json([
