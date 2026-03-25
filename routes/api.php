@@ -10,6 +10,15 @@ use App\Models\FooterDetail;
 use App\Models\ManagementMember;
 use App\Models\MediaPhoto;
 use App\Models\Publication;
+use App\Http\Controllers\Auth\ApiAuthController;
+
+Route::post('/login', [ApiAuthController::class, 'login']);
+
+Route::middleware('auth:sanctum')->group(function () {
+    Route::get('/user', [ApiAuthController::class, 'user']);
+    Route::post('/logout', [ApiAuthController::class, 'logout']);
+});
+
 
 Route::get('/home', function () {
     return response()->json([
