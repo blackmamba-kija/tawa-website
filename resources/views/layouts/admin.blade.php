@@ -8,28 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;800;900&display=swap" rel="stylesheet">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        'tawa-green': '#2e4a30',
-                        'tawa-green-light': '#3d6140',
-                        'tawa-gold': '#d4af37',
-                        'tawa-gold-light': '#e5c05e',
-                        'tawa-earth': '#594436',
-                        'tawa-cream': '#f4f4f0',
-                        'tawa-slate': '#4a5568',
-                    },
-                    fontFamily: {
-                        'sans': ['Inter', 'sans-serif'],
-                        'display': ['Outfit', 'sans-serif'],
-                    }
-                }
-            }
-        }
-    </script>
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
     <style>
         .glass-sidebar {
             background: linear-gradient(180deg, #1a2a1b 0%, #101810 100%);
