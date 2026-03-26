@@ -17,8 +17,14 @@ class DatabaseSeeder extends Seeder
     {
         User::factory()->create([
             'name' => 'Tawa Admin',
-            'email' => 'test@example.com',
+            'email' => 'admin@admin.com',
             'role' => 'admin',
+            'password' => bcrypt('password'),
+        ]);
+
+        $this->call([
+            AboutTawaSeeder::class,
+            HomeSeeder::class,
         ]);
     }
 }

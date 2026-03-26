@@ -14,5 +14,8 @@ class AboutPageContent extends Model
         'established_year',
         'legal_status',
         'managed_area',
+        'core_values',
+        'mandate',
+        'org_structure_image',
     ];
 }

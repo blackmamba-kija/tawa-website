@@ -39,4 +39,24 @@ class DashboardController extends Controller
 
         return view('admin.dashboard.user', compact('stats', 'destinations'));
     }
+
+    public function getStats()
+    {
+        $user = auth()->user();
+        
+        $stats = [
+            'destinations' => Destination::count(),
+            'publications' => Publication::count(),
+            'media' => MediaPhoto::count(),
+            'users' => User::count(),
+        ];
+
+        return response()->json([
+            'success' => true,
+            'stats' => $stats,
+            'user' => $user,
+            'recent_destinations' => Destination::latest()->take(5)->get(),
+            'recent_publications' => Publication::latest()->take(5)->get(),
+        ]);
+    }
 }
