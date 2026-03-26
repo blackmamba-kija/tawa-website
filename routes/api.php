@@ -17,6 +17,14 @@ Route::post('/login', [ApiAuthController::class, 'login']);
 Route::middleware('auth:sanctum')->group(function () {
     Route::get('/user', [ApiAuthController::class, 'user']);
     Route::post('/logout', [ApiAuthController::class, 'logout']);
+    Route::get('/dashboard-stats', [\App\Http\Controllers\DashboardController::class, 'getStats']);
+    Route::get('/about-page', [\App\Http\Controllers\AboutPageController::class, 'getApiData']);
+    Route::post('/about-page/update', [\App\Http\Controllers\AboutPageController::class, 'updateContent']);
+    Route::post('/about-page/board/add', [\App\Http\Controllers\AboutPageController::class, 'addBoardMember']);
+    Route::delete('/about-page/board/{member}', [\App\Http\Controllers\AboutPageController::class, 'deleteBoardMember']);
+    
+    Route::post('/about-page/management/add', [\App\Http\Controllers\AboutPageController::class, 'addManagementMember']);
+    Route::delete('/about-page/management/{member}', [\App\Http\Controllers\AboutPageController::class, 'deleteManagementMember']);
 });
 
 // Dummy pages route to prevent frontend 404s
@@ -60,11 +68,5 @@ Route::get('/media', function () {
 });
 
 
-Route::get('/about-page', function () {
-    return response()->json([
-        'content' => AboutPageContent::first(),
-        'board' => BoardMember::orderBy('is_chairperson', 'desc')->orderBy('sort_order')->get(),
-        'management' => ManagementMember::orderBy('category')->orderBy('sort_order')->get(),
-        'footer' => FooterDetail::first(),
-    ]);
-});
+// Public About Page Data
+Route::get('/about-page', [\App\Http\Controllers\AboutPageController::class, 'getApiData']);

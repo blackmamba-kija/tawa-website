@@ -21,6 +21,15 @@ class AboutPageController extends Controller
         return view('admin.about_page.index', compact('content', 'board', 'management', 'footer'));
     }
 
+    public function getApiData()
+    {
+        return response()->json([
+            'content' => AboutPageContent::first(),
+            'board' => BoardMember::orderBy('sort_order')->get(),
+            'management' => ManagementMember::orderBy('sort_order')->get(),
+        ]);
+    }
+
     public function updateContent(Request $request)
     {
         $content = AboutPageContent::first() ?? new AboutPageContent();
@@ -30,12 +39,27 @@ class AboutPageController extends Controller
             'vision_text' => 'nullable|string',
             'mission_text' => 'nullable|string',
             'history_text' => 'nullable|string',
+            'core_values' => 'nullable|string',
+            'mandate' => 'nullable|string',
             'established_year' => 'nullable|string',
             'legal_status' => 'nullable|string',
             'managed_area' => 'nullable|string',
+            'org_structure_image' => 'nullable|image|max:5120',
         ]);
         
+        if ($request->hasFile('org_structure_image')) {
+            if ($content->org_structure_image && Storage::disk('public')->exists(str_replace('/storage/', '', $content->org_structure_image))) {
+                Storage::disk('public')->delete(str_replace('/storage/', '', $content->org_structure_image));
+            }
+            $path = $request->file('org_structure_image')->store('about', 'public');
+            $data['org_structure_image'] = Storage::url($path);
+        }
+        
         $content->fill($data)->save();
+        
+        if ($request->wantsJson()) {
+            return response()->json(['message' => 'About page content updated successfully.', 'data' => $content]);
+        }
         
         return redirect()->back()->with('success', 'About page content updated.');
     }
@@ -55,7 +79,12 @@ class AboutPageController extends Controller
             $data['image_path'] = Storage::url($path);
         }
         
-        BoardMember::create($data);
+        $member = BoardMember::create($data);
+
+        if ($request->wantsJson()) {
+            return response()->json(['message' => 'Board member added successfully.', 'data' => $member]);
+        }
+
         return redirect()->back()->with('success', 'Board member added.');
     }
 
@@ -96,12 +125,17 @@ class AboutPageController extends Controller
     {
         $request->validate(['name' => 'required', 'role' => 'required', 'category' => 'required']);
         $path = $request->hasFile('image') ? $request->file('image')->store('management', 'public') : null;
-        ManagementMember::create([
+        $member = ManagementMember::create([
             'name' => $request->name,
             'role' => $request->role,
             'category' => $request->category,
             'image_path' => $path ? Storage::url($path) : null,
         ]);
+
+        if ($request->wantsJson()) {
+            return response()->json(['message' => 'Management member added successfully.', 'data' => $member]);
+        }
+
         return back()->with('success', 'Management member added.');
     }
 
