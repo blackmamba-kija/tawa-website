@@ -11,8 +11,18 @@ export default {
 
     theme: {
         extend: {
+            colors: {
+                'tawa-green': '#2e4a30',
+                'tawa-green-light': '#3d6140',
+                'tawa-gold': '#d4af37',
+                'tawa-gold-light': '#e5c05e',
+                'tawa-earth': '#594436',
+                'tawa-cream': '#f4f4f0',
+                'tawa-slate': '#4a5568',
+            },
             fontFamily: {
-                sans: ['Figtree', ...defaultTheme.fontFamily.sans],
+                'sans': ['Inter', 'sans-serif', ...defaultTheme.fontFamily.sans],
+                'display': ['Outfit', 'sans-serif'],
             },
         },
     },
