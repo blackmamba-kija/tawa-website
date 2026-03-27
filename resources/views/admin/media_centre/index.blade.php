@@ -4,19 +4,20 @@
 
 @section('content')
 <div class="mb-8">
-    <div class="flex gap-4 border-b border-gray-200 mb-6">
-        <button onclick="showTab('news')" id="tab-news" class="tab-btn px-6 py-3 font-black uppercase text-xs tracking-widest border-b-2 border-blue-600 text-blue-600 transition-all">News & Events</button>
+    <div class="flex gap-4 border-b border-gray-200 mb-6 flex-wrap">
+        <button onclick="showTab('latest')" id="tab-latest" class="tab-btn px-6 py-3 font-black uppercase text-xs tracking-widest border-b-2 border-blue-600 text-blue-600 transition-all">Latest Events</button>
+        <button onclick="showTab('upcoming')" id="tab-upcoming" class="tab-btn px-6 py-3 font-black uppercase text-xs tracking-widest border-b-2 border-transparent text-gray-500 hover:text-blue-600 transition-all">Upcoming Events</button>
         <button onclick="showTab('announcements')" id="tab-announcements" class="tab-btn px-6 py-3 font-black uppercase text-xs tracking-widest border-b-2 border-transparent text-gray-500 hover:text-blue-600 transition-all">Announcements</button>
         <button onclick="showTab('photos')" id="tab-photos" class="tab-btn px-6 py-3 font-black uppercase text-xs tracking-widest border-b-2 border-transparent text-gray-500 hover:text-blue-600 transition-all">Photo Gallery</button>
         <button onclick="showTab('videos')" id="tab-videos" class="tab-btn px-6 py-3 font-black uppercase text-xs tracking-widest border-b-2 border-transparent text-gray-500 hover:text-blue-600 transition-all">Video Gallery</button>
     </div>
 
-    <!-- News Tab -->
-    <div id="news-tab" class="tab-pane">
+    <!-- Latest Events Tab -->
+    <div id="latest-tab" class="tab-pane">
         <div class="bg-white p-6 rounded-2xl shadow-sm border mb-8">
             <h3 class="text-lg font-black mb-4 flex items-center gap-2 text-blue-900 uppercase tracking-tight">
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10l4 4v10a2 2 0 01-2 2z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 2v4a2 2 0 002 2h4" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 8h5" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 12h10" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16h10" /></svg>
-                Post New Article
+                Post New Event / News
             </h3>
             <form action="{{ route('admin.media-centre.news.store') }}" method="POST" enctype="multipart/form-data">
                 @csrf
@@ -30,12 +31,11 @@
                             <div>
                                 <label class="block text-xs font-black text-gray-400 uppercase tracking-widest mb-1 px-1">Category</label>
                                 <select name="category" class="w-full rounded-xl border-gray-200 px-4 py-3 border outline-none focus:ring-4 focus:ring-blue-50 transition-all font-bold">
+                                    <option value="News">News</option>
                                     <option value="Conservation">Conservation</option>
                                     <option value="Community">Community</option>
                                     <option value="Tourism">Tourism</option>
                                     <option value="Operation">Operation</option>
-                                    <option value="Upcoming">Upcoming</option>
-                                    <option value="News">News</option>
                                 </select>
                             </div>
                             <div>
@@ -45,8 +45,8 @@
                         </div>
                         <div>
                             <label class="block text-xs font-black text-gray-400 uppercase tracking-widest mb-1 px-1">Featured Image</label>
-                            <input type="file" name="image" onchange="previewImage(this, 'news-preview')" class="w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-black file:bg-blue-600 file:text-white hover:file:bg-blue-700 cursor-pointer">
-                            <div id="news-preview" class="mt-4 hidden aspect-video rounded-xl overflow-hidden border border-gray-100 bg-gray-50">
+                            <input type="file" name="image" onchange="previewImage(this, 'latest-news-preview')" class="w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-black file:bg-blue-600 file:text-white hover:file:bg-blue-700 cursor-pointer">
+                            <div id="latest-news-preview" class="mt-4 hidden aspect-video rounded-xl overflow-hidden border border-gray-100 bg-gray-50">
                                 <img src="" class="w-full h-full object-cover">
                             </div>
                         </div>
@@ -63,7 +63,7 @@
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-            @foreach($news as $article)
+            @foreach($latestEvents as $article)
                 <div class="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden flex flex-col md:flex-row">
                     <div class="w-full md:w-1/3 aspect-video md:aspect-auto">
                         <img src="{{ $article->image ?? 'https://via.placeholder.com/300x200' }}" class="w-full h-full object-cover">
@@ -80,6 +80,84 @@
                         <div class="mt-4 flex gap-2">
                             <button onclick="openEditNews({{ json_encode($article) }})" class="px-3 py-2 bg-gray-100 text-gray-600 text-[10px] font-black uppercase rounded-lg hover:bg-blue-600 hover:text-white transition-all">Edit</button>
                             <form action="{{ route('admin.media-centre.news.destroy', $article) }}" method="POST" onsubmit="return confirm('Delete this article?')">
+                                @csrf @method('DELETE')
+                                <button type="submit" class="px-3 py-2 bg-red-50 text-red-500 text-[10px] font-black uppercase rounded-lg hover:bg-red-600 hover:text-white transition-all">Delete</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            @endforeach
+        </div>
+    </div>
+
+    <!-- Upcoming Events Tab -->
+    <div id="upcoming-tab" class="tab-pane hidden">
+        <div class="bg-white p-6 rounded-2xl shadow-sm border mb-8">
+            <h3 class="text-lg font-black mb-4 flex items-center gap-2 text-indigo-900 uppercase tracking-tight">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10l4 4v10a2 2 0 01-2 2z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 2v4a2 2 0 002 2h4" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 8h5" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 12h10" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16h10" /></svg>
+                Post New Upcoming Event
+            </h3>
+            <form action="{{ route('admin.media-centre.news.store') }}" method="POST" enctype="multipart/form-data">
+                @csrf
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-black text-gray-400 uppercase tracking-widest mb-1 px-1">Event Title</label>
+                            <input type="text" name="title" required class="w-full rounded-xl border-gray-200 px-4 py-3 border outline-none focus:ring-4 focus:ring-indigo-50 transition-all">
+                        </div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-black text-gray-400 uppercase tracking-widest mb-1 px-1">Category</label>
+                                <select name="category" class="w-full rounded-xl border-gray-200 px-4 py-3 border outline-none focus:ring-4 focus:ring-indigo-50 transition-all font-bold">
+                                    <option value="Upcoming" selected>Upcoming</option>
+                                    <option value="Conservation">Conservation</option>
+                                    <option value="Community">Community</option>
+                                    <option value="Tourism">Tourism</option>
+                                    <option value="Operation">Operation</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-black text-gray-400 uppercase tracking-widest mb-1 px-1">Future Event Date</label>
+                                <input type="date" name="date" required class="w-full rounded-xl border-gray-200 px-4 py-3 border outline-none focus:ring-4 focus:ring-indigo-50 transition-all">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-black text-gray-400 uppercase tracking-widest mb-1 px-1">Event Banner</label>
+                            <input type="file" name="image" onchange="previewImage(this, 'upcoming-news-preview')" class="w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-black file:bg-indigo-600 file:text-white hover:file:bg-indigo-700 cursor-pointer">
+                            <div id="upcoming-news-preview" class="mt-4 hidden aspect-video rounded-xl overflow-hidden border border-gray-100 bg-gray-50">
+                                <img src="" class="w-full h-full object-cover">
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-black text-gray-400 uppercase tracking-widest mb-1 px-1">Event Details</label>
+                        <textarea name="content" rows="8" required class="w-full rounded-xl border-gray-200 px-4 py-3 border outline-none focus:ring-4 focus:ring-indigo-50 transition-all"></textarea>
+                    </div>
+                </div>
+                <div class="mt-6 flex justify-end">
+                    <button type="submit" class="bg-indigo-600 hover:bg-indigo-700 text-white font-black px-8 py-3 rounded-xl shadow-lg shadow-indigo-200 transition-all active:scale-95 uppercase tracking-widest text-xs">Publish Upcoming Event</button>
+                </div>
+            </form>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            @foreach($upcomingEvents as $article)
+                <div class="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden flex flex-col md:flex-row">
+                    <div class="w-full md:w-1/3 aspect-video md:aspect-auto">
+                        <img src="{{ $article->image ?? 'https://via.placeholder.com/300x200' }}" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-start mb-2">
+                                <span class="px-2 py-1 bg-indigo-50 text-indigo-600 text-[10px] font-black uppercase rounded text-xs">{{ $article->category }}</span>
+                                <span class="text-[10px] font-bold text-gray-400 uppercase tracking-widest">{{ $article->date->format('M d, Y') }}</span>
+                            </div>
+                            <h4 class="font-black text-gray-900 mb-2 leading-tight">{{ $article->title }}</h4>
+                            <p class="text-xs text-gray-500 line-clamp-3">{{ \Illuminate\Support\Str::limit(strip_tags($article->content), 120) }}</p>
+                        </div>
+                        <div class="mt-4 flex gap-2">
+                            <button onclick="openEditNews({{ json_encode($article) }})" class="px-3 py-2 bg-gray-100 text-gray-600 text-[10px] font-black uppercase rounded-lg hover:bg-blue-600 hover:text-white transition-all">Edit</button>
+                            <form action="{{ route('admin.media-centre.news.destroy', $article) }}" method="POST" onsubmit="return confirm('Delete this event?')">
                                 @csrf @method('DELETE')
                                 <button type="submit" class="px-3 py-2 bg-red-50 text-red-500 text-[10px] font-black uppercase rounded-lg hover:bg-red-600 hover:text-white transition-all">Delete</button>
                             </form>

@@ -15,7 +15,8 @@ class MediaCentreController extends Controller
     public function index()
     {
         return view('admin.media_centre.index', [
-            'news' => NewsEvent::latest()->get(),
+            'upcomingEvents' => NewsEvent::where('category', 'Upcoming')->latest()->get(),
+            'latestEvents' => NewsEvent::where('category', '!=', 'Upcoming')->latest()->get(),
             'announcements' => Announcement::latest()->get(),
             'photos' => MediaPhoto::orderBy('sort_order', 'desc')->get(),
             'videos' => MediaVideo::orderBy('sort_order', 'desc')->get()
