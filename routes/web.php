@@ -130,8 +130,8 @@ Route::middleware('auth')->group(function () {
 
 require __DIR__.'/auth.php';
 
-// Fallback Storage Serving (for systems where symlink is restricted)
-Route::get('/storage/{path}', function ($path) {
+// Fallback Storage Serving (using unique prefix to bypass Nginx storage/ folder interception)
+Route::get('/assets-media/{path}', function ($path) {
     $fullPath = storage_path("app/public/" . $path);
     if (!file_exists($fullPath)) {
         abort(404);
