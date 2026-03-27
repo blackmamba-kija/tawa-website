@@ -117,8 +117,8 @@
                 <span class="font-semibold text-sm">Full About & History</span>
             </a>
 
-            <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 group text-white/60 hover:text-white hover:bg-white/5">
-                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-white/30 group-hover:text-tawa-gold" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <a href="{{ route('admin.users.index') }}" class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 group {{ request()->routeIs('admin.users.*') ? 'nav-item-active' : 'text-white/60 hover:text-white hover:bg-white/5' }}">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 {{ request()->routeIs('admin.users.*') ? 'text-tawa-gold' : 'text-white/30 group-hover:text-tawa-gold' }}" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 01-12 0v1zm0 0h6v-1a6 6 0 0112 0v1z" />
                 </svg>
                 <span class="font-semibold text-sm">User Access</span>
