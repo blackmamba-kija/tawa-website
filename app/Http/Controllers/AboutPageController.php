@@ -48,6 +48,7 @@ class AboutPageController extends Controller
             'org_structure_image' => 'nullable|image|max:5120',
         ]);
         
+        if ($request->hasFile('org_structure_image')) {
             $path = $request->file('org_structure_image')->store('about', 'public');
             $data['org_structure_image'] = $path;
         }
