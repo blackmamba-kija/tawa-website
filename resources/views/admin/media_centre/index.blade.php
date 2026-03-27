@@ -318,6 +318,15 @@
 
     <!-- Videos Tab -->
     <div id="videos-tab" class="tab-pane hidden">
+        @if($errors->any())
+            <div class="bg-red-50 border border-red-200 text-red-600 px-6 py-4 rounded-2xl mb-6 font-bold uppercase text-xs tracking-widest">
+                <ul class="list-disc pl-5">
+                    @foreach($errors->all() as $error)
+                        <li>{{ $error }}</li>
+                    @endforeach
+                </ul>
+            </div>
+        @endif
         <div class="bg-white p-6 rounded-2xl shadow-sm border mb-8">
             <h3 class="text-lg font-black mb-4 flex items-center gap-2 text-purple-700 uppercase tracking-tight">
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" /></svg>
