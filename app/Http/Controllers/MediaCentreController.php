@@ -161,7 +161,7 @@ class MediaCentreController extends Controller
     // --- Videos ---
     public function storeVideo(Request $request)
     {
-        $data = $request->validate([
+        $request->validate([
             'title' => 'required|string|max:255',
             'video_url' => 'nullable|url|required_without:video_file',
             'video_file' => 'nullable|file|mimes:mp4,mov,avi,wmv|max:102400|required_without:video_url',
@@ -169,20 +169,27 @@ class MediaCentreController extends Controller
             'thumbnail' => 'nullable|image|max:2048'
         ]);
 
+        $video = new MediaVideo();
+        $video->title = $request->title;
+        $video->category = $request->category;
+        
         if ($request->hasFile('video_file')) {
-            $data['video_file_path'] = $request->file('video_file')->store('videos', 'public');
-            $data['is_youtube'] = false;
+            $video->video_file_path = $request->file('video_file')->store('videos', 'public');
+            $video->is_youtube = false;
+            $video->video_url = null;
         } else {
-            $data['is_youtube'] = true;
+            $video->video_url = $request->video_url;
+            $video->is_youtube = true;
+            $video->video_file_path = null;
         }
 
         if ($request->hasFile('thumbnail')) {
-            $data['thumbnail'] = $request->file('thumbnail')->store('thumbnails', 'public');
+            $video->thumbnail = $request->file('thumbnail')->store('thumbnails', 'public');
         }
 
-        $data['sort_order'] = MediaVideo::max('sort_order') + 1;
+        $video->sort_order = MediaVideo::max('sort_order') + 1;
+        $video->save();
 
-        MediaVideo::create($data);
         return back()->with('success', 'Video added successfully!');
     }
 
