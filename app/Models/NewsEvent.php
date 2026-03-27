@@ -14,4 +14,11 @@ class NewsEvent extends Model
         'date' => 'date',
         'is_published' => 'boolean',
     ];
+
+    public function getImageAttribute($value)
+    {
+        if (!$value) return null;
+        if (str_starts_with($value, 'http')) return $value;
+        return '/storage/' . ltrim($value, '/');
+    }
 }

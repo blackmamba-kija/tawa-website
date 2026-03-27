@@ -14,63 +14,61 @@ class MediaCentreController extends Controller
 {
     public function index()
     {
-        $news = NewsEvent::latest()->get();
-        $announcements = Announcement::latest()->get();
-        $photos = MediaPhoto::orderBy('sort_order')->latest()->get();
-        $videos = MediaVideo::orderBy('sort_order')->latest()->get();
-
-        return view('admin.media_centre.index', compact('news', 'announcements', 'photos', 'videos'));
+        return view('admin.media_centre.index', [
+            'news' => NewsEvent::latest()->get(),
+            'announcements' => Announcement::latest()->get(),
+            'photos' => MediaPhoto::orderBy('sort_order', 'desc')->get(),
+            'videos' => MediaVideo::orderBy('sort_order', 'desc')->get()
+        ]);
     }
 
     // --- News ---
     public function storeNews(Request $request)
     {
         $data = $request->validate([
-            'title' => 'required|string',
-            'content' => 'required|string',
+            'title' => 'required|string|max:255',
             'category' => 'required|string',
+            'content' => 'required|string',
             'date' => 'required|date',
-            'image' => 'nullable|image|max:5120',
+            'image' => 'nullable|image|max:2048'
         ]);
 
-        $data['slug'] = Str::slug($data['title']) . '-' . rand(100, 999);
+        $data['slug'] = Str::slug($request->title) . '-' . time();
         $data['is_published'] = true;
 
         if ($request->hasFile('image')) {
-            $path = $request->file('image')->store('news', 'public');
-            $data['image'] = Storage::url($path);
+            $data['image'] = $request->file('image')->store('news', 'public');
         }
 
         NewsEvent::create($data);
-        return back()->with('success', 'News article published.');
+        return back()->with('success', 'News article published successfully!');
     }
 
     public function updateNews(Request $request, NewsEvent $news)
     {
         $data = $request->validate([
-            'title' => 'required|string',
-            'content' => 'required|string',
+            'title' => 'required|string|max:255',
             'category' => 'required|string',
+            'content' => 'required|string',
             'date' => 'required|date',
-            'image' => 'nullable|image|max:5120',
+            'image' => 'nullable|image|max:2048'
         ]);
 
         if ($request->hasFile('image')) {
-            if ($news->image && Storage::disk('public')->exists(str_replace('/storage/', '', $news->image))) {
-                Storage::disk('public')->delete(str_replace('/storage/', '', $news->image));
+            if ($news->getRawOriginal('image')) {
+                Storage::disk('public')->delete($news->getRawOriginal('image'));
             }
-            $path = $request->file('image')->store('news', 'public');
-            $data['image'] = Storage::url($path);
+            $data['image'] = $request->file('image')->store('news', 'public');
         }
 
         $news->update($data);
-        return back()->with('success', 'News article updated.');
+        return back()->with('success', 'News article updated!');
     }
 
     public function deleteNews(NewsEvent $news)
     {
-        if ($news->image && Storage::disk('public')->exists(str_replace('/storage/', '', $news->image))) {
-            Storage::disk('public')->delete(str_replace('/storage/', '', $news->image));
+        if ($news->getRawOriginal('image')) {
+            Storage::disk('public')->delete($news->getRawOriginal('image'));
         }
         $news->delete();
         return back()->with('success', 'News article deleted.');
@@ -80,54 +78,48 @@ class MediaCentreController extends Controller
     public function storeAnnouncement(Request $request)
     {
         $data = $request->validate([
-            'title' => 'required|string',
+            'title' => 'required|string|max:255',
             'content' => 'required|string',
-            'type' => 'nullable|string',
+            'type' => 'required|string',
             'author' => 'nullable|string',
-            'start_date' => 'nullable|date',
-            'end_date' => 'nullable|date',
-            'image' => 'nullable|image|max:5120',
+            'image' => 'nullable|image|max:2048'
         ]);
 
         $data['is_active'] = true;
 
         if ($request->hasFile('image')) {
-            $path = $request->file('image')->store('announcements', 'public');
-            $data['image_path'] = Storage::url($path);
+            $data['image_path'] = $request->file('image')->store('announcements', 'public');
         }
 
         Announcement::create($data);
-        return back()->with('success', 'Announcement posted.');
+        return back()->with('success', 'Announcement posted successfully!');
     }
 
     public function updateAnnouncement(Request $request, Announcement $announcement)
     {
         $data = $request->validate([
-            'title' => 'required|string',
+            'title' => 'required|string|max:255',
             'content' => 'required|string',
-            'type' => 'nullable|string',
+            'type' => 'required|string',
             'author' => 'nullable|string',
-            'start_date' => 'nullable|date',
-            'end_date' => 'nullable|date',
-            'image' => 'nullable|image|max:5120',
+            'image' => 'nullable|image|max:2048'
         ]);
 
         if ($request->hasFile('image')) {
-            if ($announcement->image_path && Storage::disk('public')->exists(str_replace('/storage/', '', $announcement->image_path))) {
-                Storage::disk('public')->delete(str_replace('/storage/', '', $announcement->image_path));
+            if ($announcement->getRawOriginal('image_path')) {
+                Storage::disk('public')->delete($announcement->getRawOriginal('image_path'));
             }
-            $path = $request->file('image')->store('announcements', 'public');
-            $data['image_path'] = Storage::url($path);
+            $data['image_path'] = $request->file('image')->store('announcements', 'public');
         }
 
         $announcement->update($data);
-        return back()->with('success', 'Announcement updated.');
+        return back()->with('success', 'Announcement updated!');
     }
 
     public function deleteAnnouncement(Announcement $announcement)
     {
-        if ($announcement->image_path && Storage::disk('public')->exists(str_replace('/storage/', '', $announcement->image_path))) {
-            Storage::disk('public')->delete(str_replace('/storage/', '', $announcement->image_path));
+        if ($announcement->getRawOriginal('image_path')) {
+            Storage::disk('public')->delete($announcement->getRawOriginal('image_path'));
         }
         $announcement->delete();
         return back()->with('success', 'Announcement removed.');
@@ -136,26 +128,29 @@ class MediaCentreController extends Controller
     // --- Photos ---
     public function storePhoto(Request $request)
     {
-        $data = $request->validate([
+        $request->validate([
+            'image' => 'required|image|max:2048',
             'title' => 'nullable|string',
-            'caption' => 'nullable|string',
-            'category' => 'nullable|string',
-            'image' => 'required|image|max:5120',
-            'is_featured' => 'boolean',
+            'category' => 'required|string'
         ]);
 
         $path = $request->file('image')->store('gallery', 'public');
-        $data['image_path'] = Storage::url($path);
-        $data['sort_order'] = MediaPhoto::max('sort_order') + 1;
 
-        MediaPhoto::create($data);
-        return back()->with('success', 'Photo added to gallery.');
+        MediaPhoto::create([
+            'image_path' => $path,
+            'title' => $request->title,
+            'category' => $request->category,
+            'is_featured' => $request->has('is_featured'),
+            'sort_order' => MediaPhoto::max('sort_order') + 1
+        ]);
+
+        return back()->with('success', 'Photo added to gallery!');
     }
 
     public function deletePhoto(MediaPhoto $photo)
     {
-        if ($photo->image_path && Storage::disk('public')->exists(str_replace('/storage/', '', $photo->image_path))) {
-            Storage::disk('public')->delete(str_replace('/storage/', '', $photo->image_path));
+        if ($photo->getRawOriginal('image_path')) {
+            Storage::disk('public')->delete($photo->getRawOriginal('image_path'));
         }
         $photo->delete();
         return back()->with('success', 'Photo removed.');
@@ -165,27 +160,26 @@ class MediaCentreController extends Controller
     public function storeVideo(Request $request)
     {
         $data = $request->validate([
-            'title' => 'required|string',
+            'title' => 'required|string|max:255',
             'video_url' => 'required|url',
-            'category' => 'nullable|string',
-            'thumbnail' => 'nullable|image|max:2048',
+            'category' => 'required|string',
+            'thumbnail' => 'nullable|image|max:2048'
         ]);
 
         if ($request->hasFile('thumbnail')) {
-            $path = $request->file('thumbnail')->store('thumbnails', 'public');
-            $data['thumbnail'] = Storage::url($path);
+            $data['thumbnail'] = $request->file('thumbnail')->store('videos', 'public');
         }
 
         $data['sort_order'] = MediaVideo::max('sort_order') + 1;
 
         MediaVideo::create($data);
-        return back()->with('success', 'Video added to gallery.');
+        return back()->with('success', 'Video link added!');
     }
 
     public function deleteVideo(MediaVideo $video)
     {
-        if ($video->thumbnail && Storage::disk('public')->exists(str_replace('/storage/', '', $video->thumbnail))) {
-            Storage::disk('public')->delete(str_replace('/storage/', '', $video->thumbnail));
+        if ($video->getRawOriginal('thumbnail')) {
+            Storage::disk('public')->delete($video->getRawOriginal('thumbnail'));
         }
         $video->delete();
         return back()->with('success', 'Video removed.');

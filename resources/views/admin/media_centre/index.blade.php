@@ -43,7 +43,10 @@
                         </div>
                         <div>
                             <label class="block text-xs font-black text-gray-400 uppercase tracking-widest mb-1 px-1">Featured Image</label>
-                            <input type="file" name="image" class="w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-black file:bg-blue-600 file:text-white hover:file:bg-blue-700 cursor-pointer">
+                            <input type="file" name="image" onchange="previewImage(this, 'news-preview')" class="w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-black file:bg-blue-600 file:text-white hover:file:bg-blue-700 cursor-pointer">
+                            <div id="news-preview" class="mt-4 hidden aspect-video rounded-xl overflow-hidden border border-gray-100 bg-gray-50">
+                                <img src="" class="w-full h-full object-cover">
+                            </div>
                         </div>
                     </div>
                     <div>
@@ -117,7 +120,10 @@
                         </div>
                         <div>
                             <label class="block text-xs font-black text-gray-400 uppercase tracking-widest mb-1 px-1">Banner Image (Optional)</label>
-                            <input type="file" name="image" class="w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-black file:bg-tawa-gold file:text-tawa-green hover:file:bg-yellow-600 cursor-pointer">
+                            <input type="file" name="image" onchange="previewImage(this, 'announcement-preview')" class="w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-black file:bg-tawa-gold file:text-tawa-green hover:file:bg-yellow-600 cursor-pointer">
+                            <div id="announcement-preview" class="mt-4 hidden aspect-video rounded-xl overflow-hidden border border-gray-100 bg-gray-50">
+                                <img src="" class="w-full h-full object-cover">
+                            </div>
                         </div>
                     </div>
                     <div>
@@ -181,7 +187,10 @@
                     </div>
                     <div>
                         <label class="block text-xs font-black text-gray-400 uppercase tracking-widest mb-1 px-1">Select Image</label>
-                        <input type="file" name="image" required class="w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-black file:bg-green-600 file:text-white hover:file:bg-green-700 cursor-pointer">
+                        <input type="file" name="image" required onchange="previewImage(this, 'photo-preview')" class="w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-black file:bg-green-600 file:text-white hover:file:bg-green-700 cursor-pointer">
+                        <div id="photo-preview" class="mt-4 hidden aspect-square rounded-xl overflow-hidden border border-gray-100 bg-gray-50">
+                            <img src="" class="w-full h-full object-cover">
+                        </div>
                     </div>
                 </div>
                 <div class="mt-6 flex justify-between items-center">
@@ -248,7 +257,10 @@
                         </div>
                         <div>
                             <label class="block text-xs font-black text-gray-400 uppercase tracking-widest mb-1 px-1">Custom Thumbnail (Optional)</label>
-                            <input type="file" name="thumbnail" class="w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-black file:bg-purple-600 file:text-white hover:file:bg-purple-700 cursor-pointer">
+                            <input type="file" name="thumbnail" onchange="previewImage(this, 'video-preview')" class="w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-black file:bg-purple-600 file:text-white hover:file:bg-purple-700 cursor-pointer">
+                            <div id="video-preview" class="mt-4 hidden aspect-video rounded-xl overflow-hidden border border-gray-100 bg-gray-50">
+                                <img src="" class="w-full h-full object-cover">
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -304,8 +316,26 @@ function showTab(tab) {
     document.getElementById('tab-' + tab).classList.add('border-blue-600', 'text-blue-600');
 }
 
+function previewImage(input, targetId) {
+    const preview = document.getElementById(targetId);
+    const img = preview.querySelector('img');
+    const file = input.files[0];
+    const reader = new FileReader();
+
+    reader.onloadend = function () {
+        img.src = reader.result;
+        preview.classList.remove('hidden');
+    }
+
+    if (file) {
+        reader.readAsDataURL(file);
+    } else {
+        img.src = "";
+        preview.classList.add('hidden');
+    }
+}
+
 function openEditNews(article) {
-    // Basic implementation - ideally you'd have a modal
     alert("Edit feature for: " + article.title + " coming soon as a modal!");
 }
 </script>

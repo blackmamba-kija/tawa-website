@@ -13,4 +13,11 @@ class MediaVideo extends Model
     protected $casts = [
         'is_featured' => 'boolean',
     ];
+
+    public function getThumbnailAttribute($value)
+    {
+        if (!$value) return null;
+        if (str_starts_with($value, 'http')) return $value;
+        return '/storage/' . ltrim($value, '/');
+    }
 }
