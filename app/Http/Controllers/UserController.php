@@ -18,18 +18,20 @@ class UserController extends Controller
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'name'     => 'required|string|max:255',
-            'email'    => 'required|email|unique:users,email',
-            'password' => 'required|string|min:8|confirmed',
-            'role'     => 'required|in:admin,user',
+            'name'        => 'required|string|max:255',
+            'email'       => 'required|email|unique:users,email',
+            'password'    => 'required|string|min:8|confirmed',
+            'role'        => 'required|in:admin,user',
+            'permissions' => 'nullable|array',
         ]);
 
         User::create([
-            'name'      => $validated['name'],
-            'email'     => $validated['email'],
-            'password'  => Hash::make($validated['password']),
-            'role'      => $validated['role'],
-            'is_active' => true,
+            'name'        => $validated['name'],
+            'email'       => $validated['email'],
+            'password'    => Hash::make($validated['password']),
+            'role'        => $validated['role'],
+            'permissions' => $request->permissions ?? [],
+            'is_active'   => true,
         ]);
 
         return redirect()->route('admin.users.index')->with('success', 'User account created successfully.');
@@ -38,15 +40,17 @@ class UserController extends Controller
     public function update(Request $request, User $user)
     {
         $validated = $request->validate([
-            'name'  => 'required|string|max:255',
-            'email' => ['required', 'email', Rule::unique('users')->ignore($user->id)],
-            'role'  => 'required|in:admin,user',
+            'name'        => 'required|string|max:255',
+            'email'       => ['required', 'email', Rule::unique('users')->ignore($user->id)],
+            'role'        => 'required|in:admin,user',
+            'permissions' => 'nullable|array',
         ]);
 
         $user->update([
-            'name'  => $validated['name'],
-            'email' => $validated['email'],
-            'role'  => $validated['role'],
+            'name'        => $validated['name'],
+            'email'       => $validated['email'],
+            'role'        => $validated['role'],
+            'permissions' => $request->permissions ?? [],
         ]);
 
         if ($request->filled('password')) {
