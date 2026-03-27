@@ -197,12 +197,12 @@
                     <div>
                         <label class="block text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1.5">Full Name <span class="text-red-400">*</span></label>
                         <input type="text" name="name" required placeholder="e.g. John Doe"
-                            class="form-input w-full px-4 py-3 rounded-xl border border-gray-200 text-sm font-medium bg-gray-50 focus:bg-white transition-all" />
+                            class="form-input w-full px-4 py-3 rounded-xl border border-gray-200 text-sm font-medium bg-gray-50 text-gray-900 focus:bg-white focus:text-gray-900 transition-all" />
                     </div>
                     <div>
                         <label class="block text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1.5">Email Address <span class="text-red-400">*</span></label>
                         <input type="email" name="email" required placeholder="user@tawa.go.tz"
-                            class="form-input w-full px-4 py-3 rounded-xl border border-gray-200 text-sm font-medium bg-gray-50 focus:bg-white transition-all" />
+                            class="form-input w-full px-4 py-3 rounded-xl border border-gray-200 text-sm font-medium bg-gray-50 text-gray-900 focus:bg-white focus:text-gray-900 transition-all" />
                     </div>
                 </div>
 
@@ -232,12 +232,12 @@
                     <div>
                         <label class="block text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1.5">Password <span class="text-red-400">*</span></label>
                         <input type="password" name="password" required placeholder="Min. 8 characters"
-                            class="form-input w-full px-4 py-3 rounded-xl border border-gray-200 text-sm font-medium bg-gray-50 focus:bg-white transition-all" />
+                            class="form-input w-full px-4 py-3 rounded-xl border border-gray-200 text-sm font-medium bg-gray-50 text-gray-900 focus:bg-white focus:text-gray-900 transition-all" />
                     </div>
                     <div>
                         <label class="block text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1.5">Confirm Password <span class="text-red-400">*</span></label>
                         <input type="password" name="password_confirmation" required placeholder="Repeat password"
-                            class="form-input w-full px-4 py-3 rounded-xl border border-gray-200 text-sm font-medium bg-gray-50 focus:bg-white transition-all" />
+                            class="form-input w-full px-4 py-3 rounded-xl border border-gray-200 text-sm font-medium bg-gray-50 text-gray-900 focus:bg-white focus:text-gray-900 transition-all" />
                     </div>
                 </div>
 
@@ -276,12 +276,12 @@
                     <div>
                         <label class="block text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1.5">Full Name <span class="text-red-400">*</span></label>
                         <input type="text" id="editName" name="name" required
-                            class="form-input w-full px-4 py-3 rounded-xl border border-gray-200 text-sm font-medium bg-gray-50 focus:bg-white transition-all" />
+                            class="form-input w-full px-4 py-3 rounded-xl border border-gray-200 text-sm font-medium bg-gray-50 text-gray-900 focus:bg-white focus:text-gray-900 transition-all" />
                     </div>
                     <div>
                         <label class="block text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1.5">Email Address <span class="text-red-400">*</span></label>
                         <input type="email" id="editEmail" name="email" required
-                            class="form-input w-full px-4 py-3 rounded-xl border border-gray-200 text-sm font-medium bg-gray-50 focus:bg-white transition-all" />
+                            class="form-input w-full px-4 py-3 rounded-xl border border-gray-200 text-sm font-medium bg-gray-50 text-gray-900 focus:bg-white focus:text-gray-900 transition-all" />
                     </div>
                 </div>
 
@@ -311,12 +311,12 @@
                     <div>
                         <label class="block text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1.5">New Password <span class="text-gray-300 normal-case font-medium text-[9px]">(optional)</span></label>
                         <input type="password" name="password" placeholder="Leave blank to keep"
-                            class="form-input w-full px-4 py-3 rounded-xl border border-gray-200 text-sm font-medium bg-gray-50 focus:bg-white transition-all" />
+                            class="form-input w-full px-4 py-3 rounded-xl border border-gray-200 text-sm font-medium bg-gray-50 text-gray-900 focus:bg-white focus:text-gray-900 transition-all" />
                     </div>
                     <div>
                         <label class="block text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1.5">Confirm Password</label>
                         <input type="password" name="password_confirmation" placeholder="Repeat new password"
-                            class="form-input w-full px-4 py-3 rounded-xl border border-gray-200 text-sm font-medium bg-gray-50 focus:bg-white transition-all" />
+                            class="form-input w-full px-4 py-3 rounded-xl border border-gray-200 text-sm font-medium bg-gray-50 text-gray-900 focus:bg-white focus:text-gray-900 transition-all" />
                     </div>
                 </div>
 
