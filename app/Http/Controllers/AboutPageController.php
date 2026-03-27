@@ -27,6 +27,7 @@ class AboutPageController extends Controller
             'content' => AboutPageContent::first(),
             'board' => BoardMember::orderBy('sort_order')->get(),
             'management' => ManagementMember::orderBy('sort_order')->get(),
+            'footer' => FooterDetail::first(),
         ]);
     }
 
