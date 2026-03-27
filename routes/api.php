@@ -78,7 +78,28 @@ Route::get('/news/latest', function () {
 });
 
 Route::get('/news/{slug}', function ($slug) {
-    return response()->json(NewsEvent::where('slug', $slug)->firstOrFail());
+    // Try NewsEvent slug first
+    $article = NewsEvent::where('slug', $slug)->first();
+    
+    // Fallback to NewsEvent ID
+    if (!$article && is_numeric($slug)) {
+        $article = NewsEvent::find($slug);
+    }
+    
+    // Fallback to Announcement
+    if (!$article) {
+        $id = str_replace('ann-', '', $slug);
+        if (is_numeric($id)) {
+            $article = Announcement::find($id);
+            if ($article) {
+                // Map Announcement fields to match NewsEvent structure for the frontend detail page
+                $article->category = $article->type ?? 'General';
+                $article->image = $article->image_path;
+            }
+        }
+    }
+    
+    return $article ? response()->json($article) : abort(404);
 });
 
 Route::get('/announcements', function () {
