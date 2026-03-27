@@ -47,6 +47,23 @@
             background: linear-gradient(135deg, #3d6140 0%, #2e4a30 100%);
             box-shadow: 0 4px 12px rgba(46, 74, 48, 0.3);
         }
+        /* ── Form text-color fix ──────────────────────────────────── */
+        /* Ensure all form elements inside the main content area     */
+        /* always render dark, readable text on their light bgs.     */
+        main input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="hidden"]):not([type="submit"]),
+        main textarea,
+        main select,
+        .modal-card input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="hidden"]):not([type="submit"]),
+        .modal-card textarea,
+        .modal-card select {
+            color: #1f2937;
+        }
+        main input::placeholder,
+        main textarea::placeholder,
+        .modal-card input::placeholder,
+        .modal-card textarea::placeholder {
+            color: #9ca3af;
+        }
     </style>
 </head>
 <body class="bg-tawa-cream font-sans text-gray-800 antialiased flex h-screen overflow-hidden">
