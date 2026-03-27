@@ -58,7 +58,7 @@
         <p class="text-sm text-gray-400 font-medium">Manage system accounts, roles and access permissions.</p>
     </div>
     <button onclick="openModal('createModal')"
-        class="action-btn inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-tawa-green to-[#3d6140] text-white rounded-2xl text-sm font-bold shadow-lg shadow-tawa-green/30 hover:shadow-tawa-green/50">
+        class="action-btn inline-flex items-center gap-2 px-6 py-3 bg-[#2E4A30] hover:bg-[#1A2A1B] text-white rounded-2xl text-sm font-bold shadow-lg shadow-tawa-green/30 transition-all">
         <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4" />
         </svg>
@@ -243,7 +243,7 @@
 
                 {{-- Actions --}}
                 <div class="flex items-center gap-3 pt-4 border-t border-gray-100">
-                    <button type="submit" class="action-btn flex-1 py-3.5 bg-gradient-to-r from-tawa-green to-[#3d6140] text-white font-black text-sm rounded-xl shadow-lg shadow-tawa-green/20 hover:shadow-tawa-green/40">
+                    <button type="submit" class="action-btn flex-1 py-3.5 bg-[#2E4A30] hover:bg-[#1A2A1B] transition-all text-white font-black text-sm rounded-xl shadow-lg shadow-tawa-green/20">
                         Create Account
                     </button>
                     <button type="button" onclick="closeModal('createModal')" class="px-6 py-3.5 text-gray-500 font-bold text-sm rounded-xl border border-gray-200 hover:bg-gray-50 transition-all">
@@ -322,7 +322,7 @@
 
                 {{-- Actions --}}
                 <div class="flex items-center gap-3 pt-4 border-t border-gray-100">
-                    <button type="submit" class="action-btn flex-1 py-3.5 bg-gradient-to-r from-tawa-green to-[#3d6140] text-white font-black text-sm rounded-xl shadow-lg shadow-tawa-green/20 hover:shadow-tawa-green/40">
+                    <button type="submit" class="action-btn flex-1 py-3.5 bg-[#2E4A30] hover:bg-[#1A2A1B] transition-all text-white font-black text-sm rounded-xl shadow-lg shadow-tawa-green/20">
                         Save Changes
                     </button>
                     <button type="button" onclick="closeModal('editModal')" class="px-6 py-3.5 text-gray-500 font-bold text-sm rounded-xl border border-gray-200 hover:bg-gray-50 transition-all">
