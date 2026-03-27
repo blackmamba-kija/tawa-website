@@ -9,7 +9,10 @@ use App\Models\Destination;
 use App\Models\FooterDetail;
 use App\Models\ManagementMember;
 use App\Models\MediaPhoto;
+use App\Models\MediaVideo;
 use App\Models\Publication;
+use App\Models\NewsEvent;
+use App\Models\Announcement;
 use App\Http\Controllers\Auth\ApiAuthController;
 
 Route::post('/login', [ApiAuthController::class, 'login']);
@@ -63,8 +66,35 @@ Route::get('/publications', function (Request $request) {
     return response()->json($query->orderBy('id', 'desc')->get());
 });
 
-Route::get('/media', function () {
+Route::get('/news', function (Request $request) {
+    $destId = $request->query('destination_id');
+    $query = NewsEvent::where('is_published', true);
+    // Assuming we might add destination_id to news later, for now just latest
+    return response()->json($query->latest()->get());
+});
+
+Route::get('/news/latest', function () {
+    return response()->json(NewsEvent::where('is_published', true)->latest()->take(6)->get());
+});
+
+Route::get('/news/{slug}', function ($slug) {
+    return response()->json(NewsEvent::where('slug', $slug)->firstOrFail());
+});
+
+Route::get('/announcements', function () {
+    return response()->json(Announcement::where('is_active', true)->latest()->get());
+});
+
+Route::get('/media/featured', function () {
+    return response()->json(MediaPhoto::where('is_featured', true)->latest()->take(6)->get());
+});
+
+Route::get('/media/gallery', function () {
     return response()->json(MediaPhoto::orderBy('sort_order')->get());
+});
+
+Route::get('/media/videos', function () {
+    return response()->json(MediaVideo::orderBy('sort_order')->get());
 });
 
 

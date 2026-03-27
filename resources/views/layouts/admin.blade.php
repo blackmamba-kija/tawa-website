@@ -134,6 +134,13 @@
                 <span class="font-semibold text-sm">Full About & History</span>
             </a>
 
+            <a href="{{ route('admin.media-centre.index') }}" class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 group {{ request()->routeIs('admin.media-centre.*') ? 'nav-item-active' : 'text-white/60 hover:text-white hover:bg-white/5' }}">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 {{ request()->routeIs('admin.media-centre.*') ? 'text-tawa-gold' : 'text-white/30 group-hover:text-tawa-gold' }}" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                </svg>
+                <span class="font-semibold text-sm">Media Centre</span>
+            </a>
+
             <a href="{{ route('admin.users.index') }}" class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 group {{ request()->routeIs('admin.users.*') ? 'nav-item-active' : 'text-white/60 hover:text-white hover:bg-white/5' }}">
                 <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 {{ request()->routeIs('admin.users.*') ? 'text-tawa-gold' : 'text-white/30 group-hover:text-tawa-gold' }}" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 01-12 0v1zm0 0h6v-1a6 6 0 0112 0v1z" />
