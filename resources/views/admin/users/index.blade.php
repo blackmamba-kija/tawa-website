@@ -3,168 +3,331 @@
 @section('header', 'User Access Management')
 
 @section('content')
-<div class="flex items-center justify-between mb-8">
+
+<style>
+    /* Modal Overlay — only covers the main content area, leaves sidebar visible */
+    .modal-backdrop {
+        display: none;
+        position: fixed;
+        top: 0; right: 0; bottom: 0;
+        left: 18rem; /* matches sidebar w-72 = 18rem */
+        z-index: 40;
+        background: rgba(0,0,0,0.5);
+        backdrop-filter: blur(6px);
+        animation: fadeIn 0.2s ease;
+    }
+    @media (max-width: 1024px) {
+        .modal-backdrop { left: 0; } /* Full width on mobile (no sidebar) */
+    }
+    .modal-backdrop.active { display: flex; align-items: center; justify-content: center; padding: 1rem; overflow-y: auto; }
+    .modal-card {
+        background: white;
+        border-radius: 1.5rem;
+        box-shadow: 0 32px 80px rgba(0,0,0,0.25);
+        width: 100%;
+        max-width: 640px;
+        margin: auto;
+        animation: slideUp 0.3s cubic-bezier(0.16,1,0.3,1);
+        max-height: calc(100vh - 2rem);
+        display: flex;
+        flex-direction: column;
+    }
+    .modal-body { overflow-y: auto; flex: 1; padding: 1.75rem 2rem; }
+
+    @keyframes fadeIn  { from { opacity:0; } to { opacity:1; } }
+    @keyframes slideUp {
+        from { opacity:0; transform: translateY(24px) scale(0.97); }
+        to   { opacity:1; transform: translateY(0) scale(1); }
+    }
+
+    /* User row hover */
+    .user-row { transition: background 0.15s, box-shadow 0.15s; }
+    .user-row:hover { background: #f9fafb; box-shadow: inset 4px 0 0 #2e4a30; }
+
+    /* Input focus ring */
+    .form-input:focus { outline: none; border-color: rgba(46,74,48,0.5); box-shadow: 0 0 0 3px rgba(46,74,48,0.08); }
+
+    /* Animated action button */
+    .action-btn { transition: all 0.2s; }
+    .action-btn:hover { transform: translateY(-1px); }
+</style>
+
+{{-- ===== PAGE HEADER ===== --}}
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
     <div>
-        <p class="text-sm text-gray-500 font-medium">Manage system accounts and permission roles.</p>
+        <p class="text-sm text-gray-400 font-medium">Manage system accounts, roles and access permissions.</p>
     </div>
-    <button onclick="document.getElementById('createUserModal').classList.remove('hidden')"
-        class="flex items-center gap-2 px-5 py-2.5 bg-tawa-green text-white rounded-xl text-sm font-bold hover:bg-tawa-green/90 transition-all shadow-lg shadow-tawa-green/20">
+    <button onclick="openModal('createModal')"
+        class="action-btn inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-tawa-green to-[#3d6140] text-white rounded-2xl text-sm font-bold shadow-lg shadow-tawa-green/30 hover:shadow-tawa-green/50">
         <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4" />
         </svg>
         Add New User
     </button>
 </div>
 
-{{-- Users Table --}}
+{{-- ===== STATS ROW ===== --}}
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+    @php
+        $roles = $users->groupBy('role');
+        $active = $users->where('is_active', true)->count();
+        $admins = $users->where('role', 'admin')->count();
+    @endphp
+    <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-5 flex flex-col gap-1">
+        <p class="text-[10px] font-black text-gray-400 uppercase tracking-widest">Total Users</p>
+        <p class="text-3xl font-black text-tawa-green">{{ $users->count() }}</p>
+    </div>
+    <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-5 flex flex-col gap-1">
+        <p class="text-[10px] font-black text-gray-400 uppercase tracking-widest">Active</p>
+        <p class="text-3xl font-black text-emerald-500">{{ $active }}</p>
+    </div>
+    <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-5 flex flex-col gap-1">
+        <p class="text-[10px] font-black text-gray-400 uppercase tracking-widest">Admins</p>
+        <p class="text-3xl font-black text-tawa-gold">{{ $admins }}</p>
+    </div>
+    <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-5 flex flex-col gap-1">
+        <p class="text-[10px] font-black text-gray-400 uppercase tracking-widest">Staff</p>
+        <p class="text-3xl font-black text-gray-500">{{ $users->count() - $admins }}</p>
+    </div>
+</div>
+
+{{-- ===== USERS TABLE ===== --}}
 <div class="bg-white rounded-3xl border border-gray-100 shadow-xl shadow-gray-200/50 overflow-hidden">
     <div class="px-8 py-5 border-b border-gray-50 flex items-center justify-between">
         <h4 class="font-display font-black text-tawa-green tracking-tight">System Accounts</h4>
-        <span class="text-xs font-bold text-gray-400 uppercase tracking-widest">{{ $users->count() }} Total</span>
+        <span class="text-xs font-bold text-gray-400 uppercase tracking-widest">{{ $users->count() }} registered</span>
     </div>
-    <div class="divide-y divide-gray-50">
+
+    {{-- Table Header --}}
+    <div class="grid grid-cols-12 px-8 py-3 bg-gray-50/50 border-b border-gray-100 text-[10px] font-black text-gray-400 uppercase tracking-widest">
+        <div class="col-span-5">User</div>
+        <div class="col-span-2 hidden md:block">Role</div>
+        <div class="col-span-2 hidden md:block">Status</div>
+        <div class="col-span-3 text-right">Actions</div>
+    </div>
+
+    <div>
         @forelse($users as $user)
-        <div class="px-8 py-5 flex items-center justify-between hover:bg-gray-50/50 transition-colors group">
-            <div class="flex items-center gap-4">
-                <div class="w-10 h-10 rounded-full bg-tawa-green/10 flex items-center justify-center text-tawa-green font-black text-base border border-tawa-green/20">
-                    {{ strtoupper(substr($user->name, 0, 1)) }}
+        <div class="user-row grid grid-cols-12 items-center px-8 py-4 border-b border-gray-50 last:border-0">
+            {{-- User Info --}}
+            <div class="col-span-8 md:col-span-5 flex items-center gap-4">
+                <div class="w-10 h-10 rounded-full bg-gradient-to-br from-tawa-green/20 to-tawa-gold/10 flex items-center justify-center text-tawa-green font-black text-sm border border-tawa-green/10 flex-shrink-0">
+                    {{ strtoupper(substr($user->name, 0, 2)) }}
                 </div>
-                <div>
-                    <p class="font-bold text-gray-900 group-hover:text-tawa-green transition-colors">{{ $user->name }}</p>
-                    <p class="text-xs text-gray-400 font-medium">{{ $user->email }}</p>
+                <div class="min-w-0">
+                    <p class="font-bold text-gray-900 text-sm truncate">{{ $user->name }}</p>
+                    <p class="text-xs text-gray-400 truncate">{{ $user->email }}</p>
                 </div>
             </div>
-            <div class="flex items-center gap-6">
-                {{-- Role Badge --}}
-                <span class="px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest {{ $user->role === 'admin' ? 'bg-tawa-gold/10 text-tawa-gold' : 'bg-gray-100 text-gray-500' }}">
+
+            {{-- Role --}}
+            <div class="col-span-2 hidden md:flex">
+                <span class="inline-flex px-2.5 py-1 rounded-lg text-[10px] font-black uppercase tracking-wider {{ $user->role === 'admin' ? 'bg-tawa-gold/10 text-tawa-gold border border-tawa-gold/20' : 'bg-gray-100 text-gray-500 border border-gray-200' }}">
                     {{ $user->role }}
                 </span>
+            </div>
 
-                {{-- Status Badge --}}
-                <span class="px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest {{ $user->is_active ? 'bg-green-50 text-green-600' : 'bg-red-50 text-red-500' }}">
-                    {{ $user->is_active ? 'Active' : 'Inactive' }}
-                </span>
+            {{-- Status --}}
+            <div class="col-span-2 hidden md:flex items-center gap-1.5">
+                <div class="w-1.5 h-1.5 rounded-full {{ $user->is_active ? 'bg-emerald-500 shadow-[0_0_6px_rgba(16,185,129,0.7)]' : 'bg-gray-300' }}"></div>
+                <span class="text-xs font-bold {{ $user->is_active ? 'text-emerald-600' : 'text-gray-400' }}">{{ $user->is_active ? 'Active' : 'Inactive' }}</span>
+            </div>
 
-                {{-- Actions --}}
-                <div class="flex items-center gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
-                    {{-- Edit --}}
-                    <button onclick="openEditModal({{ $user->id }}, '{{ addslashes($user->name) }}', '{{ $user->email }}', '{{ $user->role }}')"
-                        class="w-8 h-8 rounded-lg border border-gray-200 flex items-center justify-center text-gray-400 hover:text-tawa-green hover:border-tawa-green/30 transition-all">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+            {{-- Actions --}}
+            <div class="col-span-4 md:col-span-3 flex items-center justify-end gap-2">
+                {{-- Edit --}}
+                <button onclick="openEditModal({{ $user->id }}, '{{ addslashes($user->name) }}', '{{ $user->email }}', '{{ $user->role }}')"
+                    class="action-btn inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-tawa-green bg-tawa-green/5 hover:bg-tawa-green hover:text-white rounded-xl border border-tawa-green/20 hover:border-transparent hover:shadow-md hover:shadow-tawa-green/20" title="Edit">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" /></svg>
+                    Edit
+                </button>
+
+                @if($user->id !== auth()->id())
+                {{-- Toggle Status --}}
+                <form method="POST" action="{{ route('admin.users.toggle', $user) }}" class="inline">
+                    @csrf @method('PATCH')
+                    <button type="submit" class="action-btn w-8 h-8 rounded-xl border flex items-center justify-center {{ $user->is_active ? 'border-yellow-200 text-yellow-500 bg-yellow-50 hover:bg-yellow-500 hover:text-white hover:border-transparent' : 'border-emerald-200 text-emerald-500 bg-emerald-50 hover:bg-emerald-500 hover:text-white hover:border-transparent' }}" title="{{ $user->is_active ? 'Deactivate' : 'Activate' }}">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="{{ $user->is_active ? 'M10 9v6m4-6v6m7-3a9 9 0 11-18 0 9 9 0 0118 0z' : 'M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z M21 12a9 9 0 11-18 0 9 9 0 0118 0z' }}" />
                         </svg>
                     </button>
+                </form>
 
-                    {{-- Toggle Status --}}
-                    @if($user->id !== auth()->id())
-                    <form method="POST" action="{{ route('admin.users.toggle', $user) }}">
-                        @csrf @method('PATCH')
-                        <button type="submit" class="w-8 h-8 rounded-lg border border-gray-200 flex items-center justify-center text-gray-400 hover:text-yellow-500 hover:border-yellow-300 transition-all" title="{{ $user->is_active ? 'Deactivate' : 'Activate' }}">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="{{ $user->is_active ? 'M10 9v6m4-6v6' : 'M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z' }}M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                            </svg>
-                        </button>
-                    </form>
-
-                    {{-- Delete --}}
-                    <form method="POST" action="{{ route('admin.users.destroy', $user) }}" onsubmit="return confirm('Delete {{ addslashes($user->name) }}? This action cannot be undone.')">
-                        @csrf @method('DELETE')
-                        <button type="submit" class="w-8 h-8 rounded-lg border border-gray-200 flex items-center justify-center text-gray-400 hover:text-red-500 hover:border-red-300 transition-all">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-                            </svg>
-                        </button>
-                    </form>
-                    @endif
-                </div>
+                {{-- Delete --}}
+                <form method="POST" action="{{ route('admin.users.destroy', $user) }}" class="inline" onsubmit="return confirm('Delete {{ addslashes($user->name) }}? This cannot be undone.')">
+                    @csrf @method('DELETE')
+                    <button type="submit" class="action-btn w-8 h-8 rounded-xl border border-red-200 text-red-400 bg-red-50 hover:bg-red-500 hover:text-white hover:border-transparent flex items-center justify-center" title="Delete">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
+                    </button>
+                </form>
+                @else
+                <span class="text-[10px] text-gray-300 font-bold uppercase tracking-widest px-2">You</span>
+                @endif
             </div>
         </div>
         @empty
-        <div class="px-8 py-16 text-center">
-            <p class="text-sm font-bold text-gray-400">No users found in the system.</p>
+        <div class="px-8 py-20 text-center">
+            <div class="w-16 h-16 rounded-2xl bg-gray-50 border border-gray-100 flex items-center justify-center mx-auto mb-4 text-gray-300">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" /></svg>
+            </div>
+            <p class="text-sm font-bold text-gray-400">No users found. Add one above.</p>
         </div>
         @endforelse
     </div>
 </div>
 
-{{-- CREATE USER MODAL --}}
-<div id="createUserModal" class="hidden fixed inset-0 z-50 flex items-start justify-center bg-black/60 backdrop-blur-sm p-4 overflow-y-auto">
-    <div class="bg-white rounded-3xl shadow-2xl w-full max-w-lg mx-auto my-auto flex flex-col" style="max-height:calc(100vh - 2rem)">
-        <div class="px-6 py-5 border-b border-gray-100 flex items-center justify-between flex-shrink-0">
-            <h3 class="font-display font-black text-tawa-green text-lg">Create New User</h3>
-            <button onclick="document.getElementById('createUserModal').classList.add('hidden')" class="w-8 h-8 rounded-full flex items-center justify-center text-gray-400 hover:bg-gray-100 transition-all flex-shrink-0">✕</button>
+{{-- ===== CREATE MODAL ===== --}}
+<div id="createModal" class="modal-backdrop" onclick="handleBackdropClick(event,'createModal')">
+    <div class="modal-card" onclick="event.stopPropagation()">
+        {{-- Header --}}
+        <div class="flex items-center justify-between px-8 py-6 border-b border-gray-100 flex-shrink-0">
+            <div>
+                <h2 class="font-display font-black text-tawa-green text-xl tracking-tight">New System User</h2>
+                <p class="text-xs text-gray-400 font-medium mt-0.5">Fill in the details to create a new account.</p>
+            </div>
+            <button onclick="closeModal('createModal')" class="w-9 h-9 rounded-full flex items-center justify-center text-gray-400 hover:bg-gray-100 hover:text-gray-700 transition-all text-lg leading-none">✕</button>
         </div>
-        <div class="overflow-y-auto flex-1 px-6 py-5">
-            <form method="POST" action="{{ route('admin.users.store') }}" class="space-y-4">
+
+        {{-- Body --}}
+        <div class="modal-body">
+            <form method="POST" action="{{ route('admin.users.store') }}">
                 @csrf
-                <div>
-                    <label class="block text-xs font-black text-gray-500 uppercase tracking-widest mb-2">Full Name</label>
-                    <input type="text" name="name" required placeholder="e.g. John Doe" class="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm font-medium focus:outline-none focus:border-tawa-green/50 focus:ring-2 focus:ring-tawa-green/10 transition-all" />
+                {{-- Grid Row 1: Name + Email --}}
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+                    <div>
+                        <label class="block text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1.5">Full Name <span class="text-red-400">*</span></label>
+                        <input type="text" name="name" required placeholder="e.g. John Doe"
+                            class="form-input w-full px-4 py-3 rounded-xl border border-gray-200 text-sm font-medium bg-gray-50 focus:bg-white transition-all" />
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1.5">Email Address <span class="text-red-400">*</span></label>
+                        <input type="email" name="email" required placeholder="user@tawa.go.tz"
+                            class="form-input w-full px-4 py-3 rounded-xl border border-gray-200 text-sm font-medium bg-gray-50 focus:bg-white transition-all" />
+                    </div>
                 </div>
-                <div>
-                    <label class="block text-xs font-black text-gray-500 uppercase tracking-widest mb-2">Email Address</label>
-                    <input type="email" name="email" required placeholder="e.g. user@tawa.go.tz" class="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm font-medium focus:outline-none focus:border-tawa-green/50 focus:ring-2 focus:ring-tawa-green/10 transition-all" />
+
+                {{-- Grid Row 2: Role (full width) --}}
+                <div class="mb-4">
+                    <label class="block text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1.5">Access Role <span class="text-red-400">*</span></label>
+                    <div class="grid grid-cols-2 gap-3">
+                        <label class="flex items-center gap-3 p-4 rounded-xl border-2 border-gray-200 cursor-pointer hover:border-tawa-green/40 has-[:checked]:border-tawa-green has-[:checked]:bg-tawa-green/5 transition-all">
+                            <input type="radio" name="role" value="user" checked class="accent-tawa-green" />
+                            <div>
+                                <p class="text-sm font-bold text-gray-800">Staff User</p>
+                                <p class="text-xs text-gray-400">Restricted access</p>
+                            </div>
+                        </label>
+                        <label class="flex items-center gap-3 p-4 rounded-xl border-2 border-gray-200 cursor-pointer hover:border-tawa-gold/40 has-[:checked]:border-tawa-gold has-[:checked]:bg-tawa-gold/5 transition-all">
+                            <input type="radio" name="role" value="admin" class="accent-tawa-gold" />
+                            <div>
+                                <p class="text-sm font-bold text-gray-800">Administrator</p>
+                                <p class="text-xs text-gray-400">Full system access</p>
+                            </div>
+                        </label>
+                    </div>
                 </div>
-                <div>
-                    <label class="block text-xs font-black text-gray-500 uppercase tracking-widest mb-2">Role</label>
-                    <select name="role" required class="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm font-medium focus:outline-none focus:border-tawa-green/50 focus:ring-2 focus:ring-tawa-green/10 transition-all">
-                        <option value="user">User (Restricted Access)</option>
-                        <option value="admin">Admin (Full Access)</option>
-                    </select>
+
+                {{-- Grid Row 3: Password + Confirm --}}
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+                    <div>
+                        <label class="block text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1.5">Password <span class="text-red-400">*</span></label>
+                        <input type="password" name="password" required placeholder="Min. 8 characters"
+                            class="form-input w-full px-4 py-3 rounded-xl border border-gray-200 text-sm font-medium bg-gray-50 focus:bg-white transition-all" />
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1.5">Confirm Password <span class="text-red-400">*</span></label>
+                        <input type="password" name="password_confirmation" required placeholder="Repeat password"
+                            class="form-input w-full px-4 py-3 rounded-xl border border-gray-200 text-sm font-medium bg-gray-50 focus:bg-white transition-all" />
+                    </div>
                 </div>
-                <div>
-                    <label class="block text-xs font-black text-gray-500 uppercase tracking-widest mb-2">Password</label>
-                    <input type="password" name="password" required placeholder="Min. 8 characters" class="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm font-medium focus:outline-none focus:border-tawa-green/50 focus:ring-2 focus:ring-tawa-green/10 transition-all" />
-                </div>
-                <div>
-                    <label class="block text-xs font-black text-gray-500 uppercase tracking-widest mb-2">Confirm Password</label>
-                    <input type="password" name="password_confirmation" required placeholder="Repeat password" class="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm font-medium focus:outline-none focus:border-tawa-green/50 focus:ring-2 focus:ring-tawa-green/10 transition-all" />
-                </div>
-                <div class="pt-2 flex gap-3">
-                    <button type="submit" class="flex-1 py-3 bg-tawa-green text-white font-black text-sm rounded-xl hover:bg-tawa-green/90 transition-all shadow-lg shadow-tawa-green/20">Create Account</button>
-                    <button type="button" onclick="document.getElementById('createUserModal').classList.add('hidden')" class="px-6 py-3 text-gray-500 font-bold text-sm rounded-xl border border-gray-200 hover:bg-gray-50 transition-all">Cancel</button>
+
+                {{-- Actions --}}
+                <div class="flex items-center gap-3 pt-4 border-t border-gray-100">
+                    <button type="submit" class="action-btn flex-1 py-3.5 bg-gradient-to-r from-tawa-green to-[#3d6140] text-white font-black text-sm rounded-xl shadow-lg shadow-tawa-green/20 hover:shadow-tawa-green/40">
+                        Create Account
+                    </button>
+                    <button type="button" onclick="closeModal('createModal')" class="px-6 py-3.5 text-gray-500 font-bold text-sm rounded-xl border border-gray-200 hover:bg-gray-50 transition-all">
+                        Cancel
+                    </button>
                 </div>
             </form>
         </div>
     </div>
 </div>
 
-{{-- EDIT USER MODAL --}}
-<div id="editUserModal" class="hidden fixed inset-0 z-50 flex items-start justify-center bg-black/60 backdrop-blur-sm p-4 overflow-y-auto">
-    <div class="bg-white rounded-3xl shadow-2xl w-full max-w-lg mx-auto my-auto flex flex-col" style="max-height:calc(100vh - 2rem)">
-        <div class="px-6 py-5 border-b border-gray-100 flex items-center justify-between flex-shrink-0">
-            <h3 class="font-display font-black text-tawa-green text-lg">Edit User</h3>
-            <button onclick="document.getElementById('editUserModal').classList.add('hidden')" class="w-8 h-8 rounded-full flex items-center justify-center text-gray-400 hover:bg-gray-100 transition-all flex-shrink-0">✕</button>
+{{-- ===== EDIT MODAL ===== --}}
+<div id="editModal" class="modal-backdrop" onclick="handleBackdropClick(event,'editModal')">
+    <div class="modal-card" onclick="event.stopPropagation()">
+        {{-- Header --}}
+        <div class="flex items-center justify-between px-8 py-6 border-b border-gray-100 flex-shrink-0">
+            <div>
+                <h2 class="font-display font-black text-tawa-green text-xl tracking-tight">Edit User</h2>
+                <p id="editSubtitle" class="text-xs text-gray-400 font-medium mt-0.5">Update account details and access role.</p>
+            </div>
+            <button onclick="closeModal('editModal')" class="w-9 h-9 rounded-full flex items-center justify-center text-gray-400 hover:bg-gray-100 hover:text-gray-700 transition-all text-lg leading-none">✕</button>
         </div>
-        <div class="overflow-y-auto flex-1 px-6 py-5">
-            <form id="editUserForm" method="POST" class="space-y-4">
+
+        {{-- Body --}}
+        <div class="modal-body">
+            <form id="editUserForm" method="POST">
                 @csrf @method('PUT')
-                <div>
-                    <label class="block text-xs font-black text-gray-500 uppercase tracking-widest mb-2">Full Name</label>
-                    <input type="text" id="editName" name="name" required class="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm font-medium focus:outline-none focus:border-tawa-green/50 focus:ring-2 focus:ring-tawa-green/10 transition-all" />
+                {{-- Grid Row 1: Name + Email --}}
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+                    <div>
+                        <label class="block text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1.5">Full Name <span class="text-red-400">*</span></label>
+                        <input type="text" id="editName" name="name" required
+                            class="form-input w-full px-4 py-3 rounded-xl border border-gray-200 text-sm font-medium bg-gray-50 focus:bg-white transition-all" />
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1.5">Email Address <span class="text-red-400">*</span></label>
+                        <input type="email" id="editEmail" name="email" required
+                            class="form-input w-full px-4 py-3 rounded-xl border border-gray-200 text-sm font-medium bg-gray-50 focus:bg-white transition-all" />
+                    </div>
                 </div>
-                <div>
-                    <label class="block text-xs font-black text-gray-500 uppercase tracking-widest mb-2">Email Address</label>
-                    <input type="email" id="editEmail" name="email" required class="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm font-medium focus:outline-none focus:border-tawa-green/50 focus:ring-2 focus:ring-tawa-green/10 transition-all" />
+
+                {{-- Role --}}
+                <div class="mb-4">
+                    <label class="block text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1.5">Access Role <span class="text-red-400">*</span></label>
+                    <div class="grid grid-cols-2 gap-3">
+                        <label class="flex items-center gap-3 p-4 rounded-xl border-2 border-gray-200 cursor-pointer hover:border-tawa-green/40 has-[:checked]:border-tawa-green has-[:checked]:bg-tawa-green/5 transition-all">
+                            <input type="radio" id="editRoleUser" name="role" value="user" class="accent-tawa-green" />
+                            <div>
+                                <p class="text-sm font-bold text-gray-800">Staff User</p>
+                                <p class="text-xs text-gray-400">Restricted access</p>
+                            </div>
+                        </label>
+                        <label class="flex items-center gap-3 p-4 rounded-xl border-2 border-gray-200 cursor-pointer hover:border-tawa-gold/40 has-[:checked]:border-tawa-gold has-[:checked]:bg-tawa-gold/5 transition-all">
+                            <input type="radio" id="editRoleAdmin" name="role" value="admin" class="accent-tawa-gold" />
+                            <div>
+                                <p class="text-sm font-bold text-gray-800">Administrator</p>
+                                <p class="text-xs text-gray-400">Full system access</p>
+                            </div>
+                        </label>
+                    </div>
                 </div>
-                <div>
-                    <label class="block text-xs font-black text-gray-500 uppercase tracking-widest mb-2">Role</label>
-                    <select id="editRole" name="role" required class="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm font-medium focus:outline-none focus:border-tawa-green/50 focus:ring-2 focus:ring-tawa-green/10 transition-all">
-                        <option value="user">User (Restricted Access)</option>
-                        <option value="admin">Admin (Full Access)</option>
-                    </select>
+
+                {{-- Passwords --}}
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+                    <div>
+                        <label class="block text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1.5">New Password <span class="text-gray-300 normal-case font-medium text-[9px]">(optional)</span></label>
+                        <input type="password" name="password" placeholder="Leave blank to keep"
+                            class="form-input w-full px-4 py-3 rounded-xl border border-gray-200 text-sm font-medium bg-gray-50 focus:bg-white transition-all" />
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1.5">Confirm Password</label>
+                        <input type="password" name="password_confirmation" placeholder="Repeat new password"
+                            class="form-input w-full px-4 py-3 rounded-xl border border-gray-200 text-sm font-medium bg-gray-50 focus:bg-white transition-all" />
+                    </div>
                 </div>
-                <div>
-                    <label class="block text-xs font-black text-gray-500 uppercase tracking-widest mb-2">New Password <span class="normal-case text-gray-400 font-medium">(leave blank to keep existing)</span></label>
-                    <input type="password" name="password" placeholder="Min. 8 characters" class="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm font-medium focus:outline-none focus:border-tawa-green/50 focus:ring-2 focus:ring-tawa-green/10 transition-all" />
-                </div>
-                <div>
-                    <label class="block text-xs font-black text-gray-500 uppercase tracking-widest mb-2">Confirm New Password</label>
-                    <input type="password" name="password_confirmation" placeholder="Repeat new password" class="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm font-medium focus:outline-none focus:border-tawa-green/50 focus:ring-2 focus:ring-tawa-green/10 transition-all" />
-                </div>
-                <div class="pt-2 flex gap-3">
-                    <button type="submit" class="flex-1 py-3 bg-tawa-green text-white font-black text-sm rounded-xl hover:bg-tawa-green/90 transition-all shadow-lg shadow-tawa-green/20">Save Changes</button>
-                    <button type="button" onclick="document.getElementById('editUserModal').classList.add('hidden')" class="px-6 py-3 text-gray-500 font-bold text-sm rounded-xl border border-gray-200 hover:bg-gray-50 transition-all">Cancel</button>
+
+                {{-- Actions --}}
+                <div class="flex items-center gap-3 pt-4 border-t border-gray-100">
+                    <button type="submit" class="action-btn flex-1 py-3.5 bg-gradient-to-r from-tawa-green to-[#3d6140] text-white font-black text-sm rounded-xl shadow-lg shadow-tawa-green/20 hover:shadow-tawa-green/40">
+                        Save Changes
+                    </button>
+                    <button type="button" onclick="closeModal('editModal')" class="px-6 py-3.5 text-gray-500 font-bold text-sm rounded-xl border border-gray-200 hover:bg-gray-50 transition-all">
+                        Cancel
+                    </button>
                 </div>
             </form>
         </div>
@@ -172,12 +335,32 @@
 </div>
 
 <script>
+function openModal(id) {
+    document.getElementById(id).classList.add('active');
+    document.body.style.overflow = 'hidden';
+}
+function closeModal(id) {
+    document.getElementById(id).classList.remove('active');
+    document.body.style.overflow = '';
+}
+function handleBackdropClick(e, id) {
+    if (e.target === document.getElementById(id)) closeModal(id);
+}
 function openEditModal(id, name, email, role) {
     document.getElementById('editName').value  = name;
     document.getElementById('editEmail').value = email;
-    document.getElementById('editRole').value  = role;
-    document.getElementById('editUserForm').action = '/admin/users/' + id;
-    document.getElementById('editUserModal').classList.remove('hidden');
+    document.getElementById('editRoleUser').checked  = role === 'user';
+    document.getElementById('editRoleAdmin').checked = role === 'admin';
+    document.getElementById('editUserForm').action   = '/admin/users/' + id;
+    document.getElementById('editSubtitle').textContent = 'Editing account for ' + name;
+    openModal('editModal');
 }
+// Close on Escape key
+document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+        closeModal('createModal');
+        closeModal('editModal');
+    }
+});
 </script>
 @endsection
