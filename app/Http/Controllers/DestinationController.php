@@ -51,8 +51,8 @@ class DestinationController extends Controller
 
         // If a new main image is uploaded
         if ($request->hasFile('image')) {
-            $path = $request->file('image')->store('public/destinations');
-            $destination->image = \Storage::url($path);
+            $path = $request->file('image')->store('destinations', 'public');
+            $destination->image = $path;
         }
 
         $destination->update($request->only([

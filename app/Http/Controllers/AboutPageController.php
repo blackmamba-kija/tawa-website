@@ -48,12 +48,8 @@ class AboutPageController extends Controller
             'org_structure_image' => 'nullable|image|max:5120',
         ]);
         
-        if ($request->hasFile('org_structure_image')) {
-            if ($content->org_structure_image && Storage::disk('public')->exists(str_replace('/storage/', '', $content->org_structure_image))) {
-                Storage::disk('public')->delete(str_replace('/storage/', '', $content->org_structure_image));
-            }
             $path = $request->file('org_structure_image')->store('about', 'public');
-            $data['org_structure_image'] = Storage::url($path);
+            $data['org_structure_image'] = $path;
         }
         
         $content->fill($data)->save();
@@ -77,7 +73,7 @@ class AboutPageController extends Controller
         
         if ($request->hasFile('image')) {
             $path = $request->file('image')->store('board', 'public');
-            $data['image_path'] = Storage::url($path);
+            $data['image_path'] = $path;
         }
         
         $member = BoardMember::create($data);
@@ -111,11 +107,11 @@ class AboutPageController extends Controller
         $data['is_secretary'] = $request->has('is_secretary');
 
         if ($request->hasFile('image')) {
-            if ($member->image_path && Storage::disk('public')->exists(str_replace('/storage/', '', $member->image_path))) {
-                Storage::disk('public')->delete(str_replace('/storage/', '', $member->image_path));
+            if ($member->getRawOriginal('image_path')) {
+                Storage::disk('public')->delete($member->getRawOriginal('image_path'));
             }
             $path = $request->file('image')->store('board', 'public');
-            $data['image_path'] = Storage::url($path);
+            $data['image_path'] = $path;
         }
 
         $member->update($data);
@@ -130,7 +126,7 @@ class AboutPageController extends Controller
             'name' => $request->name,
             'role' => $request->role,
             'category' => $request->category,
-            'image_path' => $path ? Storage::url($path) : null,
+            'image_path' => $path,
         ]);
 
         if ($request->wantsJson()) {
@@ -155,11 +151,11 @@ class AboutPageController extends Controller
         $data = $request->only('name', 'role', 'category');
 
         if ($request->hasFile('image')) {
-            if ($member->image_path && Storage::disk('public')->exists(str_replace('/storage/', '', $member->image_path))) {
-                Storage::disk('public')->delete(str_replace('/storage/', '', $member->image_path));
+            if ($member->getRawOriginal('image_path')) {
+                Storage::disk('public')->delete($member->getRawOriginal('image_path'));
             }
             $path = $request->file('image')->store('management', 'public');
-            $data['image_path'] = Storage::url($path);
+            $data['image_path'] = $path;
         }
 
         $member->update($data);
@@ -185,11 +181,11 @@ class AboutPageController extends Controller
         $footer = FooterDetail::first() ?? new FooterDetail();
 
         if ($request->hasFile('footer_image')) {
-            if ($footer->footer_image_path && Storage::disk('public')->exists(str_replace('/storage/', '', $footer->footer_image_path))) {
-                Storage::disk('public')->delete(str_replace('/storage/', '', $footer->footer_image_path));
+            if ($footer->getRawOriginal('footer_image_path')) {
+                Storage::disk('public')->delete($footer->getRawOriginal('footer_image_path'));
             }
             $path = $request->file('footer_image')->store('footer', 'public');
-            $data['footer_image_path'] = Storage::url($path);
+            $data['footer_image_path'] = $path;
         }
 
         // Parse Quick Links (Format: Name|URL)

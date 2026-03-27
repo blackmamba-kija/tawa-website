@@ -129,3 +129,18 @@ Route::middleware('auth')->group(function () {
 });
 
 require __DIR__.'/auth.php';
+
+// Fallback Storage Serving (for systems where symlink is restricted)
+Route::get('/storage/{path}', function ($path) {
+    $fullPath = storage_path("app/public/" . $path);
+    if (!file_exists($fullPath)) {
+        abort(404);
+    }
+    
+    $mime = \Illuminate\Support\Facades\File::mimeType($fullPath);
+    return response()->file($fullPath, [
+        'Content-Type' => $mime,
+        'Cache-Control' => 'public, max-age=31536000',
+    ]);
+})->where('path', '.*');
+
