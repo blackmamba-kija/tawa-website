@@ -29,11 +29,13 @@
                         <div class="grid grid-cols-2 gap-4">
                             <div>
                                 <label class="block text-xs font-black text-gray-400 uppercase tracking-widest mb-1 px-1">Category</label>
-                                <select name="category" class="w-full rounded-xl border-gray-200 px-4 py-3 border outline-none focus:ring-4 focus:ring-blue-50 transition-all">
-                                    <option value="News">News</option>
-                                    <option value="Event">Event</option>
-                                    <option value="Achievement">Achievement</option>
+                                <select name="category" class="w-full rounded-xl border-gray-200 px-4 py-3 border outline-none focus:ring-4 focus:ring-blue-50 transition-all font-bold">
                                     <option value="Conservation">Conservation</option>
+                                    <option value="Community">Community</option>
+                                    <option value="Tourism">Tourism</option>
+                                    <option value="Operation">Operation</option>
+                                    <option value="Upcoming">Upcoming</option>
+                                    <option value="News">News</option>
                                 </select>
                             </div>
                             <div>
@@ -110,11 +112,14 @@
                             </div>
                             <div>
                                 <label class="block text-xs font-black text-gray-400 uppercase tracking-widest mb-1 px-1">Type</label>
-                                <select name="type" class="w-full rounded-xl border-gray-200 px-4 py-3 border outline-none focus:ring-4 focus:ring-yellow-50 transition-all">
+                                <select name="type" class="w-full rounded-xl border-gray-200 px-4 py-3 border outline-none focus:ring-4 focus:ring-yellow-50 transition-all font-bold">
+                                    <option value="Conservation">Conservation</option>
+                                    <option value="Community">Community</option>
+                                    <option value="Tourism">Tourism</option>
+                                    <option value="Operation">Operation</option>
+                                    <option value="Upcoming">Upcoming</option>
                                     <option value="General">General</option>
                                     <option value="Tender">Tender</option>
-                                    <option value="Job Opportunity">Job Opportunity</option>
-                                    <option value="Urgent">Urgent</option>
                                 </select>
                             </div>
                         </div>
@@ -178,11 +183,13 @@
                     </div>
                     <div>
                         <label class="block text-xs font-black text-gray-400 uppercase tracking-widest mb-1 px-1">Gallery Category</label>
-                        <select name="category" class="w-full rounded-xl border-gray-200 px-4 py-3 border outline-none focus:ring-4 focus:ring-green-50 transition-all">
-                            <option value="Wildlife">Wildlife</option>
-                            <option value="Activities">Activities</option>
-                            <option value="Landscape">Landscape</option>
+                        <select name="category" class="w-full rounded-xl border-gray-200 px-4 py-3 border outline-none focus:ring-4 focus:ring-green-50 transition-all font-bold">
+                            <option value="Conservation">Conservation</option>
                             <option value="Community">Community</option>
+                            <option value="Tourism">Tourism</option>
+                            <option value="Operation">Operation</option>
+                            <option value="Upcoming">Upcoming</option>
+                            <option value="Wildlife">Wildlife</option>
                         </select>
                     </div>
                     <div>
@@ -249,10 +256,13 @@
                     <div class="space-y-4">
                         <div>
                             <label class="block text-xs font-black text-gray-400 uppercase tracking-widest mb-1 px-1">Category</label>
-                            <select name="category" class="w-full rounded-xl border-gray-200 px-4 py-3 border outline-none focus:ring-4 focus:ring-purple-50 transition-all">
+                            <select name="category" class="w-full rounded-xl border-gray-200 px-4 py-3 border outline-none focus:ring-4 focus:ring-purple-50 transition-all font-bold">
+                                <option value="Conservation">Conservation</option>
+                                <option value="Community">Community</option>
+                                <option value="Tourism">Tourism</option>
+                                <option value="Operation">Operation</option>
+                                <option value="Upcoming">Upcoming</option>
                                 <option value="Documentary">Documentary</option>
-                                <option value="Promotional">Promotional</option>
-                                <option value="News Coverage">News Coverage</option>
                             </select>
                         </div>
                         <div>
