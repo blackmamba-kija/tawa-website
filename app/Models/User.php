@@ -26,6 +26,7 @@ class User extends Authenticatable
         'role',
         'avatar',
         'is_active',
+        'permissions',
     ];
 
     /**
@@ -49,6 +50,7 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
             'is_active' => 'boolean',
+            'permissions' => 'array',
         ];
     }
 
@@ -60,5 +62,12 @@ class User extends Authenticatable
     public function isAdmin()
     {
         return $this->role === 'admin';
+    }
+
+    public function hasPermission($module)
+    {
+        if ($this->role === 'admin') return true;
+        $perms = $this->permissions ?? [];
+        return in_array($module, $perms);
     }
 }

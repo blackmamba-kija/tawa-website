@@ -136,7 +136,7 @@
             {{-- Actions --}}
             <div class="col-span-4 md:col-span-3 flex items-center justify-end gap-2">
                 {{-- Edit --}}
-                <button onclick="openEditModal({{ $user->id }}, '{{ addslashes($user->name) }}', '{{ $user->email }}', '{{ $user->role }}')"
+                <button onclick="openEditModal({{ $user->id }}, '{{ addslashes($user->name) }}', '{{ $user->email }}', '{{ $user->role }}', {{ json_encode($user->permissions ?? []) }})"
                     class="action-btn inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-tawa-green bg-tawa-green/5 hover:bg-tawa-green hover:text-white rounded-xl border border-tawa-green/20 hover:border-transparent hover:shadow-md hover:shadow-tawa-green/20" title="Edit">
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" /></svg>
                     Edit
@@ -207,9 +207,9 @@
                 </div>
 
                 {{-- Grid Row 2: Role (full width) --}}
-                <div class="mb-4">
-                    <label class="block text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1.5">Access Role <span class="text-red-400">*</span></label>
-                    <div class="grid grid-cols-2 gap-3">
+                <div class="mb-6">
+                    <label class="block text-[10px] font-black text-gray-400 uppercase tracking-widest mb-3">Access Role & Permissions</label>
+                    <div class="grid grid-cols-2 gap-3 mb-6">
                         <label class="flex items-center gap-3 p-4 rounded-xl border-2 border-gray-200 cursor-pointer hover:border-tawa-green/40 has-[:checked]:border-tawa-green has-[:checked]:bg-tawa-green/5 transition-all">
                             <input type="radio" name="role" value="user" checked class="accent-tawa-green" />
                             <div>
@@ -224,6 +224,18 @@
                                 <p class="text-xs text-gray-400">Full system access</p>
                             </div>
                         </label>
+                    </div>
+
+                    <div id="modulePermissionsWrapper" class="bg-gray-50 rounded-2xl p-6 border border-gray-200">
+                        <p class="text-[10px] font-black text-gray-500 uppercase tracking-widest mb-4">Module Access Control (Tick to enable)</p>
+                        <div class="grid grid-cols-2 gap-y-3 gap-x-6">
+                            @foreach(['manage_news' => 'News/Events', 'manage_announcements' => 'Announcements', 'manage_media' => 'Media (Gallery)', 'manage_publications' => 'Publications', 'manage_destinations' => 'Destinations', 'manage_about' => 'About Content', 'manage_users' => 'User Management'] as $val => $label)
+                            <label class="flex items-center gap-3 cursor-pointer group">
+                                <input type="checkbox" name="permissions[]" value="{{ $val }}" class="w-4 h-4 rounded border-gray-300 text-tawa-green focus:ring-tawa-green transition-all" />
+                                <span class="text-xs font-bold text-gray-600 group-hover:text-tawa-green transition-colors">{{ $label }}</span>
+                            </label>
+                            @endforeach
+                        </div>
                     </div>
                 </div>
 
@@ -286,9 +298,9 @@
                 </div>
 
                 {{-- Role --}}
-                <div class="mb-4">
-                    <label class="block text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1.5">Access Role <span class="text-red-400">*</span></label>
-                    <div class="grid grid-cols-2 gap-3">
+                <div class="mb-6">
+                    <label class="block text-[10px] font-black text-gray-400 uppercase tracking-widest mb-3">Access Role & Permissions</label>
+                    <div class="grid grid-cols-2 gap-3 mb-6">
                         <label class="flex items-center gap-3 p-4 rounded-xl border-2 border-gray-200 cursor-pointer hover:border-tawa-green/40 has-[:checked]:border-tawa-green has-[:checked]:bg-tawa-green/5 transition-all">
                             <input type="radio" id="editRoleUser" name="role" value="user" class="accent-tawa-green" />
                             <div>
@@ -303,6 +315,18 @@
                                 <p class="text-xs text-gray-400">Full system access</p>
                             </div>
                         </label>
+                    </div>
+
+                    <div id="editPermissionsWrapper" class="bg-gray-50 rounded-2xl p-6 border border-gray-200">
+                        <p class="text-[10px] font-black text-gray-500 uppercase tracking-widest mb-4">Module Access Control (Tick to enable)</p>
+                        <div class="grid grid-cols-2 gap-y-3 gap-x-6">
+                            @foreach(['manage_news' => 'News/Events', 'manage_announcements' => 'Announcements', 'manage_media' => 'Media (Gallery)', 'manage_publications' => 'Publications', 'manage_destinations' => 'Destinations', 'manage_about' => 'About Content', 'manage_users' => 'User Management'] as $val => $label)
+                            <label class="flex items-center gap-3 cursor-pointer group">
+                                <input type="checkbox" name="permissions[]" value="{{ $val }}" class="edit-perm-check w-4 h-4 rounded border-gray-300 text-tawa-green focus:ring-tawa-green transition-all" />
+                                <span class="text-xs font-bold text-gray-600 group-hover:text-tawa-green transition-colors">{{ $label }}</span>
+                            </label>
+                            @endforeach
+                        </div>
                     </div>
                 </div>
 
@@ -346,13 +370,26 @@ function closeModal(id) {
 function handleBackdropClick(e, id) {
     if (e.target === document.getElementById(id)) closeModal(id);
 }
-function openEditModal(id, name, email, role) {
+function openEditModal(id, name, email, role, perms) {
     document.getElementById('editName').value  = name;
     document.getElementById('editEmail').value = email;
     document.getElementById('editRoleUser').checked  = role === 'user';
     document.getElementById('editRoleAdmin').checked = role === 'admin';
     document.getElementById('editUserForm').action   = '/admin/users/' + id;
     document.getElementById('editSubtitle').textContent = 'Editing account for ' + name;
+    
+    // Clear all checkboxes first
+    const checks = document.querySelectorAll('.edit-perm-check');
+    checks.forEach(c => c.checked = false);
+    
+    // Check the ones user has
+    if (Array.isArray(perms)) {
+        perms.forEach(p => {
+            const checkbox = document.querySelector(`.edit-perm-check[value="${p}"]`);
+            if (checkbox) checkbox.checked = true;
+        });
+    }
+
     openModal('editModal');
 }
 // Close on Escape key
