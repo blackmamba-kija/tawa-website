@@ -47,6 +47,29 @@ Route::middleware(['auth', 'verified'])->prefix('admin')->name('admin.')->group(
             Route::delete('/management/{member}', [AboutPageController::class, 'deleteManagementMember'])->name('delete-management');
             Route::put('/footer', [AboutPageController::class, 'updateFooter'])->name('update-footer');
         });
+
+        // Media Centre
+        Route::prefix('media-centre')->name('media-centre.')->group(function () {
+            Route::get('/', [\App\Http\Controllers\MediaCentreController::class, 'index'])->name('index');
+            
+            // News
+            Route::post('/news', [\App\Http\Controllers\MediaCentreController::class, 'storeNews'])->name('news.store');
+            Route::put('/news/{news}', [\App\Http\Controllers\MediaCentreController::class, 'updateNews'])->name('news.update');
+            Route::delete('/news/{news}', [\App\Http\Controllers\MediaCentreController::class, 'deleteNews'])->name('news.destroy');
+
+            // Announcements
+            Route::post('/announcements', [\App\Http\Controllers\MediaCentreController::class, 'storeAnnouncement'])->name('announcements.store');
+            Route::put('/announcements/{announcement}', [\App\Http\Controllers\MediaCentreController::class, 'updateAnnouncement'])->name('announcements.update');
+            Route::delete('/announcements/{announcement}', [\App\Http\Controllers\MediaCentreController::class, 'deleteAnnouncement'])->name('announcements.destroy');
+
+            // Photos
+            Route::post('/photos', [\App\Http\Controllers\MediaCentreController::class, 'storePhoto'])->name('photos.store');
+            Route::delete('/photos/{photo}', [\App\Http\Controllers\MediaCentreController::class, 'deletePhoto'])->name('photos.destroy');
+
+            // Videos
+            Route::post('/videos', [\App\Http\Controllers\MediaCentreController::class, 'storeVideo'])->name('videos.store');
+            Route::delete('/videos/{video}', [\App\Http\Controllers\MediaCentreController::class, 'deleteVideo'])->name('videos.destroy');
+        });
         
         // Users
         Route::get('/users', [UserController::class, 'index'])->name('users.index');
