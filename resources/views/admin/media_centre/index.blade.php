@@ -10,6 +10,7 @@
         <button onclick="showTab('announcements')" id="tab-announcements" class="tab-btn px-6 py-3 font-black uppercase text-xs tracking-widest border-b-2 border-transparent text-gray-500 hover:text-blue-600 transition-all">Announcements</button>
         <button onclick="showTab('photos')" id="tab-photos" class="tab-btn px-6 py-3 font-black uppercase text-xs tracking-widest border-b-2 border-transparent text-gray-500 hover:text-blue-600 transition-all">Photo Gallery</button>
         <button onclick="showTab('videos')" id="tab-videos" class="tab-btn px-6 py-3 font-black uppercase text-xs tracking-widest border-b-2 border-transparent text-gray-500 hover:text-blue-600 transition-all">Video Gallery</button>
+        <button onclick="showTab('publications')" id="tab-publications" class="tab-btn px-6 py-3 font-black uppercase text-xs tracking-widest border-b-2 border-transparent text-gray-500 hover:text-blue-600 transition-all">Publications</button>
     </div>
 
     <!-- Latest Events Tab -->
@@ -388,6 +389,81 @@
                             @csrf @method('DELETE')
                             <button type="submit" class="w-full py-2 bg-red-50 text-red-500 text-[10px] font-black uppercase rounded-lg hover:bg-red-600 hover:text-white transition-all text-center">Delete Video</button>
                         </form>
+                    </div>
+                </div>
+            @endforeach
+        </div>
+    </div>
+
+    <!-- Publications Tab -->
+    <div id="publications-tab" class="tab-pane hidden">
+        <div class="bg-white p-6 rounded-2xl shadow-sm border mb-8">
+            <h3 class="text-lg font-black mb-4 flex items-center gap-2 text-rose-800 uppercase tracking-tight">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
+                Upload New Publication / Report
+            </h3>
+            <form action="{{ route('admin.media-centre.publications.store') }}" method="POST" enctype="multipart/form-data">
+                @csrf
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-black text-gray-400 uppercase tracking-widest mb-1 px-1">Publication Title</label>
+                            <input type="text" name="title" required class="w-full rounded-xl border-gray-200 px-4 py-3 border outline-none focus:ring-4 focus:ring-rose-50 transition-all">
+                        </div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-black text-gray-400 uppercase tracking-widest mb-1 px-1">Category</label>
+                                <select name="category" class="w-full rounded-xl border-gray-200 px-4 py-3 border outline-none focus:ring-4 focus:ring-rose-50 transition-all font-bold">
+                                    <option value="Annual Report">Annual Report</option>
+                                    <option value="Conservation Plan">Conservation Plan</option>
+                                    <option value="Tourism Statistics">Tourism Statistics</option>
+                                    <option value="Press Release">Press Release</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-black text-gray-400 uppercase tracking-widest mb-1 px-1">Year</label>
+                                <input type="number" name="year" value="{{ date('Y') }}" class="w-full rounded-xl border-gray-200 px-4 py-3 border outline-none focus:ring-4 focus:ring-rose-50 transition-all font-bold">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-black text-gray-400 uppercase tracking-widest mb-1 px-1">Upload File (PDF/DOC)</label>
+                            <input type="file" name="file" required class="w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-black file:bg-rose-800 file:text-white hover:file:bg-rose-900 cursor-pointer">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-black text-gray-400 uppercase tracking-widest mb-1 px-1">Description (Optional)</label>
+                        <textarea name="description" rows="6" class="w-full rounded-xl border-gray-200 px-4 py-3 border outline-none focus:ring-4 focus:ring-rose-50 transition-all"></textarea>
+                    </div>
+                </div>
+                <div class="mt-6 flex justify-end">
+                    <button type="submit" class="bg-rose-800 hover:bg-rose-900 text-white font-black px-8 py-3 rounded-xl shadow-lg shadow-rose-100 transition-all active:scale-95 uppercase tracking-widest text-xs">Publish Publication</button>
+                </div>
+            </form>
+        </div>
+
+        <div class="space-y-4">
+            @foreach($publications as $pub)
+                <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm flex items-center justify-between hover:bg-gray-50 transition-all group">
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-rose-50 text-rose-800 rounded-xl flex items-center justify-center group-hover:bg-rose-800 group-hover:text-white transition-all">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z" /></svg>
+                        </div>
+                        <div>
+                            <h4 class="font-black text-gray-900 leading-tight">{{ $pub->title }}</h4>
+                            <p class="text-[10px] font-bold text-gray-400 uppercase tracking-widest mt-1">{{ $pub->category }} • {{ $pub->year }} • {{ $pub->file_size }}</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-2">
+                         <a href="{{ $pub->file_path }}" target="_blank" class="p-2 bg-blue-50 text-blue-600 rounded-lg hover:bg-blue-600 hover:text-white transition-all">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" /></svg>
+                         </a>
+                         <form action="{{ route('admin.media-centre.publications.destroy', $pub) }}" method="POST" onsubmit="return confirm('Remove this publication?')">
+                            @csrf @method('DELETE')
+                            <button type="submit" class="p-2 bg-red-50 text-red-500 rounded-lg hover:bg-red-600 hover:text-white transition-all">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
+                            </button>
+                         </form>
                     </div>
                 </div>
             @endforeach

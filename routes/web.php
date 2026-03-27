@@ -69,6 +69,10 @@ Route::middleware(['auth', 'verified'])->prefix('admin')->name('admin.')->group(
             // Videos
             Route::post('/videos', [\App\Http\Controllers\MediaCentreController::class, 'storeVideo'])->name('videos.store');
             Route::delete('/videos/{video}', [\App\Http\Controllers\MediaCentreController::class, 'deleteVideo'])->name('videos.destroy');
+
+            // Publications
+            Route::post('/publications', [\App\Http\Controllers\MediaCentreController::class, 'storePublication'])->name('publications.store');
+            Route::delete('/publications/{publication}', [\App\Http\Controllers\MediaCentreController::class, 'deletePublication'])->name('publications.destroy');
         });
         
         // Users

@@ -19,7 +19,8 @@ class MediaCentreController extends Controller
             'latestEvents' => NewsEvent::where('category', '!=', 'Upcoming')->latest()->get(),
             'announcements' => Announcement::latest()->get(),
             'photos' => MediaPhoto::orderBy('sort_order', 'desc')->get(),
-            'videos' => MediaVideo::orderBy('sort_order', 'desc')->get()
+            'videos' => MediaVideo::orderBy('sort_order', 'desc')->get(),
+            'publications' => \App\Models\Publication::latest()->get()
         ]);
     }
 
@@ -184,5 +185,44 @@ class MediaCentreController extends Controller
         }
         $video->delete();
         return back()->with('success', 'Video removed.');
+    }
+    // --- Publications ---
+    public function storePublication(Request $request)
+    {
+        $request->validate([
+            'title' => 'required|string|max:255',
+            'file' => 'required|file|mimes:pdf,doc,docx|max:20480',
+            'category' => 'required|string',
+            'year' => 'nullable|string'
+        ]);
+
+        $file = $request->file('file');
+        $path = $file->store('publications', 'public');
+        $sizeBytes = $file->getSize();
+        $sizeStr = round($sizeBytes / 1048576, 1) . ' MB';
+
+        \App\Models\Publication::create([
+            'title' => $request->title,
+            'slug' => \Illuminate\Support\Str::slug($request->title) . '-' . time(),
+            'description' => $request->description,
+            'category' => $request->category,
+            'year' => $request->year ?? date('Y'),
+            'date' => now()->format('F Y'),
+            'type' => strtoupper($file->getClientOriginalExtension()),
+            'file_path' => $path,
+            'file_size' => $sizeStr,
+            'is_active' => true,
+        ]);
+
+        return back()->with('success', 'Publication added successfully!');
+    }
+
+    public function deletePublication(\App\Models\Publication $publication)
+    {
+        if ($publication->getRawOriginal('file_path')) {
+            Storage::disk('public')->delete($publication->getRawOriginal('file_path'));
+        }
+        $publication->delete();
+        return back()->with('success', 'Publication removed.');
     }
 }
