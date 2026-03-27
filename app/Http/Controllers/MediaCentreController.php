@@ -161,36 +161,40 @@ class MediaCentreController extends Controller
     // --- Videos ---
     public function storeVideo(Request $request)
     {
-        $request->validate([
-            'title' => 'required|string|max:255',
-            'video_url' => 'nullable|url|required_without:video_file',
-            'video_file' => 'nullable|file|mimes:mp4,mov,avi,wmv|max:102400|required_without:video_url',
-            'category' => 'required|string',
-            'thumbnail' => 'nullable|image|max:2048'
-        ]);
+        try {
+            $request->validate([
+                'title' => 'required|string|max:255',
+                'video_url' => 'nullable|url|required_without:video_file',
+                'video_file' => 'nullable|file|mimes:mp4,mov,avi,wmv|max:102400|required_without:video_url',
+                'category' => 'required|string',
+                'thumbnail' => 'nullable|image|max:2048'
+            ]);
 
-        $video = new MediaVideo();
-        $video->title = $request->title;
-        $video->category = $request->category;
-        
-        if ($request->hasFile('video_file')) {
-            $video->video_file_path = $request->file('video_file')->store('videos', 'public');
-            $video->is_youtube = false;
-            $video->video_url = null;
-        } else {
-            $video->video_url = $request->video_url;
-            $video->is_youtube = true;
-            $video->video_file_path = null;
+            $video = new MediaVideo();
+            $video->title = $request->title;
+            $video->category = $request->category;
+            
+            if ($request->hasFile('video_file') && $request->file('video_file')->isValid()) {
+                $video->video_file_path = $request->file('video_file')->store('videos', 'public');
+                $video->is_youtube = false;
+                $video->video_url = null;
+            } else {
+                $video->video_url = $request->video_url;
+                $video->is_youtube = true;
+                $video->video_file_path = null;
+            }
+
+            if ($request->hasFile('thumbnail') && $request->file('thumbnail')->isValid()) {
+                $video->thumbnail = $request->file('thumbnail')->store('thumbnails', 'public');
+            }
+
+            $video->sort_order = MediaVideo::max('sort_order') + 1;
+            $video->save();
+
+            return back()->with('success', 'Video added successfully!');
+        } catch (\Exception $e) {
+            return back()->withErrors(['error' => 'Server Error: ' . $e->getMessage()])->withInput();
         }
-
-        if ($request->hasFile('thumbnail')) {
-            $video->thumbnail = $request->file('thumbnail')->store('thumbnails', 'public');
-        }
-
-        $video->sort_order = MediaVideo::max('sort_order') + 1;
-        $video->save();
-
-        return back()->with('success', 'Video added successfully!');
     }
 
     public function deleteVideo(MediaVideo $video)
