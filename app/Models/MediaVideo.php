@@ -17,7 +17,15 @@ class MediaVideo extends Model
 
     public function getThumbnailAttribute($value)
     {
-        if (!$value) return null;
+        if (!$value) {
+            if ($this->is_youtube && $this->video_url) {
+                preg_match('/(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/\s]{11})/i', $this->video_url, $match);
+                if (isset($match[1])) {
+                    return "https://img.youtube.com/vi/{$match[1]}/hqdefault.jpg";
+                }
+            }
+            return null;
+        }
         $value = str_replace(['http://localhost:8000', 'http://127.0.0.1:8000'], '', $value);
         if (str_starts_with($value, 'http')) return $value;
         $value = preg_replace('/^\/?(storage\/|assets-media\/)+/', '', $value);

@@ -383,15 +383,17 @@
             @foreach($videos as $video)
                 <div class="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden group">
                     <div class="aspect-video relative overflow-hidden bg-slate-900">
-                        @if($video->thumbnail)
-                            <img src="{{ $video->thumbnail }}" class="w-full h-full object-cover opacity-80 group-hover:scale-110 transition-all duration-500">
-                        @else
-                            <div class="w-full h-full flex items-center justify-center">
-                                <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 text-white/20" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" /></svg>
+                        <img src="{{ $video->thumbnail ?? 'https://via.placeholder.com/640x360.png?text=No+Thumbnail' }}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                        @if($video->is_youtube && !$video->getRawOriginal('thumbnail'))
+                            <div class="absolute top-2 right-2 bg-red-600 text-[10px] font-black text-white px-2 py-1 rounded-lg uppercase tracking-widest shadow-lg">
+                                YouTube Primary Thumbnail
                             </div>
                         @endif
+                        <div class="absolute top-2 left-2 bg-black/60 backdrop-blur-sm text-[8px] font-black text-white px-2 py-1 rounded-lg uppercase tracking-[0.2em] border border-white/10 z-10">
+                            {{ $video->is_youtube ? 'YouTube Link' : 'Local File' }}
+                        </div>
                         <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-black/40">
-                             <a href="{{ $video->is_youtube ? $video->video_url : $video->video_file_path }}" target="_blank" class="w-12 h-12 bg-white rounded-full flex items-center justify-center text-red-600 shadow-xl hover:scale-110 transition-all">
+                             <a href="{{ $video->is_youtube ? $video->video_url : $video->video_file_path }}" target="_blank" class="w-12 h-12 bg-white rounded-full flex items-center justify-center {{ $video->is_youtube ? 'text-red-700' : 'text-purple-600' }} shadow-xl hover:scale-110 transition-all border-4 border-white">
                                 <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
                              </a>
                         </div>
@@ -400,7 +402,12 @@
                         <div class="flex justify-between items-start mb-2">
                             <span class="text-[10px] font-black text-purple-600 uppercase tracking-widest">{{ $video->category }}</span>
                         </div>
-                        <h4 class="font-black text-gray-900 leading-tight mb-4">{{ $video->title }}</h4>
+                        <h4 class="font-black text-gray-900 leading-tight mb-2">{{ $video->title }}</h4>
+                        @if($video->is_youtube)
+                            <p class="text-[9px] text-gray-400 font-bold truncate mb-3">{{ $video->video_url }}</p>
+                        @else
+                            <p class="text-[9px] text-purple-400 font-bold mb-3 uppercase tracking-tighter">Direct Server Upload</p>
+                        @endif
                         <form action="{{ route('admin.media-centre.videos.destroy', $video) }}" method="POST" onsubmit="return confirm('Remove this video?')">
                             @csrf @method('DELETE')
                             <button type="submit" class="w-full py-2 bg-red-50 text-red-500 text-[10px] font-black uppercase rounded-lg hover:bg-red-600 hover:text-white transition-all text-center">Delete Video</button>
