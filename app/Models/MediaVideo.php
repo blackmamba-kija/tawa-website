@@ -7,11 +7,12 @@ use Illuminate\Database\Eloquent\Model;
 class MediaVideo extends Model
 {
     protected $fillable = [
-        'video_url', 'thumbnail', 'title', 'description', 'category', 'is_featured', 'sort_order'
+        'video_url', 'video_file_path', 'is_youtube', 'thumbnail', 'title', 'description', 'category', 'is_featured', 'sort_order'
     ];
 
     protected $casts = [
         'is_featured' => 'boolean',
+        'is_youtube' => 'boolean',
     ];
 
     public function getThumbnailAttribute($value)
@@ -20,6 +21,14 @@ class MediaVideo extends Model
         $value = str_replace(['http://localhost:8000', 'http://127.0.0.1:8000'], '', $value);
         if (str_starts_with($value, 'http')) return $value;
         $value = preg_replace('/^\/?(storage\/|assets-media\/)+/', '', $value);
+        return '/assets-media/' . ltrim($value, '/');
+    }
+
+    public function getVideoFilePathAttribute($value)
+    {
+        if (!$value) return null;
+        $value = str_replace(['http://localhost:8000', 'http://127.0.0.1:8000', '/storage/'], '', $value);
+        if (str_starts_with($value, 'http')) return $value;
         return '/assets-media/' . ltrim($value, '/');
     }
 }

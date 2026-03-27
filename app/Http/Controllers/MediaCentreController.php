@@ -163,25 +163,36 @@ class MediaCentreController extends Controller
     {
         $data = $request->validate([
             'title' => 'required|string|max:255',
-            'video_url' => 'required|url',
+            'video_url' => 'nullable|url|required_without:video_file',
+            'video_file' => 'nullable|file|mimes:mp4,mov,avi,wmv|max:102400|required_without:video_url',
             'category' => 'required|string',
             'thumbnail' => 'nullable|image|max:2048'
         ]);
 
+        if ($request->hasFile('video_file')) {
+            $data['video_file_path'] = $request->file('video_file')->store('videos', 'public');
+            $data['is_youtube'] = false;
+        } else {
+            $data['is_youtube'] = true;
+        }
+
         if ($request->hasFile('thumbnail')) {
-            $data['thumbnail'] = $request->file('thumbnail')->store('videos', 'public');
+            $data['thumbnail'] = $request->file('thumbnail')->store('thumbnails', 'public');
         }
 
         $data['sort_order'] = MediaVideo::max('sort_order') + 1;
 
         MediaVideo::create($data);
-        return back()->with('success', 'Video link added!');
+        return back()->with('success', 'Video added successfully!');
     }
 
     public function deleteVideo(MediaVideo $video)
     {
         if ($video->getRawOriginal('thumbnail')) {
             Storage::disk('public')->delete($video->getRawOriginal('thumbnail'));
+        }
+        if ($video->getRawOriginal('video_file_path')) {
+            Storage::disk('public')->delete($video->getRawOriginal('video_file_path'));
         }
         $video->delete();
         return back()->with('success', 'Video removed.');

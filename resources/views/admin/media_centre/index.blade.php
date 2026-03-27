@@ -331,34 +331,41 @@
                             <label class="block text-xs font-black text-gray-400 uppercase tracking-widest mb-1 px-1">Video Title</label>
                             <input type="text" name="title" required class="w-full rounded-xl border-gray-200 px-4 py-3 border outline-none focus:ring-4 focus:ring-purple-50 transition-all">
                         </div>
-                        <div>
-                            <label class="block text-xs font-black text-gray-400 uppercase tracking-widest mb-1 px-1">Video URL (YouTube/Vimeo)</label>
-                            <input type="url" name="video_url" required class="w-full rounded-xl border-gray-200 px-4 py-3 border outline-none focus:ring-4 focus:ring-purple-50 transition-all" placeholder="https://www.youtube.com/watch?v=...">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-black text-gray-400 uppercase tracking-widest mb-1 px-1">YouTube/Vimeo URL</label>
+                                <input type="url" name="video_url" class="w-full rounded-xl border-gray-200 px-4 py-3 border outline-none focus:ring-4 focus:ring-purple-50 transition-all" placeholder="https://youtube.com/...">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-black text-gray-400 uppercase tracking-widest mb-1 px-1">OR Upload Video File</label>
+                                <input type="file" name="video_file" class="w-full text-xs text-gray-500 file:mr-2 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-[10px] file:font-black file:bg-purple-600 file:text-white">
+                            </div>
                         </div>
                     </div>
                     <div class="space-y-4">
-                        <div>
-                            <label class="block text-xs font-black text-gray-400 uppercase tracking-widest mb-1 px-1">Category</label>
-                            <select name="category" class="w-full rounded-xl border-gray-200 px-4 py-3 border outline-none focus:ring-4 focus:ring-purple-50 transition-all font-bold">
-                                <option value="Conservation">Conservation</option>
-                                <option value="Community">Community</option>
-                                <option value="Tourism">Tourism</option>
-                                <option value="Operation">Operation</option>
-                                <option value="Upcoming">Upcoming</option>
-                                <option value="Documentary">Documentary</option>
-                            </select>
-                        </div>
-                        <div>
-                            <label class="block text-xs font-black text-gray-400 uppercase tracking-widest mb-1 px-1">Custom Thumbnail (Optional)</label>
-                            <input type="file" name="thumbnail" onchange="previewImage(this, 'video-preview')" class="w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-black file:bg-purple-600 file:text-white hover:file:bg-purple-700 cursor-pointer">
-                            <div id="video-preview" class="mt-4 hidden aspect-video rounded-xl overflow-hidden border border-gray-100 bg-gray-50">
-                                <img src="" class="w-full h-full object-cover">
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-black text-gray-400 uppercase tracking-widest mb-1 px-1">Category</label>
+                                <select name="category" class="w-full rounded-xl border-gray-200 px-4 py-3 border outline-none focus:ring-4 focus:ring-purple-50 transition-all font-bold">
+                                    <option value="Conservation">Conservation</option>
+                                    <option value="Tourism">Tourism</option>
+                                    <option value="Operation">Operation</option>
+                                    <option value="Wildlife">Wildlife</option>
+                                    <option value="Documentary">Documentary</option>
+                                </select>
                             </div>
+                            <div>
+                                <label class="block text-xs font-black text-gray-400 uppercase tracking-widest mb-1 px-1">Custom Thumbnail</label>
+                                <input type="file" name="thumbnail" onchange="previewImage(this, 'video-preview')" class="w-full text-xs text-gray-500 file:mr-2 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-[10px] file:font-black file:bg-purple-600 file:text-white">
+                            </div>
+                        </div>
+                        <div id="video-preview" class="mt-2 hidden aspect-video rounded-xl overflow-hidden border border-gray-100 bg-gray-50 h-24">
+                            <img src="" class="w-full h-full object-cover">
                         </div>
                     </div>
                 </div>
                 <div class="mt-6 flex justify-end">
-                    <button type="submit" class="bg-purple-600 hover:bg-purple-700 text-white font-black px-8 py-3 rounded-xl shadow-lg shadow-purple-100 transition-all active:scale-95 uppercase tracking-widest text-xs">Add Video</button>
+                    <button type="submit" class="bg-purple-600 hover:bg-purple-700 text-white font-black px-8 py-3 rounded-xl shadow-lg shadow-purple-100 transition-all active:scale-95 uppercase tracking-widest text-xs">Add Video Content</button>
                 </div>
             </form>
         </div>
@@ -375,7 +382,7 @@
                             </div>
                         @endif
                         <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-black/40">
-                             <a href="{{ $video->video_url }}" target="_blank" class="w-12 h-12 bg-white rounded-full flex items-center justify-center text-red-600 shadow-xl hover:scale-110 transition-all">
+                             <a href="{{ $video->is_youtube ? $video->video_url : $video->video_file_path }}" target="_blank" class="w-12 h-12 bg-white rounded-full flex items-center justify-center text-red-600 shadow-xl hover:scale-110 transition-all">
                                 <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
                              </a>
                         </div>
@@ -414,11 +421,12 @@
                             <div>
                                 <label class="block text-xs font-black text-gray-400 uppercase tracking-widest mb-1 px-1">Category</label>
                                 <select name="category" class="w-full rounded-xl border-gray-200 px-4 py-3 border outline-none focus:ring-4 focus:ring-rose-50 transition-all font-bold">
-                                    <option value="Annual Report">Annual Report</option>
-                                    <option value="Conservation Plan">Conservation Plan</option>
-                                    <option value="Tourism Statistics">Tourism Statistics</option>
-                                    <option value="Press Release">Press Release</option>
-                                    <option value="Other">Other</option>
+                                    <option value="Newsletter">Newsletter</option>
+                                    <option value="Brochures">Brochures</option>
+                                    <option value="Research Publications">Research Publications</option>
+                                    <option value="Statistical Reports">Statistical Reports</option>
+                                    <option value="Financial Reports">Financial Reports</option>
+                                    <option value="Other Publications">Other Publications</option>
                                 </select>
                             </div>
                             <div>
