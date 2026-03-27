@@ -45,6 +45,7 @@ class ApiAuthController extends Controller
                 'email' => $user->email,
                 'role' => $user->role,
                 'avatar' => $user->avatar,
+                'permissions' => $user->permissions ?? [],
             ],
         ]);
     }
