@@ -88,82 +88,86 @@
 </div>
 
 {{-- CREATE USER MODAL --}}
-<div id="createUserModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm">
-    <div class="bg-white rounded-3xl shadow-2xl w-full max-w-lg mx-4 overflow-hidden">
-        <div class="px-8 py-6 border-b border-gray-100 flex items-center justify-between">
+<div id="createUserModal" class="hidden fixed inset-0 z-50 flex items-start justify-center bg-black/60 backdrop-blur-sm p-4 overflow-y-auto">
+    <div class="bg-white rounded-3xl shadow-2xl w-full max-w-lg mx-auto my-auto flex flex-col" style="max-height:calc(100vh - 2rem)">
+        <div class="px-6 py-5 border-b border-gray-100 flex items-center justify-between flex-shrink-0">
             <h3 class="font-display font-black text-tawa-green text-lg">Create New User</h3>
-            <button onclick="document.getElementById('createUserModal').classList.add('hidden')" class="w-8 h-8 rounded-full flex items-center justify-center text-gray-400 hover:bg-gray-100 transition-all">✕</button>
+            <button onclick="document.getElementById('createUserModal').classList.add('hidden')" class="w-8 h-8 rounded-full flex items-center justify-center text-gray-400 hover:bg-gray-100 transition-all flex-shrink-0">✕</button>
         </div>
-        <form method="POST" action="{{ route('admin.users.store') }}" class="p-8 space-y-5">
-            @csrf
-            <div>
-                <label class="block text-xs font-black text-gray-500 uppercase tracking-widest mb-2">Full Name</label>
-                <input type="text" name="name" required placeholder="e.g. John Doe" class="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm font-medium focus:outline-none focus:border-tawa-green/50 focus:ring-2 focus:ring-tawa-green/10 transition-all" />
-            </div>
-            <div>
-                <label class="block text-xs font-black text-gray-500 uppercase tracking-widest mb-2">Email Address</label>
-                <input type="email" name="email" required placeholder="e.g. user@tawa.go.tz" class="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm font-medium focus:outline-none focus:border-tawa-green/50 focus:ring-2 focus:ring-tawa-green/10 transition-all" />
-            </div>
-            <div>
-                <label class="block text-xs font-black text-gray-500 uppercase tracking-widest mb-2">Role</label>
-                <select name="role" required class="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm font-medium focus:outline-none focus:border-tawa-green/50 focus:ring-2 focus:ring-tawa-green/10 transition-all">
-                    <option value="user">User (Restricted Access)</option>
-                    <option value="admin">Admin (Full Access)</option>
-                </select>
-            </div>
-            <div>
-                <label class="block text-xs font-black text-gray-500 uppercase tracking-widest mb-2">Password</label>
-                <input type="password" name="password" required placeholder="Min. 8 characters" class="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm font-medium focus:outline-none focus:border-tawa-green/50 focus:ring-2 focus:ring-tawa-green/10 transition-all" />
-            </div>
-            <div>
-                <label class="block text-xs font-black text-gray-500 uppercase tracking-widest mb-2">Confirm Password</label>
-                <input type="password" name="password_confirmation" required placeholder="Repeat password" class="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm font-medium focus:outline-none focus:border-tawa-green/50 focus:ring-2 focus:ring-tawa-green/10 transition-all" />
-            </div>
-            <div class="pt-2 flex gap-3">
-                <button type="submit" class="flex-1 py-3 bg-tawa-green text-white font-black text-sm rounded-xl hover:bg-tawa-green/90 transition-all shadow-lg shadow-tawa-green/20">Create Account</button>
-                <button type="button" onclick="document.getElementById('createUserModal').classList.add('hidden')" class="px-6 py-3 text-gray-500 font-bold text-sm rounded-xl border border-gray-200 hover:bg-gray-50 transition-all">Cancel</button>
-            </div>
-        </form>
+        <div class="overflow-y-auto flex-1 px-6 py-5">
+            <form method="POST" action="{{ route('admin.users.store') }}" class="space-y-4">
+                @csrf
+                <div>
+                    <label class="block text-xs font-black text-gray-500 uppercase tracking-widest mb-2">Full Name</label>
+                    <input type="text" name="name" required placeholder="e.g. John Doe" class="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm font-medium focus:outline-none focus:border-tawa-green/50 focus:ring-2 focus:ring-tawa-green/10 transition-all" />
+                </div>
+                <div>
+                    <label class="block text-xs font-black text-gray-500 uppercase tracking-widest mb-2">Email Address</label>
+                    <input type="email" name="email" required placeholder="e.g. user@tawa.go.tz" class="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm font-medium focus:outline-none focus:border-tawa-green/50 focus:ring-2 focus:ring-tawa-green/10 transition-all" />
+                </div>
+                <div>
+                    <label class="block text-xs font-black text-gray-500 uppercase tracking-widest mb-2">Role</label>
+                    <select name="role" required class="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm font-medium focus:outline-none focus:border-tawa-green/50 focus:ring-2 focus:ring-tawa-green/10 transition-all">
+                        <option value="user">User (Restricted Access)</option>
+                        <option value="admin">Admin (Full Access)</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-black text-gray-500 uppercase tracking-widest mb-2">Password</label>
+                    <input type="password" name="password" required placeholder="Min. 8 characters" class="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm font-medium focus:outline-none focus:border-tawa-green/50 focus:ring-2 focus:ring-tawa-green/10 transition-all" />
+                </div>
+                <div>
+                    <label class="block text-xs font-black text-gray-500 uppercase tracking-widest mb-2">Confirm Password</label>
+                    <input type="password" name="password_confirmation" required placeholder="Repeat password" class="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm font-medium focus:outline-none focus:border-tawa-green/50 focus:ring-2 focus:ring-tawa-green/10 transition-all" />
+                </div>
+                <div class="pt-2 flex gap-3">
+                    <button type="submit" class="flex-1 py-3 bg-tawa-green text-white font-black text-sm rounded-xl hover:bg-tawa-green/90 transition-all shadow-lg shadow-tawa-green/20">Create Account</button>
+                    <button type="button" onclick="document.getElementById('createUserModal').classList.add('hidden')" class="px-6 py-3 text-gray-500 font-bold text-sm rounded-xl border border-gray-200 hover:bg-gray-50 transition-all">Cancel</button>
+                </div>
+            </form>
+        </div>
     </div>
 </div>
 
 {{-- EDIT USER MODAL --}}
-<div id="editUserModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm">
-    <div class="bg-white rounded-3xl shadow-2xl w-full max-w-lg mx-4 overflow-hidden">
-        <div class="px-8 py-6 border-b border-gray-100 flex items-center justify-between">
+<div id="editUserModal" class="hidden fixed inset-0 z-50 flex items-start justify-center bg-black/60 backdrop-blur-sm p-4 overflow-y-auto">
+    <div class="bg-white rounded-3xl shadow-2xl w-full max-w-lg mx-auto my-auto flex flex-col" style="max-height:calc(100vh - 2rem)">
+        <div class="px-6 py-5 border-b border-gray-100 flex items-center justify-between flex-shrink-0">
             <h3 class="font-display font-black text-tawa-green text-lg">Edit User</h3>
-            <button onclick="document.getElementById('editUserModal').classList.add('hidden')" class="w-8 h-8 rounded-full flex items-center justify-center text-gray-400 hover:bg-gray-100 transition-all">✕</button>
+            <button onclick="document.getElementById('editUserModal').classList.add('hidden')" class="w-8 h-8 rounded-full flex items-center justify-center text-gray-400 hover:bg-gray-100 transition-all flex-shrink-0">✕</button>
         </div>
-        <form id="editUserForm" method="POST" class="p-8 space-y-5">
-            @csrf @method('PUT')
-            <div>
-                <label class="block text-xs font-black text-gray-500 uppercase tracking-widest mb-2">Full Name</label>
-                <input type="text" id="editName" name="name" required class="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm font-medium focus:outline-none focus:border-tawa-green/50 focus:ring-2 focus:ring-tawa-green/10 transition-all" />
-            </div>
-            <div>
-                <label class="block text-xs font-black text-gray-500 uppercase tracking-widest mb-2">Email Address</label>
-                <input type="email" id="editEmail" name="email" required class="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm font-medium focus:outline-none focus:border-tawa-green/50 focus:ring-2 focus:ring-tawa-green/10 transition-all" />
-            </div>
-            <div>
-                <label class="block text-xs font-black text-gray-500 uppercase tracking-widest mb-2">Role</label>
-                <select id="editRole" name="role" required class="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm font-medium focus:outline-none focus:border-tawa-green/50 focus:ring-2 focus:ring-tawa-green/10 transition-all">
-                    <option value="user">User (Restricted Access)</option>
-                    <option value="admin">Admin (Full Access)</option>
-                </select>
-            </div>
-            <div>
-                <label class="block text-xs font-black text-gray-500 uppercase tracking-widest mb-2">New Password <span class="normal-case text-gray-400 font-medium">(leave blank to keep existing)</span></label>
-                <input type="password" name="password" placeholder="Min. 8 characters" class="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm font-medium focus:outline-none focus:border-tawa-green/50 focus:ring-2 focus:ring-tawa-green/10 transition-all" />
-            </div>
-            <div>
-                <label class="block text-xs font-black text-gray-500 uppercase tracking-widest mb-2">Confirm New Password</label>
-                <input type="password" name="password_confirmation" placeholder="Repeat new password" class="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm font-medium focus:outline-none focus:border-tawa-green/50 focus:ring-2 focus:ring-tawa-green/10 transition-all" />
-            </div>
-            <div class="pt-2 flex gap-3">
-                <button type="submit" class="flex-1 py-3 bg-tawa-green text-white font-black text-sm rounded-xl hover:bg-tawa-green/90 transition-all shadow-lg shadow-tawa-green/20">Save Changes</button>
-                <button type="button" onclick="document.getElementById('editUserModal').classList.add('hidden')" class="px-6 py-3 text-gray-500 font-bold text-sm rounded-xl border border-gray-200 hover:bg-gray-50 transition-all">Cancel</button>
-            </div>
-        </form>
+        <div class="overflow-y-auto flex-1 px-6 py-5">
+            <form id="editUserForm" method="POST" class="space-y-4">
+                @csrf @method('PUT')
+                <div>
+                    <label class="block text-xs font-black text-gray-500 uppercase tracking-widest mb-2">Full Name</label>
+                    <input type="text" id="editName" name="name" required class="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm font-medium focus:outline-none focus:border-tawa-green/50 focus:ring-2 focus:ring-tawa-green/10 transition-all" />
+                </div>
+                <div>
+                    <label class="block text-xs font-black text-gray-500 uppercase tracking-widest mb-2">Email Address</label>
+                    <input type="email" id="editEmail" name="email" required class="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm font-medium focus:outline-none focus:border-tawa-green/50 focus:ring-2 focus:ring-tawa-green/10 transition-all" />
+                </div>
+                <div>
+                    <label class="block text-xs font-black text-gray-500 uppercase tracking-widest mb-2">Role</label>
+                    <select id="editRole" name="role" required class="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm font-medium focus:outline-none focus:border-tawa-green/50 focus:ring-2 focus:ring-tawa-green/10 transition-all">
+                        <option value="user">User (Restricted Access)</option>
+                        <option value="admin">Admin (Full Access)</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-black text-gray-500 uppercase tracking-widest mb-2">New Password <span class="normal-case text-gray-400 font-medium">(leave blank to keep existing)</span></label>
+                    <input type="password" name="password" placeholder="Min. 8 characters" class="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm font-medium focus:outline-none focus:border-tawa-green/50 focus:ring-2 focus:ring-tawa-green/10 transition-all" />
+                </div>
+                <div>
+                    <label class="block text-xs font-black text-gray-500 uppercase tracking-widest mb-2">Confirm New Password</label>
+                    <input type="password" name="password_confirmation" placeholder="Repeat new password" class="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm font-medium focus:outline-none focus:border-tawa-green/50 focus:ring-2 focus:ring-tawa-green/10 transition-all" />
+                </div>
+                <div class="pt-2 flex gap-3">
+                    <button type="submit" class="flex-1 py-3 bg-tawa-green text-white font-black text-sm rounded-xl hover:bg-tawa-green/90 transition-all shadow-lg shadow-tawa-green/20">Save Changes</button>
+                    <button type="button" onclick="document.getElementById('editUserModal').classList.add('hidden')" class="px-6 py-3 text-gray-500 font-bold text-sm rounded-xl border border-gray-200 hover:bg-gray-50 transition-all">Cancel</button>
+                </div>
+            </form>
+        </div>
     </div>
 </div>
 
