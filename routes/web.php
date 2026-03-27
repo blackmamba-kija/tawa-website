@@ -78,6 +78,40 @@ Route::middleware(['auth', 'verified'])->prefix('admin')->name('admin.')->group(
         Route::patch('/users/{user}/toggle', [UserController::class, 'toggleStatus'])->name('users.toggle');
         Route::delete('/users/{user}', [UserController::class, 'destroy'])->name('users.destroy');
         
+        // Diagnostic Utilities
+        Route::get('/storage-link', function () {
+            try {
+                \Illuminate\Support\Facades\Artisan::call('storage:link');
+                return "Storage link created successfully: " . \Illuminate\Support\Facades\Artisan::output();
+            } catch (\Exception $e) {
+                return "Error: " . $e->getMessage();
+            }
+        })->name('storage-link');
+
+        Route::get('/fix-permissions', function () {
+            try {
+                $storagePath = storage_path('app/public');
+                $folders = ['news', 'announcements', 'gallery', 'videos', 'thumbnails'];
+                
+                foreach ($folders as $folder) {
+                    $path = $storagePath . DIRECTORY_SEPARATOR . $folder;
+                    if (!file_exists($path)) {
+                        mkdir($path, 0755, true);
+                    }
+                    @chmod($path, 0755);
+                    // Also fix existing files
+                    $files = glob($path . '/*');
+                    foreach ($files as $file) {
+                        @chmod($file, 0644);
+                    }
+                }
+                @chmod($storagePath, 0755);
+                return "Public storage permissions fixed.";
+            } catch (\Exception $e) {
+                return "Error: " . $e->getMessage();
+            }
+        })->name('fix-permissions');
+        
         // Media Photos
         // Route::resource('media', MediaPhotoController::class);
     });
