@@ -99,7 +99,7 @@
             <span>Current Board Members</span>
             <span class="text-xs text-gray-500 font-normal">Edit details and click "Save Changes" at the bottom</span>
         </div>
-        <form action="{{ route('admin.about-page.update-content') }}" method="POST"> <!-- Note: reusing update-content for simplicity if we had a bulk update route, but I will create bulk update routes -->
+
             <div class="p-6 grid grid-cols-1 md:grid-cols-4 gap-6">
                 <!-- We will use individual forms for now but make Save more prominent -->
                 @foreach($board as $member)
@@ -150,7 +150,7 @@
                     </div>
                 @endforeach
             </div>
-        </form>
+
     </div>
 </div>
 
@@ -368,7 +368,7 @@ Pande Game Reserve|/destinations @endif</textarea>
 @endif
 
 <!-- Floating Save Button (Always Visible) -->
-<div class="fixed bottom-10 right-10 z-[100]">
+<div id="global-save-btn" class="fixed bottom-10 right-10 z-[100]">
     <button onclick="submitActiveForm()" class="group bg-blue-600 hover:bg-blue-700 text-white p-5 rounded-full shadow-[0_20px_50px_rgba(37,99,235,0.4)] transition-all hover:scale-110 active:scale-95 flex items-center gap-3">
         <span class="max-w-0 overflow-hidden group-hover:max-w-xs transition-all duration-500 font-black whitespace-nowrap text-lg">SAVE ALL CHANGES</span>
         <svg xmlns="http://www.w3.org/2000/svg" class="h-9 w-9" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4" /></svg>
@@ -379,7 +379,10 @@ Pande Game Reserve|/destinations @endif</textarea>
 function submitActiveForm() {
     // Find the currently visible tab content and submit its primary form
     const activeTab = document.querySelector('.tab-pane:not(.hidden)');
-    if (!activeTab) return;
+    if (!activeTab || activeTab.id === 'board-tab' || activeTab.id === 'management-tab') {
+        alert("Please use the individual 'Update Member' buttons on this tab to save specific members.");
+        return;
+    }
     
     const form = activeTab.querySelector('form');
     if (form) {
@@ -397,6 +400,16 @@ function showTab(tab) {
     });
     
     document.getElementById('tab-' + tab).classList.add('border-blue-600', 'text-blue-600');
+
+    // Hide global save button on tabs that require individual member updates
+    const floatingSaveBtn = document.getElementById('global-save-btn');
+    if (floatingSaveBtn) {
+        if (tab === 'board' || tab === 'management') {
+            floatingSaveBtn.classList.add('hidden');
+        } else {
+            floatingSaveBtn.classList.remove('hidden');
+        }
+    }
 }
 </script>
 @endsection
