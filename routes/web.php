@@ -20,22 +20,26 @@ Route::middleware(['auth', 'verified'])->prefix('admin')->name('admin.')->group(
     });
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
-    // Destinations (Accessible to both admin and assigned users)
-    Route::resource('destinations', DestinationController::class)->except(['create', 'store', 'destroy']);
+    // Destinations
+    Route::middleware('can_manage:manage_destinations')->group(function () {
+        Route::resource('destinations', DestinationController::class)->except(['create', 'store', 'destroy']);
+    });
 
-    // Admin Only Routes
-    Route::middleware('admin')->group(function () {
-        // Home Sliders
-        Route::resource('sliders', HomeSliderController::class)->only(['index', 'store', 'destroy']);
-        
-        // Publications
+    // Publications
+    Route::middleware('can_manage:manage_publications')->group(function () {
         Route::resource('publications', PublicationController::class)->except(['show', 'edit', 'update']);
+    });
 
-        // Home About
+    // Home Sliders (Admin Only)
+    Route::middleware('admin')->group(function () {
+        Route::resource('sliders', HomeSliderController::class)->only(['index', 'store', 'destroy']);
+    });
+
+    // Content Narratives (About TAWA)
+    Route::middleware('can_manage:manage_about')->group(function () {
         Route::get('/about', [HomeAboutController::class, 'index'])->name('about.index');
         Route::put('/about', [HomeAboutController::class, 'update'])->name('about.update');
 
-        // Full About Page
         Route::prefix('about-page')->name('about-page.')->group(function () {
             Route::get('/', [AboutPageController::class, 'index'])->name('index');
             Route::put('/content', [AboutPageController::class, 'updateContent'])->name('update-content');
@@ -47,35 +51,40 @@ Route::middleware(['auth', 'verified'])->prefix('admin')->name('admin.')->group(
             Route::delete('/management/{member}', [AboutPageController::class, 'deleteManagementMember'])->name('delete-management');
             Route::put('/footer', [AboutPageController::class, 'updateFooter'])->name('update-footer');
         });
+    });
 
-        // Media Centre
-        Route::prefix('media-centre')->name('media-centre.')->group(function () {
-            Route::get('/', [\App\Http\Controllers\MediaCentreController::class, 'index'])->name('index');
-            
-            // News
+    // Media Centre (News, Announcements, etc.)
+    // Note: We use a custom check for the index to allow anyone with at least one media-related permission
+    Route::prefix('media-centre')->name('media-centre.')->group(function () {
+        Route::get('/', [\App\Http\Controllers\MediaCentreController::class, 'index'])->name('index');
+        
+        // News
+        Route::middleware('can_manage:manage_news')->group(function() {
             Route::post('/news', [\App\Http\Controllers\MediaCentreController::class, 'storeNews'])->name('news.store');
             Route::put('/news/{news}', [\App\Http\Controllers\MediaCentreController::class, 'updateNews'])->name('news.update');
             Route::delete('/news/{news}', [\App\Http\Controllers\MediaCentreController::class, 'deleteNews'])->name('news.destroy');
+        });
 
-            // Announcements
+        // Announcements
+        Route::middleware('can_manage:manage_announcements')->group(function() {
             Route::post('/announcements', [\App\Http\Controllers\MediaCentreController::class, 'storeAnnouncement'])->name('announcements.store');
             Route::put('/announcements/{announcement}', [\App\Http\Controllers\MediaCentreController::class, 'updateAnnouncement'])->name('announcements.update');
             Route::delete('/announcements/{announcement}', [\App\Http\Controllers\MediaCentreController::class, 'deleteAnnouncement'])->name('announcements.destroy');
+        });
 
-            // Photos
+        // Gallery & Videos
+        Route::middleware('can_manage:manage_media')->group(function() {
             Route::post('/photos', [\App\Http\Controllers\MediaCentreController::class, 'storePhoto'])->name('photos.store');
             Route::delete('/photos/{photo}', [\App\Http\Controllers\MediaCentreController::class, 'deletePhoto'])->name('photos.destroy');
-
-            // Videos
             Route::post('/videos', [\App\Http\Controllers\MediaCentreController::class, 'storeVideo'])->name('videos.store');
             Route::delete('/videos/{video}', [\App\Http\Controllers\MediaCentreController::class, 'deleteVideo'])->name('videos.destroy');
-
-            // Publications
             Route::post('/publications', [\App\Http\Controllers\MediaCentreController::class, 'storePublication'])->name('publications.store');
             Route::delete('/publications/{publication}', [\App\Http\Controllers\MediaCentreController::class, 'deletePublication'])->name('publications.destroy');
         });
-        
-        // Users
+    });
+    
+    // User Control (Admin Only)
+    Route::middleware('admin')->group(function () {
         Route::get('/users', [UserController::class, 'index'])->name('users.index');
         Route::post('/users', [UserController::class, 'store'])->name('users.store');
         Route::put('/users/{user}', [UserController::class, 'update'])->name('users.update');
@@ -103,7 +112,6 @@ Route::middleware(['auth', 'verified'])->prefix('admin')->name('admin.')->group(
                         mkdir($path, 0755, true);
                     }
                     @chmod($path, 0755);
-                    // Also fix existing files
                     $files = glob($path . '/*');
                     foreach ($files as $file) {
                         @chmod($file, 0644);
@@ -115,9 +123,6 @@ Route::middleware(['auth', 'verified'])->prefix('admin')->name('admin.')->group(
                 return "Error: " . $e->getMessage();
             }
         })->name('fix-permissions');
-        
-        // Media Photos
-        // Route::resource('media', MediaPhotoController::class);
     });
 });
 
