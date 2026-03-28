@@ -14,6 +14,7 @@ use App\Models\Publication;
 use App\Models\NewsEvent;
 use App\Models\Announcement;
 use App\Http\Controllers\Auth\ApiAuthController;
+use App\Http\Controllers\UserController;
 
 Route::post('/login', [ApiAuthController::class, 'login']);
 
@@ -28,6 +29,13 @@ Route::middleware('auth:sanctum')->group(function () {
     
     Route::post('/about-page/management/add', [\App\Http\Controllers\AboutPageController::class, 'addManagementMember']);
     Route::delete('/about-page/management/{member}', [\App\Http\Controllers\AboutPageController::class, 'deleteManagementMember']);
+
+    // User Management
+    Route::get('/users', [UserController::class, 'apiIndex']);
+    Route::post('/users', [UserController::class, 'apiStore']);
+    Route::put('/users/{user}', [UserController::class, 'apiUpdate']);
+    Route::patch('/users/{user}/toggle', [UserController::class, 'apiToggleStatus']);
+    Route::delete('/users/{user}', [UserController::class, 'apiDestroy']);
 });
 
 // Dummy pages route to prevent frontend 404s

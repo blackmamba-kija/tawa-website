@@ -43,39 +43,34 @@
     </head>
     <body class="antialiased text-white selection:bg-[#C5A044]/30 bg-black">
         <div class="min-h-screen relative flex flex-col items-center justify-center p-4 overflow-hidden">
-            <!-- Background Layer - Safari Adventure -->
+            <!-- Background Layer - Cinematic Safari -->
             <div class="absolute inset-0 z-0">
                 <div 
-                    class="absolute inset-0 bg-cover bg-center bg-no-repeat transition-transform duration-[40s] animate-pan scale-110"
-                    style="background-image: url('{{ asset('images/login-bg.webp') }}')"
+                    class="absolute inset-0 bg-cover bg-center bg-no-repeat transition-all duration-[40s] animate-pan scale-110 opacity-40 brightness-75 contrast-[1.1] saturate-[1.1]"
+                    style="background-image: url('{{ asset('images/auth-bg.png') }}')"
                 ></div>
-                <!-- Dynamic Lighting Overlay -->
-                <div class="absolute inset-0 bg-gradient-to-tr from-[#071a0f]/95 via-transparent to-black/40"></div>
-                <div class="absolute inset-0 bg-black/30 backdrop-blur-[1px]"></div>
+                <!-- Premium Dynamic Lighting Overlay -->
+                <div class="absolute inset-0 bg-gradient-to-t from-[#020D06] via-[#020D06]/90 to-transparent"></div>
+                <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_0%,#000000_100%)] opacity-80"></div>
+                <div class="absolute inset-0 backdrop-blur-[1px]"></div>
             </div>
 
             <!-- Content Area -->
-            <div class="relative z-10 w-full max-w-[500px] animate-in fade-in slide-in-from-bottom-12 duration-1000">
-                <!-- Branded Header -->
-                <div class="flex flex-col items-center mb-12">
-                    <div class="mb-8 drop-shadow-[0_15px_15px_rgba(0,0,0,0.4)] transform hover:scale-105 transition-transform duration-700">
-                        <img src="{{ asset('images/tawa_logo_transparent.png') }}" alt="TAWA Logo" class="h-36 w-auto">
-                    </div>
-                    <div class="text-center">
-                        <h1 class="text-4xl font-extrabold tracking-tight font-outfit text-white drop-shadow-lg mb-1">
-                             <span class="text-[#4B772E]">TAWA</span> PORTAL
-                        </h1>
-                        <p class="text-[#C5A044] font-bold text-[11px] tracking-[0.5em] uppercase opacity-80">
-                            Management & Administration
-                        </p>
+            <div class="relative z-10 w-full max-w-[440px] px-6">
+                <!-- Brand Identity -->
+                <div class="flex flex-col items-center mb-10 transition-all duration-1000">
+                    <div class="relative group cursor-default">
+                        <div class="absolute inset-0 bg-[#C5A044]/20 blur-2xl rounded-full scale-150 transition-transform duration-1000"></div>
+                        <img src="{{ asset('images/tawa_logo_transparent.png') }}" alt="TAWA" class="h-24 relative z-10 drop-shadow-[0_0_20px_rgba(197,160,68,0.3)] saturate-[1.2]">
                     </div>
                 </div>
 
-                <!-- Form Card -->
-                <div class="glass-panel rounded-[3rem] overflow-hidden border-t border-white/20">
-                    <div class="p-10 sm:p-14">
-                        {{ $slot }}
-                    </div>
+                <!-- Secure Entry Terminal Card -->
+                <div class="w-full bg-[#05140A]/40 backdrop-blur-[40px] rounded-[2.5rem] border border-white/10 shadow-[0_40px_100px_rgba(0,0,0,0.6)] overflow-hidden relative">
+                    {{ $slot }}
+                    
+                    <!-- Top Gradient Edge -->
+                    <div class="absolute -top-[1px] left-10 right-10 h-[1px] bg-gradient-to-r from-transparent via-[#C5A044]/40 to-transparent"></div>
                 </div>
 
                 <!-- Footer Signage -->
