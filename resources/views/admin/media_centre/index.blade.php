@@ -3,18 +3,44 @@
 @section('header', 'Media Centre Management')
 
 @section('content')
-<div class="mb-8">
+    @php
+        $user = auth()->user();
+        $canNews = $user->hasPermission('manage_news');
+        $canAnnouncements = $user->hasPermission('manage_announcements');
+        $canMedia = $user->hasPermission('manage_media');
+        $canPublications = $user->hasPermission('manage_publications');
+        
+        // Find first active tab
+        $activeTab = 'latest';
+        if ($canNews) $activeTab = 'latest';
+        elseif ($canAnnouncements) $activeTab = 'announcements';
+        elseif ($canMedia) $activeTab = 'photos';
+        elseif ($canPublications) $activeTab = 'publications';
+    @endphp
+
     <div class="flex gap-4 border-b border-gray-200 mb-6 flex-wrap">
-        <button onclick="showTab('latest')" id="tab-latest" class="tab-btn px-6 py-3 font-black uppercase text-xs tracking-widest border-b-2 border-blue-600 text-blue-600 transition-all">Latest Events</button>
+        @if($canNews)
+        <button onclick="showTab('latest')" id="tab-latest" class="tab-btn px-6 py-3 font-black uppercase text-xs tracking-widest {{ $activeTab == 'latest' ? 'border-blue-600 text-blue-600' : 'border-transparent text-gray-500' }} transition-all">Latest Events</button>
         <button onclick="showTab('upcoming')" id="tab-upcoming" class="tab-btn px-6 py-3 font-black uppercase text-xs tracking-widest border-b-2 border-transparent text-gray-500 hover:text-blue-600 transition-all">Upcoming Events</button>
-        <button onclick="showTab('announcements')" id="tab-announcements" class="tab-btn px-6 py-3 font-black uppercase text-xs tracking-widest border-b-2 border-transparent text-gray-500 hover:text-blue-600 transition-all">Announcements</button>
-        <button onclick="showTab('photos')" id="tab-photos" class="tab-btn px-6 py-3 font-black uppercase text-xs tracking-widest border-b-2 border-transparent text-gray-500 hover:text-blue-600 transition-all">Photo Gallery</button>
+        @endif
+
+        @if($canAnnouncements)
+        <button onclick="showTab('announcements')" id="tab-announcements" class="tab-btn px-6 py-3 font-black uppercase text-xs tracking-widest border-b-2 {{ $activeTab == 'announcements' ? 'border-blue-600 text-blue-600' : 'border-transparent text-gray-500' }} hover:text-blue-600 transition-all">Announcements</button>
+        @endif
+
+        @if($canMedia)
+        <button onclick="showTab('photos')" id="tab-photos" class="tab-btn px-6 py-3 font-black uppercase text-xs tracking-widest border-b-2 {{ $activeTab == 'photos' ? 'border-blue-600 text-blue-600' : 'border-transparent text-gray-500' }} hover:text-blue-600 transition-all">Photo Gallery</button>
         <button onclick="showTab('videos')" id="tab-videos" class="tab-btn px-6 py-3 font-black uppercase text-xs tracking-widest border-b-2 border-transparent text-gray-500 hover:text-blue-600 transition-all">Video Gallery</button>
-        <button onclick="showTab('publications')" id="tab-publications" class="tab-btn px-6 py-3 font-black uppercase text-xs tracking-widest border-b-2 border-transparent text-gray-500 hover:text-blue-600 transition-all">Publications</button>
+        @endif
+
+        @if($canPublications)
+        <button onclick="showTab('publications')" id="tab-publications" class="tab-btn px-6 py-3 font-black uppercase text-xs tracking-widest border-b-2 {{ $activeTab == 'publications' ? 'border-blue-600 text-blue-600' : 'border-transparent text-gray-500' }} hover:text-blue-600 transition-all">Publications</button>
+        @endif
     </div>
 
+    @if($canNews)
     <!-- Latest Events Tab -->
-    <div id="latest-tab" class="tab-pane">
+    <div id="latest-tab" class="tab-pane {{ $activeTab == 'latest' ? '' : 'hidden' }}">
         <div class="bg-white p-6 rounded-2xl shadow-sm border mb-8">
             <h3 class="text-lg font-black mb-4 flex items-center gap-2 text-blue-900 uppercase tracking-tight">
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10l4 4v10a2 2 0 01-2 2z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 2v4a2 2 0 002 2h4" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 8h5" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 12h10" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16h10" /></svg>
@@ -168,9 +194,11 @@
             @endforeach
         </div>
     </div>
+    @endif
 
+    @if($canAnnouncements)
     <!-- Announcements Tab -->
-    <div id="announcements-tab" class="tab-pane hidden">
+    <div id="announcements-tab" class="tab-pane {{ $activeTab == 'announcements' ? '' : 'hidden' }}">
         <div class="bg-white p-6 rounded-2xl shadow-sm border mb-8">
             <h3 class="text-lg font-black mb-4 flex items-center gap-2 text-tawa-gold uppercase tracking-tight">
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z" /></svg>
@@ -249,9 +277,11 @@
             @endforeach
         </div>
     </div>
+    @endif
 
+    @if($canMedia)
     <!-- Photos Tab -->
-    <div id="photos-tab" class="tab-pane hidden">
+    <div id="photos-tab" class="tab-pane {{ $activeTab == 'photos' ? '' : 'hidden' }}">
         <div class="bg-white p-6 rounded-2xl shadow-sm border mb-8">
             <h3 class="text-lg font-black mb-4 flex items-center gap-2 text-green-700 uppercase tracking-tight">
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
@@ -417,9 +447,11 @@
             @endforeach
         </div>
     </div>
+    @endif
 
+    @if($canPublications)
     <!-- Publications Tab -->
-    <div id="publications-tab" class="tab-pane hidden">
+    <div id="publications-tab" class="tab-pane {{ $activeTab == 'publications' ? '' : 'hidden' }}">
         <div class="bg-white p-6 rounded-2xl shadow-sm border mb-8">
             <h3 class="text-lg font-black mb-4 flex items-center gap-2 text-rose-800 uppercase tracking-tight">
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
@@ -493,6 +525,7 @@
             @endforeach
         </div>
     </div>
+    @endif
 </div>
 
 <script>
