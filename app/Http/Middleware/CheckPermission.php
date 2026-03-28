@@ -19,6 +19,6 @@ class CheckPermission
             return $next($request);
         }
 
-        abort(403, 'Unauthorized. You do not have permission to access this module.');
+        return response('Unauthorized. You do not have permission to access this module.', 403);
     }
 }

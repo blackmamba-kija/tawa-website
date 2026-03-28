@@ -14,6 +14,14 @@ class MediaCentreController extends Controller
 {
     public function index()
     {
+        $user = auth()->user();
+        if (!$user->hasPermission('manage_news') && 
+            !$user->hasPermission('manage_announcements') && 
+            !$user->hasPermission('manage_media') && 
+            !$user->hasPermission('manage_publications')) {
+            return response('Unauthorized. You do not have permission to access any Media Centre module.', 403);
+        }
+
         return view('admin.media_centre.index', [
             'upcomingEvents' => NewsEvent::where('category', 'Upcoming')->latest()->get(),
             'latestEvents' => NewsEvent::where('category', '!=', 'Upcoming')->latest()->get(),
