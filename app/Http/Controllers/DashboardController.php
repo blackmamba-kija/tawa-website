@@ -35,6 +35,11 @@ class DashboardController extends Controller
         $stats = [
             'destinations' => $destinations->count(),
             'gallery_items' => $destinations->sum(function($d) { return $d->gallery()->count(); }),
+            'has_news' => $user->hasPermission('manage_news'),
+            'has_announcements' => $user->hasPermission('manage_announcements'),
+            'has_media' => $user->hasPermission('manage_media'),
+            'has_publications' => $user->hasPermission('manage_publications'),
+            'has_about' => $user->hasPermission('manage_about'),
         ];
 
         return view('admin.dashboard.user', compact('stats', 'destinations'));
