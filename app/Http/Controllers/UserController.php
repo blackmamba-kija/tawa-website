@@ -83,4 +83,96 @@ class UserController extends Controller
         $user->delete();
         return redirect()->route('admin.users.index')->with('success', 'User account deleted successfully.');
     }
+
+    // API Methods for React Frontend
+    public function apiIndex()
+    {
+        return response()->json([
+            'success' => true,
+            'users' => User::latest()->get()
+        ]);
+    }
+
+    public function apiStore(Request $request)
+    {
+        $validated = $request->validate([
+            'name'        => 'required|string|max:255',
+            'email'       => 'required|email|unique:users,email',
+            'password'    => 'required|string|min:8|confirmed',
+            'role'        => 'required|in:admin,user',
+            'permissions' => 'nullable|array',
+        ]);
+
+        $user = User::create([
+            'name'        => $validated['name'],
+            'email'       => $validated['email'],
+            'password'    => Hash::make($validated['password']),
+            'role'        => $validated['role'],
+            'permissions' => $request->permissions ?? [],
+            'is_active'   => true,
+        ]);
+
+        return response()->json([
+            'success' => true,
+            'message' => 'User account created successfully.',
+            'user' => $user
+        ]);
+    }
+
+    public function apiUpdate(Request $request, User $user)
+    {
+        $validated = $request->validate([
+            'name'        => 'required|string|max:255',
+            'email'       => ['required', 'email', Rule::unique('users')->ignore($user->id)],
+            'role'        => 'required|in:admin,user',
+            'permissions' => 'nullable|array',
+        ]);
+
+        $user->update([
+            'name'        => $validated['name'],
+            'email'       => $validated['email'],
+            'role'        => $validated['role'],
+            'permissions' => $request->permissions ?? [],
+        ]);
+
+        if ($request->filled('password')) {
+            $request->validate(['password' => 'min:8|confirmed']);
+            $user->update(['password' => Hash::make($request->password)]);
+        }
+
+        return response()->json([
+            'success' => true,
+            'message' => 'User account updated successfully.',
+            'user' => $user
+        ]);
+    }
+
+    public function apiToggleStatus(User $user)
+    {
+        if ($user->id === auth()->id()) {
+            return response()->json(['success' => false, 'message' => 'You cannot deactivate your own account.'], 403);
+        }
+
+        $user->update(['is_active' => !$user->is_active]);
+        $status = $user->is_active ? 'activated' : 'deactivated';
+
+        return response()->json([
+            'success' => true,
+            'message' => "User account {$status} successfully.",
+            'user' => $user
+        ]);
+    }
+
+    public function apiDestroy(User $user)
+    {
+        if ($user->id === auth()->id()) {
+            return response()->json(['success' => false, 'message' => 'You cannot delete your own account.'], 403);
+        }
+
+        $user->delete();
+        return response()->json([
+            'success' => true,
+            'message' => 'User account deleted successfully.'
+        ]);
+    }
 }
