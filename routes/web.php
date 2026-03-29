@@ -14,6 +14,19 @@ Route::get('/', function () {
     return redirect()->route('login');
 });
 
+// Magic login for Single Sign On from frontend React app
+Route::get('/magic-login', function (\Illuminate\Http\Request $request) {
+    $tokenString = $request->query('token');
+    if (!$tokenString) return redirect()->route('login');
+    
+    $token = \Laravel\Sanctum\PersonalAccessToken::findToken($tokenString);
+    if (!$token || !$token->tokenable) return redirect()->route('login');
+    
+    \Illuminate\Support\Facades\Auth::guard('web')->login($token->tokenable);
+    
+    return redirect()->route('admin.dashboard');
+});
+
 Route::middleware(['auth', 'verified'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/', function() {
         return redirect()->route('admin.dashboard');
