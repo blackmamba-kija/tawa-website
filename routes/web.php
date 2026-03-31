@@ -170,6 +170,8 @@ Route::get('/assets-media/{path}', function ($path) {
     return response()->file($fullPath, [
         'Content-Type' => $mime,
         'Cache-Control' => 'public, max-age=31536000',
+        'Access-Control-Allow-Origin' => '*',
+        'Access-Control-Allow-Methods' => 'GET, OPTIONS',
     ]);
 })->where('path', '.*');
 
