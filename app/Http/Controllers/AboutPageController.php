@@ -19,7 +19,7 @@ class AboutPageController extends Controller
         $footer = FooterDetail::first();
         try {
             $navbarSettings = \App\Models\NavbarSetting::all()->pluck('bg_image', 'label');
-        } catch (\Exception $e) {
+        } catch (\Throwable $e) {
             $navbarSettings = collect([]);
         }
 
@@ -36,7 +36,7 @@ class AboutPageController extends Controller
             'navbar_settings' => (function() {
                 try {
                     return \App\Models\NavbarSetting::all()->pluck('bg_image', 'label');
-                } catch (\Exception $e) {
+                } catch (\Throwable $e) {
                     return collect([]);
                 }
             })(),

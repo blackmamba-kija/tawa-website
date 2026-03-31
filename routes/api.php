@@ -45,7 +45,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/navbar-settings', function() {
         try {
             return response()->json(\App\Models\NavbarSetting::all()->pluck('bg_image', 'label'));
-        } catch (\Exception $e) {
+        } catch (\Throwable $e) {
             return response()->json([]);
         }
     });
@@ -55,7 +55,7 @@ Route::middleware('auth:sanctum')->group(function () {
 Route::get('/navbar-settings', function() {
     try {
         return response()->json(\App\Models\NavbarSetting::all()->pluck('bg_image', 'label'));
-    } catch (\Exception $e) {
+    } catch (\Throwable $e) {
         return response()->json([]);
     }
 });
