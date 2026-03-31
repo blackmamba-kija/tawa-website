@@ -8,6 +8,7 @@
         <button onclick="showTab('content')" id="tab-content" class="tab-btn border-b-2 border-blue-600 text-blue-600 px-1 py-4 text-sm font-medium">General Content</button>
         <button onclick="showTab('board')" id="tab-board" class="tab-btn border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 px-1 py-4 text-sm font-medium">Board of Directors</button>
         <button onclick="showTab('management')" id="tab-management" class="tab-btn border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 px-1 py-4 text-sm font-medium">Executive Management</button>
+        <button onclick="showTab('design')" id="tab-design" class="tab-btn border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 px-1 py-4 text-sm font-medium">Design & Navbar</button>
         <button onclick="showTab('footer')" id="tab-footer" class="tab-btn border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 px-1 py-4 text-sm font-medium">Footer & Contacts</button>
     </nav>
     <div class="flex items-center gap-4">
@@ -274,6 +275,52 @@
                             @csrf @method('DELETE')
                         </form>
                     </div>
+                </div>
+            @endforeach
+        </div>
+    </div>
+</div>
+
+<!-- Design & Navbar Tab -->
+<div id="design-tab" class="tab-pane hidden">
+    <div class="bg-white p-8 rounded-xl shadow-sm border border-gray-100 mb-8">
+        <h3 class="text-xl font-black mb-6 flex items-center gap-2 text-blue-600">
+            <span class="p-2 bg-blue-100 rounded-lg">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M4 3a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V5a2 2 0 00-2-2H4zm12 12H4l4-8 3 6 2-4 3 6z" clip-rule="evenodd" /></svg>
+            </span>
+            Navbar Category Images
+        </h3>
+        <p class="text-sm text-gray-500 mb-8">Change the featured image that appears on the left side of the dropdown menus in the main navigation bar.</p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            @php
+                $categories = [
+                    'About Us' => '/images/destinations/general/about-min.jpeg',
+                    'Conservation' => '/images/destinations/general/conservation-min.jpeg',
+                    'Tourism' => '/images/destinations/general/tourism-min.jpeg',
+                    'Investments' => '/images/destinations/general/investiment-min.jpeg',
+                    'Media Centre' => '/images/destinations/general/media-min.jpeg',
+                    'Publication' => '/images/destinations/general/media-min.jpeg',
+                    'E-Service' => '/images/destinations/general/services-min.jpeg',
+                ];
+            @endphp
+
+            @foreach($categories as $label => $default)
+                <div class="bg-gray-50/50 p-6 rounded-2xl border border-gray-100 hover:border-blue-200 transition-all group">
+                    <h4 class="font-black text-gray-700 mb-4 uppercase tracking-wider text-xs">{{ $label }}</h4>
+                    
+                    <div class="aspect-video w-full rounded-xl overflow-hidden mb-4 bg-slate-200 border relative shadow-sm">
+                        <img src="{{ $navbarSettings[$label] ?? $default }}" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-all flex items-center justify-center">
+                            <span class="text-white font-black text-[10px] uppercase tracking-widest px-3 py-1 bg-blue-600 rounded-full">New Image</span>
+                        </div>
+                    </div>
+
+                    <form action="/api/navbar-settings/update" method="POST" enctype="multipart/form-data" class="space-y-3 navbar-single-form">
+                        @csrf
+                        <input type="hidden" name="label" value="{{ $label }}">
+                        <input type="file" name="bg_image" onchange="this.parentElement.submit()" class="block w-full text-[10px] text-gray-400 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-[10px] file:font-black file:bg-blue-600 file:text-white hover:file:bg-blue-700 cursor-pointer">
+                    </form>
                 </div>
             @endforeach
         </div>
