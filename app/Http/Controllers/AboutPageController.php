@@ -13,34 +13,57 @@ class AboutPageController extends Controller
 {
     public function index()
     {
-        $content = AboutPageContent::first();
-        $board = BoardMember::orderBy('sort_order')->get();
-        $management = ManagementMember::orderBy('sort_order')->get();
-        $footer = FooterDetail::first();
         try {
-            $navbarSettings = \App\Models\NavbarSetting::all()->pluck('bg_image', 'label');
-        } catch (\Throwable $e) {
-            $navbarSettings = collect([]);
-        }
+            $content = AboutPageContent::first();
+            $board = BoardMember::orderBy('sort_order')->get();
+            $management = ManagementMember::orderBy('sort_order')->get();
+            $footer = FooterDetail::first();
+            
+            try {
+                $navbarSettings = \App\Models\NavbarSetting::all()->pluck('bg_image', 'label');
+            } catch (\Throwable $e) {
+                $navbarSettings = collect([]);
+            }
 
-        return view('admin.about_page.index', compact('content', 'board', 'management', 'footer', 'navbarSettings'));
+            return view('admin.about_page.index', compact('content', 'board', 'management', 'footer', 'navbarSettings'));
+        } catch (\Throwable $e) {
+            // If even basic tables are missing, we still want to show the page with empty data
+            $content = new AboutPageContent();
+            $board = collect([]);
+            $management = collect([]);
+            $footer = new FooterDetail();
+            $navbarSettings = collect([]);
+            return view('admin.about_page.index', compact('content', 'board', 'management', 'footer', 'navbarSettings'))
+                ->with('warning', 'Some database tables are missing. Please run migrations.');
+        }
     }
 
     public function getApiData()
     {
-        return response()->json([
-            'content' => AboutPageContent::first(),
-            'board' => BoardMember::orderBy('sort_order')->get(),
-            'management' => ManagementMember::orderBy('sort_order')->get(),
-            'footer' => FooterDetail::first(),
-            'navbar_settings' => (function() {
-                try {
-                    return \App\Models\NavbarSetting::all()->pluck('bg_image', 'label');
-                } catch (\Throwable $e) {
-                    return collect([]);
-                }
-            })(),
-        ]);
+        try {
+            return response()->json([
+                'content' => AboutPageContent::first(),
+                'board' => BoardMember::orderBy('sort_order')->get(),
+                'management' => ManagementMember::orderBy('sort_order')->get(),
+                'footer' => FooterDetail::first(),
+                'navbar_settings' => (function() {
+                    try {
+                        return \App\Models\NavbarSetting::all()->pluck('bg_image', 'label');
+                    } catch (\Throwable $e) {
+                        return collect([]);
+                    }
+                })(),
+            ]);
+        } catch (\Throwable $e) {
+            return response()->json([
+                'content' => null,
+                'board' => [],
+                'management' => [],
+                'footer' => null,
+                'navbar_settings' => [],
+                'warning' => 'Database tables missing: ' . $e->getMessage()
+            ], 200);
+        }
     }
 
     public function updateContent(Request $request)
@@ -226,21 +249,28 @@ class AboutPageController extends Controller
 
     public function updateNavbarSettings(Request $request)
     {
-        $label = $request->input('label');
-        if (!$label) return response()->json(['error' => 'Label required'], 400);
+        try {
+            $label = $request->input('label');
+            if (!$label) return response()->json(['error' => 'Label required'], 400);
 
-        $setting = \App\Models\NavbarSetting::firstOrCreate(['label' => $label]);
+            $setting = \App\Models\NavbarSetting::firstOrCreate(['label' => $label]);
 
-        if ($request->hasFile('bg_image')) {
-            $file = $request->file('bg_image');
-            $fileName = time() . '_' . $file->getClientOriginalName();
-            $file->storeAs('public/navbar', $fileName);
-            $setting->bg_image = 'navbar/' . $fileName;
-            $setting->save();
+            if ($request->hasFile('bg_image')) {
+                $file = $request->file('bg_image');
+                $fileName = time() . '_' . $file->getClientOriginalName();
+                $file->storeAs('public/navbar', $fileName);
+                $setting->bg_image = 'navbar/' . $fileName;
+                $setting->save();
+            }
+
+            return $request->wantsJson() 
+                ? response()->json(['success' => true, 'bg_image' => $setting->bg_image])
+                : back()->with('success', 'Navbar image updated successfully!');
+        } catch (\Throwable $e) {
+            if ($request->wantsJson()) {
+                return response()->json(['error' => $e->getMessage()], 500);
+            }
+            return back()->with('error', 'Update failed: ' . $e->getMessage());
         }
-
-        return $request->wantsJson() 
-            ? response()->json(['success' => true, 'bg_image' => $setting->bg_image])
-            : back()->with('success', 'Navbar image updated successfully!');
     }
 }
