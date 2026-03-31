@@ -309,6 +309,8 @@
                 @php
                     $displayImg = $navbarSettings[$label] ?? $default;
                     if ($displayImg && !str_starts_with($displayImg, 'http') && !str_starts_with($displayImg, '/images/')) {
+                        // Strip any existing prefixes to avoid double-prefixing
+                        $displayImg = preg_replace('/^\/?(storage\/|assets-media\/)+/', '', $displayImg);
                         $displayImg = '/assets-media/' . ltrim($displayImg, '/');
                     }
                 @endphp
