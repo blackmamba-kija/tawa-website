@@ -191,14 +191,17 @@ Route::middleware('auth')->group(function () {
 
 require __DIR__.'/auth.php';
 
-// Fallback Storage & Public Asset Serving (bypasses Nginx interception for ALL assets)
+// Fallback Storage & Public Asset Serving
 Route::get('/assets-media/{path}', function ($path) {
+    // Strip common redundant prefixes that might have slipped into the URL/DB
+    $cleanPath = preg_replace('/^\/?(storage\/|assets-media\/)+/', '', $path);
+    
     // Try Storage first
-    $fullPath = storage_path("app/public/" . $path);
+    $fullPath = storage_path("app/public/" . $cleanPath);
     
     // Fallback to Public folder (for static images)
     if (!file_exists($fullPath)) {
-        $fullPath = public_path($path);
+        $fullPath = public_path($cleanPath);
     }
     
     if (!file_exists($fullPath) || is_dir($fullPath)) {
