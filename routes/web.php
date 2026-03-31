@@ -63,6 +63,7 @@ Route::middleware(['auth', 'verified'])->prefix('admin')->name('admin.')->group(
             Route::put('/management/{member}', [AboutPageController::class, 'updateManagementMember'])->name('update-management');
             Route::delete('/management/{member}', [AboutPageController::class, 'deleteManagementMember'])->name('delete-management');
             Route::put('/footer', [AboutPageController::class, 'updateFooter'])->name('update-footer');
+            Route::post('/navbar-settings/update', [AboutPageController::class, 'updateNavbarSettings'])->name('update-navbar');
         });
     });
 

@@ -306,17 +306,23 @@
             @endphp
 
             @foreach($categories as $label => $default)
+                @php
+                    $displayImg = $navbarSettings[$label] ?? $default;
+                    if ($displayImg && !str_starts_with($displayImg, 'http') && !str_starts_with($displayImg, '/images/')) {
+                        $displayImg = '/assets-media/' . ltrim($displayImg, '/');
+                    }
+                @endphp
                 <div class="bg-gray-50/50 p-6 rounded-2xl border border-gray-100 hover:border-blue-200 transition-all group">
                     <h4 class="font-black text-gray-700 mb-4 uppercase tracking-wider text-xs">{{ $label }}</h4>
                     
                     <div class="aspect-video w-full rounded-xl overflow-hidden mb-4 bg-slate-200 border relative shadow-sm">
-                        <img src="{{ $navbarSettings[$label] ?? $default }}" class="w-full h-full object-cover">
+                        <img src="{{ $displayImg }}" class="w-full h-full object-cover">
                         <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-all flex items-center justify-center">
                             <span class="text-white font-black text-[10px] uppercase tracking-widest px-3 py-1 bg-blue-600 rounded-full">New Image</span>
                         </div>
                     </div>
 
-                    <form action="/api/navbar-settings/update" method="POST" enctype="multipart/form-data" class="space-y-3 navbar-single-form">
+                    <form action="{{ route('admin.about-page.update-navbar') }}" method="POST" enctype="multipart/form-data" class="space-y-3 navbar-single-form">
                         @csrf
                         <input type="hidden" name="label" value="{{ $label }}">
                         <input type="file" name="bg_image" onchange="this.parentElement.submit()" class="block w-full text-[10px] text-gray-400 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-[10px] file:font-black file:bg-blue-600 file:text-white hover:file:bg-blue-700 cursor-pointer">
