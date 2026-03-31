@@ -40,6 +40,16 @@ Route::middleware('auth:sanctum')->group(function () {
     // Publication Management
     Route::post('/publications', [\App\Http\Controllers\PublicationController::class, 'apiStore']);
     Route::delete('/publications/{id}', [\App\Http\Controllers\PublicationController::class, 'apiDestroy']);
+
+    // Navbar Settings
+    Route::get('/navbar-settings', function() {
+        return response()->json(\App\Models\NavbarSetting::all()->pluck('bg_image', 'label'));
+    });
+    Route::post('/navbar-settings/update', [\App\Http\Controllers\AboutPageController::class, 'updateNavbarSettings']);
+});
+
+Route::get('/navbar-settings', function() {
+    return response()->json(\App\Models\NavbarSetting::all()->pluck('bg_image', 'label'));
 });
 
 // Dummy pages route to prevent frontend 404s

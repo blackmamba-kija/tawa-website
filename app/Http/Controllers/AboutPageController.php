@@ -17,8 +17,9 @@ class AboutPageController extends Controller
         $board = BoardMember::orderBy('sort_order')->get();
         $management = ManagementMember::orderBy('sort_order')->get();
         $footer = FooterDetail::first();
+        $navbarSettings = \App\Models\NavbarSetting::all()->pluck('bg_image', 'label');
 
-        return view('admin.about_page.index', compact('content', 'board', 'management', 'footer'));
+        return view('admin.about_page.index', compact('content', 'board', 'management', 'footer', 'navbarSettings'));
     }
 
     public function getApiData()
@@ -28,6 +29,7 @@ class AboutPageController extends Controller
             'board' => BoardMember::orderBy('sort_order')->get(),
             'management' => ManagementMember::orderBy('sort_order')->get(),
             'footer' => FooterDetail::first(),
+            'navbar_settings' => \App\Models\NavbarSetting::all()->pluck('bg_image', 'label'),
         ]);
     }
 
@@ -210,5 +212,25 @@ class AboutPageController extends Controller
         $footer->fill($data)->save();
 
         return back()->with('success', 'Footer updated.');
+    }
+
+    public function updateNavbarSettings(Request $request)
+    {
+        $label = $request->input('label');
+        if (!$label) return response()->json(['error' => 'Label required'], 400);
+
+        $setting = \App\Models\NavbarSetting::firstOrCreate(['label' => $label]);
+
+        if ($request->hasFile('bg_image')) {
+            $file = $request->file('bg_image');
+            $fileName = time() . '_' . $file->getClientOriginalName();
+            $file->storeAs('public/navbar', $fileName);
+            $setting->bg_image = 'navbar/' . $fileName;
+            $setting->save();
+        }
+
+        return $request->wantsJson() 
+            ? response()->json(['success' => true, 'bg_image' => $setting->bg_image])
+            : back()->with('success', 'Navbar image updated successfully!');
     }
 }
