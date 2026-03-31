@@ -22,7 +22,7 @@
 <div id="content-tab" class="tab-pane">
     <div class="bg-white p-6 rounded-lg shadow-sm border mb-8">
         <h3 class="text-lg font-bold mb-4">Vision, Mission & History</h3>
-        <form action="{{ route('admin.about-page.update-content') }}" method="POST">
+        <form action="{{ route('admin.about-page.update-content') }}" method="POST" enctype="multipart/form-data">
             @csrf @method('PUT')
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
                 <div class="md:col-span-2">
@@ -56,6 +56,34 @@
                 <div>
                     <label class="block text-sm font-bold text-gray-700 mb-1">Managed Area</label>
                     <input type="text" name="managed_area" value="{{ $content->managed_area ?? '163,056.96 km²' }}" class="w-full rounded border-gray-300 px-3 py-2 border outline-none">
+                </div>
+            </div>
+            
+            <h4 class="font-bold border-b pb-2 mb-4">Organization Structure</h4>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center mb-8">
+                <div class="bg-gray-50 p-6 rounded-2xl border border-dashed border-gray-300">
+                    <label class="block text-sm font-black text-gray-700 mb-3 uppercase tracking-wider">Upload New Chart</label>
+                    <p class="text-xs text-gray-500 mb-4 font-medium">Recommended: High-resolution PNG or JPG. Maximum size 5MB.</p>
+                    <div class="flex items-center gap-4">
+                        <input type="file" name="org_structure_image" id="org_structure_image" class="block w-full text-sm text-gray-500 file:mr-4 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-black file:bg-blue-600 file:text-white hover:file:bg-blue-700 cursor-pointer shadow-lg shadow-blue-100 transition-all">
+                    </div>
+                </div>
+
+                <div class="relative group">
+                    <label class="block text-sm font-black text-gray-400 mb-3 uppercase tracking-wider text-center">Current Active Chart</label>
+                    <div class="h-48 w-full bg-slate-100 rounded-2xl border flex items-center justify-center overflow-hidden shadow-inner relative">
+                        @if($content && $content->org_structure_image)
+                            <img src="{{ $content->org_structure_image }}" class="w-full h-full object-contain p-2 group-hover:scale-105 transition-transform duration-500" id="org-preview">
+                            <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                                <a href="{{ $content->org_structure_image }}" target="_blank" class="bg-white text-blue-600 px-4 py-2 rounded-lg font-black text-xs scale-90 group-hover:scale-100 transition-transform shadow-xl">VIEW FULL SIZE</a>
+                            </div>
+                        @else
+                            <div class="text-gray-300 flex flex-col items-center gap-2">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
+                                <span class="text-[10px] font-black uppercase tracking-widest">No Image Uploaded</span>
+                            </div>
+                        @endif
+                    </div>
                 </div>
             </div>
             
