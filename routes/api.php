@@ -36,6 +36,10 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::put('/users/{user}', [UserController::class, 'apiUpdate']);
     Route::patch('/users/{user}/toggle', [UserController::class, 'apiToggleStatus']);
     Route::delete('/users/{user}', [UserController::class, 'apiDestroy']);
+
+    // Publication Management
+    Route::post('/publications', [\App\Http\Controllers\PublicationController::class, 'apiStore']);
+    Route::delete('/publications/{id}', [\App\Http\Controllers\PublicationController::class, 'apiDestroy']);
 });
 
 // Dummy pages route to prevent frontend 404s
