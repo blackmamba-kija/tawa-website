@@ -136,13 +136,42 @@ Route::middleware(['auth', 'verified'])->prefix('admin')->name('admin.')->group(
                 return "Error: " . $e->getMessage();
             }
         })->name('fix-permissions');
-        // Database Repair Utility
+        // Database Repair & Table Creation Utility
         Route::get('/fix-db', function () {
             try {
+                // Try standard migration first
                 \Illuminate\Support\Facades\Artisan::call('migrate', ['--force' => true]);
-                return "Database fixed successfully: " . \Illuminate\Support\Facades\Artisan::output();
+                $output = \Illuminate\Support\Facades\Artisan::output();
+
+                // Manually ensure navbar_settings table exists just in case
+                if (!\Illuminate\Support\Facades\Schema::hasTable('navbar_settings')) {
+                    \Illuminate\Support\Facades\Schema::create('navbar_settings', function (\Illuminate\Database\Schema\Blueprint $table) {
+                        $table->id();
+                        $table->string('label')->unique();
+                        $table->string('bg_image')->nullable();
+                        $table->timestamps();
+                    });
+                    $output .= "\nManually created 'navbar_settings' table.";
+                }
+
+                return "Database fixed successfully (Live): " . $output;
             } catch (\Exception $e) {
-                return "Error: " . $e->getMessage();
+                // Fallback to manual creation if migration fails
+                try {
+                    if (!\Illuminate\Support\Facades\Schema::hasTable('navbar_settings')) {
+                        \Illuminate\Support\Facades\Schema::create('navbar_settings', function (\Illuminate\Database\Schema\Blueprint $table) {
+                            $table->id();
+                            $table->string('label')->unique();
+                            $table->string('bg_image')->nullable();
+                            $table->timestamps();
+                        });
+                        return "Standard Migration Failed, but 'navbar_settings' table was MANUALLY CREATED successfully!";
+                    }
+                    return "Table already exists: " . $e->getMessage();
+                } catch (\Exception $manualError) {
+                    \Illuminate\Support\Facades\Log::error("Manual Fix Failed: " . $manualError->getMessage());
+                    return "Fatal Table Error: " . $manualError->getMessage();
+                }
             }
         })->name('fix-db');
     });
