@@ -43,13 +43,21 @@ Route::middleware('auth:sanctum')->group(function () {
 
     // Navbar Settings
     Route::get('/navbar-settings', function() {
-        return response()->json(\App\Models\NavbarSetting::all()->pluck('bg_image', 'label'));
+        try {
+            return response()->json(\App\Models\NavbarSetting::all()->pluck('bg_image', 'label'));
+        } catch (\Exception $e) {
+            return response()->json([]);
+        }
     });
     Route::post('/navbar-settings/update', [\App\Http\Controllers\AboutPageController::class, 'updateNavbarSettings']);
 });
 
 Route::get('/navbar-settings', function() {
-    return response()->json(\App\Models\NavbarSetting::all()->pluck('bg_image', 'label'));
+    try {
+        return response()->json(\App\Models\NavbarSetting::all()->pluck('bg_image', 'label'));
+    } catch (\Exception $e) {
+        return response()->json([]);
+    }
 });
 
 // Dummy pages route to prevent frontend 404s
