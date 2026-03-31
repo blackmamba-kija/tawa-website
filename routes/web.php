@@ -196,12 +196,27 @@ Route::get('/assets-media/{path}', function ($path) {
     // Strip common redundant prefixes that might have slipped into the URL/DB
     $cleanPath = preg_replace('/^\/?(storage\/|assets-media\/)+/', '', $path);
     
-    // Try Storage first
+    // Attempt 1: Standard storage resolution
     $fullPath = storage_path("app/public/" . $cleanPath);
     
-    // Fallback to Public folder (for static images)
+    // Attempt 2: Direct public folder fallback
     if (!file_exists($fullPath)) {
         $fullPath = public_path($cleanPath);
+    }
+    
+    // Attempt 3: Deep storage search (for things like navbar/ news/ etc.)
+    if (!file_exists($fullPath)) {
+        // If the path doesn't contain a slash, try common subfolders
+        if (!str_contains($cleanPath, '/')) {
+            $folders = ['news', 'announcements', 'navbar', 'board', 'management'];
+            foreach ($folders as $folder) {
+                $testPath = storage_path("app/public/" . $folder . "/" . $cleanPath);
+                if (file_exists($testPath)) {
+                    $fullPath = $testPath;
+                    break;
+                }
+            }
+        }
     }
     
     if (!file_exists($fullPath) || is_dir($fullPath)) {
