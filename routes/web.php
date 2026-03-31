@@ -136,6 +136,15 @@ Route::middleware(['auth', 'verified'])->prefix('admin')->name('admin.')->group(
                 return "Error: " . $e->getMessage();
             }
         })->name('fix-permissions');
+        // Database Repair Utility
+        Route::get('/fix-db', function () {
+            try {
+                \Illuminate\Support\Facades\Artisan::call('migrate', ['--force' => true]);
+                return "Database fixed successfully: " . \Illuminate\Support\Facades\Artisan::output();
+            } catch (\Exception $e) {
+                return "Error: " . $e->getMessage();
+            }
+        })->name('fix-db');
     });
 });
 
