@@ -17,7 +17,11 @@ class AboutPageController extends Controller
         $board = BoardMember::orderBy('sort_order')->get();
         $management = ManagementMember::orderBy('sort_order')->get();
         $footer = FooterDetail::first();
-        $navbarSettings = \App\Models\NavbarSetting::all()->pluck('bg_image', 'label');
+        try {
+            $navbarSettings = \App\Models\NavbarSetting::all()->pluck('bg_image', 'label');
+        } catch (\Exception $e) {
+            $navbarSettings = collect([]);
+        }
 
         return view('admin.about_page.index', compact('content', 'board', 'management', 'footer', 'navbarSettings'));
     }
@@ -29,7 +33,13 @@ class AboutPageController extends Controller
             'board' => BoardMember::orderBy('sort_order')->get(),
             'management' => ManagementMember::orderBy('sort_order')->get(),
             'footer' => FooterDetail::first(),
-            'navbar_settings' => \App\Models\NavbarSetting::all()->pluck('bg_image', 'label'),
+            'navbar_settings' => (function() {
+                try {
+                    return \App\Models\NavbarSetting::all()->pluck('bg_image', 'label');
+                } catch (\Exception $e) {
+                    return collect([]);
+                }
+            })(),
         ]);
     }
 
