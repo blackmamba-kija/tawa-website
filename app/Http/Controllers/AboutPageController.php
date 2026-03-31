@@ -253,6 +253,11 @@ class AboutPageController extends Controller
             $label = $request->input('label');
             if (!$label) return response()->json(['error' => 'Label required'], 400);
 
+            // Double check if table exists before proceeding to avoid SQL errors
+            if (!\Illuminate\Support\Facades\Schema::hasTable('navbar_settings')) {
+                throw new \Exception("Database table 'navbar_settings' is missing. Please visit /admin/fix-db to repair your installation.");
+            }
+
             $setting = \App\Models\NavbarSetting::firstOrCreate(['label' => $label]);
 
             if ($request->hasFile('bg_image')) {
@@ -267,6 +272,7 @@ class AboutPageController extends Controller
                 ? response()->json(['success' => true, 'bg_image' => $setting->bg_image])
                 : back()->with('success', 'Navbar image updated successfully!');
         } catch (\Throwable $e) {
+            \Illuminate\Support\Facades\Log::error("Navbar update failed: " . $e->getMessage());
             if ($request->wantsJson()) {
                 return response()->json(['error' => $e->getMessage()], 500);
             }
