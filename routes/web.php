@@ -208,13 +208,26 @@ Route::get('/assets-media/{path}', function ($path) {
     if (!file_exists($fullPath)) {
         // If the path doesn't contain a slash, try common subfolders
         if (!str_contains($cleanPath, '/')) {
-            $folders = ['news', 'announcements', 'navbar', 'board', 'management'];
+            $folders = ['news', 'announcements', 'navbar', 'board', 'management', 'background video', 'images'];
             foreach ($folders as $folder) {
+                // Try storage first
                 $testPath = storage_path("app/public/" . $folder . "/" . $cleanPath);
                 if (file_exists($testPath)) {
                     $fullPath = $testPath;
                     break;
                 }
+                // Try public second (some files might be manually moved)
+                $testPathPublic = public_path("assets-media/" . $folder . "/" . $cleanPath);
+                if (file_exists($testPathPublic)) {
+                    $fullPath = $testPathPublic;
+                    break;
+                }
+            }
+        } else {
+            // If path contains a slash, try to match it directly in assets-media public folder
+            $testPathPublic = public_path("assets-media/" . $cleanPath);
+            if (file_exists($testPathPublic)) {
+                $fullPath = $testPathPublic;
             }
         }
     }
