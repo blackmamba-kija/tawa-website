@@ -38,6 +38,11 @@ Route::middleware(['auth', 'verified'])->prefix('admin')->name('admin.')->group(
         Route::resource('destinations', DestinationController::class)->except(['create', 'store', 'destroy']);
     });
 
+    // Zones
+    Route::middleware('can_manage:manage_zone')->group(function () {
+        Route::resource('zones', \App\Http\Controllers\ZoneController::class)->except(['create', 'store', 'destroy', 'show']);
+    });
+
     // Publications
     Route::middleware('can_manage:manage_publications')->group(function () {
         Route::resource('publications', PublicationController::class)->except(['show', 'edit', 'update']);
@@ -72,6 +77,19 @@ Route::middleware(['auth', 'verified'])->prefix('admin')->name('admin.')->group(
     Route::prefix('media-centre')->name('media-centre.')->group(function () {
         Route::get('/', [\App\Http\Controllers\MediaCentreController::class, 'index'])->name('index');
         
+        // Public Zones Data
+        Route::get('/zones', function() {
+            return \App\Models\Zone::with('destinations')->get();
+        });
+        Route::get('/zones/{slug}', function($slug) {
+            $zone = \App\Models\Zone::with('destinations')->where('slug', $slug)->first();
+            if (!$zone) return response()->json(['message' => 'Zone not found'], 404);
+            return $zone;
+        });
+
+        // Main Portal Contact
+        Route::post('/contact', [\App\Http\Controllers\HomeController::class, 'contact']);
+
         // News
         Route::middleware('can_manage:manage_news')->group(function() {
             Route::post('/news', [\App\Http\Controllers\MediaCentreController::class, 'storeNews'])->name('news.store');

@@ -101,6 +101,7 @@ class UserController extends Controller
             'password'    => 'required|string|min:8|confirmed',
             'role'        => 'required|in:admin,user',
             'permissions' => 'nullable|array',
+            'zone_slug'   => 'nullable|string|max:255',
         ]);
 
         $user = User::create([
@@ -108,6 +109,7 @@ class UserController extends Controller
             'email'       => $validated['email'],
             'password'    => Hash::make($validated['password']),
             'role'        => $validated['role'],
+            'zone_slug'   => $validated['zone_slug'] ?? null,
             'permissions' => $request->permissions ?? [],
             'is_active'   => true,
         ]);
@@ -126,12 +128,14 @@ class UserController extends Controller
             'email'       => ['required', 'email', Rule::unique('users')->ignore($user->id)],
             'role'        => 'required|in:admin,user',
             'permissions' => 'nullable|array',
+            'zone_slug'   => 'nullable|string|max:255',
         ]);
 
         $user->update([
             'name'        => $validated['name'],
             'email'       => $validated['email'],
             'role'        => $validated['role'],
+            'zone_slug'   => $validated['zone_slug'] ?? null,
             'permissions' => $request->permissions ?? [],
         ]);
 

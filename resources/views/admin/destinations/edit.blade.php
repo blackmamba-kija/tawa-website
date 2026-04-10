@@ -46,6 +46,19 @@
                     </div>
 
                     <div class="md:col-span-2">
+                        <label class="block text-[10px] font-black text-gray-400 uppercase tracking-widest mb-3">Zone Assignment</label>
+                        <select name="zone_slug" class="w-full bg-tawa-cream/50 rounded-2xl border border-gray-200 px-6 py-4 text-sm font-bold text-gray-800 focus:ring-4 focus:ring-tawa-gold/20 focus:border-tawa-gold outline-none transition-all shadow-inner">
+                            <option value="">-- Independent or Unassigned --</option>
+                            @foreach($zones as $z)
+                                <option value="{{ $z->slug }}" {{ old('zone_slug', $destination->zone_slug) === $z->slug ? 'selected' : '' }}>
+                                    {{ $z->name }}
+                                </option>
+                            @endforeach
+                        </select>
+                        <p class="mt-2 text-[10px] text-gray-400 italic">Assigning to a zone allows the respective Zone Commander to manage this property.</p>
+                    </div>
+
+                    <div class="md:col-span-2">
                         <label class="block text-[10px] font-black text-gray-400 uppercase tracking-widest mb-3">Executive Summary (Brief Description)</label>
                         <textarea name="description" rows="3" class="w-full bg-tawa-cream/50 rounded-2xl border border-gray-200 px-6 py-4 text-sm font-bold text-gray-800 focus:ring-4 focus:ring-tawa-gold/20 focus:border-tawa-gold outline-none transition-all shadow-inner resize-none">{{ old('description', $destination->description) }}</textarea>
                     </div>

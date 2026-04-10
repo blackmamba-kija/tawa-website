@@ -24,6 +24,7 @@ class User extends Authenticatable
         'email',
         'password',
         'role',
+        'zone_slug',
         'avatar',
         'is_active',
         'permissions',
