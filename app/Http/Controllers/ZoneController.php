@@ -10,6 +10,23 @@ class ZoneController extends Controller
 {
     public function index()
     {
+        // Auto-seed default zones if the table is empty
+        if (Zone::count() === 0) {
+            $defaultZones = [
+                ['slug' => 'northern', 'name' => 'Northern Zone', 'full_location' => 'Arusha, Kilimanjaro & Manyara Regions'],
+                ['slug' => 'southern', 'name' => 'Southern Zone', 'full_location' => 'Lindi, Mtwara & Ruvuma Regions'],
+                ['slug' => 'eastern', 'name' => 'Eastern Zone', 'full_location' => 'Morogoro & Pwani Regions'],
+                ['slug' => 'western', 'name' => 'Western Zone', 'full_location' => 'Kigoma, Rukwa & Tabora Regions'],
+                ['slug' => 'lake', 'name' => 'Lake Zone', 'full_location' => 'Mwanza, Geita, Kagera, Mara, Shinyanga & Simiyu Regions'],
+                ['slug' => 'central', 'name' => 'Central Zone', 'full_location' => 'Dodoma & Singida Regions'],
+                ['slug' => 'southern-highlands', 'name' => 'Southern Highlands Zone', 'full_location' => 'Iringa, Mbeya, Njombe & Songwe Regions'],
+                ['slug' => 'special', 'name' => 'Special Zone', 'full_location' => 'Dar es Salaam Region'],
+            ];
+            foreach ($defaultZones as $z) {
+                Zone::create($z);
+            }
+        }
+
         $user = auth()->user();
         
         $zones = collect();
