@@ -14,7 +14,8 @@ class DestinationController extends Controller
         if ($user->isAdmin()) {
             $destinations = Destination::orderBy('name')->get();
         } else {
-            $destinations = $user->destinations;
+            // Fetch destinations assigned to the user's zone
+            $destinations = Destination::where('zone_slug', $user->zone_slug)->orderBy('name')->get();
         }
 
         return view('admin.destinations.index', compact('destinations'));
@@ -25,18 +26,20 @@ class DestinationController extends Controller
         // Check Access
         $user = auth()->user();
         if (!$user->isAdmin()) {
-            if (!$user->destinations->contains($destination->id)) {
+            if ($destination->zone_slug !== $user->zone_slug) {
                 abort(403);
             }
         }
 
-        return view('admin.destinations.edit', compact('destination'));
+        $zones = \App\Models\Zone::orderBy('name')->get();
+
+        return view('admin.destinations.edit', compact('destination', 'zones'));
     }
 
     public function update(Request $request, Destination $destination)
     {
         $user = auth()->user();
-        if (!$user->isAdmin() && !$user->destinations->contains($destination->id)) {
+        if (!$user->isAdmin() && $destination->zone_slug !== $user->zone_slug) {
             abort(403);
         }
 
@@ -47,6 +50,7 @@ class DestinationController extends Controller
             'area' => 'nullable|string',
             'highlight' => 'nullable|string',
             'category' => 'nullable|string',
+            'zone_slug' => 'nullable|string|exists:zones,slug',
         ]);
 
         // If a new main image is uploaded
@@ -56,7 +60,7 @@ class DestinationController extends Controller
         }
 
         $destination->update($request->only([
-            'name', 'description', 'about_content', 'area', 'highlight', 'category'
+            'name', 'description', 'about_content', 'area', 'highlight', 'category', 'zone_slug'
         ]));
 
         return redirect()->route('admin.destinations.index')->with('success', 'Destination updated successfully.');
