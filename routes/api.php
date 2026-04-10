@@ -85,6 +85,16 @@ Route::get('/destinations', function () {
     return response()->json(Destination::with('gallery')->where('is_active', true)->orderBy('sort_order')->get());
 });
 
+Route::get('/zones', function () {
+    return response()->json(\App\Models\Zone::with('destinations')->get());
+});
+
+Route::get('/zones/{slug}', function ($slug) {
+    $zone = \App\Models\Zone::with('destinations')->where('slug', $slug)->first();
+    if (!$zone) return response()->json(['message' => 'Zone not found'], 404);
+    return response()->json($zone);
+});
+
 Route::get('/publications', function (Request $request) {
     $cat = $request->query('category');
     $query = Publication::where('is_active', true);
