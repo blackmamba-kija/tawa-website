@@ -23,6 +23,8 @@ class DatabaseSeeder extends Seeder
         ]);
 
         $this->call([
+            ZoneSeeder::class,
+            InitialDestinationSeeder::class,
             AboutTawaSeeder::class,
             HomeSeeder::class,
         ]);
