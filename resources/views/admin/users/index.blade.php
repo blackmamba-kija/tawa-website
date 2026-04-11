@@ -136,7 +136,7 @@
             {{-- Actions --}}
             <div class="col-span-4 md:col-span-3 flex items-center justify-end gap-2">
                 {{-- Edit --}}
-                <button onclick="openEditModal({{ $user->id }}, '{{ addslashes($user->name) }}', '{{ $user->email }}', '{{ $user->role }}', {{ json_encode($user->permissions ?? []) }})"
+                <button onclick="openEditModal({{ $user->id }}, '{{ addslashes($user->name) }}', '{{ $user->email }}', '{{ $user->role }}', {{ json_encode($user->permissions ?? []) }}, '{{ $user->zone_slug }}')"
                     class="action-btn inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-tawa-green bg-tawa-green/5 hover:bg-tawa-green hover:text-white rounded-xl border border-tawa-green/20 hover:border-transparent hover:shadow-md hover:shadow-tawa-green/20" title="Edit">
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" /></svg>
                     Edit
@@ -226,7 +226,7 @@
                         </label>
                     </div>
 
-                    <div id="modulePermissionsWrapper" class="bg-gray-50 rounded-2xl p-6 border border-gray-200">
+                    <div id="modulePermissionsWrapper" class="bg-gray-50 rounded-2xl p-6 border border-gray-200 mb-6">
                         <p class="text-[10px] font-black text-gray-500 uppercase tracking-widest mb-4">Module Access Control (Tick to enable)</p>
                         <div class="grid grid-cols-2 gap-y-3 gap-x-6">
                             @foreach(['manage_news' => 'News/Events', 'manage_announcements' => 'Announcements', 'manage_media' => 'Media (Gallery)', 'manage_publications' => 'Publications', 'manage_destinations' => 'Destinations', 'manage_about' => 'About Content', 'manage_users' => 'User Management'] as $val => $label)
@@ -236,6 +236,17 @@
                             </label>
                             @endforeach
                         </div>
+                    </div>
+
+                    <div class="bg-tawa-cream/30 rounded-2xl p-6 border border-gray-100">
+                        <label class="block text-[10px] font-black text-gray-500 uppercase tracking-widest mb-1.5">Zonal Command Assignment</label>
+                        <select name="zone_slug" class="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm font-bold bg-white text-gray-800 focus:ring-4 focus:ring-tawa-gold/20 outline-none transition-all">
+                            <option value="">No Zone (Full Access/Admin Role)</option>
+                            @foreach($zones as $z)
+                                <option value="{{ $z->slug }}">{{ $z->name }}</option>
+                            @endforeach
+                        </select>
+                        <p class="mt-2 text-[10px] text-gray-400 font-medium">For commanders, assigning a zone limits their management scope to that specific region.</p>
                     </div>
                 </div>
 
@@ -317,7 +328,7 @@
                         </label>
                     </div>
 
-                    <div id="editPermissionsWrapper" class="bg-gray-50 rounded-2xl p-6 border border-gray-200">
+                    <div id="editPermissionsWrapper" class="bg-gray-50 rounded-2xl p-6 border border-gray-200 mb-6">
                         <p class="text-[10px] font-black text-gray-500 uppercase tracking-widest mb-4">Module Access Control (Tick to enable)</p>
                         <div class="grid grid-cols-2 gap-y-3 gap-x-6">
                             @foreach(['manage_news' => 'News/Events', 'manage_announcements' => 'Announcements', 'manage_media' => 'Media (Gallery)', 'manage_publications' => 'Publications', 'manage_destinations' => 'Destinations', 'manage_about' => 'About Content', 'manage_users' => 'User Management'] as $val => $label)
@@ -327,6 +338,16 @@
                             </label>
                             @endforeach
                         </div>
+                    </div>
+
+                    <div class="bg-tawa-cream/30 rounded-2xl p-6 border border-gray-100">
+                        <label class="block text-[10px] font-black text-gray-500 uppercase tracking-widest mb-1.5">Zonal Command Assignment</label>
+                        <select name="zone_slug" id="editZoneSlug" class="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm font-bold bg-white text-gray-800 focus:ring-4 focus:ring-tawa-gold/20 outline-none transition-all">
+                            <option value="">No Zone (Full Access/Admin Role)</option>
+                            @foreach($zones as $z)
+                                <option value="{{ $z->slug }}">{{ $z->name }}</option>
+                            @endforeach
+                        </select>
                     </div>
                 </div>
 
@@ -370,11 +391,12 @@ function closeModal(id) {
 function handleBackdropClick(e, id) {
     if (e.target === document.getElementById(id)) closeModal(id);
 }
-function openEditModal(id, name, email, role, perms) {
+function openEditModal(id, name, email, role, perms, zoneSlug) {
     document.getElementById('editName').value  = name;
     document.getElementById('editEmail').value = email;
     document.getElementById('editRoleUser').checked  = role === 'user';
     document.getElementById('editRoleAdmin').checked = role === 'admin';
+    document.getElementById('editZoneSlug').value = zoneSlug || '';
     document.getElementById('editUserForm').action   = '/admin/users/' + id;
     document.getElementById('editSubtitle').textContent = 'Editing account for ' + name;
     
