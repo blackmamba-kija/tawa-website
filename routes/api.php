@@ -85,6 +85,23 @@ Route::get('/destinations', function () {
     return response()->json(Destination::with('gallery')->where('is_active', true)->orderBy('sort_order')->get());
 });
 
+Route::get('/destinations/{slug}', function ($slug) {
+    if (is_numeric($slug)) {
+        $dest = Destination::with('gallery')->find($slug);
+    } else {
+        $dest = Destination::with('gallery')->where('slug', $slug)->first();
+    }
+    
+    if (!$dest) return response()->json(['message' => 'Destination not found'], 404);
+    
+    // Format image URL
+    if ($dest->image && !str_starts_with($dest->image, 'http')) {
+        $dest->image = url('storage/' . ltrim($dest->image, '/'));
+    }
+    
+    return response()->json($dest);
+});
+
 Route::get('/zones', function () {
     return response()->json(\App\Models\Zone::with('destinations')->get());
 });

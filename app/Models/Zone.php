@@ -24,10 +24,12 @@ class Zone extends Model
         'commander_office',
         'commander_contact',
         'commander_image',
+        'assistants',
     ];
 
     protected $casts = [
         'stats' => 'array',
+        'assistants' => 'array',
     ];
 
     public function destinations()
