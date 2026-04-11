@@ -51,6 +51,10 @@ class DestinationController extends Controller
             'highlight' => 'nullable|string',
             'category' => 'nullable|string',
             'zone_slug' => 'nullable|string|exists:zones,slug',
+            'contact_phone' => 'nullable|string',
+            'contact_email' => 'nullable|string',
+            'attractions' => 'nullable|array',
+            'tours' => 'nullable|array',
         ]);
 
         // If a new main image is uploaded
@@ -60,7 +64,8 @@ class DestinationController extends Controller
         }
 
         $destination->update($request->only([
-            'name', 'description', 'about_content', 'area', 'highlight', 'category', 'zone_slug'
+            'name', 'description', 'about_content', 'area', 'highlight', 'category', 'zone_slug',
+            'contact_phone', 'contact_email', 'attractions', 'tours'
         ]));
 
         return redirect()->route('admin.destinations.index')->with('success', 'Destination updated successfully.');

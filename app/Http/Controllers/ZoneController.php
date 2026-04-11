@@ -84,6 +84,28 @@ class ZoneController extends Controller
             $zone->commander_image = $path;
         }
 
+        $assistants = $zone->assistants ?? [];
+        if ($request->has('assistants') && is_array($request->assistants)) {
+            $newAssistants = [];
+            foreach ($request->assistants as $index => $accData) {
+                $acc = [
+                    'name' => $accData['name'] ?? '',
+                    'role' => $accData['role'] ?? '',
+                    'image' => $assistants[$index]['image'] ?? null, // keep old if exists
+                ];
+                
+                if ($request->hasFile("assistants.{$index}.image")) {
+                    $acc['image'] = $request->file("assistants.{$index}.image")->store('zones/assistants', 'public');
+                }
+                
+                // Only save if it has a name
+                if (!empty($acc['name'])) {
+                    $newAssistants[] = $acc;
+                }
+            }
+            $zone->assistants = $newAssistants;
+        }
+
         $zone->update($request->only([
             'name', 'full_location', 'description', 'history',
             'commander_name', 'commander_rank', 'commander_bio', 'commander_office', 'commander_contact'

@@ -102,6 +102,67 @@
                     </div>
 
                     <div class="pt-6 border-t border-gray-50">
+                        <label class="block text-[10px] font-black text-gray-400 uppercase tracking-widest mb-3">Zonal Contact Phone</label>
+                        <input type="text" name="contact_phone" value="{{ old('contact_phone', $destination->contact_phone) }}" class="w-full bg-tawa-cream/50 rounded-xl border border-gray-200 px-5 py-3 text-xs font-black text-gray-800 focus:ring-4 focus:ring-tawa-gold/20 focus:border-tawa-gold outline-none transition-all shadow-inner" placeholder="e.g. +255 23 ...">
+                    </div>
+
+                    <div>
+                        <label class="block text-[10px] font-black text-gray-400 uppercase tracking-widest mb-2">Zonal Contact Email</label>
+                        <input type="text" name="contact_email" value="{{ old('contact_email', $destination->contact_email) }}" class="w-full bg-tawa-cream/50 rounded-xl border border-gray-200 px-5 py-3 text-xs font-black text-gray-800 focus:ring-4 focus:ring-tawa-gold/20 focus:border-tawa-gold outline-none transition-all shadow-inner" placeholder="e.g. cc@tawa.go.tz">
+                    </div>
+
+                    <div class="pt-6 border-t border-gray-50">
+                        <label class="block text-[10px] font-black text-gray-400 uppercase tracking-widest mb-4">Prime Attractions</label>
+                        <div id="attractions-container" class="space-y-3">
+                            @php $attractions = old('attractions', $destination->attractions ?? []); @endphp
+                            @foreach($attractions as $item)
+                                <div class="flex items-center gap-2">
+                                    <input type="text" name="attractions[]" value="{{ $item }}" class="flex-1 bg-tawa-cream/30 rounded-lg border border-gray-100 px-4 py-2 text-[10px] font-bold text-gray-800 outline-none">
+                                    <button type="button" onclick="this.parentElement.remove()" class="text-red-400 hover:text-red-600">×</button>
+                                </div>
+                            @endforeach
+                            @if(empty($attractions))
+                                <div class="flex items-center gap-2">
+                                    <input type="text" name="attractions[]" value="" class="flex-1 bg-tawa-cream/30 rounded-lg border border-gray-100 px-4 py-2 text-[10px] font-bold text-gray-800 outline-none" placeholder="e.g. Rare Wildlife">
+                                </div>
+                            @endif
+                        </div>
+                        <button type="button" onclick="addInput('attractions-container', 'attractions[]')" class="mt-3 w-full py-2 bg-gray-50 text-[10px] font-black text-tawa-green uppercase tracking-widest rounded-lg border border-dashed border-gray-200 hover:bg-gray-100 transition-all">+ Add Attraction</button>
+                    </div>
+
+                    <div class="pt-6 border-t border-gray-50">
+                        <label class="block text-[10px] font-black text-gray-400 uppercase tracking-widest mb-4">Available Tours</label>
+                        <div id="tours-container" class="space-y-3">
+                            @php $tours = old('tours', $destination->tours ?? []); @endphp
+                            @foreach($tours as $item)
+                                <div class="flex items-center gap-2">
+                                    <input type="text" name="tours[]" value="{{ $item }}" class="flex-1 bg-tawa-cream/30 rounded-lg border border-gray-100 px-4 py-2 text-[10px] font-bold text-gray-800 outline-none">
+                                    <button type="button" onclick="this.parentElement.remove()" class="text-red-400 hover:text-red-600">×</button>
+                                </div>
+                            @endforeach
+                            @if(empty($tours))
+                                <div class="flex items-center gap-2">
+                                    <input type="text" name="tours[]" value="" class="flex-1 bg-tawa-cream/30 rounded-lg border border-gray-100 px-4 py-2 text-[10px] font-bold text-gray-800 outline-none" placeholder="e.g. Walking Safari">
+                                </div>
+                            @endif
+                        </div>
+                        <button type="button" onclick="addInput('tours-container', 'tours[]')" class="mt-3 w-full py-2 bg-gray-50 text-[10px] font-black text-tawa-green uppercase tracking-widest rounded-lg border border-dashed border-gray-200 hover:bg-gray-100 transition-all">+ Add Tour</button>
+                    </div>
+
+                    <script>
+                        function addInput(containerId, name) {
+                            const container = document.getElementById(containerId);
+                            const div = document.createElement('div');
+                            div.className = 'flex items-center gap-2';
+                            div.innerHTML = `
+                                <input type="text" name="${name}" value="" class="flex-1 bg-tawa-cream/30 rounded-lg border border-gray-100 px-4 py-2 text-[10px] font-bold text-gray-800 outline-none">
+                                <button type="button" onclick="this.parentElement.remove()" class="text-red-400 hover:text-red-600">×</button>
+                            `;
+                            container.appendChild(div);
+                        }
+                    </script>
+
+                    <div class="pt-6 border-t border-gray-50">
                         <label class="block text-[10px] font-black text-gray-400 uppercase tracking-widest mb-4">Hero Visual Asset</label>
                         <div class="relative h-48 rounded-2xl bg-gray-100 overflow-hidden group/img border border-gray-100 shadow-sm mb-4">
                             @if($destination->image)

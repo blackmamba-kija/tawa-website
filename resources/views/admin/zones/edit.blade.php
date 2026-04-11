@@ -117,6 +117,74 @@
                     </div>
                 </div>
             </div>
+
+            <!-- Assistants Section -->
+            <div class="bg-white rounded-[2.5rem] border border-gray-100 p-8 shadow-sm">
+                <h4 class="text-md font-black text-gray-900 uppercase tracking-widest mb-6 flex items-center gap-3">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-tawa-gold" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" /></svg>
+                    Assistant Commissioners (ACC)
+                </h4>
+
+                <div class="space-y-8" id="acc-container">
+                    @php
+                        $assistants = old('assistants', $zone->assistants ?? []);
+                        if(empty($assistants)) $assistants = [['name' => '', 'role' => '', 'image' => null]];
+                    @endphp
+
+                    @foreach($assistants as $index => $acc)
+                    <div class="acc-row bg-gray-50 rounded-2xl p-5 border border-gray-100 relative">
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-[10px] font-black uppercase tracking-widest text-gray-400 mb-1">ACC Name</label>
+                                <input type="text" name="assistants[{{ $index }}][name]" value="{{ $acc['name'] }}" class="w-full bg-white border border-gray-100 rounded-xl px-4 py-2 text-sm font-semibold" placeholder="e.g. John Doe">
+                            </div>
+                            <div>
+                                <label class="block text-[10px] font-black uppercase tracking-widest text-gray-400 mb-1">ACC Role (Department)</label>
+                                <input type="text" name="assistants[{{ $index }}][role]" value="{{ $acc['role'] }}" class="w-full bg-white border border-gray-100 rounded-xl px-4 py-2 text-sm font-semibold" placeholder="e.g. Protection">
+                            </div>
+                            <div>
+                                <label class="block text-[10px] font-black uppercase tracking-widest text-gray-400 mb-1">Photo</label>
+                                <input type="file" name="assistants[{{ $index }}][image]" class="w-full text-xs" accept="image/*">
+                                @if(!empty($acc['image']))
+                                    <div class="mt-2 w-12 h-12 rounded-full overflow-hidden border border-gray-200">
+                                        <img src="/storage/{{ $acc['image'] }}" class="w-full h-full object-cover">
+                                    </div>
+                                @endif
+                            </div>
+                        </div>
+                    </div>
+                    @endforeach
+                </div>
+                
+                <button type="button" id="add-acc" class="mt-4 w-full py-3 bg-gray-100 text-tawa-green hover:bg-gray-200 rounded-xl font-bold uppercase tracking-widest text-xs transition-colors">
+                    + Add Assistant
+                </button>
+            </div>
+            
+            <script>
+                document.getElementById('add-acc').addEventListener('click', function() {
+                    const container = document.getElementById('acc-container');
+                    const index = container.querySelectorAll('.acc-row').length;
+                    const html = `
+                    <div class="acc-row bg-gray-50 rounded-2xl p-5 border border-gray-100 relative mt-4">
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-[10px] font-black uppercase tracking-widest text-gray-400 mb-1">ACC Name</label>
+                                <input type="text" name="assistants[${index}][name]" class="w-full bg-white border border-gray-100 rounded-xl px-4 py-2 text-sm font-semibold" placeholder="e.g. John Doe">
+                            </div>
+                            <div>
+                                <label class="block text-[10px] font-black uppercase tracking-widest text-gray-400 mb-1">ACC Role (Department)</label>
+                                <input type="text" name="assistants[${index}][role]" class="w-full bg-white border border-gray-100 rounded-xl px-4 py-2 text-sm font-semibold" placeholder="e.g. Protection">
+                            </div>
+                            <div>
+                                <label class="block text-[10px] font-black uppercase tracking-widest text-gray-400 mb-1">Photo</label>
+                                <input type="file" name="assistants[${index}][image]" class="w-full text-xs" accept="image/*">
+                            </div>
+                        </div>
+                    </div>`;
+                    container.insertAdjacentHTML('beforeend', html);
+                });
+            </script>
         </div>
     </div>
 </form>
