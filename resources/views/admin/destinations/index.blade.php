@@ -35,10 +35,21 @@
                 
                 <div class="absolute bottom-6 left-6 right-6">
                     <h3 class="text-2xl font-display font-black text-white leading-tight line-clamp-1 group-hover:text-tawa-gold transition-colors">{{ $dest->name }}</h3>
-                    <p class="text-[10px] font-black text-white/60 uppercase tracking-widest mt-1 flex items-center gap-2">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /></svg>
-                        {{ $dest->area ?? 'Expansive Area' }}
-                    </p>
+                    <div class="flex items-center justify-between mt-1">
+                        <p class="text-[10px] font-black text-white/60 uppercase tracking-widest flex items-center gap-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /></svg>
+                            {{ $dest->area ?? 'Expansive Area' }}
+                        </p>
+                        @if($dest->zone_slug)
+                            <span class="text-[9px] font-black text-tawa-gold uppercase tracking-[0.2em] bg-black/40 px-3 py-1 rounded-lg backdrop-blur-sm border border-white/10">
+                                {{ strtoupper($dest->zone_slug) }} ZONE
+                            </span>
+                        @else
+                            <span class="text-[9px] font-black text-red-400 uppercase tracking-[0.2em] bg-red-500/10 px-3 py-1 rounded-lg backdrop-blur-sm border border-red-500/20">
+                                UNASSIGNED
+                            </span>
+                        @endif
+                    </div>
                 </div>
             </div>
             
