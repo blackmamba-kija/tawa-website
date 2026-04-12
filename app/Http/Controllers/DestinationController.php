@@ -7,23 +7,42 @@ use Illuminate\Http\Request;
 
 class DestinationController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
         $user = auth()->user();
-
-        if ($user->isAdmin()) {
-            $destinations = Destination::orderBy('name')->get();
-        } else {
-            // Fetch destinations assigned to the user's zone OR explicitly assigned to the user
-            $destinations = Destination::where('zone_slug', $user->zone_slug)
-                ->orWhereHas('users', function($q) use ($user) {
-                    $q->where('users.id', $user->id);
-                })
-                ->orderBy('name')
-                ->get();
+        
+        // If viewing a specific zone's destinations
+        if ($request->has('zone')) {
+            $zoneSlug = $request->query('zone');
+            
+            if ($user->isAdmin()) {
+                $destinations = Destination::where('zone_slug', $zoneSlug)->orderBy('name')->get();
+            } else {
+                // If user doesn't have access to this zone, block them
+                if ($user->zone_slug && $user->zone_slug !== $zoneSlug) abort(403);
+                
+                $destinations = Destination::where('zone_slug', $zoneSlug)
+                    ->where(function ($query) use ($user) {
+                        $query->where('zone_slug', $user->zone_slug)
+                              ->orWhereHas('users', function($q) use ($user) {
+                                  $q->where('users.id', $user->id);
+                              });
+                    })
+                    ->orderBy('name')
+                    ->get();
+            }
+            $zone = \App\Models\Zone::where('slug', $zoneSlug)->first();
+            return view('admin.destinations.index', compact('destinations', 'zone'));
         }
 
-        return view('admin.destinations.index', compact('destinations'));
+        // If no zone selected, show the Zones overview
+        if (!$user->isAdmin() && $user->zone_slug) {
+            // If standard user is restricted to one zone, auto-redirect to it
+            return redirect()->route('admin.destinations.index', ['zone' => $user->zone_slug]);
+        }
+        
+        $zones = \App\Models\Zone::orderBy('name')->get();
+        return view('admin.destinations.zones', compact('zones'));
     }
 
     public function create()
