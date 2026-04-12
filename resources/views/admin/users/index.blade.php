@@ -21,9 +21,10 @@
     }
     .modal-backdrop.active { display: flex; align-items: center; justify-content: center; padding: 1rem; overflow-y: auto; }
     .modal-card {
-        background: white;
+        background: #121812;
+        border: 1px solid rgba(255,255,255,0.05);
         border-radius: 1.5rem;
-        box-shadow: 0 32px 80px rgba(0,0,0,0.25);
+        box-shadow: 0 32px 80px rgba(0,0,0,0.6);
         width: 100%;
         max-width: 640px;
         margin: auto;
@@ -42,7 +43,7 @@
 
     /* User row hover */
     .user-row { transition: background 0.15s, box-shadow 0.15s; }
-    .user-row:hover { background: #f9fafb; box-shadow: inset 4px 0 0 #2e4a30; }
+    .user-row:hover { background: rgba(255,255,255,0.02); box-shadow: inset 4px 0 0 #d4af37; }
 
     /* Input focus ring */
     .form-input:focus { outline: none; border-color: rgba(46,74,48,0.5); box-shadow: 0 0 0 3px rgba(46,74,48,0.08); }
@@ -73,33 +74,33 @@
         $active = $users->where('is_active', true)->count();
         $admins = $users->where('role', 'admin')->count();
     @endphp
-    <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-5 flex flex-col gap-1">
-        <p class="text-[10px] font-black text-gray-400 uppercase tracking-widest">Total Users</p>
-        <p class="text-3xl font-black text-tawa-green">{{ $users->count() }}</p>
+    <div class="bg-white/5 rounded-2xl border border-white/5 shadow-sm p-5 flex flex-col gap-1">
+        <p class="text-[10px] font-black text-white/40 uppercase tracking-widest">Total Users</p>
+        <p class="text-3xl font-black text-white">{{ $users->count() }}</p>
     </div>
-    <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-5 flex flex-col gap-1">
-        <p class="text-[10px] font-black text-gray-400 uppercase tracking-widest">Active</p>
-        <p class="text-3xl font-black text-emerald-500">{{ $active }}</p>
+    <div class="bg-white/5 rounded-2xl border border-white/5 shadow-sm p-5 flex flex-col gap-1">
+        <p class="text-[10px] font-black text-white/40 uppercase tracking-widest">Active</p>
+        <p class="text-3xl font-black text-emerald-400">{{ $active }}</p>
     </div>
-    <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-5 flex flex-col gap-1">
-        <p class="text-[10px] font-black text-gray-400 uppercase tracking-widest">Admins</p>
+    <div class="bg-white/5 rounded-2xl border border-white/5 shadow-sm p-5 flex flex-col gap-1">
+        <p class="text-[10px] font-black text-white/40 uppercase tracking-widest">Admins</p>
         <p class="text-3xl font-black text-tawa-gold">{{ $admins }}</p>
     </div>
-    <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-5 flex flex-col gap-1">
-        <p class="text-[10px] font-black text-gray-400 uppercase tracking-widest">Staff</p>
-        <p class="text-3xl font-black text-gray-500">{{ $users->count() - $admins }}</p>
+    <div class="bg-white/5 rounded-2xl border border-white/5 shadow-sm p-5 flex flex-col gap-1">
+        <p class="text-[10px] font-black text-white/40 uppercase tracking-widest">Staff</p>
+        <p class="text-3xl font-black text-white/20">{{ $users->count() - $admins }}</p>
     </div>
 </div>
 
 {{-- ===== USERS TABLE ===== --}}
-<div class="bg-white rounded-3xl border border-gray-100 shadow-xl shadow-gray-200/50 overflow-hidden">
-    <div class="px-8 py-5 border-b border-gray-50 flex items-center justify-between">
-        <h4 class="font-display font-black text-tawa-green tracking-tight">System Accounts</h4>
-        <span class="text-xs font-bold text-gray-400 uppercase tracking-widest">{{ $users->count() }} registered</span>
+<div class="bg-white/[0.02] rounded-3xl border border-white/5 shadow-2xl overflow-hidden">
+    <div class="px-8 py-5 border-b border-white/5 flex items-center justify-between">
+        <h4 class="font-display font-black text-white tracking-tight">System Accounts</h4>
+        <span class="text-xs font-bold text-white/20 uppercase tracking-widest">{{ $users->count() }} registered</span>
     </div>
 
     {{-- Table Header --}}
-    <div class="grid grid-cols-12 px-8 py-3 bg-gray-50/50 border-b border-gray-100 text-[10px] font-black text-gray-400 uppercase tracking-widest">
+    <div class="grid grid-cols-12 px-8 py-3 bg-white/[0.02] border-b border-white/5 text-[10px] font-black text-white/30 uppercase tracking-widest">
         <div class="col-span-5">User</div>
         <div class="col-span-2 hidden md:block">Role</div>
         <div class="col-span-2 hidden md:block">Status</div>
@@ -108,15 +109,15 @@
 
     <div>
         @forelse($users as $user)
-        <div class="user-row grid grid-cols-12 items-center px-8 py-4 border-b border-gray-50 last:border-0">
+        <div class="user-row grid grid-cols-12 items-center px-8 py-4 border-b border-white/[0.03] last:border-0">
             {{-- User Info --}}
             <div class="col-span-8 md:col-span-5 flex items-center gap-4">
-                <div class="w-10 h-10 rounded-full bg-gradient-to-br from-tawa-green/20 to-tawa-gold/10 flex items-center justify-center text-tawa-green font-black text-sm border border-tawa-green/10 flex-shrink-0">
+                <div class="w-10 h-10 rounded-full bg-gradient-to-br from-tawa-gold/20 to-white/5 flex items-center justify-center text-tawa-gold font-black text-sm border border-white/5 flex-shrink-0">
                     {{ strtoupper(substr($user->name, 0, 2)) }}
                 </div>
                 <div class="min-w-0">
-                    <p class="font-bold text-gray-900 text-sm truncate">{{ $user->name }}</p>
-                    <p class="text-xs text-gray-400 truncate">{{ $user->email }}</p>
+                    <p class="font-bold text-white text-sm truncate">{{ $user->name }}</p>
+                    <p class="text-xs text-white/40 truncate">{{ $user->email }}</p>
                 </div>
             </div>
 
@@ -137,7 +138,7 @@
             <div class="col-span-4 md:col-span-3 flex items-center justify-end gap-2">
                 {{-- Edit --}}
                 <button onclick="openEditModal({{ $user->id }}, '{{ addslashes($user->name) }}', '{{ $user->email }}', '{{ $user->role }}', {{ json_encode($user->permissions ?? []) }}, '{{ $user->zone_slug }}', {{ json_encode($user->destinations->pluck('id')) }})"
-                    class="action-btn inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-tawa-green bg-tawa-green/5 hover:bg-tawa-green hover:text-white rounded-xl border border-tawa-green/20 hover:border-transparent hover:shadow-md hover:shadow-tawa-green/20" title="Edit">
+                    class="action-btn inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-tawa-gold bg-white/5 hover:bg-tawa-gold hover:text-tawa-green rounded-xl border border-white/10" title="Edit">
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" /></svg>
                     Edit
                 </button>
@@ -146,7 +147,7 @@
                 {{-- Toggle Status --}}
                 <form method="POST" action="{{ route('admin.users.toggle', $user) }}" class="inline">
                     @csrf @method('PATCH')
-                    <button type="submit" class="action-btn w-8 h-8 rounded-xl border flex items-center justify-center {{ $user->is_active ? 'border-yellow-200 text-yellow-500 bg-yellow-50 hover:bg-yellow-500 hover:text-white hover:border-transparent' : 'border-emerald-200 text-emerald-500 bg-emerald-50 hover:bg-emerald-500 hover:text-white hover:border-transparent' }}" title="{{ $user->is_active ? 'Deactivate' : 'Activate' }}">
+                    <button type="submit" class="action-btn w-8 h-8 rounded-xl border flex items-center justify-center {{ $user->is_active ? 'border-amber-500/20 text-amber-400 bg-amber-500/10' : 'border-emerald-500/20 text-emerald-400 bg-emerald-500/10' }}" title="{{ $user->is_active ? 'Deactivate' : 'Activate' }}">
                         <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="{{ $user->is_active ? 'M10 9v6m4-6v6m7-3a9 9 0 11-18 0 9 9 0 0118 0z' : 'M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z M21 12a9 9 0 11-18 0 9 9 0 0118 0z' }}" />
                         </svg>
@@ -180,12 +181,12 @@
 <div id="createModal" class="modal-backdrop" onclick="handleBackdropClick(event,'createModal')">
     <div class="modal-card" onclick="event.stopPropagation()">
         {{-- Header --}}
-        <div class="flex items-center justify-between px-8 py-6 border-b border-gray-100 flex-shrink-0">
+        <div class="flex items-center justify-between px-8 py-6 border-b border-white/5 flex-shrink-0">
             <div>
-                <h2 class="font-display font-black text-tawa-green text-xl tracking-tight">New System User</h2>
-                <p class="text-xs text-gray-400 font-medium mt-0.5">Fill in the details to create a new account.</p>
+                <h2 class="font-display font-black text-white text-xl tracking-tight">New System User</h2>
+                <p class="text-xs text-white/40 font-medium mt-0.5">Fill in the details to create a new account.</p>
             </div>
-            <button onclick="closeModal('createModal')" class="w-9 h-9 rounded-full flex items-center justify-center text-gray-400 hover:bg-gray-100 hover:text-gray-700 transition-all text-lg leading-none">✕</button>
+            <button onclick="closeModal('createModal')" class="w-9 h-9 rounded-full flex items-center justify-center text-white/20 hover:bg-white/5 hover:text-white transition-all text-lg leading-none">✕</button>
         </div>
 
         {{-- Body --}}
@@ -210,29 +211,29 @@
                 <div class="mb-6">
                     <label class="block text-[10px] font-black text-gray-400 uppercase tracking-widest mb-3">Access Role & Permissions</label>
                     <div class="grid grid-cols-2 gap-3 mb-6">
-                        <label class="flex items-center gap-3 p-4 rounded-xl border-2 border-gray-200 cursor-pointer hover:border-tawa-green/40 has-[:checked]:border-tawa-green has-[:checked]:bg-tawa-green/5 transition-all">
+                        <label class="flex items-center gap-3 p-4 rounded-xl border-2 border-white/5 cursor-pointer hover:border-tawa-green/40 has-[:checked]:border-tawa-green has-[:checked]:bg-tawa-green/10 transition-all">
                             <input type="radio" name="role" value="user" checked class="accent-tawa-green" />
                             <div>
-                                <p class="text-sm font-bold text-gray-800">Staff User</p>
-                                <p class="text-xs text-gray-400">Restricted access</p>
+                                <p class="text-sm font-bold text-white">Staff User</p>
+                                <p class="text-xs text-white/40">Restricted access</p>
                             </div>
                         </label>
-                        <label class="flex items-center gap-3 p-4 rounded-xl border-2 border-gray-200 cursor-pointer hover:border-tawa-gold/40 has-[:checked]:border-tawa-gold has-[:checked]:bg-tawa-gold/5 transition-all">
+                        <label class="flex items-center gap-3 p-4 rounded-xl border-2 border-white/5 cursor-pointer hover:border-tawa-gold/40 has-[:checked]:border-tawa-gold has-[:checked]:bg-tawa-gold/10 transition-all">
                             <input type="radio" name="role" value="admin" class="accent-tawa-gold" />
                             <div>
-                                <p class="text-sm font-bold text-gray-800">Administrator</p>
-                                <p class="text-xs text-gray-400">Full system access</p>
+                                <p class="text-sm font-bold text-white">Administrator</p>
+                                <p class="text-xs text-white/40">Full system access</p>
                             </div>
                         </label>
                     </div>
 
-                    <div id="modulePermissionsWrapper" class="bg-gray-50 rounded-2xl p-6 border border-gray-200 mb-6">
-                        <p class="text-[10px] font-black text-gray-500 uppercase tracking-widest mb-4">Module Access Control (Tick to enable)</p>
+                    <div id="modulePermissionsWrapper" class="bg-white/5 rounded-2xl p-6 border border-white/5 mb-6">
+                        <p class="text-[10px] font-black text-white/30 uppercase tracking-widest mb-4">Module Access Control (Tick to enable)</p>
                         <div class="grid grid-cols-2 gap-y-3 gap-x-6">
                             @foreach(['manage_news' => 'News/Events', 'manage_announcements' => 'Announcements', 'manage_media' => 'Media (Gallery)', 'manage_publications' => 'Publications', 'manage_destinations' => 'Destinations', 'manage_about' => 'About Content', 'manage_users' => 'User Management'] as $val => $label)
                             <label class="flex items-center gap-3 cursor-pointer group">
-                                <input type="checkbox" name="permissions[]" value="{{ $val }}" class="w-4 h-4 rounded border-gray-300 text-tawa-green focus:ring-tawa-green transition-all" />
-                                <span class="text-xs font-bold text-gray-600 group-hover:text-tawa-green transition-colors">{{ $label }}</span>
+                                <input type="checkbox" name="permissions[]" value="{{ $val }}" class="w-4 h-4 rounded border-white/10 bg-white/5 text-tawa-green focus:ring-tawa-green transition-all" />
+                                <span class="text-xs font-bold text-white/60 group-hover:text-tawa-gold transition-colors">{{ $label }}</span>
                             </label>
                             @endforeach
                         </div>
@@ -241,20 +242,20 @@
                         <p class="mt-2 text-[10px] text-gray-400 font-medium">For commanders, assigning a zone limits their management scope to that specific region.</p>
                     </div>
 
-                    <div class="mt-6 bg-blue-50/50 rounded-2xl p-6 border border-blue-100">
-                        <label class="block text-[10px] font-black text-blue-900 uppercase tracking-widest mb-3 px-1 flex items-center gap-2">
+                    <div class="mt-6 bg-blue-500/5 rounded-2xl p-6 border border-blue-500/10">
+                        <label class="block text-[10px] font-black text-blue-400 uppercase tracking-widest mb-3 px-1 flex items-center gap-2">
                             <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
                             Protected Area Specific Access
                         </label>
                         <div class="grid grid-cols-2 gap-y-2 gap-x-4 max-h-48 overflow-y-auto pr-2 custom-scrollbar">
                             @foreach($destinations as $d)
                             <label class="flex items-center gap-2.5 cursor-pointer group">
-                                <input type="checkbox" name="destinations[]" value="{{ $d->id }}" class="w-3.5 h-3.5 rounded border-gray-300 text-blue-600 focus:ring-blue-500 transition-all" />
-                                <span class="text-[11px] font-bold text-gray-600 group-hover:text-blue-900 transition-colors">{{ $d->name }}</span>
+                                <input type="checkbox" name="destinations[]" value="{{ $d->id }}" class="w-3.5 h-3.5 rounded border-white/10 bg-white/5 text-blue-500 focus:ring-blue-500 transition-all" />
+                                <span class="text-[11px] font-bold text-white/60 group-hover:text-white transition-colors">{{ $d->name }}</span>
                             </label>
                             @endforeach
                         </div>
-                        <p class="mt-3 text-[9px] text-blue-400 font-medium italic">* If assigned, user can manage only these specific areas regardless of zone.</p>
+                        <p class="mt-3 text-[9px] text-blue-400/60 font-medium italic">* If assigned, user can manage only these specific areas regardless of zone.</p>
                     </div>
                 </div>
 
@@ -273,11 +274,11 @@
                 </div>
 
                 {{-- Actions --}}
-                <div class="flex items-center gap-3 pt-4 border-t border-gray-100">
-                    <button type="submit" class="action-btn flex-1 py-3.5 bg-[#2E4A30] hover:bg-[#1A2A1B] transition-all text-white font-black text-sm rounded-xl shadow-lg shadow-tawa-green/20">
+                <div class="flex items-center gap-3 pt-6 border-t border-white/5">
+                    <button type="submit" class="action-btn flex-1 py-3.5 bg-tawa-gold hover:bg-white transition-all text-tawa-green font-black text-sm rounded-xl">
                         Create Account
                     </button>
-                    <button type="button" onclick="closeModal('createModal')" class="px-6 py-3.5 text-gray-500 font-bold text-sm rounded-xl border border-gray-200 hover:bg-gray-50 transition-all">
+                    <button type="button" onclick="closeModal('createModal')" class="px-6 py-3.5 text-white/40 font-bold text-sm rounded-xl border border-white/10 hover:bg-white/5 transition-all">
                         Cancel
                     </button>
                 </div>
@@ -290,12 +291,12 @@
 <div id="editModal" class="modal-backdrop" onclick="handleBackdropClick(event,'editModal')">
     <div class="modal-card" onclick="event.stopPropagation()">
         {{-- Header --}}
-        <div class="flex items-center justify-between px-8 py-6 border-b border-gray-100 flex-shrink-0">
+        <div class="flex items-center justify-between px-8 py-6 border-b border-white/5 flex-shrink-0">
             <div>
-                <h2 class="font-display font-black text-tawa-green text-xl tracking-tight">Edit User</h2>
-                <p id="editSubtitle" class="text-xs text-gray-400 font-medium mt-0.5">Update account details and access role.</p>
+                <h2 class="font-display font-black text-white text-xl tracking-tight">Edit User</h2>
+                <p id="editSubtitle" class="text-xs text-white/40 font-medium mt-0.5">Update account details and access role.</p>
             </div>
-            <button onclick="closeModal('editModal')" class="w-9 h-9 rounded-full flex items-center justify-center text-gray-400 hover:bg-gray-100 hover:text-gray-700 transition-all text-lg leading-none">✕</button>
+            <button onclick="closeModal('editModal')" class="w-9 h-9 rounded-full flex items-center justify-center text-white/20 hover:bg-white/5 hover:text-white transition-all text-lg leading-none">✕</button>
         </div>
 
         {{-- Body --}}
@@ -320,29 +321,29 @@
                 <div class="mb-6">
                     <label class="block text-[10px] font-black text-gray-400 uppercase tracking-widest mb-3">Access Role & Permissions</label>
                     <div class="grid grid-cols-2 gap-3 mb-6">
-                        <label class="flex items-center gap-3 p-4 rounded-xl border-2 border-gray-200 cursor-pointer hover:border-tawa-green/40 has-[:checked]:border-tawa-green has-[:checked]:bg-tawa-green/5 transition-all">
+                        <label class="flex items-center gap-3 p-4 rounded-xl border-2 border-white/5 cursor-pointer hover:border-tawa-green/40 has-[:checked]:border-tawa-green has-[:checked]:bg-tawa-green/10 transition-all">
                             <input type="radio" id="editRoleUser" name="role" value="user" class="accent-tawa-green" />
                             <div>
-                                <p class="text-sm font-bold text-gray-800">Staff User</p>
-                                <p class="text-xs text-gray-400">Restricted access</p>
+                                <p class="text-sm font-bold text-white">Staff User</p>
+                                <p class="text-xs text-white/40">Restricted access</p>
                             </div>
                         </label>
-                        <label class="flex items-center gap-3 p-4 rounded-xl border-2 border-gray-200 cursor-pointer hover:border-tawa-gold/40 has-[:checked]:border-tawa-gold has-[:checked]:bg-tawa-gold/5 transition-all">
+                        <label class="flex items-center gap-3 p-4 rounded-xl border-2 border-white/5 cursor-pointer hover:border-tawa-gold/40 has-[:checked]:border-tawa-gold has-[:checked]:bg-tawa-gold/10 transition-all">
                             <input type="radio" id="editRoleAdmin" name="role" value="admin" class="accent-tawa-gold" />
                             <div>
-                                <p class="text-sm font-bold text-gray-800">Administrator</p>
-                                <p class="text-xs text-gray-400">Full system access</p>
+                                <p class="text-sm font-bold text-white">Administrator</p>
+                                <p class="text-xs text-white/40">Full system access</p>
                             </div>
                         </label>
                     </div>
 
-                    <div id="editPermissionsWrapper" class="bg-gray-50 rounded-2xl p-6 border border-gray-200 mb-6">
-                        <p class="text-[10px] font-black text-gray-500 uppercase tracking-widest mb-4">Module Access Control (Tick to enable)</p>
+                    <div id="editPermissionsWrapper" class="bg-white/5 rounded-2xl p-6 border border-white/5 mb-6">
+                        <p class="text-[10px] font-black text-white/30 uppercase tracking-widest mb-4">Module Access Control (Tick to enable)</p>
                         <div class="grid grid-cols-2 gap-y-3 gap-x-6">
                             @foreach(['manage_news' => 'News/Events', 'manage_announcements' => 'Announcements', 'manage_media' => 'Media (Gallery)', 'manage_publications' => 'Publications', 'manage_destinations' => 'Destinations', 'manage_about' => 'About Content', 'manage_users' => 'User Management'] as $val => $label)
                             <label class="flex items-center gap-3 cursor-pointer group">
-                                <input type="checkbox" name="permissions[]" value="{{ $val }}" class="edit-perm-check w-4 h-4 rounded border-gray-300 text-tawa-green focus:ring-tawa-green transition-all" />
-                                <span class="text-xs font-bold text-gray-600 group-hover:text-tawa-green transition-colors">{{ $label }}</span>
+                                <input type="checkbox" name="permissions[]" value="{{ $val }}" class="edit-perm-check w-4 h-4 rounded border-white/10 bg-white/5 text-tawa-green focus:ring-tawa-green transition-all" />
+                                <span class="text-xs font-bold text-white/60 group-hover:text-tawa-gold transition-colors">{{ $label }}</span>
                             </label>
                             @endforeach
                         </div>
@@ -351,16 +352,16 @@
                         </select>
                     </div>
 
-                    <div class="mt-6 bg-blue-50/50 rounded-2xl p-6 border border-blue-100">
-                        <label class="block text-[10px] font-black text-blue-900 uppercase tracking-widest mb-3 px-1 flex items-center gap-2">
+                    <div class="mt-6 bg-blue-500/5 rounded-2xl p-6 border border-blue-500/10">
+                        <label class="block text-[10px] font-black text-blue-400 uppercase tracking-widest mb-3 px-1 flex items-center gap-2">
                             <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
                             Protected Area Specific Access
                         </label>
                         <div class="grid grid-cols-2 gap-y-2 gap-x-4 max-h-48 overflow-y-auto pr-2 custom-scrollbar">
                             @foreach($destinations as $d)
                             <label class="flex items-center gap-2.5 cursor-pointer group">
-                                <input type="checkbox" name="destinations[]" value="{{ $d->id }}" class="edit-dest-check w-3.5 h-3.5 rounded border-gray-300 text-blue-600 focus:ring-blue-500 transition-all" />
-                                <span class="text-[11px] font-bold text-gray-600 group-hover:text-blue-900 transition-colors">{{ $d->name }}</span>
+                                <input type="checkbox" name="destinations[]" value="{{ $d->id }}" class="edit-dest-check w-3.5 h-3.5 rounded border-white/10 bg-white/5 text-blue-500 focus:ring-blue-500 transition-all" />
+                                <span class="text-[11px] font-bold text-white/60 group-hover:text-white transition-colors">{{ $d->name }}</span>
                             </label>
                             @endforeach
                         </div>
@@ -382,11 +383,11 @@
                 </div>
 
                 {{-- Actions --}}
-                <div class="flex items-center gap-3 pt-4 border-t border-gray-100">
-                    <button type="submit" class="action-btn flex-1 py-3.5 bg-[#2E4A30] hover:bg-[#1A2A1B] transition-all text-white font-black text-sm rounded-xl shadow-lg shadow-tawa-green/20">
+                <div class="flex items-center gap-3 pt-6 border-t border-white/5">
+                    <button type="submit" class="action-btn flex-1 py-3.5 bg-tawa-gold hover:bg-white transition-all text-tawa-green font-black text-sm rounded-xl">
                         Save Changes
                     </button>
-                    <button type="button" onclick="closeModal('editModal')" class="px-6 py-3.5 text-gray-500 font-bold text-sm rounded-xl border border-gray-200 hover:bg-gray-50 transition-all">
+                    <button type="button" onclick="closeModal('editModal')" class="px-6 py-3.5 text-white/40 font-bold text-sm rounded-xl border border-white/10 hover:bg-white/5 transition-all">
                         Cancel
                     </button>
                 </div>
