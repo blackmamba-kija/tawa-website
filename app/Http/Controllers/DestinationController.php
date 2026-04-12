@@ -16,7 +16,11 @@ class DestinationController extends Controller
             $zoneSlug = $request->query('zone');
             
             if ($user->isAdmin()) {
-                $destinations = Destination::where('zone_slug', $zoneSlug)->orderBy('name')->get();
+                if ($zoneSlug === 'unassigned') {
+                    $destinations = Destination::whereNull('zone_slug')->orderBy('name')->get();
+                } else {
+                    $destinations = Destination::where('zone_slug', $zoneSlug)->orderBy('name')->get();
+                }
             } else {
                 // If user doesn't have access to this zone, block them
                 if ($user->zone_slug && $user->zone_slug !== $zoneSlug) abort(403);
@@ -31,7 +35,10 @@ class DestinationController extends Controller
                     ->orderBy('name')
                     ->get();
             }
-            $zone = \App\Models\Zone::where('slug', $zoneSlug)->first();
+            $zone = $zoneSlug === 'unassigned' 
+                    ? (object)['name' => 'Unassigned (Legacy)'] 
+                    : \App\Models\Zone::where('slug', $zoneSlug)->first();
+                    
             return view('admin.destinations.index', compact('destinations', 'zone'));
         }
 
