@@ -56,6 +56,30 @@
                         </select>
                     </div>
 
+                    <div class="md:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <label class="flex items-center gap-4 p-5 bg-white/5 rounded-3xl border border-white/10 cursor-pointer group hover:bg-white/10 transition-all shadow-inner">
+                            <div class="relative w-12 h-6 rounded-full bg-white/10 transition-colors group-peer-checked:bg-tawa-gold">
+                                <input type="checkbox" name="is_active" value="1" checked class="peer hidden">
+                                <div class="absolute top-1 left-1 w-4 h-4 rounded-full bg-white transition-transform peer-checked:translate-x-6"></div>
+                            </div>
+                            <div class="flex-1">
+                                <p class="text-xs font-black text-white uppercase tracking-widest">Active Status</p>
+                                <p class="text-[10px] text-white/30 font-bold uppercase tracking-widest mt-0.5">Enables public visibility for this unit.</p>
+                            </div>
+                        </label>
+
+                        <label class="flex items-center gap-4 p-5 bg-white/5 rounded-3xl border border-white/10 cursor-pointer group hover:bg-white/10 transition-all shadow-inner">
+                            <div class="relative w-12 h-6 rounded-full bg-white/10 transition-colors group-peer-checked:bg-tawa-gold">
+                                <input type="checkbox" name="is_featured" value="1" class="peer hidden">
+                                <div class="absolute top-1 left-1 w-4 h-4 rounded-full bg-white transition-transform peer-checked:translate-x-6"></div>
+                            </div>
+                            <div class="flex-1">
+                                <p class="text-xs font-black text-white uppercase tracking-widest">Featured Area Status</p>
+                                <p class="text-[10px] text-white/30 font-bold uppercase tracking-widest mt-0.5">Surface this property on the Homepage global carousel.</p>
+                            </div>
+                        </label>
+                    </div>
+
                     <div class="md:col-span-2 space-y-8">
                         <div>
                             <label class="block text-[10px] font-black text-white/40 uppercase tracking-widest mb-3">Principal Attractions (Flora/Fauna/Geology)</label>
