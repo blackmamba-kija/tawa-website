@@ -18,4 +18,20 @@ class HomeSlider extends Model
     {
         return $this->belongsTo(Destination::class);
     }
+
+    protected $appends = ['image_path', 'video_path'];
+
+    public function getImagePathAttribute($value)
+    {
+        if (!$value) return null;
+        $value = str_replace(['/storage/', 'storage/'], '', $value);
+        return '/assets-media/' . ltrim($value, '/');
+    }
+
+    public function getVideoPathAttribute($value)
+    {
+        if (!$value) return null;
+        $value = str_replace(['/storage/', 'storage/'], '', $value);
+        return '/assets-media/' . ltrim($value, '/');
+    }
 }

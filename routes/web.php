@@ -50,7 +50,7 @@ Route::middleware(['auth', 'verified'])->prefix('admin')->name('admin.')->group(
 
     // Home Sliders (Admin Only)
     Route::middleware('admin')->group(function () {
-        Route::resource('sliders', HomeSliderController::class)->only(['index', 'store', 'destroy']);
+        Route::resource('sliders', HomeSliderController::class)->only(['index', 'store', 'update', 'destroy']);
     });
 
     // Content Narratives (About TAWA)
