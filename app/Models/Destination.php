@@ -36,4 +36,14 @@ class Destination extends Model
     {
         return $this->hasMany(DestinationGallery::class)->orderBy('sort_order');
     }
+
+    public function news()
+    {
+        return $this->hasMany(NewsEvent::class)->orderBy('date', 'desc');
+    }
+
+    public function publications()
+    {
+        return $this->hasMany(Publication::class)->orderBy('created_at', 'desc');
+    }
 }

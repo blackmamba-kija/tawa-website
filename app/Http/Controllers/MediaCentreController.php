@@ -228,7 +228,8 @@ class MediaCentreController extends Controller
             'title' => 'required|string|max:255',
             'file' => 'required|file|mimes:pdf,doc,docx|max:20480',
             'category' => 'required|string',
-            'year' => 'nullable|string'
+            'year' => 'nullable|string',
+            'destination_id' => 'nullable|exists:destinations,id'
         ]);
 
         $file = $request->file('file');
@@ -247,6 +248,7 @@ class MediaCentreController extends Controller
             'file_path' => $path,
             'file_size' => $sizeStr,
             'is_active' => true,
+            'destination_id' => $request->destination_id,
         ]);
 
         return back()->with('success', 'Publication added successfully!');

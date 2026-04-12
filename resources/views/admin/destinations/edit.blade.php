@@ -217,4 +217,85 @@
         </div>
     </div>
 </form>
+
+{{-- ===== DEDICATED CONTENT MANAGEMENT PANELS ===== --}}
+<div class="mt-12 grid grid-cols-1 lg:grid-cols-2 gap-8">
+    
+    {{-- News & Events Management --}}
+    <div class="bg-white/5 p-8 rounded-[2.5rem] shadow-2xl border border-white/5 backdrop-blur-md">
+        <h3 class="text-xl font-display font-black text-white tracking-tight uppercase mb-6 flex items-center gap-3">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-tawa-gold" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z" /></svg>
+            Associated News / Events
+        </h3>
+        
+        <div class="space-y-4 mb-8 custom-scrollbar max-h-64 overflow-y-auto">
+            @forelse($destination->news as $news)
+                <div class="flex items-center justify-between p-4 bg-white/[0.03] rounded-2xl border border-white/5">
+                    <div>
+                        <p class="text-sm font-bold text-white">{{ $news->title }}</p>
+                        <p class="text-[10px] text-white/40 uppercase tracking-widest mt-1">{{ $news->date }}</p>
+                    </div>
+                    <form method="POST" action="{{ route('admin.media-centre.news.destroy', $news) }}">
+                        @csrf @method('DELETE')
+                        <button class="text-[10px] font-black text-red-400 hover:bg-red-500/10 px-3 py-1.5 rounded-lg transition-colors">REMOVE</button>
+                    </form>
+                </div>
+            @empty
+                <div class="text-center py-6 text-white/20 text-xs font-bold uppercase tracking-widest italic">No news published for this unit.</div>
+            @endforelse
+        </div>
+
+        <form action="{{ route('admin.media-centre.news.store') }}" method="POST" enctype="multipart/form-data" class="space-y-4 border-t border-white/5 pt-6">
+            @csrf
+            <input type="hidden" name="destination_id" value="{{ $destination->id }}">
+            <input type="hidden" name="category" value="Unit Specific">
+            
+            <input type="text" name="title" placeholder="News Headline..." class="w-full bg-white/5 rounded-xl border border-white/10 px-5 py-3 text-sm font-bold text-white focus:border-tawa-gold outline-none" required>
+            <textarea name="content" rows="2" placeholder="Brief story content..." class="w-full bg-white/5 rounded-xl border border-white/10 px-5 py-3 text-xs font-medium text-white focus:border-tawa-gold outline-none" required></textarea>
+            <div class="flex gap-4">
+                <input type="date" name="date" class="bg-white/5 rounded-xl border border-white/10 px-5 py-3 text-xs text-white flex-1 outline-none" required>
+                <input type="file" name="image" class="bg-white/5 rounded-xl border border-white/10 px-2 py-3 text-[10px] text-white/60 flex-1 outline-none" accept="image/*">
+            </div>
+            <button class="w-full py-3 bg-white/5 hover:bg-tawa-gold hover:text-tawa-green text-tawa-gold font-black text-xs uppercase tracking-[0.2em] rounded-xl transition-all border border-white/5">Publish Local News</button>
+        </form>
+    </div>
+
+    {{-- Publications / Books Management --}}
+    <div class="bg-white/5 p-8 rounded-[2.5rem] shadow-2xl border border-white/5 backdrop-blur-md">
+        <h3 class="text-xl font-display font-black text-white tracking-tight uppercase mb-6 flex items-center gap-3">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-tawa-gold" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.168 0.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332 0.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332 0.477-4.5 1.253" /></svg>
+            Associated Books / Guides
+        </h3>
+        
+        <div class="space-y-4 mb-8 custom-scrollbar max-h-64 overflow-y-auto">
+            @forelse($destination->publications as $pub)
+                <div class="flex items-center justify-between p-4 bg-white/[0.03] rounded-2xl border border-white/5">
+                    <div>
+                        <p class="text-sm font-bold text-white">{{ $pub->title }}</p>
+                        <p class="text-[10px] text-white/40 uppercase tracking-widest mt-1">{{ $pub->type }} • {{ $pub->file_size }}</p>
+                    </div>
+                    <form method="POST" action="{{ route('admin.media-centre.publications.destroy', $pub) }}">
+                        @csrf @method('DELETE')
+                        <button class="text-[10px] font-black text-red-400 hover:bg-red-500/10 px-3 py-1.5 rounded-lg transition-colors">REMOVE</button>
+                    </form>
+                </div>
+            @empty
+                <div class="text-center py-6 text-white/20 text-xs font-bold uppercase tracking-widest italic">No books or guides linked to this unit.</div>
+            @endforelse
+        </div>
+
+        <form action="{{ route('admin.media-centre.publications.store') }}" method="POST" enctype="multipart/form-data" class="space-y-4 border-t border-white/5 pt-6">
+            @csrf
+            <input type="hidden" name="destination_id" value="{{ $destination->id }}">
+            <input type="hidden" name="category" value="Guide Book">
+            
+            <input type="text" name="title" placeholder="Book / Publication Title..." class="w-full bg-white/5 rounded-xl border border-white/10 px-5 py-3 text-sm font-bold text-white focus:border-tawa-gold outline-none" required>
+            <div class="flex gap-4">
+                <input type="text" name="year" placeholder="Year" class="bg-white/5 rounded-xl border border-white/10 px-5 py-3 text-xs text-white max-w-[100px] outline-none">
+                <input type="file" name="file" class="bg-white/5 rounded-xl border border-white/10 px-2 py-3 text-[10px] text-white/60 flex-1 outline-none" accept=".pdf,.doc,.docx" required>
+            </div>
+            <button class="w-full py-3 bg-white/5 hover:bg-tawa-gold hover:text-tawa-green text-tawa-gold font-black text-xs uppercase tracking-[0.2em] rounded-xl transition-all border border-white/5">Upload Document</button>
+        </form>
+    </div>
+</div>
 @endsection
