@@ -187,24 +187,24 @@
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
             @foreach($upcomingEvents as $article)
-                <div class="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden flex flex-col md:flex-row">
-                    <div class="w-full md:w-1/3 aspect-video md:aspect-auto">
-                        <img src="{{ $article->image ?? 'https://via.placeholder.com/300x200' }}" class="w-full h-full object-cover">
+                <div class="bg-white/5 rounded-2xl border border-white/5 shadow-2xl overflow-hidden flex flex-col md:flex-row backdrop-blur-md group">
+                    <div class="w-full md:w-1/3 aspect-video md:aspect-auto overflow-hidden">
+                        <img src="{{ $article->image ?? 'https://via.placeholder.com/300x200' }}" class="w-full h-full object-cover group-hover:scale-110 transition-all duration-700">
                     </div>
                     <div class="p-6 flex-1 flex flex-col justify-between">
                         <div>
-                            <div class="flex justify-between items-start mb-2">
-                                <span class="px-2 py-1 bg-indigo-50 text-indigo-600 text-[10px] font-black uppercase rounded text-xs">{{ $article->category }}</span>
-                                <span class="text-[10px] font-bold text-gray-400 uppercase tracking-widest">{{ $article->date->format('M d, Y') }}</span>
+                            <div class="flex justify-between items-start mb-3">
+                                <span class="px-2 py-0.5 bg-tawa-gold/20 text-tawa-gold text-[9px] font-black uppercase rounded tracking-widest border border-tawa-gold/20">{{ $article->category }}</span>
+                                <span class="text-[9px] font-bold text-white/30 uppercase tracking-widest">{{ $article->date->format('M d, Y') }}</span>
                             </div>
-                            <h4 class="font-black text-gray-900 mb-2 leading-tight">{{ $article->title }}</h4>
-                            <p class="text-xs text-gray-500 line-clamp-3">{{ \Illuminate\Support\Str::limit(strip_tags($article->content), 120) }}</p>
+                            <h4 class="font-display font-black text-white mb-2 leading-tight group-hover:text-tawa-gold transition-colors">{{ $article->title }}</h4>
+                            <p class="text-[11px] text-white/40 line-clamp-3 leading-relaxed">{{ \Illuminate\Support\Str::limit(strip_tags($article->content), 120) }}</p>
                         </div>
-                        <div class="mt-4 flex gap-2">
-                            <button onclick="openEditNews({{ json_encode($article) }})" class="px-3 py-2 bg-gray-100 text-gray-600 text-[10px] font-black uppercase rounded-lg hover:bg-blue-600 hover:text-white transition-all">Edit</button>
+                        <div class="mt-6 flex gap-2">
+                            <button onclick="openEditNews({{ json_encode($article) }})" class="px-3 py-2 bg-white/5 text-white/60 text-[9px] font-black uppercase rounded-lg hover:bg-white hover:text-tawa-green transition-all border border-white/10">Edit</button>
                             <form action="{{ route('admin.media-centre.news.destroy', $article) }}" method="POST" onsubmit="return confirm('Delete this event?')">
                                 @csrf @method('DELETE')
-                                <button type="submit" class="px-3 py-2 bg-red-50 text-red-500 text-[10px] font-black uppercase rounded-lg hover:bg-red-600 hover:text-white transition-all">Delete</button>
+                                <button type="submit" class="px-3 py-2 bg-red-500/10 text-red-400 text-[9px] font-black uppercase rounded-lg hover:bg-red-50 hover:text-white transition-all border border-red-500/20">Delete</button>
                             </form>
                         </div>
                     </div>

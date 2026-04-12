@@ -85,6 +85,19 @@
         .pulse-gold {
             animation: pulse-gold 2s infinite;
         }
+        /* Anti-black text enforcement */
+        main *, .modal-card * {
+            color-scheme: dark;
+        }
+        .text-black, .text-gray-900, .text-gray-800 {
+            color: #ffffff !important;
+        }
+        .text-gray-700, .text-gray-600 {
+            color: rgba(255, 255, 255, 0.7) !important;
+        }
+        .text-gray-500, .text-gray-400 {
+            color: rgba(255, 255, 255, 0.4) !important;
+        }
     </style>
 </head>
 <body class="bg-[#0A0F0A] font-sans text-gray-100 antialiased flex h-screen overflow-hidden">
@@ -242,8 +255,8 @@
             @endif
 
             @if(session('error'))
-                <div class="mb-6 flex items-center gap-4 bg-red-50 border border-red-200 text-red-800 px-6 py-4 rounded-2xl shadow-sm">
-                    <div class="w-8 h-8 rounded-full bg-red-500 flex items-center justify-center text-white">
+                <div class="mb-6 flex items-center gap-4 bg-red-500/10 border border-red-500/20 text-red-400 px-6 py-4 rounded-2xl shadow-lg backdrop-blur-md">
+                    <div class="w-8 h-8 rounded-full bg-red-500 flex items-center justify-center text-[#0A0F0A]">
                         <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd" /></svg>
                     </div>
                     <div>
