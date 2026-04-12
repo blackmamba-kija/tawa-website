@@ -188,7 +188,7 @@
                 <h2 class="font-display font-black text-white text-xl tracking-tight">New System User</h2>
                 <p class="text-xs text-white/40 font-medium mt-0.5">Fill in the details to create a new account.</p>
             </div>
-            <button onclick="closeModal('createModal')" class="w-9 h-9 rounded-full flex items-center justify-center text-white/20 hover:bg-white/5 hover:text-white transition-all text-lg leading-none">✕</button>
+            <button type="button" onclick="closeModal('createModal')" class="w-9 h-9 rounded-full flex items-center justify-center text-white/20 hover:bg-white/5 hover:text-white transition-all text-lg leading-none">✕</button>
         </div>
 
         {{-- Body --}}
@@ -310,7 +310,7 @@
                 <h2 class="font-display font-black text-white text-xl tracking-tight">Edit User</h2>
                 <p id="editSubtitle" class="text-xs text-white/40 font-medium mt-0.5">Update account details and access role.</p>
             </div>
-            <button onclick="closeModal('editModal')" class="w-9 h-9 rounded-full flex items-center justify-center text-white/20 hover:bg-white/5 hover:text-white transition-all text-lg leading-none">✕</button>
+            <button type="button" onclick="closeModal('editModal')" class="w-9 h-9 rounded-full flex items-center justify-center text-white/20 hover:bg-white/5 hover:text-white transition-all text-lg leading-none">✕</button>
         </div>
 
         {{-- Body --}}
