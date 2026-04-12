@@ -96,7 +96,7 @@
             color: #ffffff !important;
         }
 
-        .text-black, .text-gray-900, .text-gray-800 {
+        .text-black, .text-gray-900, .text-gray-800, [class*="text-gray-7"], [class*="text-gray-8"], [class*="text-gray-9"], [class*="text-slate-"] {
             color: #ffffff !important;
         }
         .text-gray-700, .text-gray-600 {
