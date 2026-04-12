@@ -58,8 +58,9 @@
 
                     <div class="md:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-6">
                         <label class="flex items-center gap-4 p-5 bg-white/5 rounded-3xl border border-white/10 cursor-pointer group hover:bg-white/10 transition-all shadow-inner">
-                            <div class="relative w-12 h-6 rounded-full bg-white/10 transition-colors group-peer-checked:bg-tawa-gold">
-                                <input type="checkbox" name="is_active" value="1" checked class="peer hidden">
+                            <div class="relative w-12 h-6">
+                                <input type="checkbox" name="is_active" id="is_active" value="1" checked class="peer hidden">
+                                <div class="w-full h-full rounded-full bg-white/10 transition-colors peer-checked:bg-tawa-gold"></div>
                                 <div class="absolute top-1 left-1 w-4 h-4 rounded-full bg-white transition-transform peer-checked:translate-x-6"></div>
                             </div>
                             <div class="flex-1">
@@ -69,8 +70,9 @@
                         </label>
 
                         <label class="flex items-center gap-4 p-5 bg-white/5 rounded-3xl border border-white/10 cursor-pointer group hover:bg-white/10 transition-all shadow-inner">
-                            <div class="relative w-12 h-6 rounded-full bg-white/10 transition-colors group-peer-checked:bg-tawa-gold">
-                                <input type="checkbox" name="is_featured" value="1" class="peer hidden">
+                            <div class="relative w-12 h-6">
+                                <input type="checkbox" name="is_featured" id="is_featured_create" value="1" class="peer hidden">
+                                <div class="w-full h-full rounded-full bg-white/10 transition-colors peer-checked:bg-tawa-gold"></div>
                                 <div class="absolute top-1 left-1 w-4 h-4 rounded-full bg-white transition-transform peer-checked:translate-x-6"></div>
                             </div>
                             <div class="flex-1">
