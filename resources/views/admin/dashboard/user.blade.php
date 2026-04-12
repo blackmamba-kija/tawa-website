@@ -43,19 +43,19 @@
     @endphp
 
     @foreach($modules as $index => $mod)
-    <a href="{{ route('admin.media-centre.index') }}" class="animate-fade-up delay-{{ $index+1 }} p-6 bg-white border border-gray-100 rounded-[2rem] shadow-xl shadow-gray-200/20 hover:shadow-2xl hover:border-tawa-green/30 transition-all group overflow-hidden relative">
-        <div class="absolute -right-4 -top-4 w-16 h-16 bg-{{ $mod['color'] }}-500/5 rounded-full blur-xl group-hover:bg-{{ $mod['color'] }}-500/10 transition-all"></div>
-        <div class="w-12 h-12 bg-gray-50 rounded-2xl flex items-center justify-center text-gray-500 mb-4 group-hover:bg-{{ $mod['color'] }}-500 group-hover:text-white transition-all shadow-inner">
+    <a href="{{ route('admin.media-centre.index') }}" class="animate-fade-up delay-{{ $index+1 }} p-6 bg-white/5 border border-white/5 rounded-[2rem] hover:bg-white/10 hover:border-tawa-gold/30 transition-all group overflow-hidden relative shadow-2xl">
+        <div class="absolute -right-4 -top-4 w-16 h-16 bg-{{ $mod['color'] }}-500/10 rounded-full blur-xl group-hover:bg-{{ $mod['color'] }}-500/20 transition-all"></div>
+        <div class="w-12 h-12 bg-white/5 rounded-2xl flex items-center justify-center text-white/60 mb-4 group-hover:bg-{{ $mod['color'] }}-500 group-hover:text-white transition-all shadow-inner border border-white/10">
             <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="{{ $mod['icon'] }}" /></svg>
         </div>
-        <h4 class="font-display font-black text-gray-900 group-hover:text-tawa-green transition-colors">{{ $mod['title'] }}</h4>
-        <p class="text-[9px] font-black text-gray-400 mt-1 uppercase tracking-widest">Authorized Access</p>
+        <h4 class="font-display font-black text-white group-hover:text-tawa-gold transition-colors">{{ $mod['title'] }}</h4>
+        <p class="text-[9px] font-black text-white/30 mt-1 uppercase tracking-widest">Authorized Access</p>
     </a>
     @endforeach
 </div>
 
 <div class="animate-fade-up delay-3 px-8 mb-6">
-    <h3 class="text-xl font-display font-black text-tawa-green tracking-tight flex items-center gap-3">
+    <h3 class="text-xl font-display font-black text-white tracking-tight flex items-center gap-3">
         <span class="w-8 h-px bg-tawa-gold/30"></span>
         Assigned Inventory
     </h3>
@@ -63,12 +63,12 @@
 
 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
     @forelse($destinations as $index => $dest)
-        <div class="animate-fade-up delay-{{ ($index % 3) + 1 }} group rounded-[2.5rem] bg-white border border-gray-100 overflow-hidden flex flex-col relative shadow-xl shadow-gray-200/20">
-            <div class="h-56 relative bg-gray-100 overflow-hidden">
+        <div class="animate-fade-up delay-{{ ($index % 3) + 1 }} group rounded-[2.5rem] bg-white/[0.03] border border-white/5 overflow-hidden flex flex-col relative shadow-2xl backdrop-blur-md">
+            <div class="h-56 relative bg-white/5 overflow-hidden">
                 @if($dest->image)
                     <img src="{{ $dest->image }}" class="w-full h-full object-cover group-hover:scale-110 transition-all duration-700" alt="{{ $dest->name }}">
                 @endif
-                <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent opacity-80 group-hover:opacity-100 transition-all"></div>
+                <div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/40 to-transparent opacity-90 group-hover:opacity-100 transition-all"></div>
                 
                 <div class="absolute top-6 right-6">
                     <span class="px-4 py-1.5 rounded-full bg-tawa-gold/90 backdrop-blur-md text-tawa-green text-[9px] font-black uppercase tracking-widest shadow-lg">
@@ -80,7 +80,7 @@
                     <h3 class="text-xl font-display font-black text-white leading-tight group-hover:text-tawa-gold transition-colors">{{ $dest->name }}</h3>
                     <div class="flex items-center gap-4 mt-2">
                         <div class="flex items-center gap-1.5 text-white/50 text-[9px] font-black uppercase tracking-widest">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 00-2 2z" /></svg>
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
                             {{ $dest->gallery()->count() }} Assets
                         </div>
                     </div>
@@ -88,10 +88,10 @@
             </div>
             
             <div class="p-8 flex-1 flex flex-col">
-                <p class="text-xs font-semibold text-gray-500 line-clamp-3 leading-relaxed mb-8">{{ $dest->description ?? 'Unit mapping complete. Awaiting further intelligence.' }}</p>
+                <p class="text-xs font-semibold text-white/50 line-clamp-3 leading-relaxed mb-8">{{ $dest->description ?? 'Unit mapping complete. Awaiting further intelligence.' }}</p>
                 
                 <div class="mt-auto">
-                    <a href="{{ route('admin.destinations.edit', $dest) }}" class="flex items-center justify-center gap-3 w-full py-4 bg-tawa-green text-white font-black text-[10px] uppercase tracking-widest rounded-2xl hover:bg-tawa-green-light transition-all shadow-xl shadow-tawa-green/10">
+                    <a href="{{ route('admin.destinations.edit', $dest) }}" class="flex items-center justify-center gap-3 w-full py-4 bg-tawa-gold text-tawa-green font-black text-[10px] uppercase tracking-widest rounded-2xl hover:bg-white hover:shadow-tawa-gold/20 transition-all shadow-xl">
                         <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" /></svg>
                         Intelligence Update
                     </a>
@@ -99,12 +99,12 @@
             </div>
         </div>
     @empty
-        <div class="col-span-full py-24 bg-white rounded-[3rem] border-2 border-dashed border-gray-100 flex flex-col items-center justify-center text-center">
-            <div class="w-20 h-20 rounded-full bg-gray-50 flex items-center justify-center text-gray-200 mb-6">
+        <div class="col-span-full py-24 bg-white/5 rounded-[3rem] border-2 border-dashed border-white/5 flex flex-col items-center justify-center text-center">
+            <div class="w-20 h-20 rounded-full bg-white/5 flex items-center justify-center text-white/10 mb-6">
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" /></svg>
             </div>
-            <h4 class="text-xl font-display font-black text-gray-300 uppercase tracking-widest leading-none">Scanning... 0 Units Assigned</h4>
-            <p class="text-xs font-bold text-gray-300 mt-4 max-w-xs mx-auto uppercase tracking-wider">Please contact Central Command for operational mapping.</p>
+            <h4 class="text-xl font-display font-black text-white/20 uppercase tracking-widest leading-none">Scanning... 0 Units Assigned</h4>
+            <p class="text-xs font-bold text-white/10 mt-4 max-w-xs mx-auto uppercase tracking-wider">Please contact Central Command for operational mapping.</p>
         </div>
     @endforelse
 </div>

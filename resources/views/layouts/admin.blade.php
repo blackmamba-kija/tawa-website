@@ -22,20 +22,21 @@
             color: #d4af37 !important;
         }
         .dashboard-card {
-            background: white;
-            border: 1px solid #e2e8f0;
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
             transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         }
         .dashboard-card:hover {
             transform: translateY(-4px);
-            box-shadow: 0 12px 20px -5px rgba(0, 0, 0, 0.1);
-            border-color: #d4af37;
+            box-shadow: 0 12px 20px -5px rgba(0, 0, 0, 0.5);
+            border-color: rgba(212, 175, 55, 0.3);
         }
         .custom-scrollbar::-webkit-scrollbar {
             width: 5px;
         }
         .custom-scrollbar::-webkit-scrollbar-track {
-            background: transparent;
+            background: rgba(255, 255, 255, 0.02);
         }
         .custom-scrollbar::-webkit-scrollbar-thumb {
             background: rgba(212, 175, 55, 0.3);
@@ -58,13 +59,15 @@
         .modal-card input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="hidden"]):not([type="submit"]),
         .modal-card textarea,
         .modal-card select {
-            color: #1f2937;
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(255, 255, 255, 0.1);
         }
         main input::placeholder,
         main textarea::placeholder,
         .modal-card input::placeholder,
         .modal-card textarea::placeholder {
-            color: #9ca3af;
+            color: rgba(255, 255, 255, 0.3);
         }
 
         @keyframes pulse-gold {
@@ -77,7 +80,7 @@
         }
     </style>
 </head>
-<body class="bg-tawa-cream font-sans text-gray-800 antialiased flex h-screen overflow-hidden">
+<body class="bg-[#0A0F0A] font-sans text-gray-100 antialiased flex h-screen overflow-hidden">
     <!-- Sidebar -->
     <aside class="w-72 glass-sidebar text-white flex flex-col hidden lg:flex relative z-50">
         <!-- Logo Area -->
@@ -197,22 +200,22 @@
         <div class="absolute bottom-0 left-0 w-1/4 h-64 bg-tawa-green/5 blur-[100px] pointer-events-none"></div>
 
         <!-- Top Header -->
-        <header class="h-24 bg-white/70 backdrop-blur-md border-b border-tawa-earth/10 flex items-center justify-between px-8 relative z-40">
+        <header class="h-24 bg-white/[0.02] backdrop-blur-xl border-b border-white/5 flex items-center justify-between px-8 relative z-40">
             <div>
-                <h1 class="text-2xl font-display font-black text-tawa-green tracking-tight">@yield('header', 'Dashboard Console')</h1>
-                <p class="text-xs font-semibold text-gray-500 mt-0.5">Welcome back to your command center.</p>
+                <h1 class="text-2xl font-display font-black text-white tracking-tight">@yield('header', 'Dashboard Console')</h1>
+                <p class="text-xs font-semibold text-white/40 mt-0.5">Welcome back to your command center.</p>
             </div>
             
             <div class="flex items-center gap-4">
-                <button class="w-10 h-10 rounded-full bg-tawa-cream border border-gray-200 flex items-center justify-center text-gray-400 hover:text-tawa-green hover:border-tawa-green/30 transition-all">
+                <button class="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white/30 hover:text-tawa-gold hover:border-tawa-gold/30 transition-all">
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
                     </svg>
                 </button>
-                <div class="h-8 w-px bg-gray-200 mx-2"></div>
+                <div class="h-8 w-px bg-white/5 mx-2"></div>
                 <div class="text-right hidden sm:block">
-                    <p class="text-[10px] font-black text-gray-400 uppercase tracking-widest">Local Server Time</p>
-                    <p class="text-xs font-bold text-tawa-green">{{ now()->format('H:i') }} • {{ now()->format('d M, Y') }}</p>
+                    <p class="text-[10px] font-black text-white/20 uppercase tracking-widest">Local Server Time</p>
+                    <p class="text-xs font-bold text-white/60">{{ now()->format('H:i') }} • {{ now()->format('d M, Y') }}</p>
                 </div>
             </div>
         </header>
@@ -220,8 +223,8 @@
         <!-- Scrollable Area -->
         <div class="flex-1 overflow-y-auto p-8 custom-scrollbar relative z-30">
             @if(session('success'))
-                <div class="mb-6 flex items-center gap-4 bg-green-50 border border-green-200 text-green-800 px-6 py-4 rounded-2xl shadow-sm animate-in fade-in slide-in-from-top-4 duration-500">
-                    <div class="w-8 h-8 rounded-full bg-green-500 flex items-center justify-center text-white">
+                <div class="mb-6 flex items-center gap-4 bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 px-6 py-4 rounded-2xl shadow-lg animate-in fade-in slide-in-from-top-4 duration-500 backdrop-blur-md">
+                    <div class="w-8 h-8 rounded-full bg-emerald-500 flex items-center justify-center text-[#0A0F0A]">
                         <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" /></svg>
                     </div>
                     <div>
@@ -247,10 +250,10 @@
         </div>
         
         <!-- Subtle Footer -->
-        <footer class="h-12 px-8 flex items-center justify-between text-[10px] font-bold text-gray-400 border-t border-tawa-earth/5 bg-white/50 relative z-40">
-            <span class="uppercase tracking-widest">&copy; {{ date('Y') }} TAWA - CMS V2.0</span>
+        <footer class="h-12 px-8 flex items-center justify-between text-[10px] font-bold text-white/20 border-t border-white/5 bg-black/20 relative z-40">
+            <span class="uppercase tracking-widest">&copy; {{ date('Y') }} TAWA - CMS V2.5</span>
             <div class="flex gap-4">
-                <span class="text-tawa-gold uppercase tracking-widest uppercase tracking-widest">Protected Environment</span>
+                <span class="text-tawa-gold uppercase tracking-widest">Protected Environment</span>
                 <span class="uppercase tracking-widest">Digital Conservation Support</span>
             </div>
         </footer>
