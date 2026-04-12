@@ -136,7 +136,7 @@
             {{-- Actions --}}
             <div class="col-span-4 md:col-span-3 flex items-center justify-end gap-2">
                 {{-- Edit --}}
-                <button onclick="openEditModal({{ $user->id }}, '{{ addslashes($user->name) }}', '{{ $user->email }}', '{{ $user->role }}', {{ json_encode($user->permissions ?? []) }}, '{{ $user->zone_slug }}')"
+                <button onclick="openEditModal({{ $user->id }}, '{{ addslashes($user->name) }}', '{{ $user->email }}', '{{ $user->role }}', {{ json_encode($user->permissions ?? []) }}, '{{ $user->zone_slug }}', {{ json_encode($user->destinations->pluck('id')) }})"
                     class="action-btn inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-tawa-green bg-tawa-green/5 hover:bg-tawa-green hover:text-white rounded-xl border border-tawa-green/20 hover:border-transparent hover:shadow-md hover:shadow-tawa-green/20" title="Edit">
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" /></svg>
                     Edit
@@ -238,15 +238,23 @@
                         </div>
                     </div>
 
-                    <div class="bg-tawa-cream/30 rounded-2xl p-6 border border-gray-100">
-                        <label class="block text-[10px] font-black text-gray-500 uppercase tracking-widest mb-1.5">Zonal Command Assignment</label>
-                        <select name="zone_slug" class="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm font-bold bg-white text-gray-800 focus:ring-4 focus:ring-tawa-gold/20 outline-none transition-all">
-                            <option value="">No Zone (Full Access/Admin Role)</option>
-                            @foreach($zones as $z)
-                                <option value="{{ $z->slug }}">{{ $z->name }}</option>
-                            @endforeach
-                        </select>
                         <p class="mt-2 text-[10px] text-gray-400 font-medium">For commanders, assigning a zone limits their management scope to that specific region.</p>
+                    </div>
+
+                    <div class="mt-6 bg-blue-50/50 rounded-2xl p-6 border border-blue-100">
+                        <label class="block text-[10px] font-black text-blue-900 uppercase tracking-widest mb-3 px-1 flex items-center gap-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+                            Protected Area Specific Access
+                        </label>
+                        <div class="grid grid-cols-2 gap-y-2 gap-x-4 max-h-48 overflow-y-auto pr-2 custom-scrollbar">
+                            @foreach($destinations as $d)
+                            <label class="flex items-center gap-2.5 cursor-pointer group">
+                                <input type="checkbox" name="destinations[]" value="{{ $d->id }}" class="w-3.5 h-3.5 rounded border-gray-300 text-blue-600 focus:ring-blue-500 transition-all" />
+                                <span class="text-[11px] font-bold text-gray-600 group-hover:text-blue-900 transition-colors">{{ $d->name }}</span>
+                            </label>
+                            @endforeach
+                        </div>
+                        <p class="mt-3 text-[9px] text-blue-400 font-medium italic">* If assigned, user can manage only these specific areas regardless of zone.</p>
                     </div>
                 </div>
 
@@ -340,14 +348,22 @@
                         </div>
                     </div>
 
-                    <div class="bg-tawa-cream/30 rounded-2xl p-6 border border-gray-100">
-                        <label class="block text-[10px] font-black text-gray-500 uppercase tracking-widest mb-1.5">Zonal Command Assignment</label>
-                        <select name="zone_slug" id="editZoneSlug" class="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm font-bold bg-white text-gray-800 focus:ring-4 focus:ring-tawa-gold/20 outline-none transition-all">
-                            <option value="">No Zone (Full Access/Admin Role)</option>
-                            @foreach($zones as $z)
-                                <option value="{{ $z->slug }}">{{ $z->name }}</option>
-                            @endforeach
                         </select>
+                    </div>
+
+                    <div class="mt-6 bg-blue-50/50 rounded-2xl p-6 border border-blue-100">
+                        <label class="block text-[10px] font-black text-blue-900 uppercase tracking-widest mb-3 px-1 flex items-center gap-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+                            Protected Area Specific Access
+                        </label>
+                        <div class="grid grid-cols-2 gap-y-2 gap-x-4 max-h-48 overflow-y-auto pr-2 custom-scrollbar">
+                            @foreach($destinations as $d)
+                            <label class="flex items-center gap-2.5 cursor-pointer group">
+                                <input type="checkbox" name="destinations[]" value="{{ $d->id }}" class="edit-dest-check w-3.5 h-3.5 rounded border-gray-300 text-blue-600 focus:ring-blue-500 transition-all" />
+                                <span class="text-[11px] font-bold text-gray-600 group-hover:text-blue-900 transition-colors">{{ $d->name }}</span>
+                            </label>
+                            @endforeach
+                        </div>
                     </div>
                 </div>
 
@@ -391,7 +407,7 @@ function closeModal(id) {
 function handleBackdropClick(e, id) {
     if (e.target === document.getElementById(id)) closeModal(id);
 }
-function openEditModal(id, name, email, role, perms, zoneSlug) {
+function openEditModal(id, name, email, role, perms, zoneSlug, destIds) {
     document.getElementById('editName').value  = name;
     document.getElementById('editEmail').value = email;
     document.getElementById('editRoleUser').checked  = role === 'user';
@@ -401,13 +417,21 @@ function openEditModal(id, name, email, role, perms, zoneSlug) {
     document.getElementById('editSubtitle').textContent = 'Editing account for ' + name;
     
     // Clear all checkboxes first
-    const checks = document.querySelectorAll('.edit-perm-check');
-    checks.forEach(c => c.checked = false);
+    document.querySelectorAll('.edit-perm-check').forEach(c => c.checked = false);
+    document.querySelectorAll('.edit-dest-check').forEach(c => c.checked = false);
     
-    // Check the ones user has
+    // Check permissions
     if (Array.isArray(perms)) {
         perms.forEach(p => {
             const checkbox = document.querySelector(`.edit-perm-check[value="${p}"]`);
+            if (checkbox) checkbox.checked = true;
+        });
+    }
+
+    // Check destinations
+    if (Array.isArray(destIds)) {
+        destIds.forEach(did => {
+            const checkbox = document.querySelector(`.edit-dest-check[value="${did}"]`);
             if (checkbox) checkbox.checked = true;
         });
     }

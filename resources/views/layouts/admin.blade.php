@@ -66,6 +66,15 @@
         .modal-card textarea::placeholder {
             color: #9ca3af;
         }
+
+        @keyframes pulse-gold {
+            0% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(212, 175, 55, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0); }
+        }
+        .pulse-gold {
+            animation: pulse-gold 2s infinite;
+        }
     </style>
 </head>
 <body class="bg-tawa-cream font-sans text-gray-800 antialiased flex h-screen overflow-hidden">
@@ -74,7 +83,7 @@
         <!-- Logo Area -->
         <div class="h-24 flex flex-col items-center justify-center border-b border-white/5 px-6">
             <div class="flex items-center gap-3">
-                <div class="w-10 h-10 bg-tawa-gold rounded-lg flex items-center justify-center shadow-lg transform rotate-3">
+                <div class="w-10 h-10 bg-tawa-gold rounded-lg flex items-center justify-center shadow-lg transform rotate-3 pulse-gold">
                     <span class="text-tawa-green font-black text-xl italic">T</span>
                 </div>
                 <div>

@@ -28,7 +28,8 @@ class MediaCentreController extends Controller
             'announcements' => Announcement::latest()->get(),
             'photos' => MediaPhoto::orderBy('sort_order', 'desc')->get(),
             'videos' => MediaVideo::orderBy('sort_order', 'desc')->get(),
-            'publications' => \App\Models\Publication::latest()->get()
+            'publications' => \App\Models\Publication::latest()->get(),
+            'destinations' => \App\Models\Destination::orderBy('name')->get()
         ]);
     }
 
@@ -40,7 +41,8 @@ class MediaCentreController extends Controller
             'category' => 'required|string',
             'content' => 'required|string',
             'date' => 'required|date',
-            'image' => 'nullable|image|max:2048'
+            'image' => 'nullable|image|max:2048',
+            'destination_id' => 'nullable|exists:destinations,id'
         ]);
 
         $data['slug'] = Str::slug($request->title) . '-' . time();
@@ -61,7 +63,8 @@ class MediaCentreController extends Controller
             'category' => 'required|string',
             'content' => 'required|string',
             'date' => 'required|date',
-            'image' => 'nullable|image|max:2048'
+            'image' => 'nullable|image|max:2048',
+            'destination_id' => 'nullable|exists:destinations,id'
         ]);
 
         if ($request->hasFile('image')) {
@@ -92,7 +95,8 @@ class MediaCentreController extends Controller
             'content' => 'required|string',
             'type' => 'required|string',
             'author' => 'nullable|string',
-            'image' => 'nullable|image|max:2048'
+            'image' => 'nullable|image|max:2048',
+            'destination_id' => 'nullable|exists:destinations,id'
         ]);
 
         $data['is_active'] = true;
@@ -112,7 +116,8 @@ class MediaCentreController extends Controller
             'content' => 'required|string',
             'type' => 'required|string',
             'author' => 'nullable|string',
-            'image' => 'nullable|image|max:2048'
+            'image' => 'nullable|image|max:2048',
+            'destination_id' => 'nullable|exists:destinations,id'
         ]);
 
         if ($request->hasFile('image')) {
