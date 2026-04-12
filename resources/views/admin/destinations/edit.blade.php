@@ -46,6 +46,19 @@
                     </div>
 
                     <div class="md:col-span-2">
+                        <label class="flex items-center gap-4 p-5 bg-white/5 rounded-3xl border border-white/10 cursor-pointer group hover:bg-white/10 transition-all shadow-inner">
+                            <div class="relative w-12 h-6 rounded-full bg-white/10 transition-colors group-peer-checked:bg-tawa-gold">
+                                <input type="checkbox" name="is_featured" value="1" {{ old('is_featured', $destination->is_featured) ? 'checked' : '' }} class="peer hidden">
+                                <div class="absolute top-1 left-1 w-4 h-4 rounded-full bg-white transition-transform peer-checked:translate-x-6"></div>
+                            </div>
+                            <div class="flex-1">
+                                <p class="text-xs font-black text-white uppercase tracking-widest">Featured Area Status</p>
+                                <p class="text-[10px] text-white/30 font-bold uppercase tracking-widest mt-0.5">Surface this property on the Homepage global carousel.</p>
+                            </div>
+                        </label>
+                    </div>
+
+                    <div class="md:col-span-2">
                         <label class="block text-[10px] font-black text-white/40 uppercase tracking-widest mb-3">Zone Assignment</label>
                         <select name="zone_slug" class="w-full bg-white/5 rounded-2xl border border-white/10 px-6 py-4 text-sm font-bold text-white focus:ring-4 focus:ring-tawa-gold/20 focus:border-tawa-gold outline-none transition-all shadow-inner appearance-none cursor-pointer">
                             <option value="" class="bg-[#1A2A1B]">-- Independent or Unassigned --</option>
@@ -131,25 +144,36 @@
                     </div>
 
                     <div class="pt-6 border-t border-white/5">
-                        <label class="block text-[10px] font-black text-white/40 uppercase tracking-widest mb-4">Available Tours</label>
+                        <div class="flex items-center justify-between mb-4">
+                            <label class="block text-[10px] font-black text-white/40 uppercase tracking-widest">Available Tours & Safaris</label>
+                            <span class="text-[9px] font-bold text-tawa-gold/40 italic uppercase tracking-tighter">Maps to "Exclusive Safaris" in Frontend</span>
+                        </div>
                         <div id="tours-container" class="space-y-3">
-                            @php $tours = old('tours', $destination->tours ?? []); @endphp
-                            @foreach($tours as $item)
-                                <div class="flex items-center gap-2 group/field">
-                                    <input type="text" name="tours[]" value="{{ $item }}" class="flex-1 bg-white/5 rounded-lg border border-white/10 px-4 py-2 text-[10px] font-bold text-white outline-none focus:border-tawa-gold/40 transition-all">
-                                    <button type="button" onclick="this.parentElement.remove()" class="text-white/20 hover:text-red-400 transition-colors">×</button>
+                            @php 
+                                $tours = old('tours', $destination->tours ?? []); 
+                            @endphp
+                            @foreach($tours as $index => $item)
+                                @php
+                                    $tourName = is_array($item) ? ($item['name'] ?? '') : $item;
+                                    $isExclusive = is_array($item) ? ($item['is_exclusive'] ?? false) : false;
+                                @endphp
+                                <div class="flex flex-col gap-2 p-3 bg-white/5 rounded-xl border border-white/5 group/field animate-fade-up">
+                                    <div class="flex items-center gap-2">
+                                        <input type="text" name="tours[{{ $index }}][name]" value="{{ $tourName }}" class="flex-1 bg-white/5 rounded-lg border border-white/10 px-4 py-2 text-[10px] font-bold text-white outline-none focus:border-tawa-gold/40 transition-all" required>
+                                        <button type="button" onclick="this.closest('.group\\/field').remove()" class="text-white/20 hover:text-red-400 transition-colors px-2">×</button>
+                                    </div>
+                                    <label class="flex items-center gap-2 px-1 cursor-pointer">
+                                        <input type="checkbox" name="tours[{{ $index }}][is_exclusive]" value="1" {{ $isExclusive ? 'checked' : '' }} class="w-3 h-3 rounded border-white/10 bg-white/5 text-tawa-gold focus:ring-tawa-gold/20">
+                                        <span class="text-[9px] font-black text-white/30 uppercase tracking-widest">Exclusive Package</span>
+                                    </label>
                                 </div>
                             @endforeach
-                            @if(empty($tours))
-                                <div class="flex items-center gap-2">
-                                    <input type="text" name="tours[]" value="" class="flex-1 bg-white/5 rounded-lg border border-white/10 px-4 py-2 text-[10px] font-bold text-white outline-none focus:border-tawa-gold/40 transition-all" placeholder="e.g. Walking Safari">
-                                </div>
-                            @endif
                         </div>
-                        <button type="button" onclick="addInput('tours-container', 'tours[]')" class="mt-3 w-full py-2 bg-white/5 text-[10px] font-black text-tawa-gold uppercase tracking-widest rounded-lg border border-dashed border-white/10 hover:bg-white/10 transition-all">+ Add Tour</button>
+                        <button type="button" onclick="addTourInput()" class="mt-3 w-full py-2 bg-white/5 text-[10px] font-black text-tawa-gold uppercase tracking-widest rounded-lg border border-dashed border-white/10 hover:bg-white/10 transition-all">+ Add Safari Module</button>
                     </div>
 
                     <script>
+                        let tourCount = {{ count($tours) }};
                         function addInput(containerId, name) {
                             const container = document.getElementById(containerId);
                             const div = document.createElement('div');
@@ -159,6 +183,24 @@
                                 <button type="button" onclick="this.parentElement.remove()" class="text-white/20 hover:text-red-400 transition-colors">×</button>
                             `;
                             container.appendChild(div);
+                        }
+
+                        function addTourInput() {
+                            const container = document.getElementById('tours-container');
+                            const div = document.createElement('div');
+                            div.className = 'flex flex-col gap-2 p-3 bg-white/5 rounded-xl border border-white/5 group/field animate-fade-up';
+                            div.innerHTML = `
+                                <div class="flex items-center gap-2">
+                                    <input type="text" name="tours[${tourCount}][name]" value="" class="flex-1 bg-white/5 rounded-lg border border-white/10 px-4 py-2 text-[10px] font-bold text-white outline-none focus:border-tawa-gold/40 transition-all" required>
+                                    <button type="button" onclick="this.closest('.group\\\\/field').remove()" class="text-white/20 hover:text-red-400 transition-colors px-2">×</button>
+                                </div>
+                                <label class="flex items-center gap-2 px-1 cursor-pointer">
+                                    <input type="checkbox" name="tours[${tourCount}][is_exclusive]" value="1" class="w-3 h-3 rounded border-white/10 bg-white/5 text-tawa-gold focus:ring-tawa-gold/20">
+                                    <span class="text-[9px] font-black text-white/30 uppercase tracking-widest">Exclusive Package</span>
+                                </label>
+                            `;
+                            container.appendChild(div);
+                            tourCount++;
                         }
                     </script>
 
@@ -174,9 +216,33 @@
                             <div class="absolute inset-0 bg-black/60 flex items-center justify-center opacity-0 group-hover/img:opacity-100 transition-all backdrop-blur-sm">
                                 <span class="px-5 py-2 rounded-full bg-white/10 text-white text-[10px] font-black uppercase tracking-widest border border-white/20 shadow-xl">Replace Resource</span>
                             </div>
-                            <input type="file" name="image" class="absolute inset-0 opacity-0 cursor-pointer w-full h-full">
+                            <input type="file" name="image" class="absolute inset-0 opacity-0 cursor-pointer w-full h-full" accept="image/*">
                         </div>
+                        @error('image') <p class="text-red-400 text-[10px] font-bold mt-1">{{ $message }}</p> @enderror
                         <p class="text-[9px] font-bold text-white/20 text-center leading-relaxed italic">High-resolution assets recommended. (Max 5MB).</p>
+                    </div>
+
+                    <div class="pt-6 border-t border-white/5">
+                        <label class="block text-[10px] font-black text-white/40 uppercase tracking-widest mb-4">Assigned Personnel (Wardens/Managers)</label>
+                        <div class="bg-white/5 rounded-2xl p-4 border border-white/5 max-h-48 overflow-y-auto custom-scrollbar">
+                            <div class="space-y-2">
+                                @php $assignedIds = $destination->users->pluck('id')->toArray(); @endphp
+                                @foreach($users as $u)
+                                    @if(!$u->isAdmin())
+                                    <label class="flex items-center gap-3 p-2 hover:bg-white/5 rounded-xl cursor-pointer transition-colors group">
+                                        <input type="checkbox" name="assigned_users[]" value="{{ $u->id }}" 
+                                            {{ in_array($u->id, $assignedIds) ? 'checked' : '' }}
+                                            class="w-4 h-4 rounded border-white/10 bg-white/5 text-tawa-gold focus:ring-tawa-gold/20">
+                                        <div class="flex-1">
+                                            <p class="text-[10px] font-bold text-white group-hover:text-tawa-gold transition-colors">{{ $u->name }}</p>
+                                            <p class="text-[8px] text-white/40 uppercase tracking-widest">{{ $u->email }} • {{ $u->zone_slug ?? 'Global' }}</p>
+                                        </div>
+                                    </label>
+                                    @endif
+                                @endforeach
+                            </div>
+                        </div>
+                        <p class="mt-3 text-[9px] text-white/20 leading-relaxed italic font-medium">Assigned users will have management privileges for this specific destination profile.</p>
                     </div>
 
                     <!-- Gallery Management -->
@@ -295,6 +361,56 @@
                 <input type="file" name="file" class="bg-white/5 rounded-xl border border-white/10 px-2 py-3 text-[10px] text-white/60 flex-1 outline-none" accept=".pdf,.doc,.docx" required>
             </div>
             <button class="w-full py-3 bg-white/5 hover:bg-tawa-gold hover:text-tawa-green text-tawa-gold font-black text-xs uppercase tracking-[0.2em] rounded-xl transition-all border border-white/5">Upload Document</button>
+        </form>
+    </div>
+
+    {{-- Associated Announcements --}}
+    <div class="lg:col-span-2 bg-white/5 p-8 rounded-[2.5rem] shadow-2xl border border-white/5 backdrop-blur-md">
+        <h3 class="text-xl font-display font-black text-white tracking-tight uppercase mb-6 flex items-center gap-3">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-tawa-gold" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z" /></svg>
+            Property Announcements / Broadcasts
+        </h3>
+
+        <div class="space-y-4 mb-8 custom-scrollbar max-h-64 overflow-y-auto">
+             @php 
+                $announcements = \App\Models\Announcement::where('destination_id', $destination->id)->latest()->get();
+             @endphp
+             @forelse($announcements as $ann)
+                <div class="flex items-center justify-between p-4 bg-white/[0.03] rounded-2xl border border-white/5">
+                    <div>
+                        <p class="text-sm font-bold text-white">{{ $ann->title }}</p>
+                        <p class="text-[10px] text-white/40 uppercase tracking-widest mt-1">{{ $ann->type }} • {{ $ann->author }}</p>
+                    </div>
+                    <form method="POST" action="{{ route('admin.media-centre.announcements.destroy', $ann) }}">
+                        @csrf @method('DELETE')
+                        <button class="text-[10px] font-black text-red-400 hover:bg-red-500/10 px-3 py-1.5 rounded-lg transition-colors">REMOVE</button>
+                    </form>
+                </div>
+            @empty
+                <div class="text-center py-6 text-white/20 text-xs font-bold uppercase tracking-widest italic">No broadcasts recorded for this unit.</div>
+            @endforelse
+        </div>
+
+        <form action="{{ route('admin.media-centre.announcements.store') }}" method="POST" enctype="multipart/form-data" class="grid grid-cols-1 md:grid-cols-2 gap-6 border-t border-white/5 pt-6">
+            @csrf
+            <input type="hidden" name="destination_id" value="{{ $destination->id }}">
+            <div class="space-y-4">
+                <input type="text" name="title" placeholder="Announcement Title..." class="w-full bg-white/5 rounded-xl border border-white/10 px-5 py-3 text-sm font-bold text-white focus:border-tawa-gold outline-none" required>
+                <div class="flex gap-4">
+                    <input type="text" name="author" placeholder="Author" class="bg-white/5 rounded-xl border border-white/10 px-5 py-3 text-xs text-white flex-1 outline-none">
+                    <select name="type" class="bg-white/5 rounded-xl border border-white/10 px-5 py-3 text-xs text-white flex-1 outline-none cursor-pointer">
+                        <option value="General" class="bg-[#1A2A1B]">General</option>
+                        <option value="Operation" class="bg-[#1A2A1B]">Operation</option>
+                        <option value="Conservation" class="bg-[#1A2A1B]">Conservation</option>
+                        <option value="Tourism" class="bg-[#1A2A1B]">Tourism</option>
+                    </select>
+                </div>
+                <input type="file" name="image" class="w-full bg-white/5 rounded-xl border border-white/10 px-2 py-3 text-[10px] text-white/60 outline-none" accept="image/*">
+            </div>
+            <div class="flex flex-col gap-4">
+                <textarea name="content" rows="4" placeholder="Announcement details..." class="flex-1 w-full bg-white/5 rounded-xl border border-white/10 px-5 py-3 text-xs font-medium text-white focus:border-tawa-gold outline-none" required></textarea>
+                <button class="py-3 bg-white/5 hover:bg-tawa-gold hover:text-tawa-green text-tawa-gold font-black text-xs uppercase tracking-[0.2em] rounded-xl transition-all border border-white/5">Broadcast Now</button>
+            </div>
         </form>
     </div>
 </div>

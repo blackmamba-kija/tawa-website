@@ -85,6 +85,17 @@
                                             UNASSIGNED
                                         </span>
                                     @endif
+
+                                    @if($dest->is_featured)
+                                        <span class="text-[8px] font-black text-[#0A0F0A] bg-tawa-gold px-2 py-0.5 rounded uppercase tracking-tighter">Featured</span>
+                                    @endif
+
+                                    @php
+                                        $hasExclusive = is_array($dest->tours) && collect($dest->tours)->contains('is_exclusive', true);
+                                    @endphp
+                                    @if($hasExclusive)
+                                        <span class="text-[8px] font-black text-white bg-blue-600 px-2 py-0.5 rounded uppercase tracking-tighter">Exclusive</span>
+                                    @endif
                                 </div>
                             </div>
                         </div>

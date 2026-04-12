@@ -151,23 +151,36 @@
             </a>
             @endif
             
-            @if(auth()->user()->isAdmin())
+            @if(auth()->user()->isAdmin() || auth()->user()->hasPermission('manage_news') || auth()->user()->hasPermission('manage_announcements') || auth()->user()->hasPermission('manage_media'))
             <p class="px-4 text-[10px] font-black text-white/30 uppercase tracking-[0.2em] mt-8 mb-4">Content Library</p>
             
+            @if(auth()->user()->isAdmin())
             <a href="{{ route('admin.sliders.index') }}" class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 group {{ request()->routeIs('admin.sliders.*') ? 'nav-item-active' : 'text-white/60 hover:text-white hover:bg-white/5' }}">
                 <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 {{ request()->routeIs('admin.sliders.*') ? 'text-tawa-gold' : 'text-white/30 group-hover:text-tawa-gold' }}" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
                 </svg>
                 <span class="font-semibold text-sm">Home Sliders</span>
             </a>
+            @endif
 
+            <a href="{{ route('admin.media-centre.index') }}" class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 group {{ request()->routeIs('admin.media-centre.*') ? 'nav-item-active' : 'text-white/60 hover:text-white hover:bg-white/5' }}">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 {{ request()->routeIs('admin.media-centre.*') ? 'text-tawa-gold' : 'text-white/30 group-hover:text-tawa-gold' }}" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                </svg>
+                <span class="font-semibold text-sm">Media Centre</span>
+            </a>
+
+            @if(auth()->user()->isAdmin() || auth()->user()->hasPermission('manage_publications'))
             <a href="{{ route('admin.publications.index') }}" class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 group {{ request()->routeIs('admin.publications.*') ? 'nav-item-active' : 'text-white/60 hover:text-white hover:bg-white/5' }}">
                 <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 {{ request()->routeIs('admin.publications.*') ? 'text-tawa-gold' : 'text-white/30 group-hover:text-tawa-gold' }}" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h12M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
                 </svg>
                 <span class="font-semibold text-sm">Publications</span>
             </a>
+            @endif
+            @endif
 
+            @if(auth()->user()->isAdmin())
             <p class="px-4 text-[10px] font-black text-white/30 uppercase tracking-[0.2em] mt-8 mb-4">Institutional</p>
             
             <a href="{{ route('admin.about.index') }}" class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 group {{ request()->routeIs('admin.about.*') ? 'nav-item-active' : 'text-white/60 hover:text-white hover:bg-white/5' }}">
@@ -182,13 +195,6 @@
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.168 0.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332 0.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332 0.477-4.5 1.253" />
                 </svg>
                 <span class="font-semibold text-sm">Full About & History</span>
-            </a>
-
-            <a href="{{ route('admin.media-centre.index') }}" class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 group {{ request()->routeIs('admin.media-centre.*') ? 'nav-item-active' : 'text-white/60 hover:text-white hover:bg-white/5' }}">
-                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 {{ request()->routeIs('admin.media-centre.*') ? 'text-tawa-gold' : 'text-white/30 group-hover:text-tawa-gold' }}" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
-                </svg>
-                <span class="font-semibold text-sm">Media Centre</span>
             </a>
 
             <a href="{{ route('admin.users.index') }}" class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 group {{ request()->routeIs('admin.users.*') ? 'nav-item-active' : 'text-white/60 hover:text-white hover:bg-white/5' }}">
