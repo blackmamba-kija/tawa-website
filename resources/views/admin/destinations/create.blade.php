@@ -56,6 +56,88 @@
                         </select>
                     </div>
 
+                    <div class="md:col-span-2 space-y-8">
+                        <div>
+                            <label class="block text-[10px] font-black text-white/40 uppercase tracking-widest mb-3">Principal Attractions (Flora/Fauna/Geology)</label>
+                            <div id="attractions-container" class="space-y-3">
+                                <div class="flex gap-2">
+                                    <input type="text" name="attractions[]" class="flex-1 bg-white/5 rounded-xl border border-white/10 px-6 py-3 text-sm font-bold text-white outline-none" placeholder="e.g. Migration Herd">
+                                    <button type="button" onclick="this.parentElement.remove()" class="w-12 h-12 rounded-xl bg-red-500/10 text-red-500 flex items-center justify-center hover:bg-red-500 hover:text-white transition-all">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
+                                    </button>
+                                </div>
+                            </div>
+                            <button type="button" onclick="addAttraction()" class="mt-4 px-6 py-2 bg-white/5 text-white/40 text-[10px] font-black uppercase rounded-xl hover:bg-tawa-gold hover:text-tawa-green transition-all border border-white/10">Add Asset Tag</button>
+                        </div>
+
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <label class="block text-[10px] font-black text-white/40 uppercase tracking-widest">Safari Modules & Tour Packages</label>
+                                <button type="button" onclick="addTour()" class="px-4 py-1.5 bg-tawa-gold/20 text-tawa-gold text-[9px] font-black uppercase rounded-lg border border-tawa-gold/20 hover:bg-tawa-gold hover:text-tawa-green transition-all">Create New Package</button>
+                            </div>
+                            <div id="tours-container" class="space-y-4">
+                                {{-- Initial empty tour --}}
+                                <div class="bg-black/20 p-6 rounded-2xl border border-white/5 relative group">
+                                    <button type="button" onclick="this.parentElement.remove()" class="absolute top-4 right-4 w-8 h-8 rounded-lg bg-red-500/10 text-red-500 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+                                    </button>
+                                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                        <div>
+                                            <label class="block text-[9px] font-black text-white/20 uppercase mb-1">Package Title</label>
+                                            <input type="text" name="tours[0][name]" class="w-full bg-white/5 rounded-xl border border-white/10 px-4 py-2 text-sm font-bold text-white outline-none">
+                                        </div>
+                                        <div class="flex items-end pb-2">
+                                            <label class="flex items-center gap-3 cursor-pointer group/check">
+                                                <input type="checkbox" name="tours[0][is_exclusive]" value="1" class="w-5 h-5 rounded border-white/10 bg-white/5 text-tawa-gold focus:ring-tawa-gold/20">
+                                                <span class="text-[9px] font-black text-white/20 group-hover/check:text-tawa-gold uppercase tracking-widest transition-colors">Mark as VVIP Exclusive Collection</span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <script>
+                        let tourIndex = 1;
+                        function addAttraction() {
+                            const container = document.getElementById('attractions-container');
+                            const div = document.createElement('div');
+                            div.className = 'flex gap-2';
+                            div.innerHTML = `
+                                <input type="text" name="attractions[]" class="flex-1 bg-white/5 rounded-xl border border-white/10 px-6 py-3 text-sm font-bold text-white outline-none" placeholder="e.g. Rare Flora">
+                                <button type="button" onclick="this.parentElement.remove()" class="w-12 h-12 rounded-xl bg-red-500/10 text-red-500 flex items-center justify-center hover:bg-red-500 hover:text-white transition-all">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
+                                </button>
+                            `;
+                            container.appendChild(div);
+                        }
+                        function addTour() {
+                            const container = document.getElementById('tours-container');
+                            const div = document.createElement('div');
+                            div.className = 'bg-black/20 p-6 rounded-2xl border border-white/5 relative group';
+                            div.innerHTML = `
+                                <button type="button" onclick="this.parentElement.remove()" class="absolute top-4 right-4 w-8 h-8 rounded-lg bg-red-500/10 text-red-500 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+                                </button>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-[9px] font-black text-white/20 uppercase mb-1">Package Title</label>
+                                        <input type="text" name="tours[${tourIndex}][name]" class="w-full bg-white/5 rounded-xl border border-white/10 px-4 py-2 text-sm font-bold text-white outline-none">
+                                    </div>
+                                    <div class="flex items-end pb-2">
+                                        <label class="flex items-center gap-3 cursor-pointer group/check">
+                                            <input type="checkbox" name="tours[${tourIndex}][is_exclusive]" value="1" class="w-5 h-5 rounded border-white/10 bg-white/5 text-tawa-gold focus:ring-tawa-gold/20">
+                                            <span class="text-[9px] font-black text-white/20 group-hover/check:text-tawa-gold uppercase tracking-widest transition-colors">Mark as VVIP Exclusive Collection</span>
+                                        </label>
+                                    </div>
+                                </div>
+                            `;
+                            container.appendChild(div);
+                            tourIndex++;
+                        }
+                    </script>
+
                     <div class="md:col-span-2">
                         <label class="block text-[10px] font-black text-white/40 uppercase tracking-widest mb-3">Brief Description</label>
                         <textarea name="description" rows="3" class="w-full bg-white/5 rounded-2xl border border-white/10 px-6 py-4 text-sm font-bold text-white focus:ring-4 focus:ring-tawa-gold/20 focus:border-tawa-gold outline-none transition-all shadow-inner resize-none">{{ old('description') }}</textarea>

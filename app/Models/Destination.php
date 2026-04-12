@@ -8,12 +8,13 @@ class Destination extends Model
 {
     protected $fillable = [
         'name', 'slug', 'image', 'area', 'highlight', 'description', 
-        'about_content', 'category', 'is_active', 'sort_order',
+        'about_content', 'category', 'is_active', 'is_featured', 'sort_order',
         'tours', 'attractions', 'contact_phone', 'contact_email', 'zone_slug'
     ];
 
     protected $casts = [
         'is_active' => 'boolean',
+        'is_featured' => 'boolean',
         'tours' => 'array',
         'attractions' => 'array',
     ];

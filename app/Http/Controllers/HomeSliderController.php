@@ -11,7 +11,8 @@ class HomeSliderController extends Controller
     public function index()
     {
         $sliders = HomeSlider::orderBy('sort_order')->get();
-        return view('admin.sliders.index', compact('sliders'));
+        $destinations = \App\Models\Destination::orderBy('name')->get();
+        return view('admin.sliders.index', compact('sliders', 'destinations'));
     }
 
     public function store(Request $request)
@@ -31,6 +32,7 @@ class HomeSliderController extends Controller
                 'title'       => $request->title,
                 'subtitle'    => $request->subtitle,
                 'link'        => $request->link,
+                'destination_id' => $request->destination_id,
                 'sort_order'  => HomeSlider::count(),
             ]);
 
@@ -49,6 +51,7 @@ class HomeSliderController extends Controller
                 'title'      => $request->title,
                 'subtitle'   => $request->subtitle,
                 'link'       => $request->link,
+                'destination_id' => $request->destination_id,
                 'sort_order' => HomeSlider::count(),
             ]);
 
@@ -68,11 +71,37 @@ class HomeSliderController extends Controller
                 'title'      => $request->title,
                 'subtitle'   => $request->subtitle,
                 'link'       => $request->link,
+                'destination_id' => $request->destination_id,
                 'sort_order' => HomeSlider::count(),
             ]);
         }
 
         return redirect()->back()->with('success', 'Slide added successfully.');
+    }
+
+    public function update(Request $request, HomeSlider $slider)
+    {
+        $data = $request->validate([
+            'title'          => 'nullable|string|max:255',
+            'subtitle'       => 'nullable|string|max:255',
+            'link'           => 'nullable|string',
+            'destination_id' => 'nullable|exists:destinations,id',
+            'youtube_url'    => 'nullable|url',
+        ]);
+
+        if ($request->hasFile('image_path')) {
+            $path = $request->file('image_path')->store('sliders', 'public');
+            $data['image_path'] = Storage::url($path);
+        }
+
+        if ($request->hasFile('video_path')) {
+            $path = $request->file('video_path')->store('sliders/videos', 'public');
+            $data['video_path'] = Storage::url($path);
+        }
+
+        $slider->update($data);
+
+        return redirect()->back()->with('success', 'Slide intelligence updated.');
     }
 
     public function destroy(HomeSlider $slider)

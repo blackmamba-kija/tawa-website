@@ -86,6 +86,12 @@
                                 <img src="" class="w-full h-full object-cover">
                             </div>
                         </div>
+                        <div class="pt-4">
+                            <label class="flex items-center gap-3 cursor-pointer group">
+                                <input type="checkbox" name="is_featured" value="1" class="w-5 h-5 rounded border-white/10 bg-white/5 text-tawa-gold focus:ring-tawa-gold/20">
+                                <span class="text-[10px] font-black text-white/40 group-hover:text-white uppercase tracking-widest transition-colors">Surface as Primary Story (Homepage)</span>
+                            </label>
+                        </div>
                     </div>
                     <div class="flex flex-col">
                         <label class="block text-[10px] font-black text-white/40 uppercase tracking-widest mb-1.5 px-1">Article Content</label>
@@ -264,6 +270,12 @@
                                 <img src="" class="w-full h-full object-cover">
                             </div>
                         </div>
+                        <div class="pt-4">
+                            <label class="flex items-center gap-3 cursor-pointer group">
+                                <input type="checkbox" name="is_featured" value="1" class="w-5 h-5 rounded border-white/10 bg-white/5 text-tawa-gold focus:ring-tawa-gold/20">
+                                <span class="text-[10px] font-black text-white/40 group-hover:text-white uppercase tracking-widest transition-colors">Feature in Home Priority Bar (Marquee)</span>
+                            </label>
+                        </div>
                     </div>
                     <div class="flex flex-col">
                         <label class="block text-[10px] font-black text-white/40 uppercase tracking-widest mb-1.5 px-1">Detailed Info</label>
@@ -289,10 +301,18 @@
                         </div>
                         <div>
                             <h4 class="font-display font-black text-white leading-tight group-hover:text-tawa-gold transition-colors">{{ $item->title }}</h4>
-                            <p class="text-[10px] font-bold text-white/30 uppercase tracking-widest mt-1.5">{{ $item->type }} • posted by <span class="text-white/50">{{ $item->author ?? 'Admin' }}</span></p>
+                            <div class="flex items-center gap-2 mt-1.5">
+                                @if($item->is_featured)
+                                <span class="px-1.5 py-0.5 bg-tawa-gold text-tawa-green text-[7px] font-black uppercase rounded tracking-tighter shadow-lg">PINNED</span>
+                                @endif
+                                <p class="text-[10px] font-bold text-white/30 uppercase tracking-widest">{{ $item->type }} • posted by <span class="text-white/50">{{ $item->author ?? 'Admin' }}</span></p>
+                            </div>
                         </div>
                     </div>
                     <div class="flex gap-2">
+                        <button onclick="openEditAnnouncement({{ json_encode($item) }})" class="w-10 h-10 rounded-xl bg-white/5 text-white/60 border border-white/10 flex items-center justify-center hover:bg-white hover:text-tawa-green transition-all shadow-lg">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" /></svg>
+                        </button>
                          <form action="{{ route('admin.media-centre.announcements.destroy', $item) }}" method="POST" onsubmit="return confirm('Remove this announcement?')">
                             @csrf @method('DELETE')
                             <button type="submit" class="w-10 h-10 rounded-xl bg-red-500/10 text-red-400 border border-red-500/20 flex items-center justify-center hover:bg-red-500 hover:text-white transition-all shadow-lg">
@@ -559,19 +579,159 @@
     @endif
 </div>
 
+{{-- EDIT MODALS --}}
+<div id="edit-news-modal" class="fixed inset-0 z-[100] hidden flex items-center justify-center bg-black/80 backdrop-blur-xl p-4">
+    <div class="bg-[#121812] border border-white/10 rounded-[2.5rem] w-full max-w-4xl max-h-[90vh] overflow-y-auto custom-scrollbar shadow-2xl relative">
+        <button onclick="closeModal('edit-news-modal')" class="absolute top-8 right-8 text-white/40 hover:text-white transition-colors">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l18 18" /></svg>
+        </button>
+        
+        <div class="p-12">
+            <h3 class="text-3xl font-display font-black text-white uppercase tracking-tight mb-8">Refine News Intelligence</h3>
+            <form id="edit-news-form" method="POST" enctype="multipart/form-data">
+                @csrf @method('PUT')
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="space-y-6">
+                        <div>
+                            <label class="block text-[10px] font-black text-white/40 uppercase tracking-widest mb-2 px-1">Headline</label>
+                            <input type="text" name="title" id="edit-news-title" required class="w-full bg-white/5 rounded-2xl border-white/10 px-6 py-4 border text-white font-bold outline-none focus:ring-4 focus:ring-tawa-gold/20">
+                        </div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-[10px] font-black text-white/40 uppercase tracking-widest mb-2 px-1">Category</label>
+                                <select name="category" id="edit-news-category" class="w-full bg-white/5 rounded-2xl border-white/10 px-6 py-4 border text-white font-bold appearance-none outline-none">
+                                    <option value="News">News</option>
+                                    <option value="Conservation">Conservation</option>
+                                    <option value="Community">Community</option>
+                                    <option value="Tourism">Tourism</option>
+                                    <option value="Operation">Operation</option>
+                                    <option value="Upcoming">Upcoming</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-[10px] font-black text-white/40 uppercase tracking-widest mb-2 px-1">Date</label>
+                                <input type="date" name="date" id="edit-news-date" required class="w-full bg-white/5 rounded-2xl border-white/10 px-6 py-4 border text-white font-bold outline-none">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-black text-white/40 uppercase tracking-widest mb-2 px-1">Institutional Assignment</label>
+                            <select name="destination_id" id="edit-news-destination" class="w-full bg-white/5 rounded-2xl border-white/10 px-6 py-4 border text-white font-bold appearance-none outline-none">
+                                <option value="">Global / Non-specific</option>
+                                @foreach($destinations as $d)
+                                    <option value="{{ $d->id }}">{{ $d->name }}</option>
+                                @endforeach
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-black text-white/40 uppercase tracking-widest mb-2 px-1">Visual Resource</label>
+                            <input type="file" name="image" onchange="previewImage(this, 'edit-news-preview')" class="w-full text-xs text-white/40 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-[10px] file:font-black file:bg-white/5 file:text-white cursor-pointer">
+                            <div id="edit-news-preview" class="mt-4 aspect-video rounded-2xl overflow-hidden border border-white/10 bg-white/5">
+                                <img src="" class="w-full h-full object-cover">
+                            </div>
+                        </div>
+                        <div class="pt-4">
+                            <label class="flex items-center gap-3 cursor-pointer group">
+                                <input type="checkbox" name="is_featured" id="edit-news-featured" value="1" class="w-5 h-5 rounded border-white/10 bg-white/5 text-tawa-gold focus:ring-tawa-gold/20">
+                                <span class="text-[10px] font-black text-white/40 group-hover:text-white uppercase tracking-widest transition-colors">Surface as Primary Story (Homepage)</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="flex flex-col">
+                        <label class="block text-[10px] font-black text-white/40 uppercase tracking-widest mb-2 px-1">Article Body</label>
+                        <textarea name="content" id="edit-news-content" rows="12" required class="flex-1 w-full bg-white/5 rounded-2xl border-white/10 px-6 py-4 border text-white font-medium outline-none focus:ring-4 focus:ring-tawa-gold/20 custom-scrollbar"></textarea>
+                    </div>
+                </div>
+                <div class="mt-10 flex justify-end">
+                    <button type="submit" class="bg-tawa-gold text-tawa-green font-black px-12 py-5 rounded-2xl shadow-2xl hover:bg-white transition-all uppercase tracking-[0.2em] text-xs">Update Intelligence</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div id="edit-announcement-modal" class="fixed inset-0 z-[100] hidden flex items-center justify-center bg-black/80 backdrop-blur-xl p-4">
+    <div class="bg-[#121812] border border-white/10 rounded-[2.5rem] w-full max-w-4xl max-h-[90vh] overflow-y-auto custom-scrollbar shadow-2xl relative">
+        <button onclick="closeModal('edit-announcement-modal')" class="absolute top-8 right-8 text-white/40 hover:text-white transition-colors">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l18 18" /></svg>
+        </button>
+        
+        <div class="p-12">
+            <h3 class="text-3xl font-display font-black text-white uppercase tracking-tight mb-8">Refine Global Broadcast</h3>
+            <form id="edit-announcement-form" method="POST" enctype="multipart/form-data">
+                @csrf @method('PUT')
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="space-y-6">
+                        <div>
+                            <label class="block text-[10px] font-black text-white/40 uppercase tracking-widest mb-2 px-1">Announcement Subject</label>
+                            <input type="text" name="title" id="edit-ann-title" required class="w-full bg-white/5 rounded-2xl border-white/10 px-6 py-4 border text-white font-bold outline-none focus:ring-4 focus:ring-tawa-gold/20">
+                        </div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-[10px] font-black text-white/40 uppercase tracking-widest mb-2 px-1">Broadcaster / Dept</label>
+                                <input type="text" name="author" id="edit-ann-author" class="w-full bg-white/5 rounded-2xl border-white/10 px-6 py-4 border text-white font-bold outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-[10px] font-black text-white/40 uppercase tracking-widest mb-2 px-1">Classification</label>
+                                <select name="type" id="edit-ann-type" class="w-full bg-white/5 rounded-2xl border-white/10 px-6 py-4 border text-white font-bold appearance-none outline-none">
+                                    <option value="Conservation">Conservation</option>
+                                    <option value="Community">Community</option>
+                                    <option value="Tourism">Tourism</option>
+                                    <option value="Operation">Operation</option>
+                                    <option value="Upcoming">Upcoming</option>
+                                    <option value="General">General</option>
+                                    <option value="Tender">Tender</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-black text-white/40 uppercase tracking-widest mb-2 px-1">Associated Property</label>
+                            <select name="destination_id" id="edit-ann-destination" class="w-full bg-white/5 rounded-2xl border-white/10 px-6 py-4 border text-white font-bold appearance-none outline-none">
+                                <option value="">Global / Non-specific</option>
+                                @foreach($destinations as $d)
+                                    <option value="{{ $d->id }}">{{ $d->name }}</option>
+                                @endforeach
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-black text-white/40 uppercase tracking-widest mb-2 px-1">Broadcast Banner</label>
+                            <input type="file" name="image" onchange="previewImage(this, 'edit-ann-preview')" class="w-full text-xs text-white/40 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-[10px] file:font-black file:bg-white/5 file:text-white cursor-pointer">
+                            <div id="edit-ann-preview" class="mt-4 aspect-video rounded-2xl overflow-hidden border border-white/10 bg-white/5">
+                                <img src="" class="w-full h-full object-cover">
+                            </div>
+                        </div>
+                        <div class="pt-4">
+                            <label class="flex items-center gap-3 cursor-pointer group">
+                                <input type="checkbox" name="is_featured" id="edit-ann-featured" value="1" class="w-5 h-5 rounded border-white/10 bg-white/5 text-tawa-gold focus:ring-tawa-gold/20">
+                                <span class="text-[10px] font-black text-white/40 group-hover:text-white uppercase tracking-widest transition-colors">Feature in Home Priority Bar (Marquee)</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="flex flex-col">
+                        <label class="block text-[10px] font-black text-white/40 uppercase tracking-widest mb-2 px-1">Broadcast Transmission Details</label>
+                        <textarea name="content" id="edit-ann-content" rows="12" required class="flex-1 w-full bg-white/5 rounded-2xl border-white/10 px-6 py-4 border text-white font-medium outline-none focus:ring-4 focus:ring-tawa-gold/20 custom-scrollbar"></textarea>
+                    </div>
+                </div>
+                <div class="mt-10 flex justify-end">
+                    <button type="submit" class="bg-tawa-gold text-tawa-green font-black px-12 py-5 rounded-2xl shadow-2xl hover:bg-white transition-all uppercase tracking-[0.2em] text-xs">Authorize Broadcast Update</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
 <script>
 function showTab(tab) {
     document.querySelectorAll('.tab-pane').forEach(el => el.classList.add('hidden'));
     document.getElementById(tab + '-tab').classList.remove('hidden');
     
     document.querySelectorAll('.tab-btn').forEach(el => {
-        el.classList.remove('bg-tawa-gold', 'text-tawa-green', 'shadow-gold', 'border-tawa-gold');
-        el.classList.add('bg-white/5', 'text-white/40', 'border-white/5');
+        el.classList.remove('border-tawa-gold', 'text-tawa-gold');
+        el.classList.add('border-transparent', 'text-white/40');
     });
     
     const activeBtn = document.getElementById('tab-' + tab);
-    activeBtn.classList.remove('bg-white/5', 'text-white/40', 'border-white/5');
-    activeBtn.classList.add('bg-tawa-gold', 'text-tawa-green', 'shadow-gold', 'border-tawa-gold');
+    activeBtn.classList.remove('border-transparent', 'text-white/40');
+    activeBtn.classList.add('border-tawa-gold', 'text-tawa-gold');
 }
 
 function previewImage(input, targetId) {
@@ -593,10 +753,59 @@ function previewImage(input, targetId) {
     }
 }
 
+function closeModal(id) {
+    document.getElementById(id).classList.add('hidden');
+    document.body.style.overflow = '';
+}
+
 function openEditNews(article) {
-    // Premium reveal for future modal implementation
-    console.log("Edit requested for:", article.title);
-    alert("Integration Terminal: Secure editing for '" + article.title + "' is being prepared.");
+    const modal = document.getElementById('edit-news-modal');
+    const form = document.getElementById('edit-news-form');
+    
+    form.action = `/admin/media-centre/news/${article.id}`;
+    document.getElementById('edit-news-title').value = article.title;
+    document.getElementById('edit-news-category').value = article.category;
+    document.getElementById('edit-news-date').value = article.date.split('T')[0];
+    document.getElementById('edit-news-content').value = article.content;
+    document.getElementById('edit-news-destination').value = article.destination_id || '';
+    document.getElementById('edit-news-featured').checked = article.is_featured;
+    
+    const preview = document.getElementById('edit-news-preview');
+    const img = preview.querySelector('img');
+    if (article.image) {
+        img.src = article.image;
+        preview.classList.remove('hidden');
+    } else {
+        preview.classList.add('hidden');
+    }
+    
+    modal.classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
+}
+
+function openEditAnnouncement(item) {
+    const modal = document.getElementById('edit-announcement-modal');
+    const form = document.getElementById('edit-announcement-form');
+    
+    form.action = `/admin/media-centre/announcements/${item.id}`;
+    document.getElementById('edit-ann-title').value = item.title;
+    document.getElementById('edit-ann-author').value = item.author || '';
+    document.getElementById('edit-ann-type').value = item.type;
+    document.getElementById('edit-ann-content').value = item.content;
+    document.getElementById('edit-ann-destination').value = item.destination_id || '';
+    document.getElementById('edit-ann-featured').checked = item.is_featured;
+    
+    const preview = document.getElementById('edit-ann-preview');
+    const img = preview.querySelector('img');
+    if (item.image_path) {
+        img.src = item.image_path;
+        preview.classList.remove('hidden');
+    } else {
+        preview.classList.add('hidden');
+    }
+    
+    modal.classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
 }
 </script>
 @endsection

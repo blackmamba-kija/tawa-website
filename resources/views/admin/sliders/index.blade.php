@@ -60,6 +60,16 @@
                         <input type="text" name="subtitle" class="w-full bg-white/5 rounded-2xl border-white/10 px-6 py-4 border text-white outline-none focus:ring-4 focus:ring-tawa-gold/10 transition-all font-bold placeholder-white/10" placeholder="e.g. JOURNEY INTO THE CORE">
                     </div>
 
+                    <div>
+                        <label class="block text-[10px] font-black text-white/40 uppercase tracking-widest mb-3 px-1">Linked Destination (Protected Area)</label>
+                        <select name="destination_id" class="w-full bg-white/5 rounded-2xl border-white/10 px-6 py-4 border text-white outline-none focus:ring-4 focus:ring-tawa-gold/10 transition-all font-bold appearance-none cursor-pointer">
+                            <option value="" class="bg-[#1A2A1B]">-- Global Intro --</option>
+                            @foreach($destinations as $d)
+                                <option value="{{ $d->id }}" class="bg-[#1A2A1B]">{{ $d->name }}</option>
+                            @endforeach
+                        </select>
+                    </div>
+
                     {{-- Local Asset Loaders --}}
                     <div id="imageField">
                         <label class="block text-[10px] font-black text-white/40 uppercase tracking-widest mb-3 px-1">Visual Ingestion (Photo)</label>
@@ -142,14 +152,26 @@
                     @elseif($slider->type === 'video' && $slider->video_path)
                         <p class="text-[9px] text-blue-400 font-bold mt-4 uppercase tracking-tighter truncate opacity-60">{{ basename($slider->video_path) }}</p>
                     @endif
+
+                    @if($slider->destination_id)
+                        <div class="mt-4 flex items-center gap-2">
+                             <div class="w-2 h-2 rounded-full bg-tawa-gold"></div>
+                             <span class="text-[10px] font-black text-tawa-gold uppercase tracking-widest">Linked to {{ $slider->destination->name }}</span>
+                        </div>
+                    @endif
                 </div>
                 <div class="mt-10 flex items-center justify-between">
-                    <form action="{{ route('admin.sliders.destroy', $slider) }}" method="POST" onsubmit="return confirm('Secure confirmation required: Purge visual asset?')">
-                        @csrf @method('DELETE')
-                        <button class="px-8 py-4 bg-red-500/10 text-red-400 font-black text-[10px] uppercase tracking-[0.3em] rounded-2xl hover:bg-red-500 hover:text-white transition-all border border-red-500/20 shadow-xl shadow-red-500/5">
-                            Purge Asset
+                    <div class="flex gap-2">
+                        <button onclick="openEditSlider({{ json_encode($slider) }})" class="px-8 py-4 bg-white/5 text-white/60 font-black text-[10px] uppercase tracking-[0.3em] rounded-2xl hover:bg-tawa-gold hover:text-tawa-green transition-all border border-white/10 shadow-xl">
+                            Edit Slide
                         </button>
-                    </form>
+                        <form action="{{ route('admin.sliders.destroy', $slider) }}" method="POST" onsubmit="return confirm('Secure confirmation required: Purge visual asset?')">
+                            @csrf @method('DELETE')
+                            <button class="px-8 py-4 bg-red-500/10 text-red-400 font-black text-[10px] uppercase tracking-[0.3em] rounded-2xl hover:bg-red-500 hover:text-white transition-all border border-red-500/20 shadow-xl shadow-red-500/5">
+                                Purge Asset
+                            </button>
+                        </form>
+                    </div>
                     <div class="w-10 h-10 rounded-full bg-white/5 border border-white/5 flex items-center justify-center opacity-40 group-hover:opacity-100 transition-all">
                         <span class="text-[10px] font-black text-white/20">ID#{{ $slider->id }}</span>
                     </div>
@@ -167,8 +189,86 @@
     </div>
 </div>
 
+{{-- EDIT MODAL --}}
+<div id="edit-slider-modal" class="fixed inset-0 z-[100] hidden flex items-center justify-center bg-black/80 backdrop-blur-xl p-4">
+    <div class="bg-[#121812] border border-white/10 rounded-[2.5rem] w-full max-w-4xl max-h-[90vh] overflow-y-auto custom-scrollbar shadow-2xl relative">
+        <button onclick="closeModal('edit-slider-modal')" class="absolute top-8 right-8 text-white/40 hover:text-white transition-colors">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l18 18" /></svg>
+        </button>
+        
+        <div class="p-12">
+            <h3 class="text-3xl font-display font-black text-white uppercase tracking-tight mb-8">Refine Atmosphere Intelligence</h3>
+            <form id="edit-slider-form" method="POST" enctype="multipart/form-data">
+                @csrf @method('PUT')
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="space-y-6">
+                        <div>
+                            <label class="block text-[10px] font-black text-white/40 uppercase tracking-widest mb-1.5 px-1">Primary Headline</label>
+                            <input type="text" name="title" id="edit-slider-title" class="w-full bg-white/5 rounded-2xl border-white/10 px-6 py-4 border text-white outline-none focus:ring-4 focus:ring-tawa-gold/10 transition-all font-bold">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-black text-white/40 uppercase tracking-widest mb-1.5 px-1">Supportive Subtitle</label>
+                            <input type="text" name="subtitle" id="edit-slider-subtitle" class="w-full bg-white/5 rounded-2xl border-white/10 px-6 py-4 border text-white outline-none focus:ring-4 focus:ring-tawa-gold/10 transition-all font-bold">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-black text-white/40 uppercase tracking-widest mb-1.5 px-1">Linked Destination</label>
+                            <select name="destination_id" id="edit-slider-destination" class="w-full bg-white/5 rounded-2xl border-white/10 px-6 py-4 border text-white outline-none focus:ring-4 focus:ring-tawa-gold/10 transition-all font-bold appearance-none">
+                                <option value="" class="bg-[#1A2A1B]">-- Global Intro --</option>
+                                @foreach($destinations as $d)
+                                    <option value="{{ $d->id }}" class="bg-[#1A2A1B]">{{ $d->name }}</option>
+                                @endforeach
+                            </select>
+                        </div>
+                    </div>
+                    <div class="space-y-6">
+                        <div id="edit-youtube-container" class="hidden">
+                            <label class="block text-[10px] font-black text-white/40 uppercase tracking-widest mb-1.5 px-1">YouTube URL</label>
+                            <input type="url" name="youtube_url" id="edit-slider-youtube" class="w-full bg-white/5 rounded-2xl border-white/10 px-6 py-4 border text-white outline-none focus:ring-4 focus:ring-red-500/10 transition-all font-bold">
+                        </div>
+                        <div class="pt-4">
+                            <label class="block text-[10px] font-black text-white/40 uppercase tracking-widest mb-4">Replace Visual (Optional)</label>
+                            <input type="file" name="image_path" id="edit-image-input" class="w-full text-xs text-white/40 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-[10px] file:font-black file:bg-white/5 file:text-white" accept="image/*">
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-10 flex justify-end">
+                    <button type="submit" class="bg-tawa-gold text-tawa-green font-black px-12 py-5 rounded-2xl shadow-2xl hover:bg-white transition-all uppercase tracking-[0.2em] text-xs">Update Asset Intelligence</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
 <script>
+function openEditSlider(slider) {
+    const modal = document.getElementById('edit-slider-modal');
+    const form  = document.getElementById('edit-slider-form');
+    form.action = `/admin/sliders/${slider.id}`;
+    
+    document.getElementById('edit-slider-title').value = slider.title || '';
+    document.getElementById('edit-slider-subtitle').value = slider.subtitle || '';
+    document.getElementById('edit-slider-destination').value = slider.destination_id || '';
+    
+    const ytCont = document.getElementById('edit-youtube-container');
+    const ytInput = document.getElementById('edit-slider-youtube');
+    if (slider.type === 'youtube') {
+        ytCont.classList.remove('hidden');
+        ytInput.value = slider.youtube_url || '';
+    } else {
+        ytCont.classList.add('hidden');
+    }
+
+    modal.classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
+}
+
+function closeModal(id) {
+    document.getElementById(id).classList.add('hidden');
+    document.body.style.overflow = '';
+}
+
 function switchType(type) {
+...
     document.getElementById('typeInput').value = type;
     const imgField = document.getElementById('imageField');
     const vidField = document.getElementById('videoField');

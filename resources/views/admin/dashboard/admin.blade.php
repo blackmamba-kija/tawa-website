@@ -181,6 +181,46 @@
     </div>
 </div>
 
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-10">
+    <div class="animate-fade-up delay-1 bg-white/[0.05] rounded-[2.5rem] p-8 border border-white/5 shadow-2xl">
+        <h4 class="font-display font-black text-white text-xl tracking-tight mb-6 flex items-center gap-3">
+             <div class="w-2 h-6 bg-tawa-gold rounded-full"></div>
+             Zones Distribution
+        </h4>
+        <div class="space-y-4">
+            @foreach($zone_stats as $z)
+            @php
+                 $percent = $stats['destinations'] > 0 ? ($z->destinations_count / $stats['destinations']) * 100 : 0;
+            @endphp
+            <div>
+                <div class="flex justify-between items-center mb-2">
+                    <span class="text-xs font-black text-white uppercase tracking-widest">{{ $z->name }}</span>
+                    <span class="text-[10px] font-black text-tawa-gold">{{ $z->destinations_count }} units</span>
+                </div>
+                <div class="w-full h-2 bg-white/5 rounded-full overflow-hidden">
+                    <div class="h-full bg-tawa-gold rounded-full transition-all duration-1000" style="width: {{ $percent }}%"></div>
+                </div>
+            </div>
+            @endforeach
+        </div>
+    </div>
+
+    <div class="animate-fade-up delay-2 bg-white/[0.05] rounded-[2.5rem] p-8 border border-white/5 shadow-2xl">
+        <h4 class="font-display font-black text-white text-xl tracking-tight mb-6 flex items-center gap-3">
+             <div class="w-2 h-6 bg-emerald-500 rounded-full"></div>
+             Human Resource Mix
+        </h4>
+        <div class="grid grid-cols-2 gap-4">
+            @foreach($user_roles as $role => $count)
+            <div class="bg-white/5 p-4 rounded-2xl border border-white/5">
+                <p class="text-[9px] font-black text-white/30 uppercase tracking-[0.2em] mb-1">{{ $role }}</p>
+                <p class="text-2xl font-black text-white">{{ $count }}</p>
+            </div>
+            @endforeach
+        </div>
+    </div>
+</div>
+
 <script>
 document.addEventListener('DOMContentLoaded', function() {
     // Activity Chart (Line)

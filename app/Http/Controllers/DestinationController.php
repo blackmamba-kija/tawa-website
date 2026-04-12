@@ -46,7 +46,7 @@ class DestinationController extends Controller
     {
         if (!auth()->user()->isAdmin()) abort(403);
 
-        $request->validate([
+        $data = $request->validate([
             'name' => 'required|string|max:255',
             'description' => 'nullable|string',
             'about_content' => 'nullable|string',
@@ -55,12 +55,29 @@ class DestinationController extends Controller
             'category' => 'nullable|string',
             'zone_slug' => 'nullable|string|exists:zones,slug',
             'image' => 'nullable|image|max:5120',
+            'attractions' => 'nullable|array',
+            'tours' => 'nullable|array'
         ]);
 
-        $data = $request->except(['image', 'gallery_new']);
-        
         if ($request->hasFile('image')) {
             $data['image'] = $request->file('image')->store('destinations', 'public');
+        }
+
+        $data['is_active'] = $request->has('is_active');
+        $data['is_featured'] = $request->has('is_featured');
+
+        // Normalize tours structure for JSON storage
+        if ($request->has('tours') && is_array($request->tours)) {
+            $normalizedTours = [];
+            foreach ($request->tours as $tour) {
+                if (isset($tour['name'])) {
+                    $normalizedTours[] = [
+                        'name' => $tour['name'],
+                        'is_exclusive' => isset($tour['is_exclusive']) && $tour['is_exclusive'] == "1"
+                    ];
+                }
+            }
+            $data['tours'] = $normalizedTours;
         }
 
         $destination = Destination::create($data);
@@ -90,8 +107,9 @@ class DestinationController extends Controller
         }
 
         $zones = \App\Models\Zone::orderBy('name')->get();
+        $users = \App\Models\User::orderBy('name')->get();
 
-        return view('admin.destinations.edit', compact('destination', 'zones'));
+        return view('admin.destinations.edit', compact('destination', 'zones', 'users'));
     }
 
     public function update(Request $request, Destination $destination)
@@ -104,30 +122,54 @@ class DestinationController extends Controller
             }
         }
 
-        $request->validate([
+        $data = $request->validate([
             'name' => 'required|string|max:255',
+            'category' => 'nullable|string',
             'description' => 'nullable|string',
             'about_content' => 'nullable|string',
             'area' => 'nullable|string',
             'highlight' => 'nullable|string',
-            'category' => 'nullable|string',
-            'zone_slug' => 'nullable|string|exists:zones,slug',
             'contact_phone' => 'nullable|string',
-            'contact_email' => 'nullable|string',
+            'contact_email' => 'nullable|email',
+            'zone_slug' => 'nullable|string',
+            'image' => 'nullable|image|max:5120',
             'attractions' => 'nullable|array',
             'tours' => 'nullable|array',
+            'is_featured' => 'nullable|boolean'
         ]);
+
+        $data['is_active'] = $request->has('is_active');
+        $data['is_featured'] = $request->has('is_featured');
 
         // If a new main image is uploaded
         if ($request->hasFile('image')) {
             $path = $request->file('image')->store('destinations', 'public');
             $destination->image = $path;
+            // No need to call save() here yet, update() will handle it if we add to $data
+            // but for safety with existing logic, we can keep it or just merge into $data
+            $data['image'] = $path;
         }
 
-        $destination->update($request->only([
-            'name', 'description', 'about_content', 'area', 'highlight', 'category', 'zone_slug',
-            'contact_phone', 'contact_email', 'attractions', 'tours'
-        ]));
+        // Normalize tours structure for JSON storage
+        if ($request->has('tours') && is_array($request->tours)) {
+            $normalizedTours = [];
+            foreach ($request->tours as $tour) {
+                if (isset($tour['name'])) {
+                    $normalizedTours[] = [
+                        'name' => $tour['name'],
+                        'is_exclusive' => isset($tour['is_exclusive']) && $tour['is_exclusive'] == "1"
+                    ];
+                }
+            }
+            $data['tours'] = $normalizedTours;
+        }
+
+        $destination->update($data);
+
+        // Handle User Assignments
+        if ($request->has('assigned_users')) {
+            $destination->users()->sync($request->assigned_users);
+        }
 
         // Handle Gallery Deletions
         if ($request->has('gallery_delete')) {
