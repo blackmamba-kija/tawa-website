@@ -48,5 +48,32 @@
             <h4 class="text-xl font-display font-black text-white/40 uppercase tracking-widest">No Sectors Found</h4>
         </div>
     @endforelse
+
+    {{-- Fallback Card for Unassigned Destinations (Legacy Data) --}}
+    @if(auth()->user()->isAdmin())
+    <a href="{{ route('admin.destinations.index', ['zone' => 'unassigned']) }}" class="animate-fade-up delay-4 group rounded-[2.5rem] bg-red-500/5 hover:bg-red-500/10 border border-red-500/10 hover:border-red-500/30 overflow-hidden flex flex-col relative shadow-2xl backdrop-blur-md transition-all duration-300">
+        <div class="p-8 pb-4 flex items-center justify-between">
+            <div class="w-16 h-16 rounded-2xl bg-red-500/10 flex items-center justify-center text-red-500 shadow-inner border border-red-500/20 group-hover:scale-110 transition-transform duration-500">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                </svg>
+            </div>
+            <div class="text-right">
+                <span class="px-4 py-1.5 rounded-full bg-white/5 text-white/40 group-hover:text-red-400 group-hover:bg-red-500/10 text-[10px] font-black uppercase tracking-widest border border-white/10 transition-all">
+                    Pending Assignment
+                </span>
+            </div>
+        </div>
+        
+        <div class="p-8 pt-4 flex-1 flex flex-col">
+            <h3 class="text-2xl font-display font-black text-white leading-tight mb-2 group-hover:text-red-400 transition-colors">Unassigned Units</h3>
+            <p class="text-sm font-medium text-white/40 line-clamp-2 leading-relaxed">Protected areas created before sectors were established, pending assignment.</p>
+            
+            <div class="mt-8 flex items-center text-xs font-black text-red-500 uppercase tracking-[0.2em] gap-2 opacity-60 group-hover:opacity-100 transition-opacity">
+                Review Units <span class="text-lg leading-none">&rarr;</span>
+            </div>
+        </div>
+    </a>
+    @endif
 </div>
 @endsection
