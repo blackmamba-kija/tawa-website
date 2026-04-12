@@ -12,6 +12,13 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;800;900&display=swap" rel="stylesheet">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <style>
+        html, body {
+            background-color: #0A0F0A !important;
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            overflow: hidden;
+        }
         .glass-sidebar {
             background: linear-gradient(180deg, #1a2a1b 0%, #101810 100%);
             border-right: 1px solid rgba(212, 175, 55, 0.2);
