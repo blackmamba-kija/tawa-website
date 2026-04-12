@@ -7,7 +7,11 @@ use Illuminate\Database\Eloquent\Model;
 class ManagementMember extends Model
 {
     protected $fillable = [
-        'name', 'role', 'category', 'image_path', 'sort_order'
+        'name', 'role', 'category', 'image_path', 'sort_order', 'is_active'
+    ];
+
+    protected $casts = [
+        'is_active' => 'boolean',
     ];
 
     public function getImagePathAttribute($value)

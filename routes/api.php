@@ -75,8 +75,8 @@ Route::get('/home', function () {
         'success' => true,
         'sliders' => HomeSlider::with('destination')->where('is_active', true)->orderBy('sort_order')->get(),
         'about' => \App\Models\HomeAbout::first(),
-        'management' => ManagementMember::where('is_active', true)->orderBy('sort_order')->get(),
-        'board' => BoardMember::where('is_active', true)->orderBy('sort_order')->get(),
+        'management' => ManagementMember::orderBy('sort_order')->get(),
+        'board' => BoardMember::orderBy('sort_order')->get(),
         'publications' => Publication::where('is_active', true)->latest()->take(3)->get(),
         'media' => MediaPhoto::latest()->take(6)->get(),
         'announcements' => Announcement::where('is_active', true)->latest()->take(10)->get(), // Includes featured and marquee items
