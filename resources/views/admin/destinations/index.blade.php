@@ -18,7 +18,7 @@
             <span class="text-[10px] font-black text-white/30 uppercase tracking-widest leading-none">Global Coverage</span>
             <span class="text-xl font-display font-black text-tawa-gold leading-none">{{ $groupedDestinations->flatten()->count() }} Units</span>
         </div>
-        <a href="{{ route('admin.destinations.create') }}" class="px-6 py-3.5 bg-tawa-gold text-tawa-green font-black text-xs uppercase tracking-[0.2em] rounded-2xl hover:bg-white transition-all shadow-xl">Integrate New Unit</a>
+        <a href="{{ route('admin.destinations.create') }}" class="px-6 py-3.5 bg-tawa-gold text-tawa-green font-black text-xs uppercase tracking-[0.2em] rounded-2xl hover:bg-white transition-all shadow-xl">Integrate Protected Area</a>
     </div>
 </div>
 
@@ -29,7 +29,7 @@
         </div>
         <h4 class="text-xl font-display font-black text-white/40 uppercase tracking-widest">Inventory Status: Dormant</h4>
         <p class="text-xs font-bold text-white/20 mt-4 max-w-xs mx-auto leading-relaxed">No destination units have been integrated or assigned to your operational sector yet.</p>
-        <a href="{{ route('admin.destinations.create') }}" class="mt-8 px-8 py-4 bg-tawa-gold text-tawa-green font-black text-xs uppercase tracking-[0.2em] rounded-2xl hover:bg-white transition-all shadow-xl">Integrate First Unit</a>
+        <a href="{{ route('admin.destinations.create') }}" class="mt-8 px-8 py-4 bg-tawa-gold text-tawa-green font-black text-xs uppercase tracking-[0.2em] rounded-2xl hover:bg-white transition-all shadow-xl">Integrate Protected Area</a>
     </div>
 @else
     @foreach($groupedDestinations as $zoneSlug => $destinations)
