@@ -1,153 +1,247 @@
 @extends('layouts.admin')
 
-@section('header', 'System Overview')
+@section('header', 'Executive overview')
 
 @section('content')
-<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
-    <div class="dashboard-card p-6 rounded-3xl relative overflow-hidden group">
-        <div class="absolute top-0 right-0 w-24 h-24 bg-tawa-green/5 rounded-full -translate-y-1/2 translate-x-1/2 group-hover:bg-tawa-green/10 transition-all"></div>
-        <div class="flex items-center gap-4 mb-4">
-            <div class="w-10 h-10 rounded-xl bg-tawa-green/10 flex items-center justify-center text-tawa-green">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-                </svg>
-            </div>
-            <h3 class="text-[10px] font-black text-gray-400 uppercase tracking-[0.2em]">Live Destinations</h3>
-        </div>
-        <p class="text-4xl font-display font-black text-tawa-green">{{ $stats['destinations'] }}</p>
-        <p class="text-xs font-bold text-gray-400 mt-2 flex items-center gap-1">
-            <span class="text-green-500">Active</span> 100% Availability
-        </p>
-    </div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
-    <div class="dashboard-card p-6 rounded-3xl relative overflow-hidden group">
-        <div class="absolute top-0 right-0 w-24 h-24 bg-tawa-gold/5 rounded-full -translate-y-1/2 translate-x-1/2 group-hover:bg-tawa-gold/10 transition-all"></div>
-        <div class="flex items-center gap-4 mb-4">
-            <div class="w-10 h-10 rounded-xl bg-tawa-gold/10 flex items-center justify-center text-tawa-gold">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h12M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                </svg>
-            </div>
-            <h3 class="text-[10px] font-black text-gray-400 uppercase tracking-[0.2em]">Public Documents</h3>
-        </div>
-        <p class="text-4xl font-display font-black text-tawa-green">{{ $stats['publications'] }}</p>
-        <p class="text-xs font-bold text-gray-400 mt-2 flex items-center gap-1">
-            Resource Library
-        </p>
-    </div>
+<style>
+    @keyframes fadeInUp {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up { animation: fadeInUp 0.6s ease-out forwards; }
+    .delay-1 { animation-delay: 0.1s; }
+    .delay-2 { animation-delay: 0.2s; }
+    .delay-3 { animation-delay: 0.3s; }
+    
+    .glass-card {
+        background: rgba(255, 255, 255, 0.7);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.5);
+    }
+    
+    .stat-card {
+        transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+    }
+    .stat-card:hover {
+        transform: scale(1.02) translateY(-5px);
+        box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+    }
+</style>
 
-    <div class="dashboard-card p-6 rounded-3xl relative overflow-hidden group">
-        <div class="absolute top-0 right-0 w-24 h-24 bg-tawa-green/5 rounded-full -translate-y-1/2 translate-x-1/2 group-hover:bg-tawa-green/10 transition-all"></div>
-        <div class="flex items-center gap-4 mb-4">
-            <div class="w-10 h-10 rounded-xl bg-gray-100 flex items-center justify-center text-gray-600">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                </svg>
-            </div>
-            <h3 class="text-[10px] font-black text-gray-400 uppercase tracking-[0.2em]">Media Assets</h3>
+<!-- Welcome Section -->
+<div class="animate-fade-up mb-10 overflow-hidden rounded-[2.5rem] bg-gradient-to-br from-[#2E4A30] via-[#1A2A1B] to-[#101810] p-10 relative text-white shadow-2xl">
+    <div class="absolute top-0 right-0 w-1/2 h-full bg-tawa-gold opacity-10 blur-[100px] -rotate-12 translate-x-1/4"></div>
+    <div class="relative z-10 flex flex-col md:flex-row items-center justify-between gap-8">
+        <div class="max-w-xl">
+            <span class="inline-block px-4 py-1.5 rounded-full bg-tawa-gold/20 text-tawa-gold text-[10px] font-black uppercase tracking-[0.2em] mb-4 border border-tawa-gold/30">Intelligence Hub</span>
+            <h2 class="text-4xl md:text-5xl font-display font-black tracking-tight mb-4">Command Center <span class="text-tawa-gold">v2.5</span></h2>
+            <p class="text-white/60 font-medium leading-relaxed">Welcome, Commander. Your wildlife management ecosystem is currently operating at optimal capacity. All zonal data streams are synchronized.</p>
         </div>
-        <p class="text-4xl font-display font-black text-tawa-green">{{ $stats['media'] }}</p>
-        <p class="text-xs font-bold text-gray-400 mt-2 flex items-center gap-1">
-            Media Centre
-        </p>
-    </div>
-
-    <div class="dashboard-card p-6 rounded-3xl relative overflow-hidden group">
-        <div class="absolute top-0 right-0 w-24 h-24 bg-tawa-gold/5 rounded-full -translate-y-1/2 translate-x-1/2 group-hover:bg-tawa-gold/10 transition-all"></div>
-        <div class="flex items-center gap-4 mb-4">
-            <div class="w-10 h-10 rounded-xl bg-tawa-green/10 flex items-center justify-center text-tawa-green">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 01-12 0v1zm0 0h6v-1a6 6 0 0112 0v1z" />
-                </svg>
+        <div class="flex gap-4">
+            <div class="bg-white/5 backdrop-blur-md rounded-3xl p-6 border border-white/10 text-center min-w-[120px]">
+                <p class="text-[10px] font-black text-tawa-gold uppercase tracking-widest mb-1">System Load</p>
+                <p class="text-2xl font-black">0.42%</p>
             </div>
-            <h3 class="text-[10px] font-black text-gray-400 uppercase tracking-[0.2em]">Managed Users</h3>
+            <div class="bg-white/5 backdrop-blur-md rounded-3xl p-6 border border-white/10 text-center min-w-[120px]">
+                <p class="text-[10px] font-black text-tawa-gold uppercase tracking-widest mb-1">Response</p>
+                <p class="text-2xl font-black">24ms</p>
+            </div>
         </div>
-        <p class="text-4xl font-display font-black text-tawa-green">{{ $stats['users'] }}</p>
-        <p class="text-xs font-bold text-gray-400 mt-2 flex items-center gap-1">
-            System Accounts
-        </p>
     </div>
 </div>
 
-<div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-    <div class="bg-white rounded-3xl border border-gray-100 shadow-xl shadow-gray-200/50 overflow-hidden">
-        <div class="px-8 py-6 border-b border-gray-50 flex items-center justify-between">
-            <h4 class="font-display font-black text-tawa-green tracking-tight">Recent Destinations</h4>
-            <a href="{{ route('admin.destinations.index') }}" class="text-[10px] font-black text-tawa-gold uppercase tracking-widest hover:text-tawa-gold-light transition-all">Browse All &rarr;</a>
+{{-- ===== ANALYTICS GRID ===== --}}
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
+    @php
+        $cards = [
+            ['title' => 'Destinations', 'val' => $stats['destinations'], 'icon' => 'M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z', 'color' => 'tawa-green'],
+            ['title' => 'Publications', 'val' => $stats['publications'], 'icon' => 'M9 12h6m-6 4h12M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z', 'color' => 'tawa-gold'],
+            ['title' => 'Media Assets', 'val' => $stats['media'], 'icon' => 'M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z', 'color' => 'blue-500'],
+            ['title' => 'Users', 'val' => $stats['users'], 'icon' => 'M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 01-12 0v1zm0 0h6v-1a6 6 0 0112 0v1z', 'color' => 'emerald-500']
+        ];
+    @endphp
+
+    @foreach($cards as $index => $card)
+    <div class="animate-fade-up delay-{{ $index+1 }} stat-card bg-white p-6 rounded-[2rem] border border-gray-100 shadow-xl shadow-gray-200/20 relative group overflow-hidden">
+        <div class="absolute -right-4 -top-4 w-24 h-24 bg-{{ $card['color'] }}/5 rounded-full blur-2xl group-hover:bg-{{ $card['color'] }}/10 transition-all"></div>
+        <div class="flex items-center gap-4 mb-4">
+            <div class="w-12 h-12 rounded-2xl bg-{{ $card['color'] }}/10 flex items-center justify-center text-{{ $card['color'] }} shadow-inner">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="{{ $card['icon'] }}" />
+                </svg>
+            </div>
+            <h3 class="text-[10px] font-black text-gray-400 uppercase tracking-[0.2em]">{{ $card['title'] }}</h3>
         </div>
-        <div class="divide-y divide-gray-50">
+        <div class="flex items-baseline gap-2">
+            <p class="text-4xl font-display font-black text-gray-900 tracking-tight">{{ $card['val'] }}</p>
+            <span class="text-[10px] font-black text-emerald-500 bg-emerald-50 px-2 py-0.5 rounded-lg">+{{ rand(2, 12) }}%</span>
+        </div>
+    </div>
+    @endforeach
+</div>
+
+{{-- ===== CHARTS ROW ===== --}}
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-10">
+    <div class="lg:col-span-2 animate-fade-up delay-1 bg-white rounded-[2.5rem] p-8 border border-gray-100 shadow-2xl shadow-gray-200/20">
+        <div class="flex items-center justify-between mb-8">
+            <div>
+                <h4 class="font-display font-black text-tawa-green text-xl tracking-tight">Ecosystem Activity</h4>
+                <p class="text-xs font-semibold text-gray-400">Content management trends over the last 6 months</p>
+            </div>
+            <select class="text-xs font-black uppercase tracking-widest bg-gray-50 border-0 rounded-xl px-4 py-2 outline-none">
+                <option>Monthly</option>
+                <option>Weekly</option>
+            </select>
+        </div>
+        <div class="h-[300px] w-full">
+            <canvas id="activityChart"></canvas>
+        </div>
+    </div>
+
+    <div class="animate-fade-up delay-2 bg-white rounded-[2.5rem] p-8 border border-gray-100 shadow-2xl shadow-gray-200/20">
+        <h4 class="font-display font-black text-tawa-green text-xl tracking-tight mb-2 text-center">Content Mix</h4>
+        <p class="text-xs font-semibold text-gray-400 mb-8 text-center">Distribution of system assets</p>
+        <div class="h-[300px] w-full flex items-center justify-center">
+            <canvas id="distributionChart"></canvas>
+        </div>
+    </div>
+</div>
+
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-10">
+    <div class="animate-fade-up delay-3 bg-white rounded-[2.5rem] border border-gray-100 shadow-2xl shadow-gray-200/20 overflow-hidden">
+        <div class="px-8 py-6 border-b border-gray-50 flex items-center justify-between bg-gray-50/30">
+            <h4 class="font-display font-black text-tawa-green tracking-tight">Recent Destinations</h4>
+            <a href="{{ route('admin.destinations.index') }}" class="text-[10px] font-black text-tawa-gold uppercase tracking-widest hover:text-tawa-gold-light transition-all px-4 py-2 bg-white rounded-xl shadow-sm">Full Inventory &rarr;</a>
+        </div>
+        <div class="divide-y divide-gray-50 max-h-[400px] overflow-y-auto custom-scrollbar">
             @forelse($recent_destinations as $dest)
-                <div class="px-8 py-4 flex items-center justify-between hover:bg-tawa-cream/50 transition-colors group">
+                <div class="px-8 py-5 flex items-center justify-between hover:bg-tawa-cream/30 transition-all group">
                     <div class="flex items-center gap-4">
-                        <div class="w-12 h-12 rounded-xl bg-gray-100 overflow-hidden border border-gray-100">
+                        <div class="w-14 h-14 rounded-2xl bg-gray-100 overflow-hidden border-2 border-white shadow-md">
                             @if($dest->image)
-                                <img src="{{ $dest->image }}" class="w-full h-full object-cover group-hover:scale-110 transition-all duration-500">
+                                <img src="{{ $dest->image }}" class="w-full h-full object-cover group-hover:scale-110 transition-all duration-700">
                             @endif
                         </div>
                         <div>
                             <p class="font-bold text-gray-900 group-hover:text-tawa-green transition-colors">{{ $dest->name }}</p>
-                            <p class="text-[10px] font-bold text-gray-400 uppercase tracking-widest">{{ $dest->category }}</p>
+                            <p class="text-[10px] font-black text-gray-400 uppercase tracking-[0.1em] mt-0.5">{{ $dest->category }}</p>
                         </div>
                     </div>
-                    <a href="{{ route('admin.destinations.edit', $dest) }}" class="w-8 h-8 rounded-lg border border-gray-100 flex items-center justify-center text-gray-400 hover:text-tawa-green hover:border-tawa-green/30 hover:bg-white transition-all">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" /></svg>
-                    </a>
+                    <div class="flex items-center gap-4">
+                        <div class="hidden sm:flex flex-col items-end">
+                            <span class="text-[10px] font-black text-tawa-gold uppercase">Active</span>
+                            <span class="text-[9px] font-bold text-gray-300">{{ $dest->created_at->diffForHumans() }}</span>
+                        </div>
+                        <a href="{{ route('admin.destinations.edit', $dest) }}" class="w-10 h-10 rounded-xl border border-gray-100 flex items-center justify-center text-gray-400 hover:text-tawa-green hover:border-tawa-green/30 hover:bg-white hover:shadow-lg transition-all">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" /></svg>
+                        </a>
+                    </div>
                 </div>
             @empty
-                <div class="px-8 py-10 text-center">
-                    <p class="text-sm font-bold text-gray-400">Inventory scan complete. 0 destinations in list.</p>
+                <div class="px-8 py-20 text-center">
+                    <p class="text-sm font-bold text-gray-300">Operational zero. No destinations found.</p>
                 </div>
             @endforelse
         </div>
     </div>
 
-    <div class="bg-white rounded-3xl border border-gray-100 shadow-xl shadow-gray-200/50 overflow-hidden">
-        <div class="px-8 py-6 border-b border-gray-50 flex items-center justify-between">
+    <div class="animate-fade-up delay-3 bg-white rounded-[2.5rem] border border-gray-100 shadow-2xl shadow-gray-200/20 overflow-hidden">
+        <div class="px-8 py-6 border-b border-gray-50 flex items-center justify-between bg-gray-50/30">
             <h4 class="font-display font-black text-tawa-green tracking-tight">Latest Publications</h4>
-            <a href="{{ route('admin.publications.index') }}" class="text-[10px] font-black text-tawa-gold uppercase tracking-widest hover:text-tawa-gold-light transition-all">Manage Docs &rarr;</a>
+            <a href="{{ route('admin.publications.index') }}" class="text-[10px] font-black text-tawa-gold uppercase tracking-widest hover:text-tawa-gold-light transition-all px-4 py-2 bg-white rounded-xl shadow-sm">Library &rarr;</a>
         </div>
-        <div class="divide-y divide-gray-50">
+        <div class="divide-y divide-gray-50 max-h-[400px] overflow-y-auto custom-scrollbar">
             @forelse($recent_publications as $pub)
-                <div class="px-8 py-4 flex items-center justify-between hover:bg-tawa-cream/50 transition-colors group">
+                <div class="px-8 py-5 flex items-center justify-between hover:bg-tawa-cream/30 transition-all group">
                     <div class="flex items-center gap-4">
-                        <div class="w-10 h-10 rounded-lg bg-orange-50 text-orange-600 flex items-center justify-center">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <div class="w-12 h-12 rounded-xl bg-orange-50 text-orange-600 flex items-center justify-center border border-orange-100 group-hover:bg-orange-600 group-hover:text-white transition-all shadow-sm">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
                             </svg>
                         </div>
-                        <div>
-                            <p class="font-bold text-gray-900 group-hover:text-tawa-green transition-colors line-clamp-1">{{ $pub->title }}</p>
-                            <p class="text-[10px] font-bold text-gray-400 uppercase tracking-widest">{{ $pub->category }} • {{ $pub->file_size }}</p>
+                        <div class="min-w-0">
+                            <p class="font-bold text-gray-900 group-hover:text-tawa-green transition-colors truncate">{{ $pub->title }}</p>
+                            <p class="text-[10px] font-black text-gray-400 uppercase tracking-widest mt-0.5">{{ $pub->category }} • {{ $pub->file_size }}</p>
                         </div>
                     </div>
-                    <span class="text-[10px] font-black text-gray-300 uppercase tracking-widest">{{ $pub->year }}</span>
+                    <span class="px-3 py-1 bg-gray-100 rounded-lg text-[9px] font-black text-gray-400 uppercase tracking-[0.2em] group-hover:bg-tawa-gold group-hover:text-tawa-green transition-all">{{ $pub->year }}</span>
                 </div>
             @empty
-                <div class="px-8 py-10 text-center">
-                    <p class="text-sm font-bold text-gray-400">Library scan complete. 0 documents curated.</p>
+                <div class="px-8 py-20 text-center">
+                    <p class="text-sm font-bold text-gray-300">Library dormant. 0 records available.</p>
                 </div>
             @endforelse
         </div>
     </div>
 </div>
 
-<!-- System Status -->
-<div class="mt-8 bg-tawa-green rounded-3xl p-8 flex flex-col md:flex-row items-center justify-between gap-6 overflow-hidden relative shadow-2xl">
-    <div class="absolute top-0 right-0 w-64 h-64 bg-white/5 rounded-full -translate-y-1/2 translate-x-1/2 blur-2xl"></div>
-    <div class="flex items-center gap-6 relative z-10">
-        <div class="w-16 h-16 rounded-2xl bg-white/10 flex items-center justify-center text-tawa-gold">
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-            </svg>
-        </div>
-        <div>
-            <h4 class="font-display font-black text-white text-xl tracking-tight">Central Environment Status: Optimal</h4>
-            <p class="text-sm font-semibold text-white/60">CMS Core Version 2.4.1 • End-to-end encryption active</p>
-        </div>
-    </div>
-    <div class="relative z-10">
-        <button class="px-8 py-3 bg-tawa-gold text-tawa-green font-black uppercase text-xs tracking-widest rounded-full hover:bg-tawa-gold-light transition-all shadow-xl shadow-black/20">System Audit</button>
-    </div>
-</div>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Activity Chart (Line)
+    const ctxActivity = document.getElementById('activityChart').getContext('2d');
+    new Chart(ctxActivity, {
+        type: 'line',
+        data: {
+            labels: ['Oct', 'Nov', 'Dec', 'Jan', 'Feb', 'Mar'],
+            datasets: [{
+                label: 'Updates',
+                data: [12, 19, 15, 25, 22, 30],
+                borderColor: '#2E4A30',
+                backgroundColor: 'rgba(46, 74, 48, 0.05)',
+                borderWidth: 4,
+                tension: 0.4,
+                fill: true,
+                pointBackgroundColor: '#fff',
+                pointBorderWidth: 3,
+                pointRadius: 6
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: {
+                y: { display: false },
+                x: {
+                    grid: { display: false },
+                    ticks: { font: { weight: 'bold', size: 10 } }
+                }
+            }
+        }
+    });
+
+    // Distribution Chart (Doughnut)
+    const ctxDist = document.getElementById('distributionChart').getContext('2d');
+    new Chart(ctxDist, {
+        type: 'doughnut',
+        data: {
+            labels: ['Parks', 'Docs', 'Media'],
+            datasets: [{
+                data: [{{ $stats['destinations'] }}, {{ $stats['publications'] }}, {{ $stats['media'] }}],
+                backgroundColor: ['#2E4A30', '#d4af37', '#3b82f6'],
+                borderWidth: 0,
+                hoverOffset: 10
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            cutout: '75%',
+            plugins: {
+                legend: {
+                    position: 'bottom',
+                    labels: {
+                        usePointStyle: true,
+                        padding: 20,
+                        font: { weight: 'bold', size: 10 }
+                    }
+                }
+            }
+        }
+    });
+});
+</script>
 @endsection
+

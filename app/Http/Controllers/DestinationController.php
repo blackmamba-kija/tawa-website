@@ -14,8 +14,13 @@ class DestinationController extends Controller
         if ($user->isAdmin()) {
             $destinations = Destination::orderBy('name')->get();
         } else {
-            // Fetch destinations assigned to the user's zone
-            $destinations = Destination::where('zone_slug', $user->zone_slug)->orderBy('name')->get();
+            // Fetch destinations assigned to the user's zone OR explicitly assigned to the user
+            $destinations = Destination::where('zone_slug', $user->zone_slug)
+                ->orWhereHas('users', function($q) use ($user) {
+                    $q->where('users.id', $user->id);
+                })
+                ->orderBy('name')
+                ->get();
         }
 
         return view('admin.destinations.index', compact('destinations'));
@@ -26,7 +31,8 @@ class DestinationController extends Controller
         // Check Access
         $user = auth()->user();
         if (!$user->isAdmin()) {
-            if ($destination->zone_slug !== $user->zone_slug) {
+            $isAssigned = $user->destinations()->where('destination_id', $destination->id)->exists();
+            if ($destination->zone_slug !== $user->zone_slug && !$isAssigned) {
                 abort(403);
             }
         }
@@ -39,8 +45,11 @@ class DestinationController extends Controller
     public function update(Request $request, Destination $destination)
     {
         $user = auth()->user();
-        if (!$user->isAdmin() && $destination->zone_slug !== $user->zone_slug) {
-            abort(403);
+        if (!$user->isAdmin()) {
+            $isAssigned = $user->destinations()->where('destination_id', $destination->id)->exists();
+            if ($destination->zone_slug !== $user->zone_slug && !$isAssigned) {
+                abort(403);
+            }
         }
 
         $request->validate([
@@ -67,6 +76,24 @@ class DestinationController extends Controller
             'name', 'description', 'about_content', 'area', 'highlight', 'category', 'zone_slug',
             'contact_phone', 'contact_email', 'attractions', 'tours'
         ]));
+
+        // Handle Gallery Deletions
+        if ($request->has('gallery_delete')) {
+            \App\Models\DestinationGallery::whereIn('id', $request->gallery_delete)
+                ->where('destination_id', $destination->id)
+                ->delete();
+        }
+
+        // Handle New Gallery Uploads
+        if ($request->hasFile('gallery_new')) {
+            foreach ($request->file('gallery_new') as $file) {
+                $path = $file->store('destinations/gallery', 'public');
+                $destination->gallery()->create([
+                    'image_path' => $path,
+                    'sort_order' => 0
+                ]);
+            }
+        }
 
         return redirect()->route('admin.destinations.index')->with('success', 'Destination updated successfully.');
     }

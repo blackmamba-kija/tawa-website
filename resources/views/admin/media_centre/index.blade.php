@@ -71,6 +71,15 @@
                             </div>
                         </div>
                         <div>
+                            <label class="block text-xs font-black text-gray-400 uppercase tracking-widest mb-1 px-1">Related Destination (Optional)</label>
+                            <select name="destination_id" class="w-full rounded-xl border-gray-200 px-4 py-3 border outline-none focus:ring-4 focus:ring-blue-50 transition-all font-bold">
+                                <option value="">Global / Non-specific</option>
+                                @foreach($destinations as $d)
+                                    <option value="{{ $d->id }}">{{ $d->name }}</option>
+                                @endforeach
+                            </select>
+                        </div>
+                        <div>
                             <label class="block text-xs font-black text-gray-400 uppercase tracking-widest mb-1 px-1">Featured Image</label>
                             <input type="file" name="image" onchange="previewImage(this, 'latest-news-preview')" class="w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-black file:bg-blue-600 file:text-white hover:file:bg-blue-700 cursor-pointer">
                             <div id="latest-news-preview" class="mt-4 hidden aspect-video rounded-xl overflow-hidden border border-gray-100 bg-gray-50">
@@ -147,6 +156,15 @@
                                 <label class="block text-xs font-black text-gray-400 uppercase tracking-widest mb-1 px-1">Future Event Date</label>
                                 <input type="date" name="date" required class="w-full rounded-xl border-gray-200 px-4 py-3 border outline-none focus:ring-4 focus:ring-indigo-50 transition-all">
                             </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-black text-gray-400 uppercase tracking-widest mb-1 px-1">Related Destination (Optional)</label>
+                            <select name="destination_id" class="w-full rounded-xl border-gray-200 px-4 py-3 border outline-none focus:ring-4 focus:ring-indigo-50 transition-all font-bold">
+                                <option value="">Global / Non-specific</option>
+                                @foreach($destinations as $d)
+                                    <option value="{{ $d->id }}">{{ $d->name }}</option>
+                                @endforeach
+                            </select>
                         </div>
                         <div>
                             <label class="block text-xs font-black text-gray-400 uppercase tracking-widest mb-1 px-1">Event Banner</label>
@@ -229,6 +247,15 @@
                                     <option value="Tender">Tender</option>
                                 </select>
                             </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-black text-gray-400 uppercase tracking-widest mb-1 px-1">Related Destination (Optional)</label>
+                            <select name="destination_id" class="w-full rounded-xl border-gray-200 px-4 py-3 border outline-none focus:ring-4 focus:ring-yellow-50 transition-all font-bold">
+                                <option value="">Global / Non-specific</option>
+                                @foreach($destinations as $d)
+                                    <option value="{{ $d->id }}">{{ $d->name }}</option>
+                                @endforeach
+                            </select>
                         </div>
                         <div>
                             <label class="block text-xs font-black text-gray-400 uppercase tracking-widest mb-1 px-1">Banner Image (Optional)</label>

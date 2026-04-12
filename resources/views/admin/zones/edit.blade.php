@@ -132,15 +132,18 @@
                     @endphp
 
                     @foreach($assistants as $index => $acc)
-                    <div class="acc-row bg-gray-50 rounded-2xl p-5 border border-gray-100 relative">
+                    <div class="acc-row bg-gray-50 rounded-2xl p-5 border border-gray-100 relative group/acc">
+                        <button type="button" onclick="this.parentElement.remove()" class="absolute top-4 right-4 text-gray-300 hover:text-red-500 opacity-0 group-hover/acc:opacity-100 transition-all">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+                        </button>
                         <div class="space-y-4">
                             <div>
                                 <label class="block text-[10px] font-black uppercase tracking-widest text-gray-400 mb-1">ACC Name</label>
-                                <input type="text" name="assistants[{{ $index }}][name]" value="{{ $acc['name'] }}" class="w-full bg-white border border-gray-100 rounded-xl px-4 py-2 text-sm font-semibold" placeholder="e.g. John Doe">
+                                <input type="text" name="assistants[{{ $index }}][name]" value="{{ $acc['name'] ?? '' }}" class="w-full bg-white border border-gray-100 rounded-xl px-4 py-2 text-sm font-semibold" placeholder="e.g. John Doe">
                             </div>
                             <div>
                                 <label class="block text-[10px] font-black uppercase tracking-widest text-gray-400 mb-1">ACC Role (Department)</label>
-                                <input type="text" name="assistants[{{ $index }}][role]" value="{{ $acc['role'] }}" class="w-full bg-white border border-gray-100 rounded-xl px-4 py-2 text-sm font-semibold" placeholder="e.g. Protection">
+                                <input type="text" name="assistants[{{ $index }}][role]" value="{{ $acc['role'] ?? '' }}" class="w-full bg-white border border-gray-100 rounded-xl px-4 py-2 text-sm font-semibold" placeholder="e.g. Protection">
                             </div>
                             <div>
                                 <label class="block text-[10px] font-black uppercase tracking-widest text-gray-400 mb-1">Photo</label>
@@ -164,9 +167,12 @@
             <script>
                 document.getElementById('add-acc').addEventListener('click', function() {
                     const container = document.getElementById('acc-container');
-                    const index = container.querySelectorAll('.acc-row').length;
+                    const index = Date.now(); // Use timestamp for unique keys in dynamic forms
                     const html = `
-                    <div class="acc-row bg-gray-50 rounded-2xl p-5 border border-gray-100 relative mt-4">
+                    <div class="acc-row bg-gray-50 rounded-2xl p-5 border border-gray-100 relative mt-4 group/acc">
+                        <button type="button" onclick="this.parentElement.remove()" class="absolute top-4 right-4 text-gray-300 hover:text-red-500 opacity-0 group-hover/acc:opacity-100 transition-all">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+                        </button>
                         <div class="space-y-4">
                             <div>
                                 <label class="block text-[10px] font-black uppercase tracking-widest text-gray-400 mb-1">ACC Name</label>

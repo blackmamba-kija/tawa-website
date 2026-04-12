@@ -98,6 +98,12 @@ Route::get('/destinations/{slug}', function ($slug) {
     if ($dest->image && !str_starts_with($dest->image, 'http')) {
         $dest->image = url('storage/' . ltrim($dest->image, '/'));
     }
+
+    // Attach related news and announcements
+    $news = \App\Models\NewsEvent::where('destination_id', $dest->id)->where('is_published', true)->latest()->get();
+    $announcements = \App\Models\Announcement::where('destination_id', $dest->id)->where('is_active', true)->latest()->get();
+    
+    $dest->news = $news->merge($announcements)->sortByDesc('created_at')->values();
     
     return response()->json($dest);
 });
@@ -126,7 +132,11 @@ Route::get('/publications', function (Request $request) {
 Route::get('/news', function (Request $request) {
     $destId = $request->query('destination_id');
     $query = NewsEvent::where('is_published', true);
-    // Assuming we might add destination_id to news later, for now just latest
+    
+    if ($destId) {
+        $query->where('destination_id', $destId);
+    }
+    
     return response()->json($query->latest()->get());
 });
 

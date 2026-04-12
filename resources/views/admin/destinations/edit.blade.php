@@ -178,6 +178,30 @@
                         </div>
                         <p class="text-[9px] font-bold text-gray-400 text-center leading-relaxed">High-resolution assets recommended. Supported formats: JPG, PNG, WEBP (Max 5MB).</p>
                     </div>
+
+                    <!-- Gallery Management -->
+                    <div class="pt-6 border-t border-gray-50">
+                        <label class="block text-[10px] font-black text-gray-400 uppercase tracking-widest mb-4">Gallery Assets</label>
+                        
+                        <div class="grid grid-cols-3 gap-2 mb-4">
+                            @foreach($destination->gallery as $g)
+                                <div class="relative aspect-square rounded-lg overflow-hidden border border-gray-100 group">
+                                    <img src="{{ $g->image_path }}" class="w-full h-full object-cover">
+                                    <div class="absolute inset-0 bg-red-500/80 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                                        <label class="cursor-pointer">
+                                            <input type="checkbox" name="gallery_delete[]" value="{{ $g->id }}" class="hidden peer">
+                                            <span class="text-white text-[10px] font-black uppercase tracking-widest peer-checked:bg-white peer-checked:text-red-500 px-2 py-1 rounded border border-white">Delete</span>
+                                        </label>
+                                    </div>
+                                </div>
+                            @endforeach
+                        </div>
+
+                        <div class="space-y-3">
+                            <label class="block text-[10px] font-bold text-gray-400 uppercase tracking-widest">Add New Images</label>
+                            <input type="file" name="gallery_new[]" multiple class="w-full text-[10px]" accept="image/*">
+                        </div>
+                    </div>
                 </div>
             </div>
 

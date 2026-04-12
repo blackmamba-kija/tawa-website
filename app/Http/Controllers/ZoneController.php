@@ -20,6 +20,7 @@ class ZoneController extends Controller
                 ['slug' => 'lake', 'name' => 'Lake Zone', 'full_location' => 'Mwanza, Geita, Kagera, Mara, Shinyanga & Simiyu Regions'],
                 ['slug' => 'central', 'name' => 'Central Zone', 'full_location' => 'Dodoma & Singida Regions'],
                 ['slug' => 'southern-highlands', 'name' => 'Southern Highlands Zone', 'full_location' => 'Iringa, Mbeya, Njombe & Songwe Regions'],
+                ['slug' => 'southern-eastern', 'name' => 'Southern Eastern Zone', 'full_location' => 'Pwani, Morogoro, Tanga, Lindi, Mtwara & Ruvuma Regions'],
                 ['slug' => 'special', 'name' => 'Special Zone', 'full_location' => 'Dar es Salaam Region'],
             ];
             foreach ($defaultZones as $z) {
@@ -110,6 +111,9 @@ class ZoneController extends Controller
             'name', 'full_location', 'description', 'history',
             'commander_name', 'commander_rank', 'commander_bio', 'commander_office', 'commander_contact'
         ]));
+
+        // Ensure assistants are saved if they were set manually
+        $zone->save();
 
         return redirect()->route('admin.zones.index')->with('success', 'Zone details updated successfully.');
     }

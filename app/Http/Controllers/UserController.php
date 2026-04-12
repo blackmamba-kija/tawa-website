@@ -11,9 +11,10 @@ class UserController extends Controller
 {
     public function index()
     {
-        $users = User::latest()->get();
+        $users = User::with('destinations')->latest()->get();
         $zones = \App\Models\Zone::orderBy('name')->get();
-        return view('admin.users.index', compact('users', 'zones'));
+        $destinations = \App\Models\Destination::orderBy('name')->get();
+        return view('admin.users.index', compact('users', 'zones', 'destinations'));
     }
 
     public function store(Request $request)
@@ -25,9 +26,10 @@ class UserController extends Controller
             'role'        => 'required|in:admin,user',
             'permissions' => 'nullable|array',
             'zone_slug'   => 'nullable|string|max:255',
+            'destinations' => 'nullable|array',
         ]);
 
-        User::create([
+        $user = User::create([
             'name'        => $validated['name'],
             'email'       => $validated['email'],
             'password'    => Hash::make($validated['password']),
@@ -36,6 +38,10 @@ class UserController extends Controller
             'permissions' => $request->permissions ?? [],
             'is_active'   => true,
         ]);
+
+        if ($request->has('destinations')) {
+            $user->destinations()->sync($request->destinations);
+        }
 
         return redirect()->route('admin.users.index')->with('success', 'User account created successfully.');
     }
@@ -48,6 +54,7 @@ class UserController extends Controller
             'role'        => 'required|in:admin,user',
             'permissions' => 'nullable|array',
             'zone_slug'   => 'nullable|string|max:255',
+            'destinations' => 'nullable|array',
         ]);
 
         $user->update([
@@ -57,6 +64,8 @@ class UserController extends Controller
             'zone_slug'   => $request->zone_slug ?? null,
             'permissions' => $request->permissions ?? [],
         ]);
+
+        $user->destinations()->sync($request->destinations ?? []);
 
         if ($request->filled('password')) {
             $request->validate(['password' => 'min:8|confirmed']);
