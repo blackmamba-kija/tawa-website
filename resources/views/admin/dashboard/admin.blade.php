@@ -44,11 +44,11 @@
             <p class="text-white/60 font-medium leading-relaxed">Welcome, Commander. Your wildlife management ecosystem is currently operating at optimal capacity. All zonal data streams are synchronized.</p>
         </div>
         <div class="flex gap-4">
-            <div class="bg-white/5 backdrop-blur-md rounded-3xl p-6 border border-white/10 text-center min-w-[120px]">
+            <div class="bg-white/5 backdrop-blur-md rounded-3xl p-6 border border-white/10 text-center min-w-[120px] text-white">
                 <p class="text-[10px] font-black text-tawa-gold uppercase tracking-widest mb-1">System Load</p>
                 <p class="text-2xl font-black">0.42%</p>
             </div>
-            <div class="bg-white/5 backdrop-blur-md rounded-3xl p-6 border border-white/10 text-center min-w-[120px]">
+            <div class="bg-white/5 backdrop-blur-md rounded-3xl p-6 border border-white/10 text-center min-w-[120px] text-white">
                 <p class="text-[10px] font-black text-tawa-gold uppercase tracking-widest mb-1">Response</p>
                 <p class="text-2xl font-black">24ms</p>
             </div>
