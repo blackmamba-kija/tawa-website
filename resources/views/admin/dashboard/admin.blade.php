@@ -88,7 +88,7 @@
 
 {{-- ===== CHARTS ROW ===== --}}
 <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-10">
-    <div class="lg:col-span-2 animate-fade-up delay-1 bg-white/[0.02] rounded-[2.5rem] p-8 border border-white/5 shadow-2xl">
+    <div class="lg:col-span-2 animate-fade-up delay-1 bg-white/[0.05] rounded-[2.5rem] p-8 border border-white/5 shadow-2xl">
         <div class="flex items-center justify-between mb-8">
             <div>
                 <h4 class="font-display font-black text-white text-xl tracking-tight">Ecosystem Activity</h4>
@@ -104,7 +104,7 @@
         </div>
     </div>
 
-    <div class="animate-fade-up delay-2 bg-white/[0.02] rounded-[2.5rem] p-8 border border-white/5 shadow-2xl">
+    <div class="animate-fade-up delay-2 bg-white/[0.05] rounded-[2.5rem] p-8 border border-white/5 shadow-2xl">
         <h4 class="font-display font-black text-white text-xl tracking-tight mb-2 text-center">Content Mix</h4>
         <p class="text-xs font-semibold text-white/40 mb-8 text-center">Distribution of system assets</p>
         <div class="h-[300px] w-full flex items-center justify-center">
@@ -114,7 +114,7 @@
 </div>
 
 <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-10">
-    <div class="animate-fade-up delay-3 bg-white/[0.02] rounded-[2.5rem] border border-white/5 shadow-2xl overflow-hidden">
+    <div class="animate-fade-up delay-3 bg-white/[0.05] rounded-[2.5rem] border border-white/5 shadow-2xl overflow-hidden">
         <div class="px-8 py-6 border-b border-white/5 flex items-center justify-between bg-white/[0.02]">
             <h4 class="font-display font-black text-white tracking-tight">Recent Destinations</h4>
             <a href="{{ route('admin.destinations.index') }}" class="text-[10px] font-black text-tawa-gold uppercase tracking-widest hover:text-white transition-all px-4 py-2 bg-white/5 rounded-xl border border-white/10">Full Inventory &rarr;</a>
@@ -151,7 +151,7 @@
         </div>
     </div>
 
-    <div class="animate-fade-up delay-3 bg-white/[0.02] rounded-[2.5rem] border border-white/5 shadow-2xl overflow-hidden">
+    <div class="animate-fade-up delay-3 bg-white/[0.05] rounded-[2.5rem] border border-white/5 shadow-2xl overflow-hidden">
         <div class="px-8 py-6 border-b border-white/5 flex items-center justify-between bg-white/[0.02]">
             <h4 class="font-display font-black text-white tracking-tight">Latest Publications</h4>
             <a href="{{ route('admin.publications.index') }}" class="text-[10px] font-black text-tawa-gold uppercase tracking-widest hover:text-white transition-all px-4 py-2 bg-white/5 rounded-xl border border-white/10">Library &rarr;</a>
@@ -192,8 +192,8 @@ document.addEventListener('DOMContentLoaded', function() {
             datasets: [{
                 label: 'Updates',
                 data: [12, 19, 15, 25, 22, 30],
-                borderColor: '#2E4A30',
-                backgroundColor: 'rgba(46, 74, 48, 0.05)',
+                borderColor: '#d4af37',
+                backgroundColor: 'rgba(212, 175, 55, 0.05)',
                 borderWidth: 4,
                 tension: 0.4,
                 fill: true,

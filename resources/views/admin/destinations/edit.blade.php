@@ -3,19 +3,19 @@
 @section('header', 'Content Architecture')
 
 @section('content')
-<div class="mb-10 flex flex-col md:flex-row items-center justify-between gap-6 p-8 bg-white border border-gray-100 rounded-[2rem] shadow-xl shadow-gray-200/50 relative overflow-hidden">
+<div class="animate-fade-up mb-10 flex flex-col md:flex-row items-center justify-between gap-6 p-8 bg-white/5 border border-white/5 rounded-[2rem] shadow-2xl relative overflow-hidden backdrop-blur-md">
     <div class="absolute top-0 right-0 w-64 h-64 bg-tawa-green/5 blur-3xl rounded-full"></div>
     <div class="relative z-10 flex items-center gap-6">
-        <div class="w-16 h-16 rounded-3xl bg-tawa-green/10 flex items-center justify-center text-tawa-green">
+        <div class="w-16 h-16 rounded-3xl bg-tawa-green/10 flex items-center justify-center text-tawa-green border border-white/5 shadow-inner">
             <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" /></svg>
         </div>
         <div>
-            <h2 class="text-3xl font-display font-black text-tawa-green tracking-tight">Property Intelligence</h2>
-            <p class="text-sm font-semibold text-gray-500 mt-1">Refine and structure property metrics and public descriptions.</p>
+            <h2 class="text-3xl font-display font-black text-white tracking-tight">Property Intelligence</h2>
+            <p class="text-sm font-semibold text-white/40 mt-1">Refine and structure property metrics for <span class="text-tawa-gold">{{ $destination->name }}</span>.</p>
         </div>
     </div>
     <div class="flex items-center gap-3 relative z-10">
-        <a href="{{ route('admin.destinations.index') }}" class="px-6 py-3 bg-gray-100 text-gray-600 font-black text-xs uppercase tracking-widest rounded-2xl hover:bg-gray-200 transition-all flex items-center gap-2">
+        <a href="{{ route('admin.destinations.index') }}" class="px-6 py-3 bg-white/5 text-white/60 font-black text-xs uppercase tracking-widest rounded-2xl hover:bg-white hover:text-tawa-green transition-all flex items-center gap-2 border border-white/10 shadow-xl">
             <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" /></svg>
             Exit Terminal
         </a>
@@ -29,168 +29,168 @@
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
         <!-- Main Form -->
         <div class="lg:col-span-2 space-y-8">
-            <div class="bg-white p-10 rounded-[2.5rem] shadow-xl border border-gray-100">
+            <div class="bg-white/5 p-10 rounded-[2.5rem] shadow-2xl border border-white/5 backdrop-blur-md">
                 <div class="flex flex-col md:grid md:grid-cols-2 gap-8">
-                    <div class="md:col-span-2 border-b border-gray-50 pb-4 mb-4">
-                        <h3 class="text-lg font-display font-black text-tawa-green tracking-tight uppercase">Public Profile</h3>
+                    <div class="md:col-span-2 border-b border-white/5 pb-4 mb-4">
+                        <h3 class="text-lg font-display font-black text-white tracking-tight uppercase">Public Profile</h3>
                     </div>
                     
                     <div>
-                        <label class="block text-[10px] font-black text-gray-400 uppercase tracking-widest mb-3">Institutional Name</label>
-                        <input type="text" name="name" value="{{ old('name', $destination->name) }}" class="w-full bg-tawa-cream/50 rounded-2xl border border-gray-200 px-6 py-4 text-sm font-bold text-gray-800 focus:ring-4 focus:ring-tawa-gold/20 focus:border-tawa-gold outline-none transition-all shadow-inner" required>
+                        <label class="block text-[10px] font-black text-white/40 uppercase tracking-widest mb-3">Institutional Name</label>
+                        <input type="text" name="name" value="{{ old('name', $destination->name) }}" class="w-full bg-white/5 rounded-2xl border border-white/10 px-6 py-4 text-sm font-bold text-white focus:ring-4 focus:ring-tawa-gold/20 focus:border-tawa-gold outline-none transition-all shadow-inner" required>
                     </div>
                     
                     <div>
-                        <label class="block text-[10px] font-black text-gray-400 uppercase tracking-widest mb-3">Classification</label>
-                        <input type="text" name="category" value="{{ old('category', $destination->category) }}" class="w-full bg-tawa-cream/50 rounded-2xl border border-gray-200 px-6 py-4 text-sm font-bold text-gray-800 focus:ring-4 focus:ring-tawa-gold/20 focus:border-tawa-gold outline-none transition-all shadow-inner" placeholder="e.g. Game Reserve">
+                        <label class="block text-[10px] font-black text-white/40 uppercase tracking-widest mb-3">Classification</label>
+                        <input type="text" name="category" value="{{ old('category', $destination->category) }}" class="w-full bg-white/5 rounded-2xl border border-white/10 px-6 py-4 text-sm font-bold text-white focus:ring-4 focus:ring-tawa-gold/20 focus:border-tawa-gold outline-none transition-all shadow-inner" placeholder="e.g. Game Reserve">
                     </div>
 
                     <div class="md:col-span-2">
-                        <label class="block text-[10px] font-black text-gray-400 uppercase tracking-widest mb-3">Zone Assignment</label>
-                        <select name="zone_slug" class="w-full bg-tawa-cream/50 rounded-2xl border border-gray-200 px-6 py-4 text-sm font-bold text-gray-800 focus:ring-4 focus:ring-tawa-gold/20 focus:border-tawa-gold outline-none transition-all shadow-inner">
-                            <option value="">-- Independent or Unassigned --</option>
+                        <label class="block text-[10px] font-black text-white/40 uppercase tracking-widest mb-3">Zone Assignment</label>
+                        <select name="zone_slug" class="w-full bg-white/5 rounded-2xl border border-white/10 px-6 py-4 text-sm font-bold text-white focus:ring-4 focus:ring-tawa-gold/20 focus:border-tawa-gold outline-none transition-all shadow-inner appearance-none cursor-pointer">
+                            <option value="" class="bg-[#1A2A1B]">-- Independent or Unassigned --</option>
                             @foreach($zones as $z)
-                                <option value="{{ $z->slug }}" {{ old('zone_slug', $destination->zone_slug) === $z->slug ? 'selected' : '' }}>
+                                <option value="{{ $z->slug }}" {{ old('zone_slug', $destination->zone_slug) === $z->slug ? 'selected' : '' }} class="bg-[#1A2A1B]">
                                     {{ $z->name }}
                                 </option>
                             @endforeach
                         </select>
-                        <p class="mt-2 text-[10px] text-gray-400 italic">Assigning to a zone allows the respective Zone Commander to manage this property.</p>
+                        <p class="mt-2 text-[10px] text-white/20 italic">Assigning to a zone allows the respective Zone Commander to manage this property.</p>
                     </div>
 
                     <div class="md:col-span-2">
-                        <label class="block text-[10px] font-black text-gray-400 uppercase tracking-widest mb-3">Executive Summary (Brief Description)</label>
-                        <textarea name="description" rows="3" class="w-full bg-tawa-cream/50 rounded-2xl border border-gray-200 px-6 py-4 text-sm font-bold text-gray-800 focus:ring-4 focus:ring-tawa-gold/20 focus:border-tawa-gold outline-none transition-all shadow-inner resize-none">{{ old('description', $destination->description) }}</textarea>
+                        <label class="block text-[10px] font-black text-white/40 uppercase tracking-widest mb-3">Executive Summary (Brief Description)</label>
+                        <textarea name="description" rows="3" class="w-full bg-white/5 rounded-2xl border border-white/10 px-6 py-4 text-sm font-bold text-white focus:ring-4 focus:ring-tawa-gold/20 focus:border-tawa-gold outline-none transition-all shadow-inner resize-none">{{ old('description', $destination->description) }}</textarea>
                     </div>
                     
                     <div class="md:col-span-2">
-                        <label class="block text-[10px] font-black text-gray-400 uppercase tracking-widest mb-3">Comprehensive History & Environment</label>
-                        <textarea name="about_content" rows="8" class="w-full bg-tawa-cream/50 rounded-2xl border border-gray-200 px-6 py-4 text-sm font-bold text-gray-800 focus:ring-4 focus:ring-tawa-gold/20 focus:border-tawa-gold outline-none transition-all shadow-inner custom-scrollbar">{{ old('about_content', $destination->about_content) }}</textarea>
+                        <label class="block text-[10px] font-black text-white/40 uppercase tracking-widest mb-3">Comprehensive History & Environment</label>
+                        <textarea name="about_content" rows="8" class="w-full bg-white/5 rounded-2xl border border-white/10 px-6 py-4 text-sm font-bold text-white focus:ring-4 focus:ring-tawa-gold/20 focus:border-tawa-gold outline-none transition-all shadow-inner custom-scrollbar">{{ old('about_content', $destination->about_content) }}</textarea>
                     </div>
                 </div>
             </div>
             
-            <div class="flex items-center gap-6 bg-tawa-green rounded-3xl p-10 shadow-2xl relative overflow-hidden group">
-                <div class="absolute top-0 right-0 w-32 h-32 bg-white/5 rounded-full -translate-y-1/2 translate-x-1/2 blur-2xl group-hover:bg-white/10 transition-all"></div>
+            <div class="flex items-center gap-6 bg-tawa-green/40 backdrop-blur-md rounded-3xl p-10 shadow-2xl border border-white/5 relative overflow-hidden group">
+                <div class="absolute top-0 right-0 w-32 h-32 bg-tawa-gold/10 rounded-full -translate-y-1/2 translate-x-1/2 blur-2xl group-hover:bg-tawa-gold/20 transition-all"></div>
                 <div class="relative z-10 flex-1">
                     <h4 class="text-xl font-display font-black text-white tracking-tight uppercase">Update Architecture</h4>
-                    <p class="text-sm font-medium text-white/60">Finalize changes and synchronize with main website database.</p>
+                    <p class="text-sm font-medium text-white/40 leading-relaxed">Finalize changes and synchronize with main website database.</p>
                 </div>
                 <div class="relative z-10">
-                    <button type="submit" class="px-10 py-5 bg-tawa-gold text-tawa-green font-black text-xs uppercase tracking-[0.2em] rounded-2xl hover:bg-tawa-gold-light transition-all shadow-xl shadow-black/20 transform active:scale-95">Synchronize Now</button>
+                    <button type="submit" class="px-10 py-5 bg-tawa-gold text-tawa-green font-black text-xs uppercase tracking-[0.2em] rounded-2xl hover:bg-white transition-all shadow-xl shadow-black/20 transform active:scale-95">Synchronize Now</button>
                 </div>
             </div>
         </div>
 
         <!-- Sidebar / Media Area -->
         <div class="space-y-8">
-            <div class="bg-white p-8 rounded-[2.5rem] shadow-xl border border-gray-100">
-                <div class="border-b border-gray-50 pb-4 mb-6 flex items-center gap-2">
+            <div class="bg-white/5 p-8 rounded-[2.5rem] shadow-2xl border border-white/5 backdrop-blur-md">
+                <div class="border-b border-white/5 pb-4 mb-6 flex items-center gap-2">
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-tawa-gold" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
-                    <h3 class="text-xs font-black text-gray-400 tracking-[0.2em] uppercase">Metrics & Assets</h3>
+                    <h3 class="text-xs font-black text-white/30 tracking-[0.2em] uppercase">Metrics & Assets</h3>
                 </div>
                 
                 <div class="space-y-6">
                     <div>
-                        <label class="block text-[10px] font-black text-gray-400 uppercase tracking-widest mb-2">Conservation Area Metric</label>
-                        <input type="text" name="area" value="{{ old('area', $destination->area) }}" class="w-full bg-tawa-cream/50 rounded-xl border border-gray-200 px-5 py-3 text-xs font-black text-gray-800 focus:ring-4 focus:ring-tawa-gold/20 focus:border-tawa-gold outline-none transition-all shadow-inner" placeholder="e.g. 50,000 km²">
+                        <label class="block text-[10px] font-black text-white/40 uppercase tracking-widest mb-2">Conservation Area Metric</label>
+                        <input type="text" name="area" value="{{ old('area', $destination->area) }}" class="w-full bg-white/5 rounded-xl border border-white/10 px-5 py-3 text-xs font-black text-white focus:ring-4 focus:ring-tawa-gold/20 focus:border-tawa-gold outline-none transition-all shadow-inner" placeholder="e.g. 50,000 km²">
                     </div>
 
                     <div>
-                        <label class="block text-[10px] font-black text-gray-400 uppercase tracking-widest mb-2">Primary Highlight</label>
-                        <input type="text" name="highlight" value="{{ old('highlight', $destination->highlight) }}" class="w-full bg-tawa-cream/50 rounded-xl border border-gray-200 px-5 py-3 text-xs font-black text-gray-800 focus:ring-4 focus:ring-tawa-gold/20 focus:border-tawa-gold outline-none transition-all shadow-inner" placeholder="e.g. Africa's Largest">
+                        <label class="block text-[10px] font-black text-white/40 uppercase tracking-widest mb-2">Primary Highlight</label>
+                        <input type="text" name="highlight" value="{{ old('highlight', $destination->highlight) }}" class="w-full bg-white/5 rounded-xl border border-white/10 px-5 py-3 text-xs font-black text-white focus:ring-4 focus:ring-tawa-gold/20 focus:border-tawa-gold outline-none transition-all shadow-inner" placeholder="e.g. Africa's Largest">
                     </div>
 
-                    <div class="pt-6 border-t border-gray-50">
-                        <label class="block text-[10px] font-black text-gray-400 uppercase tracking-widest mb-3">Zonal Contact Phone</label>
-                        <input type="text" name="contact_phone" value="{{ old('contact_phone', $destination->contact_phone) }}" class="w-full bg-tawa-cream/50 rounded-xl border border-gray-200 px-5 py-3 text-xs font-black text-gray-800 focus:ring-4 focus:ring-tawa-gold/20 focus:border-tawa-gold outline-none transition-all shadow-inner" placeholder="e.g. +255 23 ...">
+                    <div class="pt-6 border-t border-white/5">
+                        <label class="block text-[10px] font-black text-white/40 uppercase tracking-widest mb-3">Zonal Contact Phone</label>
+                        <input type="text" name="contact_phone" value="{{ old('contact_phone', $destination->contact_phone) }}" class="w-full bg-white/5 rounded-xl border border-white/10 px-5 py-3 text-xs font-black text-white focus:ring-4 focus:ring-tawa-gold/20 focus:border-tawa-gold outline-none transition-all shadow-inner" placeholder="e.g. +255 23 ...">
                     </div>
 
                     <div>
-                        <label class="block text-[10px] font-black text-gray-400 uppercase tracking-widest mb-2">Zonal Contact Email</label>
-                        <input type="text" name="contact_email" value="{{ old('contact_email', $destination->contact_email) }}" class="w-full bg-tawa-cream/50 rounded-xl border border-gray-200 px-5 py-3 text-xs font-black text-gray-800 focus:ring-4 focus:ring-tawa-gold/20 focus:border-tawa-gold outline-none transition-all shadow-inner" placeholder="e.g. cc@tawa.go.tz">
+                        <label class="block text-[10px] font-black text-white/40 uppercase tracking-widest mb-2">Zonal Contact Email</label>
+                        <input type="text" name="contact_email" value="{{ old('contact_email', $destination->contact_email) }}" class="w-full bg-white/5 rounded-xl border border-white/10 px-5 py-3 text-xs font-black text-white focus:ring-4 focus:ring-tawa-gold/20 focus:border-tawa-gold outline-none transition-all shadow-inner" placeholder="e.g. cc@tawa.go.tz">
                     </div>
 
-                    <div class="pt-6 border-t border-gray-50">
-                        <label class="block text-[10px] font-black text-gray-400 uppercase tracking-widest mb-4">Prime Attractions</label>
+                    <div class="pt-6 border-t border-white/5">
+                        <label class="block text-[10px] font-black text-white/40 uppercase tracking-widest mb-4">Prime Attractions</label>
                         <div id="attractions-container" class="space-y-3">
                             @php $attractions = old('attractions', $destination->attractions ?? []); @endphp
                             @foreach($attractions as $item)
-                                <div class="flex items-center gap-2">
-                                    <input type="text" name="attractions[]" value="{{ $item }}" class="flex-1 bg-tawa-cream/30 rounded-lg border border-gray-100 px-4 py-2 text-[10px] font-bold text-gray-800 outline-none">
-                                    <button type="button" onclick="this.parentElement.remove()" class="text-red-400 hover:text-red-600">×</button>
+                                <div class="flex items-center gap-2 group/field">
+                                    <input type="text" name="attractions[]" value="{{ $item }}" class="flex-1 bg-white/5 rounded-lg border border-white/10 px-4 py-2 text-[10px] font-bold text-white outline-none focus:border-tawa-gold/40 transition-all">
+                                    <button type="button" onclick="this.parentElement.remove()" class="text-white/20 hover:text-red-400 transition-colors">×</button>
                                 </div>
                             @endforeach
                             @if(empty($attractions))
                                 <div class="flex items-center gap-2">
-                                    <input type="text" name="attractions[]" value="" class="flex-1 bg-tawa-cream/30 rounded-lg border border-gray-100 px-4 py-2 text-[10px] font-bold text-gray-800 outline-none" placeholder="e.g. Rare Wildlife">
+                                    <input type="text" name="attractions[]" value="" class="flex-1 bg-white/5 rounded-lg border border-white/10 px-4 py-2 text-[10px] font-bold text-white outline-none focus:border-tawa-gold/40 transition-all" placeholder="e.g. Rare Wildlife">
                                 </div>
                             @endif
                         </div>
-                        <button type="button" onclick="addInput('attractions-container', 'attractions[]')" class="mt-3 w-full py-2 bg-gray-50 text-[10px] font-black text-tawa-green uppercase tracking-widest rounded-lg border border-dashed border-gray-200 hover:bg-gray-100 transition-all">+ Add Attraction</button>
+                        <button type="button" onclick="addInput('attractions-container', 'attractions[]')" class="mt-3 w-full py-2 bg-white/5 text-[10px] font-black text-tawa-gold uppercase tracking-widest rounded-lg border border-dashed border-white/10 hover:bg-white/10 transition-all">+ Add Attraction</button>
                     </div>
 
-                    <div class="pt-6 border-t border-gray-50">
-                        <label class="block text-[10px] font-black text-gray-400 uppercase tracking-widest mb-4">Available Tours</label>
+                    <div class="pt-6 border-t border-white/5">
+                        <label class="block text-[10px] font-black text-white/40 uppercase tracking-widest mb-4">Available Tours</label>
                         <div id="tours-container" class="space-y-3">
                             @php $tours = old('tours', $destination->tours ?? []); @endphp
                             @foreach($tours as $item)
-                                <div class="flex items-center gap-2">
-                                    <input type="text" name="tours[]" value="{{ $item }}" class="flex-1 bg-tawa-cream/30 rounded-lg border border-gray-100 px-4 py-2 text-[10px] font-bold text-gray-800 outline-none">
-                                    <button type="button" onclick="this.parentElement.remove()" class="text-red-400 hover:text-red-600">×</button>
+                                <div class="flex items-center gap-2 group/field">
+                                    <input type="text" name="tours[]" value="{{ $item }}" class="flex-1 bg-white/5 rounded-lg border border-white/10 px-4 py-2 text-[10px] font-bold text-white outline-none focus:border-tawa-gold/40 transition-all">
+                                    <button type="button" onclick="this.parentElement.remove()" class="text-white/20 hover:text-red-400 transition-colors">×</button>
                                 </div>
                             @endforeach
                             @if(empty($tours))
                                 <div class="flex items-center gap-2">
-                                    <input type="text" name="tours[]" value="" class="flex-1 bg-tawa-cream/30 rounded-lg border border-gray-100 px-4 py-2 text-[10px] font-bold text-gray-800 outline-none" placeholder="e.g. Walking Safari">
+                                    <input type="text" name="tours[]" value="" class="flex-1 bg-white/5 rounded-lg border border-white/10 px-4 py-2 text-[10px] font-bold text-white outline-none focus:border-tawa-gold/40 transition-all" placeholder="e.g. Walking Safari">
                                 </div>
                             @endif
                         </div>
-                        <button type="button" onclick="addInput('tours-container', 'tours[]')" class="mt-3 w-full py-2 bg-gray-50 text-[10px] font-black text-tawa-green uppercase tracking-widest rounded-lg border border-dashed border-gray-200 hover:bg-gray-100 transition-all">+ Add Tour</button>
+                        <button type="button" onclick="addInput('tours-container', 'tours[]')" class="mt-3 w-full py-2 bg-white/5 text-[10px] font-black text-tawa-gold uppercase tracking-widest rounded-lg border border-dashed border-white/10 hover:bg-white/10 transition-all">+ Add Tour</button>
                     </div>
 
                     <script>
                         function addInput(containerId, name) {
                             const container = document.getElementById(containerId);
                             const div = document.createElement('div');
-                            div.className = 'flex items-center gap-2';
+                            div.className = 'flex items-center gap-2 group/field animate-fade-up';
                             div.innerHTML = `
-                                <input type="text" name="${name}" value="" class="flex-1 bg-tawa-cream/30 rounded-lg border border-gray-100 px-4 py-2 text-[10px] font-bold text-gray-800 outline-none">
-                                <button type="button" onclick="this.parentElement.remove()" class="text-red-400 hover:text-red-600">×</button>
+                                <input type="text" name="${name}" value="" class="flex-1 bg-white/5 rounded-lg border border-white/10 px-4 py-2 text-[10px] font-bold text-white outline-none focus:border-tawa-gold/40 transition-all">
+                                <button type="button" onclick="this.parentElement.remove()" class="text-white/20 hover:text-red-400 transition-colors">×</button>
                             `;
                             container.appendChild(div);
                         }
                     </script>
 
-                    <div class="pt-6 border-t border-gray-50">
-                        <label class="block text-[10px] font-black text-gray-400 uppercase tracking-widest mb-4">Hero Visual Asset</label>
-                        <div class="relative h-48 rounded-2xl bg-gray-100 overflow-hidden group/img border border-gray-100 shadow-sm mb-4">
+                    <div class="pt-6 border-t border-white/5">
+                        <label class="block text-[10px] font-black text-white/40 uppercase tracking-widest mb-4">Hero Visual Asset</label>
+                        <div class="relative h-48 rounded-2xl bg-white/5 overflow-hidden group/img border border-white/10 shadow-sm mb-4">
                             @if($destination->image)
                                 <img src="{{ $destination->image }}" alt="Current Image" class="w-full h-full object-cover group-hover/img:scale-105 transition-all duration-700">
                             @else
-                                <div class="w-full h-full flex items-center justify-center text-gray-200 font-black italic">NO ASSETS</div>
+                                <div class="w-full h-full flex items-center justify-center text-white/5 font-black italic">NO ASSETS</div>
                             @endif
                             <!-- Overlay -->
-                            <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover/img:opacity-100 transition-all">
-                                <span class="px-5 py-2 rounded-full bg-white/20 backdrop-blur-md text-white text-[10px] font-black uppercase tracking-widest border border-white/30">Replace Resource</span>
+                            <div class="absolute inset-0 bg-black/60 flex items-center justify-center opacity-0 group-hover/img:opacity-100 transition-all backdrop-blur-sm">
+                                <span class="px-5 py-2 rounded-full bg-white/10 text-white text-[10px] font-black uppercase tracking-widest border border-white/20 shadow-xl">Replace Resource</span>
                             </div>
                             <input type="file" name="image" class="absolute inset-0 opacity-0 cursor-pointer w-full h-full">
                         </div>
-                        <p class="text-[9px] font-bold text-gray-400 text-center leading-relaxed">High-resolution assets recommended. Supported formats: JPG, PNG, WEBP (Max 5MB).</p>
+                        <p class="text-[9px] font-bold text-white/20 text-center leading-relaxed italic">High-resolution assets recommended. (Max 5MB).</p>
                     </div>
 
                     <!-- Gallery Management -->
-                    <div class="pt-6 border-t border-gray-50">
-                        <label class="block text-[10px] font-black text-gray-400 uppercase tracking-widest mb-4">Gallery Assets</label>
+                    <div class="pt-6 border-t border-white/5">
+                        <label class="block text-[10px] font-black text-white/40 uppercase tracking-widest mb-4">Gallery Assets</label>
                         
                         <div class="grid grid-cols-3 gap-2 mb-4">
                             @foreach($destination->gallery as $g)
-                                <div class="relative aspect-square rounded-lg overflow-hidden border border-gray-100 group">
+                                <div class="relative aspect-square rounded-lg overflow-hidden border border-white/5 group shadow-inner">
                                     <img src="{{ $g->image_path }}" class="w-full h-full object-cover">
-                                    <div class="absolute inset-0 bg-red-500/80 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                                    <div class="absolute inset-0 bg-red-500/80 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity backdrop-blur-[2px]">
                                         <label class="cursor-pointer">
                                             <input type="checkbox" name="gallery_delete[]" value="{{ $g->id }}" class="hidden peer">
-                                            <span class="text-white text-[10px] font-black uppercase tracking-widest peer-checked:bg-white peer-checked:text-red-500 px-2 py-1 rounded border border-white">Delete</span>
+                                            <span class="text-white text-[10px] font-black uppercase tracking-widest peer-checked:bg-white peer-checked:text-red-500 px-2 py-1 rounded border border-white transition-all">Delete</span>
                                         </label>
                                     </div>
                                 </div>
@@ -198,21 +198,21 @@
                         </div>
 
                         <div class="space-y-3">
-                            <label class="block text-[10px] font-bold text-gray-400 uppercase tracking-widest">Add New Images</label>
-                            <input type="file" name="gallery_new[]" multiple class="w-full text-[10px]" accept="image/*">
+                            <label class="block text-[10px] font-bold text-white/20 uppercase tracking-widest">Integrate New Images</label>
+                            <input type="file" name="gallery_new[]" multiple class="w-full text-[10px] text-white/40 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-[10px] file:font-black file:bg-white/5 file:text-white hover:file:bg-white/10" accept="image/*">
                         </div>
                     </div>
                 </div>
             </div>
 
             <!-- Context Info -->
-            <div class="bg-tawa-gold p-8 rounded-[2.5rem] shadow-xl relative overflow-hidden">
-                <div class="absolute -bottom-8 -right-8 w-32 h-32 bg-white/10 rounded-full blur-xl"></div>
-                <h4 class="text-xs font-black text-white uppercase tracking-widest mb-3 flex items-center gap-2">
+            <div class="bg-tawa-gold p-8 rounded-[2.5rem] shadow-2xl relative overflow-hidden group">
+                <div class="absolute -bottom-8 -right-8 w-32 h-32 bg-white/10 rounded-full blur-xl group-hover:scale-110 transition-transform"></div>
+                <h4 class="text-xs font-black text-tawa-green uppercase tracking-widest mb-3 flex items-center gap-2">
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" /></svg>
                     Data Governance
                 </h4>
-                <p class="text-[11px] font-bold text-tawa-green/80 leading-relaxed italic">Changes made to this terminal will be audited. Please ensure factual accuracy before synchronization.</p>
+                <p class="text-[11px] font-bold text-tawa-green/70 leading-relaxed italic">Changes made to this terminal will be audited. Please ensure factual accuracy before synchronization.</p>
             </div>
         </div>
     </div>

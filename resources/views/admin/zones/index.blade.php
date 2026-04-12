@@ -1,105 +1,109 @@
 @extends('layouts.admin')
 
-@section('header', 'Zone Management')
+@section('header', 'Zone Strategic Command')
 
 @section('content')
-<div class="mb-10 flex flex-col md:flex-row items-center justify-between gap-6 p-8 bg-white border border-gray-100 rounded-[2rem] shadow-xl shadow-gray-200/50 relative overflow-hidden">
-    <div class="absolute top-0 right-0 w-64 h-64 bg-tawa-gold/5 blur-3xl rounded-full"></div>
-    <div class="relative z-10">
-        <h2 class="text-3xl font-display font-black text-tawa-green tracking-tight">Zone Command Control</h2>
-        <p class="text-sm font-semibold text-gray-500 mt-1">Manage zone home page content and its protected areas.</p>
-    </div>
-</div>
-
-<div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
-    <!-- Zone Home Page Management section -->
-    <div class="dashboard-card p-8 rounded-[2.5rem] bg-white border border-gray-100 shadow-sm relative overflow-hidden">
-        <h3 class="text-2xl font-display font-black text-tawa-green mb-4">Manage Zone Main Page</h3>
-        <p class="text-gray-500 font-medium mb-6">Select a zone assigned to you to update its description, history, and zone commander details.</p>
-        
-        <div class="space-y-4">
-            @forelse($zones as $zone)
-                <a href="{{ route('admin.zones.edit', $zone) }}" class="flex items-center justify-between p-5 rounded-2xl bg-gray-50 hover:bg-tawa-green/5 border border-gray-100 group transition-all">
-                    <div>
-                        <h4 class="font-black text-lg text-tawa-green group-hover:text-tawa-gold transition-colors">{{ $zone->name }}</h4>
-                        <p class="text-xs text-gray-500 font-bold uppercase tracking-widest mt-1">Zone Control Page</p>
-                    </div>
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-gray-300 group-hover:text-tawa-gold group-hover:translate-x-1 transition-all" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
-                </a>
-            @empty
-                <div class="p-6 text-center text-gray-400 bg-gray-50 rounded-2xl">
-                    <p class="font-bold text-sm">No zones assigned to your account.</p>
-                </div>
-            @endforelse
+<div class="animate-fade-up">
+    <!-- Main Command Banner -->
+    <div class="mb-10 flex flex-col md:flex-row items-center justify-between gap-8 p-10 bg-white/5 border border-white/5 rounded-[2.5rem] shadow-2xl backdrop-blur-md relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-96 h-96 bg-tawa-gold/10 blur-[100px] rounded-full -mr-20 -mt-20"></div>
+        <div class="relative z-10">
+            <h2 class="text-4xl font-display font-black text-white tracking-tight uppercase">Zone Strategic Command</h2>
+            <p class="text-[10px] font-black text-white/40 uppercase tracking-[0.3em] mt-3 flex items-center gap-3">
+                <span class="w-1.5 h-1.5 rounded-full bg-tawa-gold animate-pulse"></span>
+                Regional Operational Control Center
+            </p>
         </div>
-    </div>
-
-    <!-- Manage Protected Areas -->
-    <div class="bg-white p-8 rounded-[2.5rem] shadow-xl border border-gray-100 flex flex-col">
-        <div class="mb-6 flex items-center justify-between">
-            <div>
-                <h3 class="text-lg font-display font-black text-tawa-green tracking-tight uppercase">Manage Protected Areas</h3>
-                <p class="text-[10px] font-bold text-gray-400 mt-1 uppercase tracking-widest leading-relaxed">Select a protected area found in your zone to manage its About, Gallery, News, Tours, and Contact details.</p>
+        <div class="relative z-10 hidden md:block">
+            <div class="bg-tawa-gold/10 border border-tawa-gold/20 px-6 py-4 rounded-2xl backdrop-blur-xl">
+                <span class="text-[10px] font-black text-tawa-gold uppercase tracking-[0.2em]">Operational Status: Active</span>
             </div>
         </div>
-        
-        <div class="h-[350px] overflow-y-auto pr-2 space-y-3 custom-scrollbar">
-            @forelse($destinations as $dest)
-                <a href="{{ route('admin.destinations.edit', $dest) }}" class="flex items-center gap-4 p-4 rounded-2xl bg-tawa-cream/30 border border-gray-100 hover:border-tawa-gold transition-all group shadow-sm">
-                    <div class="w-12 h-12 rounded-xl bg-white overflow-hidden border border-gray-100 flex-shrink-0">
-                        @if($dest->image)
-                            <img src="{{ $dest->image }}" class="w-full h-full object-cover">
-                        @else
-                            <div class="w-full h-full bg-gray-50 flex items-center justify-center text-[10px] text-gray-200 font-black">NA</div>
-                        @endif
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
+        <!-- Zone Main Page Configuration -->
+        <div class="bg-white/5 p-10 rounded-[2.5rem] border border-white/5 shadow-2xl backdrop-blur-md relative overflow-hidden group">
+            <h3 class="text-xl font-display font-black text-white mb-4 uppercase tracking-tight">Main Narrative Control</h3>
+            <p class="text-white/40 font-bold text-xs uppercase tracking-widest leading-relaxed mb-8">Update institutional profiles, command staff details, and historical data for regional units.</p>
+            
+            <div class="space-y-4">
+                @forelse($zones as $index => $zone)
+                    <a href="{{ route('admin.zones.edit', $zone) }}" class="animate-fade-up delay-{{ ($index % 3) + 1 }} flex items-center justify-between p-6 rounded-2xl bg-white/5 hover:bg-tawa-gold/10 border border-white/5 hover:border-tawa-gold/30 group/item transition-all shadow-xl">
+                        <div>
+                            <h4 class="font-display font-black text-lg text-white group-hover/item:text-tawa-gold transition-colors">{{ $zone->name }}</h4>
+                            <p class="text-[9px] text-white/20 font-black uppercase tracking-[0.2em] mt-1 group-hover/item:text-white/40">Regional Control Domain</p>
+                        </div>
+                        <div class="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center text-white/20 group-hover/item:text-tawa-gold group-hover/item:translate-x-1 transition-all border border-white/10 group-hover/item:border-tawa-gold/20">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
+                        </div>
+                    </a>
+                @empty
+                    <div class="p-10 text-center text-white/20 bg-black/20 rounded-2xl border border-white/5 border-dashed">
+                        <p class="font-black uppercase tracking-widest text-xs">No command zones assigned.</p>
                     </div>
-                    <div class="flex-1 min-w-0">
-                        <h4 class="text-sm font-black text-tawa-green uppercase tracking-tight group-hover:text-tawa-gold transition-colors truncate">{{ $dest->name }}</h4>
-                        <div class="flex items-center gap-2 mt-0.5">
-                            <span class="text-[9px] font-bold text-gray-400 uppercase tracking-widest">{{ $dest->category ?? 'General Unit' }}</span>
-                            @if(!$dest->zone_slug)
-                                <span class="w-1.5 h-1.5 rounded-full bg-red-400 animate-pulse"></span>
-                                <span class="text-[8px] font-black text-red-400 uppercase tracking-widest italic font-bold">Needs Zone Assignment</span>
-                            @elseif(auth()->user()->isAdmin())
-                                <span class="text-[8px] font-black text-tawa-gold uppercase tracking-widest bg-tawa-gold/10 px-1.5 py-0.5 rounded-md">{{ strtoupper($dest->zone_slug) }}</span>
+                @endforelse
+            </div>
+        </div>
+
+        <!-- Infrastructure Assets -->
+        <div class="bg-white/5 p-10 rounded-[2.5rem] border border-white/5 shadow-2xl backdrop-blur-md flex flex-col">
+            <div class="mb-8">
+                <h3 class="text-xl font-display font-black text-white tracking-tight uppercase">Infrastructure Assets</h3>
+                <p class="text-[10px] font-black text-white/30 mt-3 uppercase tracking-[0.2em] leading-relaxed">System oversight for protected areas, wildlife corridors, and tourism destinations within jurisdiction.</p>
+            </div>
+            
+            <div class="flex-1 h-[400px] overflow-y-auto pr-4 space-y-4 custom-scrollbar">
+                @forelse($destinations as $index => $dest)
+                    <a href="{{ route('admin.destinations.edit', $dest) }}" class="animate-fade-up delay-{{ ($index % 5) + 1 }} flex items-center gap-6 p-5 rounded-2xl bg-white/5 border border-white/5 hover:border-tawa-gold/40 hover:bg-white/[0.08] transition-all group shadow-xl">
+                        <div class="w-14 h-14 rounded-2xl bg-black/40 overflow-hidden border border-white/10 flex-shrink-0 shadow-2xl group-hover:scale-105 transition-transform duration-500">
+                            @if($dest->image)
+                                <img src="{{ $dest->image }}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000 opacity-80 group-hover:opacity-100">
+                            @else
+                                <div class="w-full h-full bg-white/5 flex items-center justify-center text-[10px] text-white/10 font-black">NULL</div>
                             @endif
                         </div>
-                    </div>
-                    <div class="w-8 h-8 rounded-full bg-white flex items-center justify-center text-tawa-green shadow-sm opacity-0 group-hover:opacity-100 transition-all transform group-hover:translate-x-1">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M9 5l7 7-7 7" /></svg>
-                    </div>
-                </a>
-            @empty
-                @if(auth()->user()->isAdmin())
-                    <div class="py-12 text-center bg-gray-50 rounded-3xl border border-dashed border-gray-200">
-                        <p class="text-xs font-bold text-gray-400 uppercase tracking-widest">No Property Assets Found</p>
-                    </div>
-                @else
-                    <div class="py-12 bg-gray-50 rounded-3xl border border-dashed border-gray-200 p-8 text-center">
-                        <div class="w-12 h-12 rounded-full bg-white flex items-center justify-center text-gray-200 mx-auto mb-4">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                        <div class="flex-1 min-w-0">
+                            <h4 class="text-sm font-black text-white uppercase tracking-tight group-hover:text-tawa-gold transition-colors truncate">{{ $dest->name }}</h4>
+                            <div class="flex items-center gap-3 mt-1.5 text-[9px] font-black uppercase tracking-widest">
+                                <span class="text-white/30">{{ $dest->category ?? 'General Asset' }}</span>
+                                @if(!$dest->zone_slug)
+                                    <span class="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse"></span>
+                                    <span class="text-red-400 italic">Unmapped</span>
+                                @elseif(auth()->user()->isAdmin())
+                                    <span class="bg-tawa-gold/10 text-tawa-gold px-2 py-0.5 rounded border border-tawa-gold/20 shadow-lg shadow-gold/5">{{ $dest->zone_slug }}</span>
+                                @endif
+                            </div>
                         </div>
-                        <p class="text-xs font-black text-gray-400 uppercase tracking-widest leading-relaxed">No protected areas assigned to your zone account.</p>
-                        <p class="text-[10px] font-semibold text-gray-400 mt-2">Please contact the Headquarters Administrator to have your properties mapped to your command unit.</p>
-                    </div>
-                @endif
-            @endforelse
+                        <div class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-white/10 group-hover:text-tawa-gold transition-all transform group-hover:translate-x-1 border border-white/5 group-hover:border-tawa-gold/20">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M9 5l7 7-7 7" /></svg>
+                        </div>
+                    </a>
+                @empty
+                    @if(auth()->user()->isAdmin())
+                        <div class="py-20 text-center bg-black/20 rounded-3xl border border-dashed border-white/10">
+                            <p class="text-[10px] font-black text-white/20 uppercase tracking-[0.3em]">No property assets detected in system inventory.</p>
+                        </div>
+                    @else
+                        <div class="py-20 bg-black/20 rounded-3xl border border-dashed border-white/10 p-10 text-center">
+                            <div class="w-16 h-16 rounded-full bg-white/5 flex items-center justify-center text-white/10 mx-auto mb-6 border border-white/5 shadow-2xl">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                            </div>
+                            <p class="text-xs font-black text-white/30 uppercase tracking-[0.2em] leading-relaxed">No infrastructure units assigned to your command profile.</p>
+                            <p class="text-[9px] font-bold text-white/20 mt-4 uppercase tracking-widest">Contact Headquarters Systems Admin for unit mapping.</p>
+                        </div>
+                    @endif
+                @endforelse
+            </div>
+            
+            @if(auth()->user()->isAdmin())
+            <div class="mt-10 pt-8 border-t border-white/5">
+                <a href="{{ route('admin.destinations.index') }}" class="w-full inline-flex items-center justify-center gap-3 px-8 py-4 bg-tawa-gold text-tawa-green font-black text-[10px] uppercase tracking-[0.3em] rounded-2xl hover:bg-white hover:text-tawa-green transition-all shadow-xl shadow-gold/10">
+                    Inventory Cross-Assignment Terminal
+                </a>
+            </div>
+            @endif
         </div>
-        
-        @if(auth()->user()->isAdmin())
-        <div class="mt-6 pt-6 border-t border-gray-50">
-            <a href="{{ route('admin.destinations.index') }}" class="w-full inline-flex items-center justify-center gap-2 px-6 py-3 bg-tawa-cream text-tawa-green font-black text-[10px] uppercase tracking-widest rounded-xl hover:bg-tawa-gold hover:text-white transition-all">
-                Assign Existing Units to Zones
-            </a>
-        </div>
-        @endif
     </div>
 </div>
-
-<style>
-    .custom-scrollbar::-webkit-scrollbar { width: 6px; }
-    .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
-    .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(0, 0, 0, 0.05); border-radius: 10px; }
-    .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: rgba(75, 119, 46, 0.2); }
-</style>
 @endsection
