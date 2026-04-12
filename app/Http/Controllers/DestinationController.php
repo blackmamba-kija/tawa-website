@@ -26,6 +26,49 @@ class DestinationController extends Controller
         return view('admin.destinations.index', compact('destinations'));
     }
 
+    public function create()
+    {
+        if (!auth()->user()->isAdmin()) abort(403);
+        $zones = \App\Models\Zone::orderBy('name')->get();
+        return view('admin.destinations.create', compact('zones'));
+    }
+
+    public function store(Request $request)
+    {
+        if (!auth()->user()->isAdmin()) abort(403);
+
+        $request->validate([
+            'name' => 'required|string|max:255',
+            'description' => 'nullable|string',
+            'about_content' => 'nullable|string',
+            'area' => 'nullable|string',
+            'highlight' => 'nullable|string',
+            'category' => 'nullable|string',
+            'zone_slug' => 'nullable|string|exists:zones,slug',
+            'image' => 'nullable|image|max:5120',
+        ]);
+
+        $data = $request->except(['image', 'gallery_new']);
+        
+        if ($request->hasFile('image')) {
+            $data['image'] = $request->file('image')->store('destinations', 'public');
+        }
+
+        $destination = Destination::create($data);
+
+        if ($request->hasFile('gallery_new')) {
+            foreach ($request->file('gallery_new') as $file) {
+                $path = $file->store('destinations/gallery', 'public');
+                $destination->gallery()->create([
+                    'image_path' => $path,
+                    'sort_order' => 0
+                ]);
+            }
+        }
+
+        return redirect()->route('admin.destinations.index')->with('success', 'New conservation unit integrated successfully.');
+    }
+
     public function edit(Destination $destination)
     {
         // Check Access

@@ -239,8 +239,20 @@
                         </div>
                     </div>
 
-                        <p class="mt-2 text-[10px] text-gray-400 font-medium">For commanders, assigning a zone limits their management scope to that specific region.</p>
+                    @if($roles->has('user'))
+                    <div id="zoneWrapper" class="mb-6">
+                        <label class="block text-[10px] font-black text-white/40 uppercase tracking-widest mb-1.5">Operational Region (Zone)</label>
+                        <select name="zone_slug" class="form-input w-full px-4 py-3 rounded-xl border border-white/10 bg-white/5 text-white text-sm font-medium focus:bg-white/10 transition-all">
+                            <option value="">-- Central Command (All Zones) --</option>
+                            <option value="northern_zone">Northern Conservation Zone</option>
+                            <option value="southern_zone">Southern Conservation Zone</option>
+                            <option value="western_zone">Western Conservation Zone</option>
+                            <option value="eastern_zone">Eastern Conservation Zone</option>
+                            <option value="lake_zone">Lake Conservation Zone</option>
+                        </select>
+                        <p class="mt-2 text-[10px] text-white/20 font-medium font-medium">For commanders, assigning a zone limits their management scope to that specific region.</p>
                     </div>
+                    @endif
 
                     <div class="mt-6 bg-blue-500/5 rounded-2xl p-6 border border-blue-500/10">
                         <label class="block text-[10px] font-black text-blue-400 uppercase tracking-widest mb-3 px-1 flex items-center gap-2">
@@ -348,9 +360,19 @@
                             @endforeach
                         </div>
                     </div>
-
+                    @if($roles->has('user'))
+                    <div id="editZoneWrapper" class="mb-6">
+                        <label class="block text-[10px] font-black text-white/40 uppercase tracking-widest mb-1.5">Operational Region (Zone)</label>
+                        <select name="zone_slug" id="editZoneSlug" class="form-input w-full px-4 py-3 rounded-xl border border-white/10 bg-white/5 text-white text-sm font-medium focus:bg-white/10 transition-all">
+                            <option value="">-- Central Command (All Zones) --</option>
+                            <option value="northern_zone">Northern Conservation Zone</option>
+                            <option value="southern_zone">Southern Conservation Zone</option>
+                            <option value="western_zone">Western Conservation Zone</option>
+                            <option value="eastern_zone">Eastern Conservation Zone</option>
+                            <option value="lake_zone">Lake Conservation Zone</option>
                         </select>
                     </div>
+                    @endif
 
                     <div class="mt-6 bg-blue-500/5 rounded-2xl p-6 border border-blue-500/10">
                         <label class="block text-[10px] font-black text-blue-400 uppercase tracking-widest mb-3 px-1 flex items-center gap-2">
