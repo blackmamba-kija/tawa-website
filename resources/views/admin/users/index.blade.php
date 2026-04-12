@@ -56,9 +56,9 @@
 {{-- ===== PAGE HEADER ===== --}}
 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
     <div>
-        <p class="text-sm text-gray-400 font-medium">Manage system accounts, roles and access permissions.</p>
+        <p class="text-sm text-white/40 font-medium">Manage system accounts, roles and access permissions.</p>
     </div>
-    <button onclick="openModal('createModal')"
+    <button onclick="openTaWaModal('createModal')"
         class="action-btn inline-flex items-center gap-2 px-6 py-3 bg-tawa-gold hover:bg-white text-tawa-green rounded-2xl text-sm font-black shadow-lg shadow-tawa-gold/20 transition-all uppercase tracking-widest">
         <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4" />
@@ -164,7 +164,7 @@
                     </button>
                 </form>
                 @else
-                <span class="text-[10px] text-gray-300 font-bold uppercase tracking-widest px-2">You</span>
+    <span class="text-[10px] text-white/30 font-bold uppercase tracking-widest px-2">You</span>
                 @endif
             </div>
         </div>
@@ -188,7 +188,7 @@
                 <h2 class="font-display font-black text-white text-xl tracking-tight">New System User</h2>
                 <p class="text-xs text-white/40 font-medium mt-0.5">Fill in the details to create a new account.</p>
             </div>
-            <button type="button" onclick="closeModal('createModal')" class="w-9 h-9 rounded-full flex items-center justify-center text-white/20 hover:bg-white/5 hover:text-white transition-all text-lg leading-none">✕</button>
+            <button type="button" onclick="closeTaWaModal('createModal')" class="w-9 h-9 rounded-full flex items-center justify-center text-white/20 hover:bg-white/5 hover:text-white transition-all text-lg leading-none">✕</button>
         </div>
 
         {{-- Body --}}
@@ -211,7 +211,7 @@
 
                 {{-- Grid Row 2: Role (full width) --}}
                 <div class="mb-6">
-                    <label class="block text-[10px] font-black text-gray-400 uppercase tracking-widest mb-3">Access Role & Permissions</label>
+                    <label class="block text-[10px] font-black text-white/40 uppercase tracking-widest mb-3">Access Role & Permissions</label>
                     <div class="grid grid-cols-2 gap-3 mb-6">
                         <label class="flex items-center gap-3 p-4 rounded-xl border-2 border-white/5 cursor-pointer hover:border-tawa-green/40 has-[:checked]:border-tawa-green has-[:checked]:bg-tawa-green/10 transition-all">
                             <input type="radio" name="role" value="user" checked class="accent-tawa-green" />
@@ -292,7 +292,7 @@
                     <button type="submit" class="action-btn flex-1 py-3.5 bg-tawa-gold hover:bg-white transition-all text-tawa-green font-black text-sm rounded-xl">
                         Create Account
                     </button>
-                    <button type="button" onclick="closeModal('createModal')" class="px-6 py-3.5 text-white/40 font-bold text-sm rounded-xl border border-white/10 hover:bg-white/5 transition-all">
+                    <button type="button" onclick="closeTaWaModal('createModal')" class="px-6 py-3.5 text-white/40 font-bold text-sm rounded-xl border border-white/10 hover:bg-white/5 transition-all">
                         Cancel
                     </button>
                 </div>
@@ -310,7 +310,7 @@
                 <h2 class="font-display font-black text-white text-xl tracking-tight">Edit User</h2>
                 <p id="editSubtitle" class="text-xs text-white/40 font-medium mt-0.5">Update account details and access role.</p>
             </div>
-            <button type="button" onclick="closeModal('editModal')" class="w-9 h-9 rounded-full flex items-center justify-center text-white/20 hover:bg-white/5 hover:text-white transition-all text-lg leading-none">✕</button>
+            <button type="button" onclick="closeTaWaModal('editModal')" class="w-9 h-9 rounded-full flex items-center justify-center text-white/20 hover:bg-white/5 hover:text-white transition-all text-lg leading-none">✕</button>
         </div>
 
         {{-- Body --}}
@@ -411,7 +411,7 @@
                     <button type="submit" class="action-btn flex-1 py-3.5 bg-tawa-gold hover:bg-white transition-all text-tawa-green font-black text-sm rounded-xl">
                         Save Changes
                     </button>
-                    <button type="button" onclick="closeModal('editModal')" class="px-6 py-3.5 text-white/40 font-bold text-sm rounded-xl border border-white/10 hover:bg-white/5 transition-all">
+                    <button type="button" onclick="closeTaWaModal('editModal')" class="px-6 py-3.5 text-white/40 font-bold text-sm rounded-xl border border-white/10 hover:bg-white/5 transition-all">
                         Cancel
                     </button>
                 </div>
@@ -421,16 +421,21 @@
 </div>
 
 <script>
-function openModal(id) {
-    document.getElementById(id).classList.add('active');
-    document.body.style.overflow = 'hidden';
+function openTaWaModal(id) {
+    try {
+        document.getElementById(id).classList.add('active');
+        document.body.style.overflow = 'hidden';
+    } catch(e) { console.error(e); }
 }
-function closeModal(id) {
-    document.getElementById(id).classList.remove('active');
-    document.body.style.overflow = '';
+function closeTaWaModal(id) {
+    try {
+        const el = document.getElementById(id);
+        if(el) el.classList.remove('active');
+        document.body.style.overflow = '';
+    } catch(e) { console.error(e); }
 }
 function handleBackdropClick(e, id) {
-    if (e.target === document.getElementById(id)) closeModal(id);
+    if (e.target === document.getElementById(id)) closeTaWaModal(id);
 }
 function openEditModal(id, name, email, role, perms, zoneSlug, destIds) {
     document.getElementById('editName').value  = name;
@@ -461,13 +466,13 @@ function openEditModal(id, name, email, role, perms, zoneSlug, destIds) {
         });
     }
 
-    openModal('editModal');
+    openTaWaModal('editModal');
 }
 // Close on Escape key
 document.addEventListener('keydown', e => {
     if (e.key === 'Escape') {
-        closeModal('createModal');
-        closeModal('editModal');
+        closeTaWaModal('createModal');
+        closeTaWaModal('editModal');
     }
 });
 </script>
