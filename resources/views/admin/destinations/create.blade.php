@@ -57,27 +57,25 @@
                     </div>
 
                     <div class="md:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-6">
-                        <label class="flex items-center gap-4 p-5 bg-white/5 rounded-3xl border border-white/10 cursor-pointer group hover:bg-white/10 transition-all shadow-inner">
-                            <div class="relative w-12 h-6">
-                                <input type="checkbox" name="is_active" id="is_active" value="1" checked class="peer hidden">
-                                <div class="w-full h-full rounded-full bg-white/10 transition-colors peer-checked:bg-tawa-gold"></div>
-                                <div class="absolute top-1 left-1 w-4 h-4 rounded-full bg-white transition-transform peer-checked:translate-x-6"></div>
-                            </div>
+                        <label class="flex items-center justify-between p-6 bg-white/5 rounded-3xl border border-white/10 cursor-pointer group hover:bg-white/10 transition-all shadow-inner">
                             <div class="flex-1">
-                                <p class="text-xs font-black text-white uppercase tracking-widest">Active Status</p>
-                                <p class="text-[10px] text-white/30 font-bold uppercase tracking-widest mt-0.5">Enables public visibility for this unit.</p>
+                                <p class="text-[10px] font-black text-white uppercase tracking-widest">Active Status</p>
+                                <p class="text-[9px] text-white/30 font-bold uppercase tracking-widest mt-0.5">Enables public visibility.</p>
+                            </div>
+                            <div class="relative inline-flex items-center cursor-pointer">
+                                <input type="checkbox" name="is_active" value="1" checked class="sr-only peer">
+                                <div class="w-10 h-5 bg-white/10 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-tawa-green"></div>
                             </div>
                         </label>
 
-                        <label class="flex items-center gap-4 p-5 bg-white/5 rounded-3xl border border-white/10 cursor-pointer group hover:bg-white/10 transition-all shadow-inner">
-                            <div class="relative w-12 h-6">
-                                <input type="checkbox" name="is_featured" id="is_featured_create" value="1" class="peer hidden">
-                                <div class="w-full h-full rounded-full bg-white/10 transition-colors peer-checked:bg-tawa-gold"></div>
-                                <div class="absolute top-1 left-1 w-4 h-4 rounded-full bg-white transition-transform peer-checked:translate-x-6"></div>
-                            </div>
+                        <label class="flex items-center justify-between p-6 bg-white/5 rounded-3xl border border-white/10 cursor-pointer group hover:bg-white/10 transition-all shadow-inner">
                             <div class="flex-1">
-                                <p class="text-xs font-black text-white uppercase tracking-widest">Featured Area Status</p>
-                                <p class="text-[10px] text-white/30 font-bold uppercase tracking-widest mt-0.5">Surface this property on the Homepage global carousel.</p>
+                                <p class="text-[10px] font-black text-white uppercase tracking-widest">Featured Area</p>
+                                <p class="text-[9px] text-white/30 font-bold uppercase tracking-widest mt-0.5">Homepage Carousel Link.</p>
+                            </div>
+                            <div class="relative inline-flex items-center cursor-pointer">
+                                <input type="checkbox" name="is_featured" value="1" class="sr-only peer">
+                                <div class="w-10 h-5 bg-white/10 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-tawa-gold"></div>
                             </div>
                         </label>
                     </div>

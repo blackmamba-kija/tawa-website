@@ -46,15 +46,14 @@
                     </div>
 
                     <div class="md:col-span-2">
-                        <label class="flex items-center gap-4 p-5 bg-white/5 rounded-3xl border border-white/10 cursor-pointer group hover:bg-white/10 transition-all shadow-inner">
-                            <div class="relative w-12 h-6">
-                                <input type="checkbox" name="is_featured" id="is_featured" value="1" {{ old('is_featured', $destination->is_featured) ? 'checked' : '' }} class="peer hidden">
-                                <div class="w-full h-full rounded-full bg-white/10 transition-colors peer-checked:bg-tawa-gold"></div>
-                                <div class="absolute top-1 left-1 w-4 h-4 rounded-full bg-white transition-transform peer-checked:translate-x-6"></div>
-                            </div>
+                        <label class="flex items-center justify-between p-6 bg-white/5 rounded-[2rem] border border-white/10 cursor-pointer group hover:bg-white/10 transition-all shadow-inner">
                             <div class="flex-1">
                                 <p class="text-xs font-black text-white uppercase tracking-widest">Featured Area Status</p>
                                 <p class="text-[10px] text-white/30 font-bold uppercase tracking-widest mt-0.5">Surface this property on the Homepage global carousel.</p>
+                            </div>
+                            <div class="relative inline-flex items-center cursor-pointer">
+                                <input type="checkbox" name="is_featured" value="1" {{ old('is_featured', $destination->is_featured) ? 'checked' : '' }} class="sr-only peer">
+                                <div class="w-11 h-6 bg-white/10 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-tawa-gold"></div>
                             </div>
                         </label>
                     </div>
