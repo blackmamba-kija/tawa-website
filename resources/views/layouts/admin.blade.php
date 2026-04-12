@@ -89,6 +89,13 @@
         main *, .modal-card * {
             color-scheme: dark;
         }
+
+        /* Ensure dropdown options are readable on all OS themes */
+        option {
+            background-color: #121812 !important;
+            color: #ffffff !important;
+        }
+
         .text-black, .text-gray-900, .text-gray-800 {
             color: #ffffff !important;
         }
