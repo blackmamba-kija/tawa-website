@@ -66,16 +66,27 @@ class DestinationController extends Controller
         $data['is_active'] = $request->has('is_active');
         $data['is_featured'] = $request->has('is_featured');
 
-        // Better normalization for tours structure
+        // Better normalization for tours structure with file support
         $tours = $request->input('tours', []);
         $normalizedTours = [];
         if (is_array($tours)) {
-            foreach ($tours as $tour) {
+            foreach ($tours as $index => $tour) {
                 if (!empty($tour['name'])) {
+                    $imagePath = null;
+                    if ($request->hasFile("tours.$index.photo")) {
+                        $imagePath = $request->file("tours.$index.photo")->store('tours', 'public');
+                    }
+                    
                     $normalizedTours[] = [
                         'name' => $tour['name'],
                         'is_exclusive' => (isset($tour['is_exclusive']) && ($tour['is_exclusive'] == "1" || $tour['is_exclusive'] == true)),
-                        'image' => $tour['image_url'] ?? null
+                        'image' => $imagePath,
+                        'domestic_price' => $tour['domestic_price'] ?? '10,000 TZS',
+                        'international_price' => $tour['international_price'] ?? '$50 USD',
+                        'children_price' => $tour['children_price'] ?? '50% Price',
+                        'best_time' => $tour['best_time'] ?? 'June - October',
+                        'group_size' => $tour['group_size'] ?? 'Max 6 People',
+                        'description' => $tour['description'] ?? ''
                     ];
                 }
             }
@@ -143,13 +154,14 @@ class DestinationController extends Controller
         $data['is_active'] = $request->has('is_active');
         $data['is_featured'] = $request->has('is_featured');
 
-        // If a new main image is uploaded
         if ($request->hasFile('image')) {
             $path = $request->file('image')->store('destinations', 'public');
-            $destination->image = $path;
-            // No need to call save() here yet, update() will handle it if we add to $data
-            // but for safety with existing logic, we can keep it or just merge into $data
             $data['image'] = $path;
+        }
+
+        if ($request->hasFile('safari_bg')) {
+            $path = $request->file('safari_bg')->store('destinations', 'public');
+            $data['safari_bg'] = $path;
         }
 
         // Better normalization for tours structure with file upload support
