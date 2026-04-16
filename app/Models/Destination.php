@@ -9,7 +9,7 @@ class Destination extends Model
     protected $fillable = [
         'name', 'slug', 'image', 'area', 'highlight', 'description', 
         'about_content', 'category', 'is_active', 'is_featured', 'sort_order',
-        'tours', 'attractions', 'contact_phone', 'contact_email', 'zone_slug'
+        'tours', 'attractions', 'contact_phone', 'contact_email', 'zone_slug', 'safari_bg'
     ];
 
     protected $casts = [

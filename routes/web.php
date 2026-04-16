@@ -126,7 +126,7 @@ Route::middleware(['auth', 'verified'])->prefix('admin')->name('admin.')->group(
         Route::get('/fix-permissions', function () {
             try {
                 $storagePath = storage_path('app/public');
-                $folders = ['news', 'announcements', 'gallery', 'videos', 'thumbnails'];
+                $folders = ['news', 'announcements', 'gallery', 'videos', 'thumbnails', 'tours', 'destinations'];
                 
                 foreach ($folders as $folder) {
                     $path = $storagePath . DIRECTORY_SEPARATOR . $folder;
