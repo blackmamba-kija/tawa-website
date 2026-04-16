@@ -5,20 +5,35 @@
 @section('content')
 <div class="animate-fade-up mb-10 flex flex-col md:flex-row items-center justify-between gap-6 p-8 bg-white/5 border border-white/5 rounded-[2rem] shadow-2xl relative overflow-hidden backdrop-blur-md">
     <div class="absolute top-0 right-0 w-64 h-64 bg-tawa-gold/5 blur-3xl rounded-full"></div>
-    <div class="relative z-10 flex-1">
+    <div class="relative z-10 flex-1 w-full xl:w-auto">
         <div class="flex items-center gap-4 mb-2">
             <h2 class="text-3xl font-display font-black text-white tracking-tight">Protected Areas</h2>
         </div>
-        <p class="text-sm font-semibold text-white/40 mt-1">
+        <p class="text-sm font-semibold text-white/40 mt-1 mb-4">
             Central repository for all managed wildlife areas, categorized by conservation zones.
         </p>
+        
+        <!-- Search and Filter -->
+        <div class="flex flex-col sm:flex-row items-center gap-4 w-full max-w-2xl">
+            <div class="relative flex-1 w-full">
+                <svg xmlns="http://www.w3.org/2000/svg" class="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-white/40" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>
+                <input type="text" id="searchInput" placeholder="Search by name or category..." class="w-full bg-[#050A05] border border-white/10 text-white placeholder-white/30 rounded-xl pl-12 pr-4 py-3 focus:outline-none focus:border-tawa-gold focus:ring-1 focus:ring-tawa-gold transition-all">
+            </div>
+            <select id="zoneFilter" class="w-full sm:w-auto bg-[#050A05] border border-white/10 text-white rounded-xl px-4 py-3 focus:outline-none focus:border-tawa-gold focus:ring-1 focus:ring-tawa-gold transition-all appearance-none cursor-pointer">
+                <option value="all">All Zones</option>
+                @foreach($zones as $z)
+                    <option value="{{ $z->slug }}">{{ $z->name }}</option>
+                @endforeach
+                <option value="unassigned">Unassigned</option>
+            </select>
+        </div>
     </div>
-    <div class="flex items-center gap-4 relative z-10">
+    <div class="flex flex-col sm:flex-row items-center gap-4 relative z-10 w-full xl:w-auto justify-end mt-6 md:mt-0">
         <div class="px-5 py-3 bg-white/5 rounded-2xl border border-white/10 flex items-center gap-4 shadow-inner">
             <span class="text-[10px] font-black text-white/30 uppercase tracking-widest leading-none">Global Coverage</span>
-            <span class="text-xl font-display font-black text-tawa-gold leading-none">{{ $groupedDestinations->flatten()->count() }} Units</span>
+            <span class="text-xl font-display font-black text-tawa-gold leading-none" id="totalCount">{{ $groupedDestinations->flatten()->count() }} Units</span>
         </div>
-        <a href="{{ route('admin.destinations.create') }}" class="px-6 py-3.5 bg-tawa-gold text-tawa-green font-black text-xs uppercase tracking-[0.2em] rounded-2xl hover:bg-white transition-all shadow-xl">Integrate Protected Area</a>
+        <a href="{{ route('admin.destinations.create') }}" class="px-6 py-3.5 bg-tawa-gold text-tawa-green font-black text-xs uppercase tracking-[0.2em] rounded-2xl hover:bg-white transition-all shadow-xl text-center whitespace-nowrap whitespace-normal">Integrate Protected Area</a>
     </div>
 </div>
 
@@ -42,16 +57,19 @@
             }
         @endphp
         
-        <div class="mb-12">
-            <div class="flex items-center gap-4 mb-6 pl-2">
+        <div class="mb-12 zone-section" data-zone="{{ $zoneSlug }}">
+            <div class="flex items-center gap-4 mb-6 pl-2 z-header">
                 <div class="w-2 h-8 bg-tawa-gold rounded-full"></div>
                 <h3 class="text-2xl font-display font-black text-white tracking-tight">{{ $zoneName }}</h3>
                 <span class="px-3 py-1 bg-white/5 rounded-full text-[10px] font-black text-tawa-gold uppercase tracking-widest border border-white/10">{{ $destinations->count() }} Units</span>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 zone-grid">
                 @foreach($destinations as $index => $dest)
-                    <div class="animate-fade-up delay-{{ ($index % 3) + 1 }} group rounded-[2.5rem] bg-white/[0.03] border border-white/5 overflow-hidden flex flex-col relative shadow-2xl backdrop-blur-md">
+                    <div class="destination-item animate-fade-up delay-{{ ($index % 3) + 1 }} group rounded-[2.5rem] bg-white/[0.03] border border-white/5 overflow-hidden flex flex-col relative shadow-2xl backdrop-blur-md" 
+                         data-name="{{ strtolower($dest->name) }}" 
+                         data-category="{{ strtolower($dest->category ?? 'general') }}" 
+                         data-zone="{{ $zoneSlug }}">
                         <!-- Image Area -->
                         <div class="h-64 relative bg-white/5 overflow-hidden">
                             @if($dest->image)
@@ -116,4 +134,69 @@
         </div>
     @endforeach
 @endif
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const searchInput = document.getElementById('searchInput');
+    const zoneFilter = document.getElementById('zoneFilter');
+    const items = document.querySelectorAll('.destination-item');
+    const sections = document.querySelectorAll('.zone-section');
+    const totalCountEl = document.getElementById('totalCount');
+
+    function filterDestinations() {
+        const searchTerm = searchInput.value.toLowerCase().trim();
+        const activeZone = zoneFilter.value;
+        let visibleCount = 0;
+
+        sections.forEach(section => {
+            const sectionZone = section.getAttribute('data-zone');
+            let sectionHasVisibleItem = false;
+            let sectionCount = 0;
+
+            const sectionItems = section.querySelectorAll('.destination-item');
+            
+            sectionItems.forEach(item => {
+                const name = item.getAttribute('data-name') || '';
+                const category = item.getAttribute('data-category') || '';
+                const zone = item.getAttribute('data-zone') || '';
+
+                const matchesSearch = name.includes(searchTerm) || category.includes(searchTerm);
+                const matchesZone = activeZone === 'all' || zone === activeZone;
+
+                if (matchesSearch && matchesZone) {
+                    item.style.display = 'flex';
+                    sectionHasVisibleItem = true;
+                    visibleCount++;
+                    sectionCount++;
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+
+            // Update section counter
+            const sectionCounter = section.querySelector('.z-header span');
+            if (sectionCounter) {
+                sectionCounter.textContent = `${sectionCount} Units`;
+            }
+
+            // Hide section entirely if it has no items matching filter, or if viewing a specific zone
+            if (!sectionHasVisibleItem || (activeZone !== 'all' && sectionZone !== activeZone)) {
+                section.style.display = 'none';
+            } else {
+                section.style.display = 'block';
+            }
+        });
+
+        // Update top counter
+        if (totalCountEl) {
+            totalCountEl.textContent = `${visibleCount} Units`;
+        }
+    }
+
+    if (searchInput && zoneFilter) {
+        searchInput.addEventListener('input', filterDestinations);
+        zoneFilter.addEventListener('change', filterDestinations);
+    }
+});
+</script>
 @endsection

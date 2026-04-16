@@ -36,7 +36,7 @@ class InitialDestinationSeeder extends Seeder
                 'attractions' => ['Coastal Forest', 'Bird Watching', 'Vervet Monkeys', 'Marsall Eagle', 'Hiking Trails'],
                 'tours' => ['Guided Forest Walks', 'Bird Watching', 'Wildlife Viewing'],
                 'category' => 'Game Reserve',
-                'zone_slug' => 'eastern',
+                'zone_slug' => 'special',
                 'is_active' => true,
             ],
             [
@@ -106,7 +106,7 @@ class InitialDestinationSeeder extends Seeder
                 'name' => 'Saadani Game Reserve',
                 'slug' => 'saadani',
                 'category' => 'Game Reserve',
-                'zone_slug' => 'eastern',
+                'zone_slug' => 'special',
                 'is_active' => true,
             ],
         ];

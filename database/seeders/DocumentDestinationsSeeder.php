@@ -42,8 +42,9 @@ class DocumentDestinationsSeeder extends Seeder
             ['name' => 'Lukwati Game Reserve', 'slug' => 'lukwati', 'category' => 'Game Reserve', 'zone_slug' => 'southern-highlands', 'is_active' => true],
             ['name' => 'Piti Game Reserve', 'slug' => 'piti', 'category' => 'Game Reserve', 'zone_slug' => 'southern-highlands', 'is_active' => true],
             
-            // Eastern Zone
-            ['name' => 'Wami Mbiki Game Reserve', 'slug' => 'wami-mbiki', 'category' => 'Game Reserve', 'zone_slug' => 'eastern', 'is_active' => true],
+            // Special Zone
+            ['name' => 'Wami Mbiki Game Reserve', 'slug' => 'wami-mbiki', 'category' => 'Game Reserve', 'zone_slug' => 'special', 'is_active' => true],
+            ['name' => 'Kunduchi Ruins', 'slug' => 'kunduchi', 'category' => 'Historical Site', 'zone_slug' => 'special', 'is_active' => true],
             
             // Southern Zone
             ['name' => 'Liparamba Game Reserve', 'slug' => 'liparamba', 'category' => 'Game Reserve', 'zone_slug' => 'southern', 'is_active' => true],
