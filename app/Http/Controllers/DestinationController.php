@@ -54,8 +54,8 @@ class DestinationController extends Controller
             'highlight' => 'nullable|string',
             'category' => 'nullable|string',
             'zone_slug' => 'nullable|string|exists:zones,slug',
-            'featured_image' => 'nullable|image|max:5120',
-            'profile_image' => 'nullable|image|max:5120',
+            'featured_image' => 'nullable|image|max:51200',
+            'profile_image' => 'nullable|image|max:51200',
             'attractions' => 'nullable|array',
             'tours' => 'nullable|array'
         ]);
@@ -154,8 +154,8 @@ class DestinationController extends Controller
             'contact_phone' => 'nullable|string',
             'contact_email' => 'nullable|email',
             'zone_slug' => 'nullable|string',
-            'featured_image' => 'nullable|image|max:5120',
-            'profile_image' => 'nullable|image|max:5120',
+            'featured_image' => 'nullable|image|max:51200',
+            'profile_image' => 'nullable|image|max:51200',
             'attractions' => 'nullable|array',
             'tours' => 'nullable|array',
             'is_featured' => 'nullable|boolean'
