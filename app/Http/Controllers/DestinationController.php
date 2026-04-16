@@ -110,6 +110,12 @@ class DestinationController extends Controller
         return redirect()->route('admin.destinations.index')->with('success', 'New conservation unit integrated successfully.');
     }
 
+    public function show(Destination $destination)
+    {
+        return redirect()->route('admin.destinations.edit', $destination);
+    }
+
+
     public function edit(Destination $destination)
     {
         // Check Access
