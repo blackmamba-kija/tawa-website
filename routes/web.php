@@ -78,7 +78,11 @@ Route::middleware(['auth', 'verified'])->prefix('admin')->name('admin.')->group(
         Route::get('/', [\App\Http\Controllers\MediaCentreController::class, 'index'])->name('index');
         
         // Main Portal Contact
-        Route::post('/contact', [\App\Http\Controllers\HomeController::class, 'contact']);
+        Route::post('/contact', function (\Illuminate\Http\Request $request) {
+            // Contact form handler — logs submission and returns success
+            \Illuminate\Support\Facades\Log::info('Contact form submitted', $request->only(['name', 'email', 'message']));
+            return back()->with('success', 'Your message has been received.');
+        })->name('contact.submit');
 
         // News
         Route::middleware('can_manage:manage_news')->group(function() {
