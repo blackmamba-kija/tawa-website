@@ -74,7 +74,8 @@ class DestinationController extends Controller
                 if (!empty($tour['name'])) {
                     $normalizedTours[] = [
                         'name' => $tour['name'],
-                        'is_exclusive' => (isset($tour['is_exclusive']) && ($tour['is_exclusive'] == "1" || $tour['is_exclusive'] == true))
+                        'is_exclusive' => (isset($tour['is_exclusive']) && ($tour['is_exclusive'] == "1" || $tour['is_exclusive'] == true)),
+                        'image' => $tour['image_url'] ?? null
                     ];
                 }
             }
@@ -159,7 +160,14 @@ class DestinationController extends Controller
                 if (!empty($tour['name'])) {
                     $normalizedTours[] = [
                         'name' => $tour['name'],
-                        'is_exclusive' => (isset($tour['is_exclusive']) && ($tour['is_exclusive'] == "1" || $tour['is_exclusive'] == true))
+                        'is_exclusive' => (isset($tour['is_exclusive']) && ($tour['is_exclusive'] == "1" || $tour['is_exclusive'] == true)),
+                        'image' => $tour['image_url'] ?? null,
+                        'domestic_price' => $tour['domestic_price'] ?? '10,000 TZS',
+                        'international_price' => $tour['international_price'] ?? '$50 USD',
+                        'children_price' => $tour['children_price'] ?? '50% Price',
+                        'best_time' => $tour['best_time'] ?? 'June - October',
+                        'group_size' => $tour['group_size'] ?? 'Max 6 People',
+                        'description' => $tour['description'] ?? ''
                     ];
                 }
             }
