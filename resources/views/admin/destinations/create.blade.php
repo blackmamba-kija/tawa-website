@@ -68,16 +68,53 @@
                             </div>
                         </label>
 
-                        <label class="flex items-center justify-between p-6 bg-white/5 rounded-3xl border border-white/10 cursor-pointer group hover:bg-white/10 transition-all shadow-inner">
-                            <div class="flex-1">
-                                <p class="text-[10px] font-black text-white uppercase tracking-widest">Featured Area</p>
-                                <p class="text-[9px] text-white/30 font-bold uppercase tracking-widest mt-0.5">Homepage Carousel Link.</p>
+                        <div class="bg-white/5 p-8 rounded-3xl border border-white/10 group transition-all">
+                            <label class="flex items-start justify-between cursor-pointer mb-6">
+                                <div class="flex-1">
+                                    <p class="text-[10px] font-black text-white uppercase tracking-widest">Featured Area Status</p>
+                                    <p class="text-[9px] text-white/30 font-bold uppercase tracking-widest mt-0.5 leading-relaxed">Surface this property on the Homepage global carousel.</p>
+                                </div>
+                                <div class="relative inline-flex items-center cursor-pointer">
+                                    <input type="checkbox" name="is_featured" value="1" class="sr-only peer">
+                                    <div class="w-10 h-5 bg-white/10 rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-tawa-gold"></div>
+                                </div>
+                            </label>
+
+                            <div class="flex flex-col md:flex-row items-center gap-6 pt-6 border-t border-white/5">
+                                <div class="w-full md:w-40 h-24 rounded-2xl bg-black/20 overflow-hidden border border-white/10 relative group/feat shadow-inner">
+                                    <div id="create-feat-placeholder" class="w-full h-full flex items-center justify-center text-[10px] font-black text-white/5 uppercase tracking-tighter italic">UPLOAD</div>
+                                    <img id="create-feat-preview" src="" class="w-full h-full object-cover hidden">
+                                </div>
+                                <div class="flex-1 w-full">
+                                    <p class="text-[9px] font-black text-white/40 uppercase tracking-widest mb-3">Carousel Landscape Visual</p>
+                                    <div class="flex items-center gap-3">
+                                        <label class="flex-1 cursor-pointer">
+                                            <input type="file" name="image" onchange="previewCreateFeat(this)" class="hidden">
+                                            <div class="w-full py-4 bg-white/5 hover:bg-white/10 rounded-xl border border-dashed border-white/20 flex items-center justify-center gap-2 text-[9px] font-black text-white/60 uppercase tracking-widest transition-all">
+                                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-tawa-gold" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
+                                                Insert Carousel Image
+                                            </div>
+                                        </label>
+                                    </div>
+                                </div>
                             </div>
-                            <div class="relative inline-flex items-center cursor-pointer">
-                                <input type="checkbox" name="is_featured" value="1" class="sr-only peer">
-                                <div class="w-10 h-5 bg-white/10 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-tawa-gold"></div>
-                            </div>
-                        </label>
+                        </div>
+
+                        <script>
+                            function previewCreateFeat(input) {
+                                if (input.files && input.files[0]) {
+                                    const reader = new FileReader();
+                                    reader.onload = function(e) {
+                                        const preview = document.getElementById('create-feat-preview');
+                                        const placeholder = document.getElementById('create-feat-placeholder');
+                                        preview.src = e.target.result;
+                                        preview.classList.remove('hidden');
+                                        if (placeholder) placeholder.classList.add('hidden');
+                                    }
+                                    reader.readAsDataURL(input.files[0]);
+                                }
+                            }
+                        </script>
                     </div>
 
                     <div class="md:col-span-2 space-y-8">
