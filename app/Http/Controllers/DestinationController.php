@@ -66,19 +66,20 @@ class DestinationController extends Controller
         $data['is_active'] = $request->has('is_active');
         $data['is_featured'] = $request->has('is_featured');
 
-        // Normalize tours structure for JSON storage
-        if ($request->has('tours') && is_array($request->tours)) {
-            $normalizedTours = [];
-            foreach ($request->tours as $tour) {
-                if (isset($tour['name'])) {
+        // Better normalization for tours structure
+        $tours = $request->input('tours', []);
+        $normalizedTours = [];
+        if (is_array($tours)) {
+            foreach ($tours as $tour) {
+                if (!empty($tour['name'])) {
                     $normalizedTours[] = [
                         'name' => $tour['name'],
-                        'is_exclusive' => isset($tour['is_exclusive']) && $tour['is_exclusive'] == "1"
+                        'is_exclusive' => (isset($tour['is_exclusive']) && ($tour['is_exclusive'] == "1" || $tour['is_exclusive'] == true))
                     ];
                 }
             }
-            $data['tours'] = $normalizedTours;
         }
+        $data['tours'] = $normalizedTours;
 
         $destination = Destination::create($data);
 
@@ -150,19 +151,20 @@ class DestinationController extends Controller
             $data['image'] = $path;
         }
 
-        // Normalize tours structure for JSON storage
-        if ($request->has('tours') && is_array($request->tours)) {
-            $normalizedTours = [];
-            foreach ($request->tours as $tour) {
-                if (isset($tour['name'])) {
+        // Better normalization for tours structure
+        $tours = $request->input('tours', []);
+        $normalizedTours = [];
+        if (is_array($tours)) {
+            foreach ($tours as $tour) {
+                if (!empty($tour['name'])) {
                     $normalizedTours[] = [
                         'name' => $tour['name'],
-                        'is_exclusive' => isset($tour['is_exclusive']) && $tour['is_exclusive'] == "1"
+                        'is_exclusive' => (isset($tour['is_exclusive']) && ($tour['is_exclusive'] == "1" || $tour['is_exclusive'] == true))
                     ];
                 }
             }
-            $data['tours'] = $normalizedTours;
         }
+        $data['tours'] = $normalizedTours;
 
         $destination->update($data);
 
