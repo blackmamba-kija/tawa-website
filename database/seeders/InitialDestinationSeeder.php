@@ -106,9 +106,26 @@ class InitialDestinationSeeder extends Seeder
                 'name' => 'Saadani Game Reserve',
                 'slug' => 'saadani',
                 'category' => 'Game Reserve',
-                'zone_slug' => 'special',
+                'zone_slug' => 'eastern',
                 'is_active' => true,
             ],
+        ];
+
+        // Add user-requested special zone destinations explicitly
+        $destinations[] = [
+            'name' => 'Wami Mbiki Game Reserve',
+            'slug' => 'wami-mbiki',
+            'category' => 'Game Reserve',
+            'zone_slug' => 'special',
+            'is_active' => true,
+        ];
+        
+        $destinations[] = [
+            'name' => 'Kunduchi Ruins',
+            'slug' => 'kunduchi',
+            'category' => 'Historical Site',
+            'zone_slug' => 'special',
+            'is_active' => true,
         ];
 
         foreach ($destinations as $dest) {

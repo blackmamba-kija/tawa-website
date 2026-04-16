@@ -14,18 +14,21 @@
         </p>
         
         <!-- Search and Filter -->
-        <div class="flex flex-col sm:flex-row items-center gap-4 w-full max-w-2xl">
-            <div class="relative flex-1 w-full">
-                <svg xmlns="http://www.w3.org/2000/svg" class="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-white/40" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>
-                <input type="text" id="searchInput" placeholder="Search by name or category..." class="w-full bg-[#050A05] border border-white/10 text-white placeholder-white/30 rounded-xl pl-12 pr-4 py-3 focus:outline-none focus:border-tawa-gold focus:ring-1 focus:ring-tawa-gold transition-all">
+        <div class="flex flex-col sm:flex-row items-center gap-4 w-full mt-2">
+            <div class="relative w-full sm:w-[400px] md:w-[600px]">
+                <svg xmlns="http://www.w3.org/2000/svg" class="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-white/40" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>
+                <input type="text" id="searchInput" placeholder="Search destinations by name or category..." class="w-full bg-[#050A05]/80 border border-white/10 text-white placeholder-white/30 rounded-full pl-11 pr-4 py-2.5 focus:outline-none focus:border-tawa-gold focus:ring-1 focus:ring-tawa-gold transition-all shadow-inner text-sm">
             </div>
-            <select id="zoneFilter" class="w-full sm:w-auto bg-[#050A05] border border-white/10 text-white rounded-xl px-4 py-3 focus:outline-none focus:border-tawa-gold focus:ring-1 focus:ring-tawa-gold transition-all appearance-none cursor-pointer">
-                <option value="all">All Zones</option>
-                @foreach($zones as $z)
-                    <option value="{{ $z->slug }}">{{ $z->name }}</option>
-                @endforeach
-                <option value="unassigned">Unassigned</option>
-            </select>
+            <div class="relative w-full sm:w-auto">
+                <select id="zoneFilter" class="w-full sm:w-48 bg-[#050A05]/80 border border-white/10 text-white rounded-full pl-4 pr-10 py-2.5 focus:outline-none focus:border-tawa-gold focus:ring-1 focus:ring-tawa-gold transition-all appearance-none cursor-pointer shadow-inner text-sm font-medium">
+                    <option value="all">Filter by Zone (All)</option>
+                    @foreach($zones as $z)
+                        <option value="{{ $z->slug }}">{{ $z->name }}</option>
+                    @endforeach
+                    <option value="unassigned">Unassigned</option>
+                </select>
+                <svg xmlns="http://www.w3.org/2000/svg" class="absolute right-4 top-1/2 -translate-y-1/2 h-4 w-4 text-white/40 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
+            </div>
         </div>
     </div>
     <div class="flex flex-col sm:flex-row items-center gap-4 relative z-10 w-full xl:w-auto justify-end mt-6 md:mt-0">
