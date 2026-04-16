@@ -10,6 +10,9 @@ class InitialDestinationSeeder extends Seeder
 {
     public function run()
     {
+        // Force cleanup of Saadani and any stale data for this client
+        Destination::where('slug', 'saadani')->delete();
+
         $destinations = [
             [
                 'name' => 'Selous Game Reserve',
