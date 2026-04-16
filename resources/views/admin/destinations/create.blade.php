@@ -49,7 +49,7 @@
                         <select name="zone_slug" class="w-full bg-white/5 rounded-2xl border border-white/10 px-6 py-4 text-sm font-bold text-white focus:ring-4 focus:ring-tawa-gold/20 focus:border-tawa-gold outline-none transition-all shadow-inner appearance-none cursor-pointer">
                             <option value="" class="bg-[#1A2A1B]">-- Independent or Unassigned --</option>
                             @foreach($zones as $z)
-                                <option value="{{ $z->slug }}" {{ old('zone_slug') === $z->slug ? 'selected' : '' }} class="bg-[#1A2A1B]">
+                                <option value="{{ $z->slug }}" {{ (old('zone_slug', request('zone')) === $z->slug) ? 'selected' : '' }} class="bg-[#1A2A1B]">
                                     {{ $z->name }}
                                 </option>
                             @endforeach
