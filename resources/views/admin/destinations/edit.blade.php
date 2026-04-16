@@ -248,43 +248,38 @@
                     </script>
 
                     <div class="pt-6 border-t border-white/5">
-                        <label class="block text-[10px] font-black text-white/40 uppercase tracking-widest mb-4">Sectional Backgrounds</label>
-                        <div class="space-y-4">
+                        <label class="block text-[10px] font-black text-white/40 uppercase tracking-widest mb-4">Core Visual Identity</label>
+                        <div class="space-y-6">
+                            <!-- Main Hero Image -->
                             <div>
-                                <label class="block text-[8px] font-black text-white/20 uppercase tracking-[0.2em] mb-2">Safari Section Backdrop</label>
+                                <label class="block text-[8px] font-black text-white/20 uppercase tracking-[0.2em] mb-2">Primary Listing Photo (Main Profile)</label>
+                                <div class="relative h-40 rounded-2xl bg-white/5 overflow-hidden group/img border border-white/10 shadow-sm mb-3">
+                                    @if($destination->getRawOriginal('image'))
+                                        <img src="{{ asset('storage/' . $destination->getRawOriginal('image')) }}" class="w-full h-full object-cover group-hover/img:scale-105 transition-all duration-700">
+                                    @else
+                                        <div class="w-full h-full flex items-center justify-center text-white/10 font-bold tracking-widest text-[10px]">EMPTY_SLOT</div>
+                                    @endif
+                                    <div class="absolute inset-0 bg-black/60 flex items-center justify-center opacity-0 group-hover/img:opacity-100 transition-all backdrop-blur-sm">
+                                        <span class="px-5 py-2 rounded-full bg-white/10 text-white text-[10px] font-black uppercase tracking-widest border border-white/20 shadow-xl">Select New Visual</span>
+                                    </div>
+                                    <input type="file" name="image" class="absolute inset-0 opacity-0 cursor-pointer w-full h-full">
+                                </div>
+                                <p class="text-[9px] text-white/20 italic">Appears on homepage and as the main profile header.</p>
+                            </div>
+
+                            <!-- Safari Backdrop -->
+                            <div>
+                                <label class="block text-[8px] font-black text-white/20 uppercase tracking-[0.2em] mb-2">Safari Section Backdrop (Horizontal)</label>
                                 <div class="flex items-center gap-4">
                                     @if($destination->safari_bg)
-                                        <div class="w-16 h-10 rounded-lg overflow-hidden border border-white/10">
+                                        <div class="w-16 h-10 rounded-lg overflow-hidden border border-white/10 flex-shrink-0">
                                             <img src="{{ asset('storage/' . $destination->safari_bg) }}" class="w-full h-full object-cover">
                                         </div>
                                     @endif
                                     <input type="file" name="safari_bg" class="flex-1 bg-white/5 rounded-xl border border-white/10 px-5 py-2 text-[10px] text-white/40 file:bg-tawa-gold/20 file:border-0 file:text-[10px] file:text-tawa-gold file:px-4 file:py-1 file:rounded-lg">
                                 </div>
                             </div>
-                            
-                            <div>
-                                <label class="block text-[8px] font-black text-white/20 uppercase tracking-[0.2em] mb-2">Primary Hero Visual Asset</label>
-                                <input type="file" name="image" class="w-full bg-white/5 rounded-xl border border-white/10 px-5 py-2 text-[10px] text-white/40 file:bg-tawa-gold/20 file:border-0 file:text-[10px] file:text-tawa-gold file:px-4 file:py-1 file:rounded-lg">
-                            </div>
                         </div>
-                    </div>
-
-                    <div class="pt-6 border-t border-white/5">
-                        <label class="block text-[10px] font-black text-white/40 uppercase tracking-widest mb-4">Hero Visual Asset</label>
-                        <div class="relative h-48 rounded-2xl bg-white/5 overflow-hidden group/img border border-white/10 shadow-sm mb-4">
-                            @if($destination->image)
-                                <img src="{{ $destination->image }}" alt="Current Image" class="w-full h-full object-cover group-hover/img:scale-105 transition-all duration-700">
-                            @else
-                                <div class="w-full h-full flex items-center justify-center text-white/5 font-black italic">NO ASSETS</div>
-                            @endif
-                            <!-- Overlay -->
-                            <div class="absolute inset-0 bg-black/60 flex items-center justify-center opacity-0 group-hover/img:opacity-100 transition-all backdrop-blur-sm">
-                                <span class="px-5 py-2 rounded-full bg-white/10 text-white text-[10px] font-black uppercase tracking-widest border border-white/20 shadow-xl">Replace Resource</span>
-                            </div>
-                            <input type="file" name="image" class="absolute inset-0 opacity-0 cursor-pointer w-full h-full" accept="image/*">
-                        </div>
-                        @error('image') <p class="text-red-400 text-[10px] font-bold mt-1">{{ $message }}</p> @enderror
-                        <p class="text-[9px] font-bold text-white/20 text-center leading-relaxed italic">High-resolution assets recommended. (Max 5MB).</p>
                     </div>
 
                     <div class="pt-6 border-t border-white/5">
