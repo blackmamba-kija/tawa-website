@@ -14,13 +14,13 @@
         </p>
         
         <!-- Search and Filter -->
-        <div class="flex flex-col sm:flex-row items-center gap-4 w-full mt-3">
-            <div class="relative flex-1 w-full">
-                <svg xmlns="http://www.w3.org/2000/svg" class="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-white/40" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>
-                <input type="text" id="searchInput" placeholder="Search destinations by name or category..." class="w-full bg-[#050A05]/80 border border-white/10 text-white placeholder-white/30 rounded-full pl-12 pr-4 py-3 focus:outline-none focus:border-tawa-gold focus:ring-1 focus:ring-tawa-gold transition-all shadow-inner text-base">
+        <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4 w-full mt-4">
+            <div class="relative w-full flex-1" style="min-width: 300px;">
+                <svg xmlns="http://www.w3.org/2000/svg" class="absolute left-5 top-1/2 -translate-y-1/2 h-5 w-5 text-white/40" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>
+                <input type="text" id="searchInput" placeholder="Search destinations by name or category..." class="w-full min-w-[250px] bg-[#050A05]/80 border border-white/10 text-white placeholder-white/30 rounded-full pl-14 pr-6 py-3.5 focus:outline-none focus:border-tawa-gold focus:ring-1 focus:ring-tawa-gold transition-all shadow-inner text-sm md:text-base">
             </div>
-            <div class="relative w-full sm:w-[250px] shrink-0">
-                <select id="zoneFilter" class="w-full bg-[#050A05]/80 border border-white/10 text-white rounded-full pl-5 pr-10 py-3 focus:outline-none focus:border-tawa-gold focus:ring-1 focus:ring-tawa-gold transition-all appearance-none cursor-pointer shadow-inner text-base font-medium">
+            <div class="relative w-full sm:w-auto shrink-0" style="min-width: 220px;">
+                <select id="zoneFilter" class="w-full bg-[#050A05]/80 border border-white/10 text-white rounded-full pl-6 pr-12 py-3.5 focus:outline-none focus:border-tawa-gold focus:ring-1 focus:ring-tawa-gold transition-all appearance-none cursor-pointer shadow-inner text-sm md:text-base font-medium">
                     <option value="all">Filter by Zone (All)</option>
                     @foreach($zones as $z)
                         <option value="{{ $z->slug }}">{{ $z->name }}</option>
