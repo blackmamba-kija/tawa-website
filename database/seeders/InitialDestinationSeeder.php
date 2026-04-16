@@ -102,13 +102,6 @@ class InitialDestinationSeeder extends Seeder
                 'zone_slug' => 'southern',
                 'is_active' => true,
             ],
-            [
-                'name' => 'Saadani Game Reserve',
-                'slug' => 'saadani',
-                'category' => 'Game Reserve',
-                'zone_slug' => 'eastern',
-                'is_active' => true,
-            ],
         ];
 
         // Add user-requested special zone destinations explicitly
