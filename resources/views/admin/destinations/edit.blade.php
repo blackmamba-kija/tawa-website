@@ -61,7 +61,7 @@
                             <div class="flex flex-col md:flex-row items-center gap-6 pt-6 border-t border-white/5">
                                 <div class="w-full md:w-48 h-28 rounded-2xl bg-black/20 overflow-hidden border border-white/10 relative group/feat shadow-inner">
                                     @if($destination->getRawOriginal('image'))
-                                        <img id="feat-preview" src="{{ asset('storage/' . $destination->getRawOriginal('image')) }}" class="w-full h-full object-cover">
+                                        <img id="feat-preview" src="{{ $destination->image }}" class="w-full h-full object-cover">
                                     @else
                                         <div id="feat-placeholder" class="w-full h-full flex items-center justify-center text-[10px] font-black text-white/5 uppercase tracking-tighter italic">No Visual Set</div>
                                         <img id="feat-preview" src="" class="w-full h-full object-cover hidden">
@@ -297,7 +297,7 @@
                                 <label class="block text-[8px] font-black text-white/20 uppercase tracking-[0.2em] mb-2">Primary Listing Photo (Main Profile)</label>
                                 <div class="relative h-40 rounded-2xl bg-white/5 overflow-hidden group/img border border-white/10 shadow-sm mb-3">
                                     @if($destination->getRawOriginal('image'))
-                                        <img src="{{ asset('storage/' . $destination->getRawOriginal('image')) }}" class="w-full h-full object-cover group-hover/img:scale-105 transition-all duration-700">
+                                        <img src="{{ $destination->image }}" class="w-full h-full object-cover group-hover/img:scale-105 transition-all duration-700">
                                     @else
                                         <div class="w-full h-full flex items-center justify-center text-white/10 font-bold tracking-widest text-[10px]">EMPTY_SLOT</div>
                                     @endif
@@ -315,7 +315,7 @@
                                 <div class="flex items-center gap-4">
                                     @if($destination->safari_bg)
                                         <div class="w-16 h-10 rounded-lg overflow-hidden border border-white/10 flex-shrink-0">
-                                            <img src="{{ asset('storage/' . $destination->safari_bg) }}" class="w-full h-full object-cover">
+                                            <img src="{{ asset('assets-media/' . $destination->safari_bg) }}" class="w-full h-full object-cover">
                                         </div>
                                     @endif
                                     <input type="file" name="safari_bg" class="flex-1 bg-white/5 rounded-xl border border-white/10 px-5 py-2 text-[10px] text-white/40 file:bg-tawa-gold/20 file:border-0 file:text-[10px] file:text-tawa-gold file:px-4 file:py-1 file:rounded-lg">
