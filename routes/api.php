@@ -82,7 +82,13 @@ Route::get('/home', function () {
         'announcements' => Announcement::where('is_active', true)->latest()->take(10)->get(), // Includes featured and marquee items
         'news' => NewsEvent::where('is_published', true)->where('is_featured', true)->latest()->take(3)->get(),
         // Exclusive Safaris from destinations marked as featured or having exclusive tours
-        'featured_destinations' => Destination::where('is_active', true)->where('is_featured', true)->take(8)->get(),
+        'featured_destinations' => Destination::where('is_active', true)
+            ->where(function($q) {
+                $q->where('is_featured', true)
+                  ->orWhere('tours', 'like', '%"is_exclusive":true%')
+                  ->orWhere('tours', 'like', '%"is_exclusive":1%');
+            })
+            ->take(12)->get(),
     ]);
 });
 
