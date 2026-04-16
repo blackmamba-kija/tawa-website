@@ -26,13 +26,13 @@
         </div>
     </div>
 
-    <!-- Bottom Row: Search & Filter -->
-    <div class="flex flex-col sm:flex-row items-center gap-4 w-full mt-6 relative z-10">
-        <div class="relative w-full flex-1">
+    <!-- Bottom Row: Search & Filter perfectly proportional using Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-4 w-full mt-6 relative z-10">
+        <div class="relative w-full md:col-span-3">
             <svg xmlns="http://www.w3.org/2000/svg" class="absolute left-5 top-1/2 -translate-y-1/2 h-5 w-5 text-white/40" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>
-            <input type="text" id="searchInput" placeholder="Search destinations by name or category..." class="w-full bg-[#050A05]/80 border border-white/10 text-white placeholder-white/30 rounded-full pl-14 pr-6 py-3.5 focus:outline-none focus:border-tawa-gold focus:ring-1 focus:ring-tawa-gold transition-all shadow-inner text-sm md:text-base">
+            <input type="text" id="searchInput" placeholder="Search destinations by name or category..." class="w-full bg-[#050A05]/80 border border-white/10 text-white placeholder-white/50 rounded-full pl-14 pr-6 py-3.5 focus:outline-none focus:border-tawa-gold focus:ring-1 focus:ring-tawa-gold transition-all shadow-inner text-sm md:text-base">
         </div>
-        <div class="relative w-full sm:w-[280px] shrink-0">
+        <div class="relative w-full md:col-span-1">
             <select id="zoneFilter" class="w-full bg-[#050A05]/80 border border-white/10 text-white rounded-full pl-6 pr-12 py-3.5 focus:outline-none focus:border-tawa-gold focus:ring-1 focus:ring-tawa-gold transition-all appearance-none cursor-pointer shadow-inner text-sm md:text-base font-medium">
                 <option value="all">Filter by Zone (All)</option>
                 @foreach($zones as $z)
