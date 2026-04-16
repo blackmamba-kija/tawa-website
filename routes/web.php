@@ -126,26 +126,28 @@ Route::middleware(['auth', 'verified'])->prefix('admin')->name('admin.')->group(
         Route::get('/fix-permissions', function () {
             try {
                 $storagePublic = storage_path('app/public');
-                if (!file_exists($storagePublic)) mkdir($storagePublic, 0755, true);
+                if (!file_exists($storagePublic)) @mkdir($storagePublic, 0777, true);
                 
-                $folders = ['news', 'announcements', 'gallery', 'videos', 'thumbnails', 'tours', 'destinations', 'footer', 'sliders', 'about', 'board', 'management'];
+                $folders = ['news', 'announcements', 'gallery', 'videos', 'thumbnails', 'tours', 'destinations', 'footer', 'sliders', 'about', 'board', 'management', 'navbar'];
                 
                 foreach ($folders as $folder) {
                     $path = $storagePublic . DIRECTORY_SEPARATOR . $folder;
                     if (!file_exists($path)) {
-                        mkdir($path, 0755, true);
+                        @mkdir($path, 0777, true);
                     }
-                    @chmod($path, 0755);
-                    $files = glob($path . '/*');
-                    foreach ($files as $file) {
-                        @chmod($file, 0644);
+                    
+                    // Recursive fix using iterator
+                    $iterator = new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator($path));
+                    foreach ($iterator as $item) {
+                        @chmod($item->getPathname(), $item->isDir() ? 0777 : 0666);
                     }
+                    @chmod($path, 0777);
                 }
-                @chmod($storagePublic, 0755);
-                @chmod(storage_path('app'), 0755);
-                @chmod(storage_path(), 0755);
+                @chmod($storagePublic, 0777);
+                @chmod(storage_path('app'), 0777);
+                @chmod(storage_path(), 0777);
                 
-                return "Media ecosystem permissions synchronized and hardened.";
+                return "Media ecosystem permissions synchronized recursively and hardened.";
             } catch (\Exception $e) {
                 return "Permission Error: " . $e->getMessage();
             }
@@ -236,14 +238,24 @@ Route::get('/assets-media/{path}', function ($path) {
     
     try {
         $mime = \Illuminate\Support\Facades\File::mimeType($file) ?: 'application/octet-stream';
-        return response()->file($file, [
+        $size = filesize($file);
+        
+        // Clean all buffers before streaming
+        while (ob_get_level()) ob_end_clean();
+        
+        return response()->stream(function() use ($file) {
+            $stream = fopen($file, 'rb');
+            fpassthru($stream);
+            fclose($stream);
+        }, 200, [
             'Content-Type' => $mime,
+            'Content-Length' => $size,
             'Cache-Control' => 'public, max-age=31536000',
             'Access-Control-Allow-Origin' => '*',
-            'Access-Control-Allow-Methods' => 'GET, OPTIONS',
+            'Content-Disposition' => 'inline; filename="' . basename($file) . '"'
         ]);
     } catch (\Exception $e) {
-        return response()->file($file);
+        return response("Proxy Error: " . $e->getMessage(), 500);
     }
 })->where('path', '.*');
 
