@@ -219,6 +219,7 @@
                 </div>
                 <div class="relative z-10">
                     <button type="submit" class="px-10 py-5 bg-tawa-green text-white font-black text-xs uppercase tracking-[0.2em] rounded-2xl hover:bg-[#1A2A1B] transition-all shadow-xl shadow-black/20 transform active:scale-95">Complete Integration</button>
+                    </div>
                 </div>
             </div>
         </div>

@@ -61,6 +61,8 @@ class DestinationController extends Controller
 
         if ($request->hasFile('image')) {
             $data['image'] = $request->file('image')->store('destinations', 'public');
+        } elseif ($request->hasFile('profile_image')) {
+            $data['image'] = $request->file('profile_image')->store('destinations', 'public');
         }
 
         $data['is_active'] = $request->has('is_active');
@@ -156,6 +158,9 @@ class DestinationController extends Controller
 
         if ($request->hasFile('image')) {
             $path = $request->file('image')->store('destinations', 'public');
+            $data['image'] = $path;
+        } elseif ($request->hasFile('profile_image')) {
+            $path = $request->file('profile_image')->store('destinations', 'public');
             $data['image'] = $path;
         }
 

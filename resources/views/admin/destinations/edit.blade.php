@@ -304,9 +304,9 @@
                                     <div class="absolute inset-0 bg-black/60 flex items-center justify-center opacity-0 group-hover/img:opacity-100 transition-all backdrop-blur-sm">
                                         <span class="px-5 py-2 rounded-full bg-white/10 text-white text-[10px] font-black uppercase tracking-widest border border-white/20 shadow-xl">Select New Visual</span>
                                     </div>
-                                    <input type="file" name="image" class="absolute inset-0 opacity-0 cursor-pointer w-full h-full">
+                                    <input type="file" name="profile_image" class="absolute inset-0 opacity-0 cursor-pointer w-full h-full">
                                 </div>
-                                <p class="text-[9px] text-white/20 italic">Appears on homepage and as the main profile header.</p>
+                                <p class="text-[9px] text-white/20 italic">Appears on homepage and as the main profile header. If no carousel image is set above, this also serves as the featured slide.</p>
                             </div>
 
                             <!-- Safari Backdrop -->
@@ -322,9 +322,6 @@
                                 </div>
                             </div>
 
-                            </div>
-                        </div>
-                    </div>
                         </div>
                     </div>
 
