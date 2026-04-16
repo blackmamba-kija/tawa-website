@@ -125,6 +125,17 @@ Route::middleware(['auth', 'verified'])->prefix('admin')->name('admin.')->group(
 
         Route::get('/fix-permissions', function () {
             try {
+                // List of essential subdirectories
+                $dirs = ['news', 'destinations', 'tours', 'sliders', 'about', 'board', 'footer', 'assets-media'];
+                
+                foreach ($dirs as $d) {
+                    $path = storage_path('app/public/' . $d);
+                    if (!file_exists($path)) {
+                        mkdir($path, 0777, true);
+                    }
+                }
+
+                // Now fix permissions recursively
                 $storagePublic = storage_path('app/public');
                 if (!file_exists($storagePublic)) @mkdir($storagePublic, 0777, true);
                 
