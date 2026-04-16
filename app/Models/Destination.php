@@ -22,9 +22,18 @@ class Destination extends Model
     public function getImageAttribute($value)
     {
         if (!$value) return null;
-        $value = str_replace(['http://localhost:8000', 'http://127.0.0.1:8000'], '', $value);
-        if (str_starts_with($value, 'http')) return $value;
-        $value = preg_replace('/^\/?(storage\/|assets-media\/)+/', '', $value);
+
+        // Strip any full domain prefix (localhost, staging, or production)
+        $value = preg_replace(
+            '#https?://(localhost(:\d+)?|127\.0\.0\.1(:\d+)?|cms\.kija\.co\.tz)#',
+            '',
+            $value
+        );
+
+        // Strip leading /storage, /public, /assets-media prefixes (any combination/order)
+        $value = preg_replace('#^/?(storage/|public/|assets-media/)+#', '', $value);
+
+        // Return clean relative proxy path
         return '/assets-media/' . ltrim($value, '/');
     }
 
