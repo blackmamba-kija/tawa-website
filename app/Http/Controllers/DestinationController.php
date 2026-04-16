@@ -54,13 +54,14 @@ class DestinationController extends Controller
             'highlight' => 'nullable|string',
             'category' => 'nullable|string',
             'zone_slug' => 'nullable|string|exists:zones,slug',
-            'image' => 'nullable|image|max:5120',
+            'featured_image' => 'nullable|image|max:5120',
+            'profile_image' => 'nullable|image|max:5120',
             'attractions' => 'nullable|array',
             'tours' => 'nullable|array'
         ]);
 
-        if ($request->hasFile('image')) {
-            $data['image'] = $request->file('image')->store('destinations', 'public');
+        if ($request->hasFile('featured_image')) {
+            $data['image'] = $request->file('featured_image')->store('destinations', 'public');
         } elseif ($request->hasFile('profile_image')) {
             $data['image'] = $request->file('profile_image')->store('destinations', 'public');
         }
@@ -153,7 +154,8 @@ class DestinationController extends Controller
             'contact_phone' => 'nullable|string',
             'contact_email' => 'nullable|email',
             'zone_slug' => 'nullable|string',
-            'image' => 'nullable|image|max:5120',
+            'featured_image' => 'nullable|image|max:5120',
+            'profile_image' => 'nullable|image|max:5120',
             'attractions' => 'nullable|array',
             'tours' => 'nullable|array',
             'is_featured' => 'nullable|boolean'
@@ -162,13 +164,14 @@ class DestinationController extends Controller
         $data['is_active'] = $request->has('is_active');
         $data['is_featured'] = $request->has('is_featured');
 
-        if ($request->hasFile('image')) {
-            $path = $request->file('image')->store('destinations', 'public');
+        if ($request->hasFile('featured_image')) {
+            $path = $request->file('featured_image')->store('destinations', 'public');
             $data['image'] = $path;
         } elseif ($request->hasFile('profile_image')) {
             $path = $request->file('profile_image')->store('destinations', 'public');
             $data['image'] = $path;
         }
+
 
         if ($request->hasFile('safari_bg')) {
             $path = $request->file('safari_bg')->store('destinations', 'public');
