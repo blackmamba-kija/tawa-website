@@ -129,11 +129,22 @@
                         <div class="p-8 flex-1 flex flex-col">
                             <p class="text-sm font-medium text-white/40 line-clamp-2 leading-relaxed mb-8">{{ $dest->description ?? 'No public briefing available.' }}</p>
                             
-                            <div class="mt-auto">
+                            <div class="mt-auto flex flex-col gap-3">
                                 <a href="{{ route('admin.destinations.edit', $dest) }}" class="flex items-center justify-center gap-3 px-8 py-4 bg-white/5 text-white/80 border border-white/10 font-black text-xs uppercase tracking-widest rounded-2xl hover:bg-tawa-gold hover:text-tawa-green hover:border-transparent transition-all shadow-xl">
                                     <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" /></svg>
                                     Edit Property
                                 </a>
+
+                                @if(auth()->user()->isAdmin())
+                                    <form action="{{ route('admin.destinations.destroy', $dest) }}" method="POST" onsubmit="return confirm('CRITICAL: Are you sure you want to permanently decommission this protected area? This action cannot be undone.')">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" class="w-full flex items-center justify-center gap-3 px-8 py-3 bg-red-500/10 text-red-500/80 border border-red-500/20 font-black text-[10px] uppercase tracking-widest rounded-2xl hover:bg-red-500 hover:text-white hover:border-transparent transition-all">
+                                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
+                                            Decommission Area
+                                        </button>
+                                    </form>
+                                @endif
                             </div>
                         </div>
                     </div>

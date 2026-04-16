@@ -191,4 +191,24 @@ class DestinationController extends Controller
 
         return redirect()->route('admin.destinations.index')->with('success', 'Destination updated successfully.');
     }
+
+    public function destroy(Destination $destination)
+    {
+        if (!auth()->user()->isAdmin()) abort(403);
+        
+        // Delete gallery images if they exist
+        foreach ($destination->gallery as $item) {
+            \Illuminate\Support\Facades\Storage::disk('public')->delete($item->image_path);
+            $item->delete();
+        }
+
+        // Delete main image
+        if ($destination->image) {
+            \Illuminate\Support\Facades\Storage::disk('public')->delete($destination->image);
+        }
+
+        $destination->delete();
+
+        return redirect()->route('admin.destinations.index')->with('success', 'Protected area decommissioned successfully.');
+    }
 }

@@ -35,7 +35,7 @@ Route::middleware(['auth', 'verified'])->prefix('admin')->name('admin.')->group(
 
     // Destinations
     Route::middleware('can_manage:manage_destinations')->group(function () {
-        Route::resource('destinations', DestinationController::class)->except(['destroy']);
+        Route::resource('destinations', DestinationController::class);
     });
 
     // Zones
