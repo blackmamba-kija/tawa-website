@@ -125,11 +125,13 @@ Route::middleware(['auth', 'verified'])->prefix('admin')->name('admin.')->group(
 
         Route::get('/fix-permissions', function () {
             try {
-                $storagePath = storage_path('app/public');
-                $folders = ['news', 'announcements', 'gallery', 'videos', 'thumbnails', 'tours', 'destinations'];
+                $storagePublic = storage_path('app/public');
+                if (!file_exists($storagePublic)) mkdir($storagePublic, 0755, true);
+                
+                $folders = ['news', 'announcements', 'gallery', 'videos', 'thumbnails', 'tours', 'destinations', 'footer', 'sliders', 'about', 'board', 'management'];
                 
                 foreach ($folders as $folder) {
-                    $path = $storagePath . DIRECTORY_SEPARATOR . $folder;
+                    $path = $storagePublic . DIRECTORY_SEPARATOR . $folder;
                     if (!file_exists($path)) {
                         mkdir($path, 0755, true);
                     }
@@ -139,10 +141,13 @@ Route::middleware(['auth', 'verified'])->prefix('admin')->name('admin.')->group(
                         @chmod($file, 0644);
                     }
                 }
-                @chmod($storagePath, 0755);
-                return "Public storage permissions fixed.";
+                @chmod($storagePublic, 0755);
+                @chmod(storage_path('app'), 0755);
+                @chmod(storage_path(), 0755);
+                
+                return "Media ecosystem permissions synchronized and hardened.";
             } catch (\Exception $e) {
-                return "Error: " . $e->getMessage();
+                return "Permission Error: " . $e->getMessage();
             }
         })->name('fix-permissions');
         // Database Repair & Table Creation Utility
@@ -201,55 +206,44 @@ require __DIR__.'/auth.php';
 
 // Fallback Storage & Public Asset Serving
 Route::get('/assets-media/{path}', function ($path) {
-    // Strip common redundant prefixes that might have slipped into the URL/DB
-    $cleanPath = preg_replace('/^\/?(storage\/|assets-media\/)+/', '', $path);
+    $cleanPath = ltrim(preg_replace('/^\/?(storage\/|assets-media\/)+/', '', $path), '/');
     
-    // Attempt 1: Standard storage resolution
-    $fullPath = storage_path("app/public/" . $cleanPath);
+    // Candidates in priority order
+    $candidates = [
+        storage_path("app/public/" . $cleanPath),
+        public_path($cleanPath),
+        public_path("assets-media/" . $cleanPath),
+    ];
     
-    // Attempt 2: Direct public folder fallback
-    if (!file_exists($fullPath)) {
-        $fullPath = public_path($cleanPath);
+    // Subfolder fallback for flat paths
+    if (!str_contains($cleanPath, '/')) {
+        $sub = ['tours', 'destinations', 'news', 'announcements', 'gallery', 'videos', 'navbar', 'footer'];
+        foreach ($sub as $s) {
+            $candidates[] = storage_path("app/public/$s/$cleanPath");
+            $candidates[] = public_path("assets-media/$s/$cleanPath");
+        }
     }
-    
-    // Attempt 3: Deep storage search (for things like navbar/ news/ etc.)
-    if (!file_exists($fullPath)) {
-        // If the path doesn't contain a slash, try common subfolders
-        if (!str_contains($cleanPath, '/')) {
-            $folders = ['footer', 'news', 'announcements', 'navbar', 'board', 'management', 'background video', 'images'];
-            foreach ($folders as $folder) {
-                // Try storage first
-                $testPath = storage_path("app/public/" . $folder . "/" . $cleanPath);
-                if (file_exists($testPath)) {
-                    $fullPath = $testPath;
-                    break;
-                }
-                // Try public second (some files might be manually moved)
-                $testPathPublic = public_path("assets-media/" . $folder . "/" . $cleanPath);
-                if (file_exists($testPathPublic)) {
-                    $fullPath = $testPathPublic;
-                    break;
-                }
-            }
-        } else {
-            // If path contains a slash, try to match it directly in assets-media public folder
-            $testPathPublic = public_path("assets-media/" . $cleanPath);
-            if (file_exists($testPathPublic)) {
-                $fullPath = $testPathPublic;
-            }
+
+    $file = null;
+    foreach ($candidates as $c) {
+        if (file_exists($c) && !is_dir($c)) {
+            $file = $c;
+            break;
         }
     }
     
-    if (!file_exists($fullPath) || is_dir($fullPath)) {
-        abort(404);
-    }
+    if (!$file) abort(404, "Asset not found: $cleanPath");
     
-    $mime = \Illuminate\Support\Facades\File::mimeType($fullPath);
-    return response()->file($fullPath, [
-        'Content-Type' => $mime,
-        'Cache-Control' => 'public, max-age=31536000',
-        'Access-Control-Allow-Origin' => '*',
-        'Access-Control-Allow-Methods' => 'GET, OPTIONS',
-    ]);
+    try {
+        $mime = \Illuminate\Support\Facades\File::mimeType($file) ?: 'application/octet-stream';
+        return response()->file($file, [
+            'Content-Type' => $mime,
+            'Cache-Control' => 'public, max-age=31536000',
+            'Access-Control-Allow-Origin' => '*',
+            'Access-Control-Allow-Methods' => 'GET, OPTIONS',
+        ]);
+    } catch (\Exception $e) {
+        return response()->file($file);
+    }
 })->where('path', '.*');
 
