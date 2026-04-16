@@ -15,6 +15,9 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
+        // Force cleanup of Saadani if it exists in any zone
+        \App\Models\Destination::where('slug', 'saadani')->orWhere('name', 'like', '%Saadani%')->delete();
+        
         User::factory()->create([
             'name' => 'Tawa Admin',
             'email' => 'admin@admin.com',
