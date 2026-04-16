@@ -156,12 +156,30 @@
                                 @php
                                     $tourName = is_array($item) ? ($item['name'] ?? '') : $item;
                                     $isExclusive = is_array($item) ? ($item['is_exclusive'] ?? false) : false;
+                                    $tourImage = is_array($item) ? ($item['image'] ?? '') : '';
+                                    $domestic = is_array($item) ? ($item['domestic_price'] ?? '') : '';
+                                    $intl = is_array($item) ? ($item['international_price'] ?? '') : '';
+                                    $children = is_array($item) ? ($item['children_price'] ?? '') : '';
+                                    $bestTime = is_array($item) ? ($item['best_time'] ?? '') : '';
+                                    $groupSize = is_array($item) ? ($item['group_size'] ?? '') : '';
+                                    $desc = is_array($item) ? ($item['description'] ?? '') : '';
                                 @endphp
-                                <div class="flex flex-col gap-2 p-3 bg-white/5 rounded-xl border border-white/5 group/field animate-fade-up">
+                                <div class="flex flex-col gap-3 p-4 bg-white/5 rounded-2xl border border-white/10 group/field animate-fade-up">
                                     <div class="flex items-center gap-2">
-                                        <input type="text" name="tours[{{ $index }}][name]" value="{{ $tourName }}" class="flex-1 bg-white/5 rounded-lg border border-white/10 px-4 py-2 text-[10px] font-bold text-white outline-none focus:border-tawa-gold/40 transition-all" required>
+                                        <input type="text" name="tours[{{ $index }}][name]" value="{{ $tourName }}" placeholder="Tour Name" class="flex-1 bg-white/5 rounded-lg border border-white/10 px-4 py-2 text-[10px] font-bold text-white outline-none focus:border-tawa-gold/40 transition-all" required>
                                         <button type="button" onclick="this.closest('.group\\/field').remove()" class="text-white/20 hover:text-red-400 transition-colors px-2">×</button>
                                     </div>
+                                    <input type="text" name="tours[{{ $index }}][image_url]" value="{{ $tourImage }}" placeholder="Background Image URL" class="bg-white/5 rounded-lg border border-white/10 px-4 py-2 text-[8px] font-black text-white/40 outline-none">
+                                    <div class="grid grid-cols-3 gap-2">
+                                        <input type="text" name="tours[{{ $index }}][domestic_price]" value="{{ $domestic }}" placeholder="Domestic Price" class="bg-white/5 rounded-lg border border-white/5 px-2 py-1.5 text-[8px] text-white">
+                                        <input type="text" name="tours[{{ $index }}][international_price]" value="{{ $intl }}" placeholder="Intl Price" class="bg-white/5 rounded-lg border border-white/5 px-2 py-1.5 text-[8px] text-white">
+                                        <input type="text" name="tours[{{ $index }}][children_price]" value="{{ $children }}" placeholder="Child Price" class="bg-white/5 rounded-lg border border-white/5 px-2 py-1.5 text-[8px] text-white">
+                                    </div>
+                                    <div class="grid grid-cols-2 gap-2">
+                                        <input type="text" name="tours[{{ $index }}][best_time]" value="{{ $bestTime }}" placeholder="Best Time (e.g. Jun-Oct)" class="bg-white/5 rounded-lg border border-white/5 px-2 py-1.5 text-[8px] text-white">
+                                        <input type="text" name="tours[{{ $index }}][group_size]" value="{{ $groupSize }}" placeholder="Group Size" class="bg-white/5 rounded-lg border border-white/5 px-2 py-1.5 text-[8px] text-white">
+                                    </div>
+                                    <textarea name="tours[{{ $index }}][description]" placeholder="Simple Description" class="w-full bg-white/5 rounded-lg border border-white/5 px-3 py-2 text-[8px] text-white/60 resize-none h-16">{{ $desc }}</textarea>
                                     <label class="flex items-center gap-2 px-1 cursor-pointer">
                                         <input type="checkbox" name="tours[{{ $index }}][is_exclusive]" value="1" {{ $isExclusive ? 'checked' : '' }} class="w-3 h-3 rounded border-white/10 bg-white/5 text-tawa-gold focus:ring-tawa-gold/20">
                                         <span class="text-[9px] font-black text-white/30 uppercase tracking-widest">Exclusive Package</span>
@@ -191,9 +209,20 @@
                             div.className = 'flex flex-col gap-2 p-3 bg-white/5 rounded-xl border border-white/5 group/field animate-fade-up';
                             div.innerHTML = `
                                 <div class="flex items-center gap-2">
-                                    <input type="text" name="tours[${tourCount}][name]" value="" class="flex-1 bg-white/5 rounded-lg border border-white/10 px-4 py-2 text-[10px] font-bold text-white outline-none focus:border-tawa-gold/40 transition-all" required>
+                                    <input type="text" name="tours[${tourCount}][name]" value="" placeholder="Tour Name" class="flex-1 bg-white/5 rounded-lg border border-white/10 px-4 py-2 text-[10px] font-bold text-white outline-none focus:border-tawa-gold/40 transition-all" required>
                                     <button type="button" onclick="this.closest('.group\\\\/field').remove()" class="text-white/20 hover:text-red-400 transition-colors px-2">×</button>
                                 </div>
+                                <input type="text" name="tours[${tourCount}][image_url]" value="" placeholder="Background Image URL" class="bg-white/5 rounded-lg border border-white/10 px-4 py-2 text-[8px] font-black text-white/40 outline-none">
+                                <div class="grid grid-cols-3 gap-2">
+                                    <input type="text" name="tours[${tourCount}][domestic_price]" placeholder="Domestic Price" class="bg-white/5 rounded-lg border border-white/5 px-2 py-1.5 text-[8px] text-white">
+                                    <input type="text" name="tours[${tourCount}][international_price]" placeholder="Intl Price" class="bg-white/5 rounded-lg border border-white/5 px-2 py-1.5 text-[8px] text-white">
+                                    <input type="text" name="tours[${tourCount}][children_price]" placeholder="Child Price" class="bg-white/5 rounded-lg border border-white/5 px-2 py-1.5 text-[8px] text-white">
+                                </div>
+                                <div class="grid grid-cols-2 gap-2">
+                                    <input type="text" name="tours[${tourCount}][best_time]" placeholder="Best Time" class="bg-white/5 rounded-lg border border-white/5 px-2 py-1.5 text-[8px] text-white">
+                                    <input type="text" name="tours[${tourCount}][group_size]" placeholder="Group Size" class="bg-white/5 rounded-lg border border-white/5 px-2 py-1.5 text-[8px] text-white">
+                                </div>
+                                <textarea name="tours[${tourCount}][description]" placeholder="Simple Description" class="w-full bg-white/5 rounded-lg border border-white/5 px-3 py-2 text-[8px] text-white/60 resize-none h-16"></textarea>
                                 <label class="flex items-center gap-2 px-1 cursor-pointer">
                                     <input type="checkbox" name="tours[${tourCount}][is_exclusive]" value="1" class="w-3 h-3 rounded border-white/10 bg-white/5 text-tawa-gold focus:ring-tawa-gold/20">
                                     <span class="text-[9px] font-black text-white/30 uppercase tracking-widest">Exclusive Package</span>
