@@ -169,7 +169,18 @@
                                         <input type="text" name="tours[{{ $index }}][name]" value="{{ $tourName }}" placeholder="Tour Name" class="flex-1 bg-white/5 rounded-lg border border-white/10 px-4 py-2 text-[10px] font-bold text-white outline-none focus:border-tawa-gold/40 transition-all" required>
                                         <button type="button" onclick="this.closest('.group\\/field').remove()" class="text-white/20 hover:text-red-400 transition-colors px-2">×</button>
                                     </div>
-                                    <input type="text" name="tours[{{ $index }}][image_url]" value="{{ $tourImage }}" placeholder="Background Image URL" class="bg-white/5 rounded-lg border border-white/10 px-4 py-2 text-[8px] font-black text-white/40 outline-none">
+                                    <div class="flex flex-col gap-1">
+                                        <label class="text-[8px] font-black text-white/20 uppercase tracking-widest px-1">Safari Visual Asset</label>
+                                        <div class="flex items-center gap-3">
+                                            @if($tourImage)
+                                                <div class="w-10 h-10 rounded-lg overflow-hidden border border-white/10 flex-shrink-0">
+                                                    <img src="{{ asset('storage/' . $tourImage) }}" class="w-full h-full object-cover">
+                                                </div>
+                                            @endif
+                                            <input type="file" name="tours[{{ $index }}][photo]" class="flex-1 bg-white/5 rounded-lg border border-white/10 px-4 py-1.5 text-[8px] font-black text-white/40 outline-none file:bg-tawa-gold/20 file:border-0 file:text-tawa-gold file:text-[8px] file:font-black file:uppercase file:tracking-widest file:px-3 file:py-1 file:rounded-md file:mr-4 hover:file:bg-tawa-gold transition-all">
+                                            <input type="hidden" name="tours[{{ $index }}][existing_image]" value="{{ $tourImage }}">
+                                        </div>
+                                    </div>
                                     <div class="grid grid-cols-3 gap-2">
                                         <input type="text" name="tours[{{ $index }}][domestic_price]" value="{{ $domestic }}" placeholder="Domestic Price" class="bg-white/5 rounded-lg border border-white/5 px-2 py-1.5 text-[8px] text-white">
                                         <input type="text" name="tours[{{ $index }}][international_price]" value="{{ $intl }}" placeholder="Intl Price" class="bg-white/5 rounded-lg border border-white/5 px-2 py-1.5 text-[8px] text-white">
@@ -212,7 +223,10 @@
                                     <input type="text" name="tours[${tourCount}][name]" value="" placeholder="Tour Name" class="flex-1 bg-white/5 rounded-lg border border-white/10 px-4 py-2 text-[10px] font-bold text-white outline-none focus:border-tawa-gold/40 transition-all" required>
                                     <button type="button" onclick="this.closest('.group\\\\/field').remove()" class="text-white/20 hover:text-red-400 transition-colors px-2">×</button>
                                 </div>
-                                <input type="text" name="tours[${tourCount}][image_url]" value="" placeholder="Background Image URL" class="bg-white/5 rounded-lg border border-white/10 px-4 py-2 text-[8px] font-black text-white/40 outline-none">
+                                <div class="flex flex-col gap-1">
+                                    <label class="text-[8px] font-black text-white/20 uppercase tracking-widest px-1">Safari Visual Asset</label>
+                                    <input type="file" name="tours[${tourCount}][photo]" class="flex-1 bg-white/5 rounded-lg border border-white/10 px-4 py-1.5 text-[8px] font-black text-white/40 outline-none file:bg-tawa-gold/20 file:border-0 file:text-tawa-gold file:text-[8px] file:font-black file:uppercase file:tracking-widest file:px-3 file:py-1 file:rounded-md file:mr-4 hover:file:bg-tawa-gold transition-all">
+                                </div>
                                 <div class="grid grid-cols-3 gap-2">
                                     <input type="text" name="tours[${tourCount}][domestic_price]" placeholder="Domestic Price" class="bg-white/5 rounded-lg border border-white/5 px-2 py-1.5 text-[8px] text-white">
                                     <input type="text" name="tours[${tourCount}][international_price]" placeholder="Intl Price" class="bg-white/5 rounded-lg border border-white/5 px-2 py-1.5 text-[8px] text-white">
