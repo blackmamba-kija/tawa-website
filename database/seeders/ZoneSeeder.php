@@ -16,6 +16,7 @@ class ZoneSeeder extends Seeder
             ['name' => 'Western Zone', 'slug' => 'western'],
             ['name' => 'Lake Zone', 'slug' => 'lake'],
             ['name' => 'Southern Highlands Zone', 'slug' => 'southern-highlands'],
+            ['name' => 'Eastern Zone', 'slug' => 'eastern'],
             ['name' => 'Special Zone', 'slug' => 'special'],
         ];
 
