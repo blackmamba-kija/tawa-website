@@ -279,6 +279,23 @@
                                     <input type="file" name="safari_bg" class="flex-1 bg-white/5 rounded-xl border border-white/10 px-5 py-2 text-[10px] text-white/40 file:bg-tawa-gold/20 file:border-0 file:text-[10px] file:text-tawa-gold file:px-4 file:py-1 file:rounded-lg">
                                 </div>
                             </div>
+
+                            <!-- Featured Status -->
+                            <div class="pt-4 border-t border-white/5">
+                                <label class="flex items-center gap-4 group/toggle cursor-pointer bg-white/5 p-4 rounded-2xl border border-white/10 hover:bg-white/10 transition-all">
+                                    <div class="relative inline-flex items-center cursor-pointer">
+                                        <input type="checkbox" name="is_featured" value="1" {{ $destination->is_featured ? 'checked' : '' }} class="sr-only peer">
+                                        <div class="w-11 h-6 bg-white/10 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white/20 after:border-white/10 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-tawa-gold"></div>
+                                    </div>
+                                    <div class="flex-1">
+                                        <p class="text-[11px] font-black text-white uppercase tracking-wider">Featured Area Status</p>
+                                        <p class="text-[9px] text-white/40 font-bold">Surface this property on the Homepage global carousel.</p>
+                                    </div>
+                                    @if($destination->is_featured)
+                                        <span class="px-2 py-0.5 rounded-full bg-tawa-gold/10 text-tawa-gold text-[8px] font-black uppercase tracking-widest border border-tawa-gold/20">LIVE ON HOME</span>
+                                    @endif
+                                </label>
+                            </div>
                         </div>
                     </div>
 
