@@ -152,16 +152,23 @@ class DestinationController extends Controller
             $data['image'] = $path;
         }
 
-        // Better normalization for tours structure
+        // Better normalization for tours structure with file upload support
         $tours = $request->input('tours', []);
         $normalizedTours = [];
         if (is_array($tours)) {
-            foreach ($tours as $tour) {
+            foreach ($tours as $index => $tour) {
                 if (!empty($tour['name'])) {
+                    $imagePath = $tour['existing_image'] ?? null;
+                    
+                    // Handle File Upload for this specific tour
+                    if ($request->hasFile("tours.$index.photo")) {
+                        $imagePath = $request->file("tours.$index.photo")->store('tours', 'public');
+                    }
+
                     $normalizedTours[] = [
                         'name' => $tour['name'],
                         'is_exclusive' => (isset($tour['is_exclusive']) && ($tour['is_exclusive'] == "1" || $tour['is_exclusive'] == true)),
-                        'image' => $tour['image_url'] ?? null,
+                        'image' => $imagePath,
                         'domestic_price' => $tour['domestic_price'] ?? '10,000 TZS',
                         'international_price' => $tour['international_price'] ?? '$50 USD',
                         'children_price' => $tour['children_price'] ?? '50% Price',
