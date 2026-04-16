@@ -149,6 +149,15 @@
                         </div>
                     </div>
                 @endforeach
+                
+                <!-- Quick Add Card for Zone -->
+                <a href="{{ route('admin.destinations.create') }}?zone={{ $zoneSlug }}" class="destination-item group rounded-[2.5rem] bg-tawa-gold/5 border-2 border-dashed border-tawa-gold/20 overflow-hidden flex flex-col items-center justify-center p-12 hover:bg-tawa-gold/10 hover:border-tawa-gold transition-all animate-fade-up delay-3 shadow-xl h-[400px]" data-name="" data-category="" data-zone="{{ $zoneSlug }}">
+                    <div class="w-16 h-16 rounded-full bg-tawa-gold/10 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-tawa-gold" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" /></svg>
+                    </div>
+                    <h4 class="text-xl font-display font-black text-white/60 uppercase tracking-widest text-center">Integrate<br>New Unit</h4>
+                    <p class="text-[10px] font-black text-tawa-gold uppercase tracking-[0.2em] mt-4">Sector: {{ strtoupper($zoneSlug) }}</p>
+                </a>
             </div>
         </div>
     @endforeach
