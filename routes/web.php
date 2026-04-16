@@ -225,6 +225,13 @@ require __DIR__.'/auth.php';
 Route::get('/assets-media/{path}', function ($path) {
     $cleanPath = ltrim(preg_replace('/^\/?(storage\/|assets-media\/)+/', '', $path), '/');
     
+    // All known upload subdirectories
+    $sub = [
+        'destinations', 'tours', 'news', 'announcements', 'gallery',
+        'videos', 'thumbnails', 'navbar', 'footer', 'sliders',
+        'about', 'board', 'management', 'zones'
+    ];
+
     // Candidates in priority order
     $candidates = [
         storage_path("app/public/" . $cleanPath),
@@ -232,12 +239,21 @@ Route::get('/assets-media/{path}', function ($path) {
         public_path("assets-media/" . $cleanPath),
     ];
     
-    // Subfolder fallback for flat paths
+    // Subfolder fallback for bare hashed filenames (no / in path)
     if (!str_contains($cleanPath, '/')) {
-        $sub = ['tours', 'destinations', 'news', 'announcements', 'gallery', 'videos', 'navbar', 'footer'];
         foreach ($sub as $s) {
             $candidates[] = storage_path("app/public/$s/$cleanPath");
             $candidates[] = public_path("assets-media/$s/$cleanPath");
+            $candidates[] = public_path("$s/$cleanPath");
+        }
+    }
+
+    // For paths with a subfolder, also try basename in all subdirs (catches mismatched paths)
+    if (str_contains($cleanPath, '/')) {
+        $basename = basename($cleanPath);
+        $candidates[] = storage_path("app/public/" . $basename);
+        foreach ($sub as $s) {
+            $candidates[] = storage_path("app/public/$s/$basename");
         }
     }
 
@@ -249,7 +265,10 @@ Route::get('/assets-media/{path}', function ($path) {
         }
     }
     
-    if (!$file) abort(404, "Asset not found: $cleanPath");
+    if (!$file) {
+        \Illuminate\Support\Facades\Log::warning("Asset not found via proxy: $cleanPath", ['original' => $path]);
+        abort(404, "Asset not found: $cleanPath");
+    }
     
     try {
         $mime = \Illuminate\Support\Facades\File::mimeType($file) ?: 'application/octet-stream';
