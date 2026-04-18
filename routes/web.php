@@ -265,6 +265,22 @@ Route::get('/assets-media/{path}', function ($path) {
         }
     }
     
+    // Final desperate fallback: Search for the filename anywhere in storage/app/public
+    if (!$file && str_contains($cleanPath, '/')) {
+        $basename = basename($cleanPath);
+        $searchDir = storage_path("app/public");
+        
+        if (file_exists($searchDir)) {
+            $files = new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator($searchDir));
+            foreach ($files as $f) {
+                if ($f->getFilename() === $basename) {
+                    $file = $f->getRealPath();
+                    break;
+                }
+            }
+        }
+    }
+    
     if (!$file) {
         \Illuminate\Support\Facades\Log::warning("Asset not found via proxy: $cleanPath", ['original' => $path]);
         abort(404, "Asset not found: $cleanPath");
