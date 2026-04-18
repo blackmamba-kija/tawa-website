@@ -315,7 +315,7 @@
                                 <div class="flex items-center gap-4">
                                     @if($destination->safari_bg)
                                         <div class="w-16 h-10 rounded-lg overflow-hidden border border-white/10 flex-shrink-0">
-                                            <img src="{{ asset('assets-media/' . $destination->safari_bg) }}" class="w-full h-full object-cover">
+                                            <img src="{{ $destination->safari_bg }}" class="w-full h-full object-cover">
                                         </div>
                                     @endif
                                     <input type="file" name="safari_bg" class="flex-1 bg-white/5 rounded-xl border border-white/10 px-5 py-2 text-[10px] text-white/40 file:bg-tawa-gold/20 file:border-0 file:text-[10px] file:text-tawa-gold file:px-4 file:py-1 file:rounded-lg">

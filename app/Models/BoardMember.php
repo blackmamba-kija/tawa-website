@@ -24,10 +24,10 @@ class BoardMember extends Model
 
         // Static frontend images shouldn't be proxied
         if (str_starts_with(ltrim($value, '/'), 'images/')) {
-            return '/' . ltrim($value, '/');
+            return url(ltrim($value, '/'));
         }
 
         $value = preg_replace('/^\/?(storage\/|assets-media\/)+/', '', $value);
-        return '/assets-media/' . ltrim($value, '/');
+        return url('assets-media/' . ltrim($value, '/'));
     }
 }
