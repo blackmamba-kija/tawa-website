@@ -23,23 +23,20 @@ class Destination extends Model
     {
         if (!$value) return null;
 
-        // Strip any full domain prefix (localhost, staging, or production)
-        $value = preg_replace(
-            '#https?://(localhost(:\d+)?|127\.0\.0\.1(:\d+)?|cms\.kija\.co\.tz)#',
-            '',
-            $value
-        );
+        // Strip any full domain/protocol prefix more generically
+        $value = preg_replace('#^https?://[^/]+#', '', $value);
 
         // Strip leading /storage, /public, /assets-media prefixes (any combination/order)
         $value = preg_replace('#^/?(storage/|public/|assets-media/)+#', '', $value);
 
-        // Return full proxy URL
+        // Return full proxy URL using current host
         return url('assets-media/' . ltrim($value, '/'));
     }
 
     public function getSafariBgAttribute($value)
     {
         if (!$value) return null;
+        $value = preg_replace('#^https?://[^/]+#', '', $value);
         $value = preg_replace('#^/?(storage/|public/|assets-media/)+#', '', $value);
         return url('assets-media/' . ltrim($value, '/'));
     }
