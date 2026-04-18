@@ -235,6 +235,7 @@ Route::get('/assets-media/{path}', function ($path) {
     // Candidates in priority order
     $candidates = [
         storage_path("app/public/" . $cleanPath),
+        public_path("storage/" . $cleanPath),
         public_path($cleanPath),
         public_path("assets-media/" . $cleanPath),
     ];
@@ -243,6 +244,7 @@ Route::get('/assets-media/{path}', function ($path) {
     if (!str_contains($cleanPath, '/')) {
         foreach ($sub as $s) {
             $candidates[] = storage_path("app/public/$s/$cleanPath");
+            $candidates[] = public_path("storage/$s/$cleanPath");
             $candidates[] = public_path("assets-media/$s/$cleanPath");
             $candidates[] = public_path("$s/$cleanPath");
         }
@@ -252,8 +254,10 @@ Route::get('/assets-media/{path}', function ($path) {
     if (str_contains($cleanPath, '/')) {
         $basename = basename($cleanPath);
         $candidates[] = storage_path("app/public/" . $basename);
+        $candidates[] = public_path("storage/" . $basename);
         foreach ($sub as $s) {
             $candidates[] = storage_path("app/public/$s/$basename");
+            $candidates[] = public_path("storage/$s/$basename");
         }
     }
 
@@ -267,17 +271,24 @@ Route::get('/assets-media/{path}', function ($path) {
     
     // Final desperate fallback: Search for the filename anywhere in storage/app/public
     if (!$file && str_contains($cleanPath, '/')) {
-        $basename = basename($cleanPath);
-        $searchDir = storage_path("app/public");
-        
-        if (file_exists($searchDir)) {
-            $files = new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator($searchDir));
-            foreach ($files as $f) {
-                if ($f->getFilename() === $basename) {
-                    $file = $f->getRealPath();
-                    break;
+        try {
+            $basename = basename($cleanPath);
+            $searchDir = storage_path("app/public");
+            
+            if (file_exists($searchDir)) {
+                $files = new \RecursiveIteratorIterator(
+                    new \RecursiveDirectoryIterator($searchDir, \RecursiveDirectoryIterator::SKIP_DOTS),
+                    \RecursiveIteratorIterator::SELF_FIRST
+                );
+                foreach ($files as $f) {
+                    if ($f->getFilename() === $basename) {
+                        $file = $f->getRealPath();
+                        break;
+                    }
                 }
             }
+        } catch (\Throwable $e) {
+            \Illuminate\Support\Facades\Log::error("Recursive search failed: " . $e->getMessage());
         }
     }
     

@@ -15,8 +15,14 @@ class DestinationGallery extends Model
     public function getImagePathAttribute($value)
     {
         if (!$value) return null;
+
+        // Strip any full domain/protocol prefix
         $value = preg_replace('#^https?://[^/]+#', '', $value);
-        $value = preg_replace('/^\/?(storage\/|assets-media\/)+/', '', $value);
+
+        // Strip leading /storage, /public, /assets-media prefixes
+        $value = preg_replace('#^/?(storage/|public/|assets-media/)+#', '', $value);
+
+        // Return full proxy URL
         return url('assets-media/' . ltrim($value, '/'));
     }
 
