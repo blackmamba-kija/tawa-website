@@ -26,6 +26,20 @@
     @csrf
     @method('PUT')
     
+    @if($errors->any())
+        <div class="mb-8 p-6 bg-red-500/10 border border-red-500/20 rounded-3xl animate-shake">
+            <h4 class="text-red-400 font-black text-xs uppercase tracking-widest mb-3 flex items-center gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" /></svg>
+                Synchronisation Failed
+            </h4>
+            <ul class="space-y-1">
+                @foreach($errors->all() as $error)
+                    <li class="text-[10px] font-bold text-red-300/60 uppercase tracking-widest">• {{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
+    
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
         <!-- Main Form -->
         <div class="lg:col-span-2 space-y-8">

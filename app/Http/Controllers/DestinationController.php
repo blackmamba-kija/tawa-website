@@ -158,7 +158,9 @@ class DestinationController extends Controller
             'profile_image' => 'nullable|image|max:51200',
             'attractions' => 'nullable|array',
             'tours' => 'nullable|array',
-            'is_featured' => 'nullable|boolean'
+            'is_featured' => 'nullable|boolean',
+            'gallery_new.*' => 'nullable|image|max:10240', // 10MB per gallery image
+            'tours.*.photo' => 'nullable|image|max:10240', // 10MB per tour photo
         ]);
 
         $data['is_active'] = $request->has('is_active');
