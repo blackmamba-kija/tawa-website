@@ -19,8 +19,7 @@ class NewsEvent extends Model
     public function getImageAttribute($value)
     {
         if (!$value) return null;
-        $value = str_replace(['http://localhost:8000', 'http://127.0.0.1:8000'], '', $value);
-        if (str_starts_with($value, 'http')) return $value;
+        $value = preg_replace('#^https?://[^/]+#', '', $value);
 
         // Static frontend images shouldn't be proxied
         if (str_starts_with(ltrim($value, '/'), 'images/')) {
