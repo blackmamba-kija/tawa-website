@@ -273,9 +273,19 @@ Route::get('/assets-media/{path}', function ($path) {
     if (!$file && str_contains($cleanPath, '/')) {
         try {
             $basename = strtolower(basename($cleanPath));
-            $searchDir = storage_path("app/public");
             
-            if (file_exists($searchDir)) {
+            // Try standard storage directories in order
+            $searchDirs = [
+                storage_path("app/public"),
+                storage_path("app"),
+                public_path("images"),
+                public_path("assets-media")
+            ];
+
+            foreach ($searchDirs as $searchDir) {
+                if ($file) break;
+                if (!file_exists($searchDir)) continue;
+
                 $files = new \RecursiveIteratorIterator(
                     new \RecursiveDirectoryIterator($searchDir, \RecursiveDirectoryIterator::SKIP_DOTS),
                     \RecursiveIteratorIterator::SELF_FIRST
@@ -284,23 +294,6 @@ Route::get('/assets-media/{path}', function ($path) {
                     if (strtolower($f->getFilename()) === $basename) {
                         $file = $f->getRealPath();
                         break;
-                    }
-                }
-            }
-
-            // Also check public/images
-            if (!$file) {
-                $searchDirPublic = public_path("images");
-                if (file_exists($searchDirPublic)) {
-                    $files = new \RecursiveIteratorIterator(
-                        new \RecursiveDirectoryIterator($searchDirPublic, \RecursiveDirectoryIterator::SKIP_DOTS),
-                        \RecursiveIteratorIterator::SELF_FIRST
-                    );
-                    foreach ($files as $f) {
-                        if (strtolower($f->getFilename()) === $basename) {
-                            $file = $f->getRealPath();
-                            break;
-                        }
                     }
                 }
             }
@@ -315,22 +308,13 @@ Route::get('/assets-media/{path}', function ($path) {
     }
     
     try {
-        $mime = \Illuminate\Support\Facades\File::mimeType($file) ?: 'application/octet-stream';
-        $size = filesize($file);
-        
-        // Clean all buffers before streaming
-        while (ob_get_level()) ob_end_clean();
-        
-        return response()->stream(function() use ($file) {
-            $stream = fopen($file, 'rb');
-            fpassthru($stream);
-            fclose($stream);
-        }, 200, [
-            'Content-Type' => $mime,
-            'Content-Length' => $size,
+        // Use Laravel's built-in file response which handles headers and streaming perfectly
+        return response()->file($file, [
             'Cache-Control' => 'public, max-age=31536000',
             'Access-Control-Allow-Origin' => '*',
-            'Content-Disposition' => 'inline; filename="' . basename($file) . '"'
+            'Access-Control-Allow-Methods' => 'GET, OPTIONS',
+            'Access-Control-Allow-Headers' => 'Range, Content-Type',
+            'Timing-Allow-Origin' => '*',
         ]);
     } catch (\Exception $e) {
         return response("Proxy Error: " . $e->getMessage(), 500);
