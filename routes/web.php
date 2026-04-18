@@ -269,10 +269,10 @@ Route::get('/assets-media/{path}', function ($path) {
         }
     }
     
-    // Final desperate fallback: Search for the filename anywhere in storage/app/public
+    // Final desperate fallback: Search for the filename anywhere in storage/app/public (case-insensitive)
     if (!$file && str_contains($cleanPath, '/')) {
         try {
-            $basename = basename($cleanPath);
+            $basename = strtolower(basename($cleanPath));
             $searchDir = storage_path("app/public");
             
             if (file_exists($searchDir)) {
@@ -281,9 +281,26 @@ Route::get('/assets-media/{path}', function ($path) {
                     \RecursiveIteratorIterator::SELF_FIRST
                 );
                 foreach ($files as $f) {
-                    if ($f->getFilename() === $basename) {
+                    if (strtolower($f->getFilename()) === $basename) {
                         $file = $f->getRealPath();
                         break;
+                    }
+                }
+            }
+
+            // Also check public/images
+            if (!$file) {
+                $searchDirPublic = public_path("images");
+                if (file_exists($searchDirPublic)) {
+                    $files = new \RecursiveIteratorIterator(
+                        new \RecursiveDirectoryIterator($searchDirPublic, \RecursiveDirectoryIterator::SKIP_DOTS),
+                        \RecursiveIteratorIterator::SELF_FIRST
+                    );
+                    foreach ($files as $f) {
+                        if (strtolower($f->getFilename()) === $basename) {
+                            $file = $f->getRealPath();
+                            break;
+                        }
                     }
                 }
             }
