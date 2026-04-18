@@ -33,8 +33,15 @@ class Destination extends Model
         // Strip leading /storage, /public, /assets-media prefixes (any combination/order)
         $value = preg_replace('#^/?(storage/|public/|assets-media/)+#', '', $value);
 
-        // Return clean relative proxy path
-        return '/assets-media/' . ltrim($value, '/');
+        // Return full proxy URL
+        return url('assets-media/' . ltrim($value, '/'));
+    }
+
+    public function getSafariBgAttribute($value)
+    {
+        if (!$value) return null;
+        $value = preg_replace('#^/?(storage/|public/|assets-media/)+#', '', $value);
+        return url('assets-media/' . ltrim($value, '/'));
     }
 
     public function users()

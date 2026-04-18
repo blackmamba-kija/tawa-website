@@ -106,10 +106,8 @@ Route::get('/destinations/{slug}', function ($slug) {
     
     if (!$dest) return response()->json(['message' => 'Destination not found'], 404);
     
-    // Format image URL
-    if ($dest->image && !str_starts_with($dest->image, 'http')) {
-        $dest->image = url('storage/' . ltrim($dest->image, '/'));
-    }
+    
+    // Attach related news and announcements
 
     // Attach related news and announcements
     $news = \App\Models\NewsEvent::where('destination_id', $dest->id)->where('is_published', true)->latest()->get();
