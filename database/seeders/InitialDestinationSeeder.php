@@ -33,7 +33,7 @@ class InitialDestinationSeeder extends Seeder
                 'slug' => 'pande',
                 'image' => 'destinations/pande/pande1.jpg',
                 'area' => '15.39 km²',
-                'highlight' => 'Explore, Ecape, Experience The Paradise of Dar es salaam',
+                'highlight' => 'Explore, Escape, Experience The Paradise of Dar es salaam',
                 'description' => 'Amid the vibrant energy of Dar es Salaam, Tanzania’s bustling commercial harbor, lies a hidden reserve.',
                 'about_content' => 'Pande is part of the globally significant Coastal Forest Biodiversity Hotspot.',
                 'attractions' => ['Coastal Forest', 'Bird Watching', 'Vervet Monkeys', 'Marsall Eagle', 'Hiking Trails'],
