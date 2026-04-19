@@ -16,7 +16,8 @@
             background-color: #0A0F0A !important;
             margin: 0;
             padding: 0;
-            min-height: 100%;
+            height: 100%;
+            overflow: hidden;
         }
         .glass-sidebar {
             background: linear-gradient(180deg, #1a2a1b 0%, #101810 100%);
@@ -226,7 +227,7 @@
     </aside>
 
     <!-- Main Content -->
-    <main class="flex-1 flex flex-col relative">
+    <main class="flex-1 flex flex-col overflow-hidden relative">
         <!-- Background Decoration -->
         <div class="absolute top-0 right-0 w-1/3 h-64 bg-tawa-gold/5 blur-[120px] pointer-events-none"></div>
         <div class="absolute bottom-0 left-0 w-1/4 h-64 bg-tawa-green/5 blur-[100px] pointer-events-none"></div>
