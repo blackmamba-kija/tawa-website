@@ -16,8 +16,7 @@
             background-color: #0A0F0A !important;
             margin: 0;
             padding: 0;
-            height: 100%;
-            overflow: hidden;
+            min-height: 100%;
         }
         .glass-sidebar {
             background: linear-gradient(180deg, #1a2a1b 0%, #101810 100%);
@@ -107,7 +106,7 @@
         }
     </style>
 </head>
-<body class="bg-[#0A0F0A] font-sans text-gray-100 antialiased flex h-screen overflow-hidden">
+<body class="bg-[#0A0F0A] font-sans text-gray-100 antialiased flex min-h-screen">
     <!-- Sidebar -->
     <aside class="w-72 glass-sidebar text-white flex flex-col hidden lg:flex relative z-50">
         <!-- Logo Area -->
@@ -227,7 +226,7 @@
     </aside>
 
     <!-- Main Content -->
-    <main class="flex-1 flex flex-col overflow-hidden relative">
+    <main class="flex-1 flex flex-col relative">
         <!-- Background Decoration -->
         <div class="absolute top-0 right-0 w-1/3 h-64 bg-tawa-gold/5 blur-[120px] pointer-events-none"></div>
         <div class="absolute bottom-0 left-0 w-1/4 h-64 bg-tawa-green/5 blur-[100px] pointer-events-none"></div>
