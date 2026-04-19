@@ -79,7 +79,7 @@
                                                     <label class="text-[9px] font-black text-white/70 uppercase tracking-widest px-1">Tour Image</label>
                                                     <div class="relative h-24 rounded-xl overflow-hidden border border-white/5">
                                                         <input type="hidden" name="tours[{{ $index }}][existing_image]" value="{{ $tour['image'] ?? '' }}">
-                                                        <img src="{{ !empty($tour['image']) ? asset('storage/' . $tour['image']) : '' }}" class="w-full h-full object-cover opacity-50">
+                                                        <img src="{{ !empty($tour['image']) ? url('assets-media/' . ltrim(preg_replace('/^\/?(storage\/|assets-media\/)+/', '', $tour['image']), '/')) : '' }}" class="w-full h-full object-cover opacity-50">
                                                         <input type="file" name="tours[{{ $index }}][photo]" onchange="this.previousElementSibling.src = URL.createObjectURL(this.files[0]); this.previousElementSibling.classList.remove('opacity-50')" class="absolute inset-0 opacity-0 cursor-pointer">
                                                     </div>
                                                     <label class="flex items-center gap-2 px-1">
