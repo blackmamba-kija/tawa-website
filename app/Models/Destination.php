@@ -12,6 +12,16 @@ class Destination extends Model
         'tours', 'attractions', 'contact_phone', 'contact_email', 'zone_slug', 'safari_bg'
     ];
 
+    protected static function boot()
+    {
+        parent::boot();
+        static::creating(function ($model) {
+            if (!$model->slug) {
+                $model->slug = \Illuminate\Support\Str::slug($model->name);
+            }
+        });
+    }
+
     protected $casts = [
         'is_active' => 'boolean',
         'is_featured' => 'boolean',

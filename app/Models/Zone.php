@@ -27,6 +27,16 @@ class Zone extends Model
         'assistants',
     ];
 
+    protected static function boot()
+    {
+        parent::boot();
+        static::creating(function ($zone) {
+            if (!$zone->slug) {
+                $zone->slug = \Illuminate\Support\Str::slug($zone->name);
+            }
+        });
+    }
+
     protected $casts = [
         'stats' => 'array',
         'assistants' => 'array',
