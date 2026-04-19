@@ -371,7 +371,7 @@
                                 <div class="relative aspect-square rounded-lg overflow-hidden border border-white/5 group shadow-inner">
                                     <img src="{{ $g->image_path }}" class="w-full h-full object-cover">
                                     <div class="absolute inset-0 bg-red-500/80 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity backdrop-blur-[2px]">
-                                        <form action="{{ route('destinations.gallery.destroy', $g->id) }}" method="POST" onsubmit="return confirm('Delete this image permanently?')">
+                                        <form action="{{ route('admin.destinations.gallery.destroy', $g->id) }}" method="POST" onsubmit="return confirm('Delete this image permanently?')">
                                             @csrf
                                             @method('DELETE')
                                             <button type="submit" class="text-white text-[10px] font-black uppercase tracking-widest px-3 py-1.5 rounded-lg border border-white hover:bg-white hover:text-red-600 transition-all flex items-center gap-2">
