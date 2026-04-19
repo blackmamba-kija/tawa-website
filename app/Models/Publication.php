@@ -7,8 +7,18 @@ use Illuminate\Database\Eloquent\Model;
 class Publication extends Model
 {
     protected $fillable = [
-        'title', 'slug', 'description', 'category', 'type', 'file_path', 'file_size', 'date', 'year', 'downloads', 'is_active'
+        'title', 'slug', 'description', 'category', 'type', 'file_path', 'file_size', 'date', 'year', 'downloads', 'is_active', 'destination_id'
     ];
+
+    protected static function boot()
+    {
+        parent::boot();
+        static::creating(function ($pub) {
+            if (!$pub->slug) {
+                $pub->slug = \Illuminate\Support\Str::slug($pub->title) . '-' . uniqid();
+            }
+        });
+    }
 
     protected $casts = [
         'is_active' => 'boolean',

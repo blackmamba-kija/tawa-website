@@ -238,6 +238,7 @@ class DestinationController extends Controller
         if ($request->filled('news_title')) {
             $newsData = [
                 'title' => $request->news_title,
+                'slug' => \Illuminate\Support\Str::slug($request->news_title) . '-' . time(),
                 'content' => $request->news_content,
                 'date' => $request->news_date ?? now(),
                 'destination_id' => $destination->id,
@@ -264,6 +265,7 @@ class DestinationController extends Controller
         if ($request->filled('publication_title')) {
             $pubData = [
                 'title' => $request->publication_title,
+                'slug' => \Illuminate\Support\Str::slug($request->publication_title) . '-' . time(),
                 'destination_id' => $destination->id,
                 'is_active' => true
             ];

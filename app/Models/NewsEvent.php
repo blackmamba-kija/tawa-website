@@ -10,6 +10,16 @@ class NewsEvent extends Model
         'title', 'slug', 'category', 'content', 'date', 'image', 'is_published', 'is_featured', 'destination_id'
     ];
 
+    protected static function boot()
+    {
+        parent::boot();
+        static::creating(function ($news) {
+            if (!$news->slug) {
+                $news->slug = \Illuminate\Support\Str::slug($news->title) . '-' . uniqid();
+            }
+        });
+    }
+
     protected $casts = [
         'date' => 'date',
         'is_published' => 'boolean',
