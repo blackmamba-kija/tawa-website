@@ -270,38 +270,33 @@ Route::get('/assets-media/{path}', function ($path) {
             break;
         }
     }
-    
-    // Final desperate fallback: Search for the filename anywhere in storage/app/public (case-insensitive)
-    if (!$file && str_contains($cleanPath, '/')) {
+
+    // Fallback to recursive search if direct paths fail
+    if (!$file) {
         try {
             $basename = strtolower(basename($cleanPath));
-            
-            // Try standard storage directories in order
             $searchDirs = [
                 storage_path("app/public"),
                 storage_path("app"),
                 public_path("images"),
-                public_path("assets-media")
             ];
 
             foreach ($searchDirs as $searchDir) {
                 if ($file) break;
                 if (!file_exists($searchDir)) continue;
 
-                $files = new \RecursiveIteratorIterator(
+                $iterator = new \RecursiveIteratorIterator(
                     new \RecursiveDirectoryIterator($searchDir, \RecursiveDirectoryIterator::SKIP_DOTS),
                     \RecursiveIteratorIterator::SELF_FIRST
                 );
-                foreach ($files as $f) {
+                foreach ($iterator as $f) {
                     if (strtolower($f->getFilename()) === $basename) {
                         $file = $f->getRealPath();
                         break;
                     }
                 }
             }
-        } catch (\Throwable $e) {
-            \Illuminate\Support\Facades\Log::error("Recursive search failed: " . $e->getMessage());
-        }
+        } catch (\Exception $e) {}
     }
     
     if (!$file) {
