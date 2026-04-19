@@ -17,8 +17,8 @@
                 <!-- Terminal Tab Switcher -->
                 <div class="flex items-center gap-1 bg-white/[0.03] p-1.5 rounded-full border border-white/5 backdrop-blur-xl sticky top-4 z-50 shadow-2xl">
                     <button type="button" onclick="switchTab('tab-identity')" id="btn-tab-identity" class="tab-btn flex-1 py-3.5 px-6 rounded-full text-[10px] font-black uppercase tracking-[0.2em] transition-all bg-tawa-gold text-tawa-green shadow-xl">01. Identity Architecture</button>
-                    <button type="button" onclick="switchTab('tab-safari')" id="btn-tab-safari" class="tab-btn flex-1 py-3.5 px-6 rounded-full text-[10px] font-black uppercase tracking-[0.2em] transition-all text-white/70 hover:text-white">02. Safari Deck</button>
-                    <button type="button" onclick="switchTab('tab-library')" id="btn-tab-library" class="tab-btn flex-1 py-3.5 px-6 rounded-full text-[10px] font-black uppercase tracking-[0.2em] transition-all text-white/70 hover:text-white">03. Media Library</button>
+                    <button type="button" onclick="switchTab('tab-safari')" id="btn-tab-safari" class="tab-btn flex-1 py-3.5 px-6 rounded-full text-[10px] font-black uppercase tracking-[0.2em] transition-all text-white/60 hover:text-white">02. Safari Deck</button>
+                    <button type="button" onclick="switchTab('tab-library')" id="btn-tab-library" class="tab-btn flex-1 py-3.5 px-6 rounded-full text-[10px] font-black uppercase tracking-[0.2em] transition-all text-white/60 hover:text-white">03. Media Library</button>
                 </div>
 
                 <!-- ZONE 01: IDENTITY ARCHITECTURE -->
@@ -66,7 +66,7 @@
                                             <input type="hidden" name="tours[{{ $index }}][id]" value="{{ $tour->id }}">
                                             <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
                                                 <div class="space-y-4">
-                                                    <label class="text-[9px] font-black text-white/40 uppercase tracking-widest px-1">Package Name</label>
+                                                    <label class="text-[9px] font-black text-white/70 uppercase tracking-widest px-1">Package Name</label>
                                                     <input type="text" name="tours[{{ $index }}][name]" value="{{ $tour->name }}" class="w-full bg-white/5 rounded-xl border border-white/10 px-5 py-3 text-xs font-bold text-white outline-none focus:border-tawa-gold">
                                                     
                                                     <div class="grid grid-cols-3 gap-2">
@@ -76,7 +76,7 @@
                                                     </div>
                                                 </div>
                                                 <div class="space-y-4">
-                                                    <label class="text-[9px] font-black text-white/40 uppercase tracking-widest px-1">Visual Asset</label>
+                                                    <label class="text-[9px] font-black text-white/70 uppercase tracking-widest px-1">Visual Asset</label>
                                                     <div class="relative h-24 rounded-xl overflow-hidden border border-white/5">
                                                         <img src="{{ $tour->photo_path }}" class="w-full h-full object-cover opacity-50">
                                                         <input type="file" name="tours[{{ $index }}][photo]" class="absolute inset-0 opacity-0 cursor-pointer">
@@ -96,7 +96,7 @@
                     </div>
 
                     <div class="bg-white/[0.04] p-10 rounded-[3rem] border border-white/5">
-                        <h3 class="text-xs font-black text-white/60 uppercase tracking-[0.4em] mb-8">Destination Personnel</h3>
+                        <h3 class="text-xs font-black text-white/80 uppercase tracking-[0.4em] mb-8">Destination Personnel</h3>
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 max-h-[300px] overflow-y-auto custom-scrollbar p-2">
                             @php $assignedIds = $destination->users->pluck('id')->toArray(); @endphp
                             @foreach($users as $u)
@@ -105,7 +105,7 @@
                                     <input type="checkbox" name="assigned_users[]" value="{{ $u->id }}" {{ in_array($u->id, $assignedIds) ? 'checked' : '' }} class="w-4 h-4 rounded border-white/10 bg-white/5 text-tawa-gold focus:ring-tawa-gold/20">
                                     <div class="min-w-0">
                                         <p class="text-[11px] font-black text-white group-hover:text-tawa-gold transition-all">{{ $u->name }}</p>
-                                        <p class="text-[9px] text-white/20 uppercase tracking-tighter truncate">{{ $u->zone_slug ?? 'Field Ops' }}</p>
+                                        <p class="text-[9px] text-white/40 uppercase tracking-tighter truncate">{{ $u->zone_slug ?? 'Field Ops' }}</p>
                                     </div>
                                 </label>
                                 @endif
@@ -259,7 +259,7 @@
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" /></svg>
                     Data Governance
                 </h5>
-                <p class="text-[10px] font-bold text-tawa-green/60 leading-relaxed uppercase tracking-tighter">Terminal modifications are recorded. Accuracy is mandatory for global synchronization.</p>
+                <p class="text-[10px] font-black text-tawa-green/80 leading-relaxed uppercase tracking-tighter">Terminal modifications are recorded. Accuracy is mandatory for global synchronization.</p>
             </div>
         </div>
     </div>
