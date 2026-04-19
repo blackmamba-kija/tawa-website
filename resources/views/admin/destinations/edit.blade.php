@@ -73,12 +73,12 @@
                             </label>
                             
                             <div class="flex flex-col md:flex-row items-center gap-6 pt-6 border-t border-white/5">
-                                <div class="w-full md:w-48 h-28 rounded-2xl bg-black/20 overflow-hidden border border-white/10 relative group/feat shadow-inner">
+                                <div class="w-full md:w-full h-48 rounded-2xl bg-black/20 overflow-hidden border border-white/10 relative group/feat shadow-inner">
                                     @if($destination->getRawOriginal('image'))
-                                        <img id="feat-preview" src="{{ $destination->image }}" class="w-full h-full object-cover">
+                                        <img id="feat-preview" src="{{ $destination->image }}" class="w-full h-full object-cover object-center">
                                     @else
                                         <div id="feat-placeholder" class="w-full h-full flex items-center justify-center text-[10px] font-black text-white/5 uppercase tracking-tighter italic">No Visual Set</div>
-                                        <img id="feat-preview" src="" class="w-full h-full object-cover hidden">
+                                        <img id="feat-preview" src="" class="w-full h-full object-cover object-center hidden">
                                     @endif
                                 </div>
                                 <div class="flex-1 w-full">
@@ -309,9 +309,9 @@
                             <!-- Main Hero Image -->
                             <div>
                                 <label class="block text-[8px] font-black text-white/20 uppercase tracking-[0.2em] mb-2">Primary Listing Photo (Main Profile)</label>
-                                <div class="relative h-40 rounded-2xl bg-white/5 overflow-hidden group/img border border-white/10 shadow-sm mb-3">
+                                <div class="relative h-28 md:h-32 w-full rounded-2xl bg-white/5 overflow-hidden group/img border border-white/10 shadow-sm mb-3">
                                     @if($destination->getRawOriginal('image'))
-                                        <img src="{{ $destination->image }}" class="w-full h-full object-cover group-hover/img:scale-105 transition-all duration-700">
+                                        <img src="{{ $destination->image }}" class="w-full h-full object-cover object-center group-hover/img:scale-105 transition-all duration-700">
                                     @else
                                         <div class="w-full h-full flex items-center justify-center text-white/10 font-bold tracking-widest text-[10px]">EMPTY_SLOT</div>
                                     @endif
