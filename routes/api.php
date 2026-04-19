@@ -15,6 +15,9 @@ use App\Models\NewsEvent;
 use App\Models\Announcement;
 use App\Http\Controllers\Auth\ApiAuthController;
 use App\Http\Controllers\UserController;
+use App\Http\Controllers\Api\SearchController;
+
+Route::get('/search', [SearchController::class, 'search']);
 
 Route::post('/login', [ApiAuthController::class, 'login']);
 
