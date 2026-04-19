@@ -371,18 +371,17 @@
                                 <div class="relative aspect-square rounded-lg overflow-hidden border border-white/5 group shadow-inner">
                                     <img src="{{ $g->image_path }}" class="w-full h-full object-cover">
                                     <div class="absolute inset-0 bg-red-500/80 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity backdrop-blur-[2px]">
-                                        <form action="{{ route('admin.destinations.gallery.destroy', ['id' => $g->id]) }}" method="POST" onsubmit="return confirm('Wipe this SPECIFIC photo?')">
-                                            @csrf
-                                            @method('DELETE')
-                                            <button type="submit" class="text-white text-[10px] font-black uppercase tracking-widest px-3 py-1.5 rounded-lg border border-white hover:bg-white hover:text-red-600 transition-all flex items-center gap-2">
-                                                <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
-                                                Wipe Photo
-                                            </button>
-                                        </form>
+                                        {{-- We use a simple button here and handle the delete via a specialized link to avoid nested form issues --}}
+                                        <a href="javascript:void(0)" onclick="if(confirm('Wipe this SPECIFIC photo?')) { document.getElementById('wipe-photo-{{ $g->id }}').submit(); }" 
+                                           class="text-white text-[10px] font-black uppercase tracking-widest px-3 py-1.5 rounded-lg border border-white hover:bg-white hover:text-red-600 transition-all flex items-center gap-2">
+                                            <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
+                                            Wipe Photo
+                                        </a>
                                     </div>
                                 </div>
                             @endforeach
                         </div>
+
 
                         <div class="space-y-3">
                             <label class="block text-[10px] font-bold text-white/20 uppercase tracking-widest">Integrate New Images</label>
@@ -536,3 +535,13 @@
     </div>
 </div>
 @endsection
+
+{{-- Hidden Forms Area (Safety Zone - Outside all other forms) --}}
+<div class="hidden">
+    @foreach($destination->gallery as $g)
+        <form id="wipe-photo-{{ $g->id }}" action="{{ route('admin.destinations.gallery.destroy', ['id' => $g->id]) }}" method="POST">
+            @csrf
+            @method('DELETE')
+        </form>
+    @endforeach
+</div>
