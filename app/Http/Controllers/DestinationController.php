@@ -234,7 +234,46 @@ class DestinationController extends Controller
             }
         }
 
-        return redirect()->route('admin.destinations.index')->with('success', 'Destination updated successfully.');
+        // Handle New News Upload
+        if ($request->filled('news_title')) {
+            $newsData = [
+                'title' => $request->news_title,
+                'content' => $request->news_content,
+                'date' => $request->news_date ?? now(),
+                'destination_id' => $destination->id,
+                'is_published' => true
+            ];
+            if ($request->hasFile('news_image')) {
+                $newsData['image'] = $request->file('news_image')->store('news', 'public');
+            }
+            \App\Models\NewsEvent::create($newsData);
+        }
+
+        // Handle Quick Announcement
+        if ($request->filled('broadcast_message')) {
+            \App\Models\Announcement::create([
+                'title' => 'Important Update: ' . $destination->name,
+                'content' => $request->broadcast_message,
+                'destination_id' => $destination->id,
+                'is_active' => true,
+                'type' => 'Broadcast'
+            ]);
+        }
+
+        // Handle Publication Upload
+        if ($request->filled('publication_title')) {
+            $pubData = [
+                'title' => $request->publication_title,
+                'destination_id' => $destination->id,
+                'is_active' => true
+            ];
+            if ($request->hasFile('publication_file')) {
+                $pubData['file_path'] = $request->file('publication_file')->store('publications', 'public');
+            }
+            \App\Models\Publication::create($pubData);
+        }
+
+        return redirect()->route('admin.destinations.edit', $destination)->with('success', 'Full property intelligence synchronized successfully!');
     }
 
     public function destroy(Destination $destination)
