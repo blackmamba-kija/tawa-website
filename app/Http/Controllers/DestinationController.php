@@ -168,8 +168,8 @@ class DestinationController extends Controller
             'tours.*.photo' => 'nullable|image|max:10240', // 10MB per tour photo
         ]);
 
-        $data['is_active'] = $request->has('is_active');
-        $data['is_featured'] = $request->has('is_featured');
+        $data['is_active'] = $request->boolean('is_active');
+        $data['is_featured'] = $request->boolean('is_featured');
 
         $folder = "destinations/{$destination->slug}";
         if ($request->hasFile('featured_image')) {
