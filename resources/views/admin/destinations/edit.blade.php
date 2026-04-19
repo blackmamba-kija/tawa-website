@@ -52,42 +52,52 @@
                     </div>
                 </div>
 
-                <!-- ZONE 02: SAFARI DECK -->
                 <div id="tab-safari" class="tab-content space-y-8 hidden animate-fade-up">
                     <div class="bg-white/[0.04] p-10 rounded-[3rem] border border-white/5 shadow-2xl">
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
-                            <div class="md:col-span-2 border-b border-white/5 pb-6">
-                                <h3 class="text-xs font-black text-white/20 uppercase tracking-[0.4em]">Operations & Metrics</h3>
-                            </div>
-                            
-                            <div class="space-y-3">
-                                <label class="text-[9px] font-black text-white/40 uppercase tracking-widest px-1">Conservation Area (km²)</label>
-                                <input type="text" name="area" value="{{ old('area', $destination->area) }}" class="w-full bg-white/5 rounded-2xl border border-white/10 px-6 py-4 text-sm font-bold text-white focus:border-tawa-gold outline-none" placeholder="e.g. 50,000">
+                            <div class="md:col-span-2 border-b border-white/10 pb-6 mb-2">
+                                <h3 class="text-xs font-black text-white/50 uppercase tracking-[0.4em]">Safari Packages & Modules</h3>
                             </div>
 
-                            <div class="space-y-3">
-                                <label class="text-[9px] font-black text-white/40 uppercase tracking-widest px-1">Zonal Highlight Tag</label>
-                                <input type="text" name="highlight" value="{{ old('highlight', $destination->highlight) }}" class="w-full bg-white/5 rounded-2xl border border-white/10 px-6 py-4 text-sm font-bold text-white focus:border-tawa-gold outline-none" placeholder="e.g. Africa's Largest">
-                            </div>
-
-                            <div class="md:col-span-2 pt-6 border-t border-white/5">
-                                <label class="block text-[10px] font-black text-white/40 uppercase tracking-widest mb-6">Prime Attractions</label>
-                                <div id="attractions-deck" class="space-y-4">
-                                    @foreach(old('attractions', $destination->attractions ?? ['']) as $item)
-                                        <div class="flex items-center gap-3 group/attr">
-                                            <input type="text" name="attractions[]" value="{{ $item }}" class="flex-1 bg-white/5 rounded-xl border border-white/10 px-5 py-3 text-xs font-bold text-white outline-none focus:border-tawa-gold/40 transition-all">
-                                            <button type="button" onclick="this.parentElement.remove()" class="text-white/20 hover:text-red-400 transition-colors">×</button>
+                            <div class="md:col-span-2 space-y-6">
+                                <div id="tours-deck" class="grid grid-cols-1 gap-6">
+                                    @foreach($destination->tours as $index => $tour)
+                                        <div class="bg-white/5 p-8 rounded-[2rem] border border-white/5 group/tour relative">
+                                            <input type="hidden" name="tours[{{ $index }}][id]" value="{{ $tour->id }}">
+                                            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                                                <div class="space-y-4">
+                                                    <label class="text-[9px] font-black text-white/40 uppercase tracking-widest px-1">Package Name</label>
+                                                    <input type="text" name="tours[{{ $index }}][name]" value="{{ $tour->name }}" class="w-full bg-white/5 rounded-xl border border-white/10 px-5 py-3 text-xs font-bold text-white outline-none focus:border-tawa-gold">
+                                                    
+                                                    <div class="grid grid-cols-3 gap-2">
+                                                        <input type="text" name="tours[{{ $index }}][domestic_price]" value="{{ $tour->domestic_price }}" placeholder="Tsh" class="bg-white/5 rounded-xl border border-white/5 px-4 py-3 text-[10px] text-white" title="Domestic">
+                                                        <input type="text" name="tours[{{ $index }}][international_price]" value="{{ $tour->international_price }}" placeholder="USD" class="bg-white/5 rounded-xl border border-white/5 px-4 py-3 text-[10px] text-white" title="Intl">
+                                                        <input type="text" name="tours[{{ $index }}][children_price]" value="{{ $tour->children_price }}" placeholder="Child" class="bg-white/5 rounded-xl border border-white/5 px-4 py-3 text-[10px] text-white">
+                                                    </div>
+                                                </div>
+                                                <div class="space-y-4">
+                                                    <label class="text-[9px] font-black text-white/40 uppercase tracking-widest px-1">Visual Asset</label>
+                                                    <div class="relative h-24 rounded-xl overflow-hidden border border-white/5">
+                                                        <img src="{{ $tour->photo_path }}" class="w-full h-full object-cover opacity-50">
+                                                        <input type="file" name="tours[{{ $index }}][photo]" class="absolute inset-0 opacity-0 cursor-pointer">
+                                                    </div>
+                                                    <label class="flex items-center gap-2 px-1">
+                                                        <input type="checkbox" name="tours[{{ $index }}][is_exclusive]" value="1" {{ $tour->is_exclusive ? 'checked' : '' }} class="w-4 h-4 rounded border-white/10 bg-white/5 text-tawa-gold focus:ring-tawa-gold/20">
+                                                        <span class="text-[10px] font-black text-white/30 uppercase tracking-widest">Premium Exclusive</span>
+                                                    </label>
+                                                </div>
+                                            </div>
                                         </div>
                                     @endforeach
                                 </div>
-                                <button type="button" onclick="addAttraction()" class="mt-6 px-6 py-3 bg-white/5 hover:bg-white/10 rounded-xl text-[10px] font-black text-white/40 uppercase tracking-widest border border-dashed border-white/10 transition-all">+ Add Metric</button>
+                                <button type="button" onclick="addTour()" class="w-full py-4 bg-white/5 border border-dashed border-white/10 rounded-2xl text-[10px] font-black text-white/20 uppercase tracking-[0.3em] hover:bg-white/10 transition-all">+ Initialize New Safari Module</button>
                             </div>
                         </div>
                     </div>
 
                     <div class="bg-white/[0.04] p-10 rounded-[3rem] border border-white/5">
-                        <h3 class="text-[10px] font-black text-white/20 uppercase tracking-widest mb-8">Assigned Unit Personnel</h3>
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 max-h-[400px] overflow-y-auto custom-scrollbar p-2">
+                        <h3 class="text-xs font-black text-white/60 uppercase tracking-[0.4em] mb-8">Destination Personnel</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 max-h-[300px] overflow-y-auto custom-scrollbar p-2">
                             @php $assignedIds = $destination->users->pluck('id')->toArray(); @endphp
                             @foreach($users as $u)
                                 @if(!$u->isAdmin())
@@ -130,47 +140,62 @@
 
                     <!-- Unified Content Modules -->
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-                        <!-- News Card -->
+                        <!-- Intelligence Station (News) -->
                         <div class="bg-white/[0.04] p-10 rounded-[3rem] border border-white/5">
-                            <h4 class="text-[10px] font-black text-white/20 uppercase tracking-widest mb-6 flex items-center gap-2">
+                            <h4 class="text-xs font-black text-white/50 uppercase tracking-[0.3em] mb-6 flex items-center gap-2">
                                 <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z" /></svg>
-                                Local Events
+                                Intelligence Feed
                             </h4>
                             <div class="space-y-4 max-h-48 overflow-y-auto pr-4 mb-8 custom-scrollbar">
                                 @forelse($destination->news as $news)
-                                    <div class="p-4 bg-white/5 rounded-2xl border border-white/5 flex items-center justify-between">
-                                        <p class="text-[11px] font-bold text-white truncate pr-4">{{ $news->title }}</p>
-                                        <button type="button" class="text-white/20 hover:text-red-400">×</button>
+                                    <div class="p-4 bg-white/5 rounded-2xl border border-white/5 flex items-center justify-between group">
+                                        <div class="min-w-0 flex-1 pr-4">
+                                            <p class="text-[11px] font-black text-white truncate">{{ $news->title }}</p>
+                                            <p class="text-[8px] text-white/20 uppercase tracking-widest mt-1">{{ $news->date }}</p>
+                                        </div>
+                                        <form method="POST" action="{{ route('admin.media-centre.news.destroy', $news) }}">
+                                            @csrf @method('DELETE')
+                                            <button class="text-white/10 hover:text-red-400 p-2 text-lg">×</button>
+                                        </form>
                                     </div>
                                 @empty
-                                    <p class="text-[10px] text-white/10 uppercase italic text-center py-4">No local news</p>
+                                    <p class="text-[10px] text-white/10 uppercase italic text-center py-4 font-black">Empty Bulletin</p>
                                 @endforelse
                             </div>
-                            <div class="pt-6 border-t border-white/5 space-y-4">
-                                <input type="text" placeholder="Headline..." class="w-full bg-white/5 rounded-xl border border-white/5 px-4 py-3 text-xs text-white">
-                                <button type="button" class="w-full py-3 bg-white/5 text-[9px] font-black text-white/30 uppercase tracking-[0.2em] rounded-xl hover:bg-tawa-gold hover:text-tawa-green transition-all">New Entry</button>
+                            <!-- Publish Sub-Form (Simplified) -->
+                            <div class="pt-6 border-t border-white/10 space-y-4">
+                                <p class="text-[9px] font-black text-white/20 uppercase tracking-widest text-center">New Intelligence Unit</p>
+                                <input type="text" placeholder="Headline..." class="w-full bg-white/5 rounded-xl border border-white/10 px-5 py-3.5 text-xs text-white outline-none focus:border-tawa-gold">
+                                <button type="button" onclick="alert('Please use the News & Events main menu for advanced publishing. This quick-link is currently in sync mode.')" class="w-full py-3.5 bg-tawa-gold/10 border border-tawa-gold/20 text-tawa-gold text-[9px] font-black uppercase tracking-[0.2em] rounded-xl hover:bg-tawa-gold hover:text-tawa-green transition-all shadow-lg">Draft Broadcast</button>
                             </div>
                         </div>
 
-                        <!-- Books Card -->
+                        <!-- Archive Vault (Books) -->
                         <div class="bg-white/[0.04] p-10 rounded-[3rem] border border-white/5">
-                            <h4 class="text-[10px] font-black text-white/20 uppercase tracking-widest mb-6 flex items-center gap-2">
+                            <h4 class="text-xs font-black text-white/50 uppercase tracking-[0.3em] mb-6 flex items-center gap-2">
                                 <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.168 0.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332 0.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332 0.477-4.5 1.253" /></svg>
-                                Publications
+                                Archive Vault
                             </h4>
                             <div class="space-y-4 max-h-48 overflow-y-auto pr-4 mb-8 custom-scrollbar">
                                 @forelse($destination->publications as $pub)
-                                    <div class="p-4 bg-white/5 rounded-2xl border border-white/5 flex items-center justify-between">
-                                        <p class="text-[11px] font-bold text-white truncate pr-4">{{ $pub->title }}</p>
-                                        <button type="button" class="text-white/20 hover:text-red-400">×</button>
+                                    <div class="p-4 bg-white/5 rounded-2xl border border-white/5 flex items-center justify-between group">
+                                        <div class="min-w-0 flex-1 pr-4">
+                                            <p class="text-[11px] font-black text-white truncate">{{ $pub->title }}</p>
+                                            <p class="text-[8px] text-white/20 uppercase tracking-widest mt-1">{{ $pub->type }}</p>
+                                        </div>
+                                        <form method="POST" action="{{ route('admin.media-centre.publications.destroy', $pub) }}">
+                                            @csrf @method('DELETE')
+                                            <button class="text-white/10 hover:text-red-400 p-2 text-lg">×</button>
+                                        </form>
                                     </div>
                                 @empty
-                                    <p class="text-[10px] text-white/10 uppercase italic text-center py-4">No books linked</p>
+                                    <p class="text-[10px] text-white/10 uppercase italic text-center py-4 font-black">No Records</p>
                                 @endforelse
                             </div>
-                            <div class="pt-6 border-t border-white/5 space-y-4">
-                                <input type="text" placeholder="Title..." class="w-full bg-white/5 rounded-xl border border-white/5 px-4 py-3 text-xs text-white">
-                                <button type="button" class="w-full py-3 bg-white/5 text-[9px] font-black text-white/30 uppercase tracking-[0.2em] rounded-xl hover:bg-tawa-gold hover:text-tawa-green transition-all">Upload</button>
+                            <div class="pt-6 border-t border-white/10 space-y-4">
+                                <p class="text-[9px] font-black text-white/20 uppercase tracking-widest text-center">New Publication</p>
+                                <input type="text" placeholder="Document Title..." class="w-full bg-white/5 rounded-xl border border-white/10 px-5 py-3.5 text-xs text-white outline-none focus:border-tawa-gold">
+                                <button type="button" onclick="alert('Please use the Publications main menu for document uploads.')" class="w-full py-3.5 bg-tawa-gold/10 border border-tawa-gold/20 text-tawa-gold text-[9px] font-black uppercase tracking-[0.2em] rounded-xl hover:bg-tawa-gold hover:text-tawa-green transition-all shadow-lg italic">Archive Document</button>
                             </div>
                         </div>
                     </div>
@@ -262,13 +287,36 @@
         activeBtn.classList.remove('text-white/40');
     }
 
-    function addAttraction() {
-        const deck = document.getElementById('attractions-deck');
+    function addTour() {
+        const deck = document.getElementById('tours-deck');
+        const count = deck.children.length;
         const div = document.createElement('div');
-        div.className = 'flex items-center gap-3 animate-fade-in group/attr';
+        div.className = 'bg-white/5 p-8 rounded-[2rem] border border-white/5 animate-fade-in group/tour relative';
         div.innerHTML = `
-            <input type="text" name="attractions[]" value="" class="flex-1 bg-white/5 rounded-xl border border-white/10 px-5 py-3 text-xs font-bold text-white outline-none focus:border-tawa-gold/40 transition-all">
-            <button type="button" onclick="this.parentElement.remove()" class="text-white/20 hover:text-red-400 transition-colors">×</button>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="space-y-4">
+                    <label class="text-[9px] font-black text-white/40 uppercase tracking-widest px-1">Package Name</label>
+                    <input type="text" name="tours[${count}][name]" value="" class="w-full bg-white/5 rounded-xl border border-white/10 px-5 py-3 text-xs font-bold text-white outline-none focus:border-tawa-gold">
+                    
+                    <div class="grid grid-cols-3 gap-2">
+                        <input type="text" name="tours[${count}][domestic_price]" value="" placeholder="Tsh" class="bg-white/5 rounded-xl border border-white/5 px-4 py-3 text-[10px] text-white">
+                        <input type="text" name="tours[${count}][international_price]" value="" placeholder="USD" class="bg-white/5 rounded-xl border border-white/5 px-4 py-3 text-[10px] text-white">
+                        <input type="text" name="tours[${count}][children_price]" value="" placeholder="Child" class="bg-white/5 rounded-xl border border-white/5 px-4 py-3 text-[10px] text-white">
+                    </div>
+                </div>
+                <div class="space-y-4">
+                    <label class="text-[9px] font-black text-white/40 uppercase tracking-widest px-1">Visual Asset</label>
+                    <div class="relative h-24 rounded-xl overflow-hidden border border-white/5 bg-black/20 flex items-center justify-center">
+                        <span class="text-[8px] font-black text-white/10 italic">UPLOAD_PENDING</span>
+                        <input type="file" name="tours[${count}][photo]" class="absolute inset-0 opacity-0 cursor-pointer">
+                    </div>
+                    <label class="flex items-center gap-2 px-1">
+                        <input type="checkbox" name="tours[${count}][is_exclusive]" value="1" class="w-4 h-4 rounded border-white/10 bg-white/5 text-tawa-gold focus:ring-tawa-gold/20">
+                        <span class="text-[10px] font-black text-white/30 uppercase tracking-widest">Premium Exclusive</span>
+                    </label>
+                </div>
+            </div>
+            <button type="button" onclick="this.parentElement.remove()" class="absolute top-4 right-4 text-white/10 hover:text-red-400">×</button>
         `;
         deck.appendChild(div);
     }
