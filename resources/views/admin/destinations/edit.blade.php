@@ -40,13 +40,16 @@
         </div>
     @endif
     
-    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        <!-- Main Form -->
-        <div class="lg:col-span-2 space-y-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Main Form (Col Span 8) -->
+        <div class="lg:col-span-8 space-y-8">
             <div class="bg-white/5 p-10 rounded-[2.5rem] shadow-2xl border border-white/5 backdrop-blur-md">
-                <div class="flex flex-col md:grid md:grid-cols-2 gap-8">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
                     <div class="md:col-span-2 border-b border-white/5 pb-4 mb-4">
-                        <h3 class="text-lg font-display font-black text-white tracking-tight uppercase">Public Profile</h3>
+                        <h3 class="text-xl font-display font-black text-white tracking-tight uppercase flex items-center gap-3">
+                            <span class="w-8 h-8 rounded-lg bg-tawa-gold/10 flex items-center justify-center text-tawa-gold text-xs">01</span>
+                            Public Profile
+                        </h3>
                     </div>
                     
                     <div>
@@ -151,8 +154,8 @@
             </div>
         </div>
 
-        <!-- Sidebar / Media Area -->
-        <div class="space-y-8">
+        <!-- Sidebar / Media Area (Col Span 4) -->
+        <div class="lg:col-span-4 space-y-8">
             <div class="bg-white/5 p-8 rounded-[2.5rem] shadow-2xl border border-white/5 backdrop-blur-md">
                 <div class="border-b border-white/5 pb-4 mb-6 flex items-center gap-2">
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-tawa-gold" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
