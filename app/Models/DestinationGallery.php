@@ -16,14 +16,15 @@ class DestinationGallery extends Model
     {
         if (!$value) return null;
 
-        // Strip any full domain/protocol prefix
+        // If already a full URL (old data), strip domain and re-build cleanly
         $value = preg_replace('#^https?://[^/]+#', '', $value);
 
-        // Strip leading /storage, /public, /assets-media prefixes
-        $value = preg_replace('#^/?(storage/|public/|assets-media/)+#', '', $value);
+        // Strip any storage/public/assets-media prefix
+        $value = preg_replace('#^/?(storage/|assets-media/|public/)+#', '', $value);
+        $value = ltrim($value, '/');
 
-        // Return full proxy URL
-        return url('assets-media/' . ltrim($value, '/'));
+        // Return a full absolute URL via the assets-media proxy
+        return url('assets-media/' . $value);
     }
 
     public function destination()

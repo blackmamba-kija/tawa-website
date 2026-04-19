@@ -60,10 +60,14 @@ class DestinationController extends Controller
             'tours' => 'nullable|array'
         ]);
 
+        // Generate slug early for folder naming
+        $slug = \Illuminate\Support\Str::slug($data['name']);
+        $folder = "destinations/{$slug}";
+
         if ($request->hasFile('featured_image')) {
-            $data['image'] = $request->file('featured_image')->store('destinations', 'public');
+            $data['image'] = $request->file('featured_image')->store($folder, 'public');
         } elseif ($request->hasFile('profile_image')) {
-            $data['image'] = $request->file('profile_image')->store('destinations', 'public');
+            $data['image'] = $request->file('profile_image')->store($folder, 'public');
         }
 
         $data['is_active'] = $request->has('is_active');
@@ -99,11 +103,12 @@ class DestinationController extends Controller
         $destination = Destination::create($data);
 
         if ($request->hasFile('gallery_new')) {
+            $galleryFolder = "destinations/{$destination->slug}/gallery";
             foreach ($request->file('gallery_new') as $file) {
-                $path = $file->store('destinations/gallery', 'public');
+                $path = $file->store($galleryFolder, 'public');
                 $destination->gallery()->create([
                     'image_path' => $path,
-                    'sort_order' => 0
+                    'sort_order' => $destination->gallery()->count()
                 ]);
             }
         }
@@ -166,12 +171,11 @@ class DestinationController extends Controller
         $data['is_active'] = $request->has('is_active');
         $data['is_featured'] = $request->has('is_featured');
 
+        $folder = "destinations/{$destination->slug}";
         if ($request->hasFile('featured_image')) {
-            $path = $request->file('featured_image')->store('destinations', 'public');
-            $data['image'] = $path;
+            $data['image'] = $request->file('featured_image')->store($folder, 'public');
         } elseif ($request->hasFile('profile_image')) {
-            $path = $request->file('profile_image')->store('destinations', 'public');
-            $data['image'] = $path;
+            $data['image'] = $request->file('profile_image')->store($folder, 'public');
         }
 
 
@@ -223,13 +227,14 @@ class DestinationController extends Controller
                 ->delete();
         }
 
-        // Handle New Gallery Uploads
+        // Handle New Gallery Uploads — per-destination folder
         if ($request->hasFile('gallery_new')) {
+            $galleryFolder = "destinations/{$destination->slug}/gallery";
             foreach ($request->file('gallery_new') as $file) {
-                $path = $file->store('destinations/gallery', 'public');
+                $path = $file->store($galleryFolder, 'public');
                 $destination->gallery()->create([
                     'image_path' => $path,
-                    'sort_order' => 0
+                    'sort_order' => $destination->gallery()->count()
                 ]);
             }
         }
