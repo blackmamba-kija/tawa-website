@@ -339,6 +339,9 @@
 
 <script>
     function switchTab(tabId) {
+        // Save state to browser memory
+        localStorage.setItem('tawa_active_tab', tabId);
+        
         document.querySelectorAll('.tab-content').forEach(c => c.classList.add('hidden'));
         document.getElementById(tabId).classList.remove('hidden');
         document.querySelectorAll('.tab-btn').forEach(b => {
@@ -349,6 +352,14 @@
         activeBtn.classList.add('bg-tawa-gold', 'text-tawa-green', 'shadow-xl');
         activeBtn.classList.remove('text-white/60');
     }
+
+    // Auto-restore last active tab on reload
+    window.onload = function() {
+        const lastTab = localStorage.getItem('tawa_active_tab');
+        if (lastTab && document.getElementById(lastTab)) {
+            switchTab(lastTab);
+        }
+    };
 
     function addTour() {
         const deck = document.getElementById('tours-deck');
