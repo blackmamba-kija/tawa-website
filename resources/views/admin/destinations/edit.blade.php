@@ -76,25 +76,6 @@
                             </label>
                             
                             <div class="flex flex-col md:flex-row items-center gap-6 pt-6 border-t border-white/5">
-                                <div class="w-full md:w-64 h-32 rounded-2xl bg-black/20 overflow-hidden border border-white/10 relative group/feat shadow-inner mx-auto">
-                                    @if($destination->getRawOriginal('image'))
-                                        <img id="feat-preview" src="{{ $destination->image }}" class="w-full h-full object-cover object-center">
-                                    @else
-                                        <div id="feat-placeholder" class="w-full h-full flex items-center justify-center text-[10px] font-black text-white/5 uppercase tracking-tighter italic">No Visual Set</div>
-                                        <img id="feat-preview" src="" class="w-full h-full object-cover object-center hidden">
-                                    @endif
-                                </div>
-                                <div class="flex-1 w-full">
-                                    <p class="text-[10px] font-black text-white/40 uppercase tracking-widest mb-3">Featured Landscape Visual (Slide Photo)</p>
-                                    <div class="flex items-center gap-3">
-                                        <label class="flex-1 cursor-pointer">
-                                            <input type="file" name="featured_image" onchange="previewFeatImage(this)" class="hidden">
-                                            <div class="w-full py-4 bg-white/5 hover:bg-white/10 rounded-xl border border-dashed border-white/20 flex items-center justify-center gap-2 text-[10px] font-black text-white/60 uppercase tracking-widest transition-all">
-                                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-tawa-gold" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
-                                                Insert Carousel Image
-                                            </div>
-                                        </label>
-                                    </div>
                                     <p class="text-[9px] text-white/20 italic mt-3">High-resolution landscape photos (1920x1080) are recommended for the homepage terminal.</p>
                                 </div>
                             </div>
@@ -158,8 +139,33 @@
         <div class="lg:col-span-4 space-y-8">
             <div class="bg-white/5 p-8 rounded-[2.5rem] shadow-2xl border border-white/5 backdrop-blur-md">
                 <div class="border-b border-white/5 pb-4 mb-6 flex items-center gap-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-tawa-gold" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
+                    <h3 class="text-xs font-black text-white/30 tracking-[0.2em] uppercase">Visual Identity</h3>
+                </div>
+
+                <div class="space-y-8 mb-8">
+                    <!-- Carousel Portrait Preview -->
+                    <div class="space-y-3">
+                        <label class="block text-[9px] font-black text-white/40 uppercase tracking-widest px-1">Homepage Slider (Portrait Preview)</label>
+                        <div class="relative w-48 h-64 mx-auto rounded-[2rem] bg-black/20 overflow-hidden border border-white/10 group/feat shadow-2xl transition-all hover:border-tawa-gold/50">
+                            @if($destination->getRawOriginal('image'))
+                                <img id="feat-preview" src="{{ $destination->image }}" class="w-full h-full object-cover object-center group-hover/feat:scale-110 transition-all duration-700">
+                            @else
+                                <div id="feat-placeholder" class="w-full h-full flex items-center justify-center text-[10px] font-black text-white/5 uppercase italic">No Visual</div>
+                                <img id="feat-preview" src="" class="w-full h-full object-cover object-center hidden">
+                            @endif
+                            <div class="absolute inset-0 bg-black/60 opacity-0 group-hover/feat:opacity-100 transition-all flex items-center justify-center backdrop-blur-[2px] cursor-pointer" onclick="document.querySelector('[name=featured_image]').click()">
+                                <span class="bg-tawa-gold text-tawa-green px-4 py-2 rounded-full text-[9px] font-black uppercase tracking-widest shadow-xl">Update</span>
+                            </div>
+                        </div>
+                        <input type="file" name="featured_image" onchange="previewFeatImage(this)" class="hidden">
+                        <p class="text-[8px] text-white/20 text-center italic mt-1">Recommended: 1920x1080 (Landscape)</p>
+                    </div>
+                </div>
+
+                <div class="border-b border-white/5 pb-4 mb-6 flex items-center gap-2">
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-tawa-gold" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
-                    <h3 class="text-xs font-black text-white/30 tracking-[0.2em] uppercase">Metrics & Assets</h3>
+                    <h3 class="text-xs font-black text-white/30 tracking-[0.2em] uppercase">Operational Metrics</h3>
                 </div>
                 
                 <div class="space-y-6">
