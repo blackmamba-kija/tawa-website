@@ -40,16 +40,23 @@
         </div>
     @endif
     
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        <!-- Main Form (Col Span 8) -->
-        <div class="lg:col-span-8 space-y-8">
-            <div class="bg-white/5 p-10 rounded-[2.5rem] shadow-2xl border border-white/5 backdrop-blur-md">
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-                    <div class="md:col-span-2 border-b border-white/5 pb-4 mb-4">
-                        <h3 class="text-xl font-display font-black text-white tracking-tight uppercase flex items-center gap-3">
-                            <span class="w-8 h-8 rounded-lg bg-tawa-gold/10 flex items-center justify-center text-tawa-gold text-xs">01</span>
-                            Public Profile
-                        </h3>
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <!-- Main Architecture Column -->
+        <div class="lg:col-span-8 space-y-10">
+            <div class="bg-white/[0.04] p-10 rounded-[2.5rem] shadow-2xl border border-white/5 backdrop-blur-sm relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-2 h-full bg-tawa-gold/20"></div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-8">
+                    <div class="md:col-span-2 border-b border-white/5 pb-6 mb-2">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-xl font-display font-black text-white tracking-tight uppercase flex items-center gap-3">
+                                <span class="w-10 h-10 rounded-xl bg-tawa-gold/10 flex items-center justify-center text-tawa-gold text-xs border border-tawa-gold/20 font-mono">01</span>
+                                Identity Architecture
+                            </h3>
+                            <div class="px-3 py-1 bg-tawa-gold/5 border border-tawa-gold/20 rounded-full">
+                                <span class="text-[8px] font-black text-tawa-gold uppercase tracking-widest">Public Data</span>
+                            </div>
+                        </div>
                     </div>
                     
                     <div>
@@ -135,12 +142,18 @@
             </div>
         </div>
 
-        <!-- Sidebar / Media Area (Col Span 4) -->
-        <div class="lg:col-span-4 space-y-8">
-            <div class="bg-white/5 p-8 rounded-[2.5rem] shadow-2xl border border-white/5 backdrop-blur-md">
-                <div class="border-b border-white/5 pb-4 mb-6 flex items-center gap-2">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-tawa-gold" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
-                    <h3 class="text-xs font-black text-white/30 tracking-[0.2em] uppercase">Visual Identity</h3>
+        <!-- Global Intelligence & Media (Col Span 4) -->
+        <div class="lg:col-span-4 space-y-10">
+            <div class="bg-white/[0.04] p-8 rounded-[2.5rem] shadow-2xl border border-white/5 backdrop-blur-sm relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-full h-1 bg-gradient-to-l from-tawa-gold/40 to-transparent"></div>
+                
+                <div class="border-b border-white/5 pb-5 mb-8 flex items-center justify-between">
+                    <div class="flex items-center gap-2">
+                        <div class="w-8 h-8 rounded-lg bg-tawa-gold/10 flex items-center justify-center text-tawa-gold border border-tawa-gold/10 shadow-lg">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
+                        </div>
+                        <h3 class="text-[10px] font-black text-white/30 tracking-[0.2em] uppercase">Visual Assets</h3>
+                    </div>
                 </div>
 
                 <div class="space-y-8 mb-8">
