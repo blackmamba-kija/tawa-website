@@ -16,9 +16,9 @@
                 
                 <!-- Terminal Tab Switcher -->
                 <div class="flex items-center gap-1 bg-white/[0.03] p-1.5 rounded-full border border-white/5 backdrop-blur-xl sticky top-4 z-50 shadow-2xl">
-                    <button type="button" onclick="switchTab('tab-identity')" id="btn-tab-identity" class="tab-btn flex-1 py-3.5 px-6 rounded-full text-[10px] font-black uppercase tracking-[0.2em] transition-all bg-tawa-gold text-tawa-green shadow-xl">01. Identity Architecture</button>
-                    <button type="button" onclick="switchTab('tab-safari')" id="btn-tab-safari" class="tab-btn flex-1 py-3.5 px-6 rounded-full text-[10px] font-black uppercase tracking-[0.2em] transition-all text-white/60 hover:text-white">02. Safari Deck</button>
-                    <button type="button" onclick="switchTab('tab-library')" id="btn-tab-library" class="tab-btn flex-1 py-3.5 px-6 rounded-full text-[10px] font-black uppercase tracking-[0.2em] transition-all text-white/60 hover:text-white">03. Media Library</button>
+                    <button type="button" onclick="switchTab('tab-identity')" id="btn-tab-identity" class="tab-btn flex-1 py-3.5 px-6 rounded-full text-[10px] font-black uppercase tracking-[0.2em] transition-all bg-tawa-gold text-tawa-green shadow-xl">01. General Info</button>
+                    <button type="button" onclick="switchTab('tab-safari')" id="btn-tab-safari" class="tab-btn flex-1 py-3.5 px-6 rounded-full text-[10px] font-black uppercase tracking-[0.2em] transition-all text-white/60 hover:text-white">02. Safari & Tours</button>
+                    <button type="button" onclick="switchTab('tab-library')" id="btn-tab-library" class="tab-btn flex-1 py-3.5 px-6 rounded-full text-[10px] font-black uppercase tracking-[0.2em] transition-all text-white/60 hover:text-white">03. Photos & News</button>
                 </div>
 
                 <!-- ZONE 01: IDENTITY ARCHITECTURE -->
@@ -26,26 +26,26 @@
                     <div class="bg-white/[0.04] p-10 rounded-[3rem] border border-white/5 shadow-2xl relative overflow-hidden">
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
                             <div class="md:col-span-2 border-b border-white/10 pb-6">
-                                <h3 class="text-xs font-black text-white/60 uppercase tracking-[0.4em]">Institutional DNA Architecture</h3>
+                                <h3 class="text-xs font-black text-white/60 uppercase tracking-[0.4em]">Property Overview</h3>
                             </div>
                             
                             <div class="space-y-3">
-                                <label class="text-[9px] font-black text-white/70 uppercase tracking-widest px-1">Institutional Name</label>
+                                <label class="text-[9px] font-black text-white/70 uppercase tracking-widest px-1">Property Name</label>
                                 <input type="text" name="name" value="{{ old('name', $destination->name) }}" class="w-full bg-white/5 rounded-2xl border border-white/10 px-6 py-4 text-sm font-bold text-white focus:border-tawa-gold outline-none transition-all" required>
                             </div>
 
                             <div class="space-y-3">
-                                <label class="text-[9px] font-black text-white/70 uppercase tracking-widest px-1">Classification / Type</label>
+                                <label class="text-[9px] font-black text-white/70 uppercase tracking-widest px-1">Property Category</label>
                                 <input type="text" name="category" value="{{ old('category', $destination->category) }}" class="w-full bg-white/5 rounded-2xl border border-white/10 px-6 py-4 text-sm font-bold text-white focus:border-tawa-gold outline-none transition-all" placeholder="e.g. Game Reserve">
                             </div>
 
                             <div class="md:col-span-2 space-y-3">
-                                <label class="text-[9px] font-black text-white/70 uppercase tracking-widest px-1">Executive Summary (Brief)</label>
+                                <label class="text-[9px] font-black text-white/70 uppercase tracking-widest px-1">Brief Description</label>
                                 <textarea name="description" rows="3" class="w-full bg-white/5 rounded-2xl border border-white/10 px-6 py-4 text-sm font-bold text-white focus:border-tawa-gold outline-none transition-all resize-none">{{ old('description', $destination->description) }}</textarea>
                             </div>
 
                             <div class="md:col-span-2 space-y-3">
-                                <label class="text-[9px] font-black text-white/70 uppercase tracking-widest px-1">Detailed Heritage & Environment</label>
+                                <label class="text-[9px] font-black text-white/70 uppercase tracking-widest px-1">Full About / History Content</label>
                                 <textarea name="about_content" rows="12" class="w-full bg-white/5 rounded-2xl border border-white/10 px-6 py-4 text-sm font-bold text-white focus:border-tawa-gold outline-none transition-all custom-scrollbar">{{ old('about_content', $destination->about_content) }}</textarea>
                             </div>
                         </div>
@@ -56,7 +56,7 @@
                     <div class="bg-white/[0.04] p-10 rounded-[3rem] border border-white/5 shadow-2xl">
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
                             <div class="md:col-span-2 border-b border-white/10 pb-6 mb-2">
-                                <h3 class="text-xs font-black text-white/50 uppercase tracking-[0.4em]">Safari Packages & Modules</h3>
+                                <h3 class="text-xs font-black text-white/50 uppercase tracking-[0.4em]">Safari Tour Packages</h3>
                             </div>
 
                             <div class="md:col-span-2 space-y-6">
@@ -66,28 +66,28 @@
                                             <input type="hidden" name="tours[{{ $index }}][id]" value="{{ $tour->id }}">
                                             <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
                                                 <div class="space-y-4">
-                                                    <label class="text-[9px] font-black text-white/70 uppercase tracking-widest px-1">Package Name</label>
+                                                    <label class="text-[9px] font-black text-white/70 uppercase tracking-widest px-1">Package Title</label>
                                                     <input type="text" name="tours[{{ $index }}][name]" value="{{ $tour->name }}" class="w-full bg-white/5 rounded-xl border border-white/10 px-5 py-3 text-xs font-bold text-white outline-none focus:border-tawa-gold">
                                                     
                                                     <div class="grid grid-cols-3 gap-2">
-                                                        <input type="text" name="tours[{{ $index }}][domestic_price]" value="{{ $tour->domestic_price }}" placeholder="Tsh" class="bg-white/5 rounded-xl border border-white/5 px-4 py-3 text-[10px] text-white" title="Domestic">
-                                                        <input type="text" name="tours[{{ $index }}][international_price]" value="{{ $tour->international_price }}" placeholder="USD" class="bg-white/5 rounded-xl border border-white/5 px-4 py-3 text-[10px] text-white" title="Intl">
+                                                        <input type="text" name="tours[{{ $index }}][domestic_price]" value="{{ $tour->domestic_price }}" placeholder="Tsh" class="bg-white/5 rounded-xl border border-white/5 px-4 py-3 text-[10px] text-white" title="Domestic Price">
+                                                        <input type="text" name="tours[{{ $index }}][international_price]" value="{{ $tour->international_price }}" placeholder="USD" class="bg-white/5 rounded-xl border border-white/5 px-4 py-3 text-[10px] text-white" title="USD Price">
                                                         <input type="text" name="tours[{{ $index }}][children_price]" value="{{ $tour->children_price }}" placeholder="Child" class="bg-white/5 rounded-xl border border-white/5 px-4 py-3 text-[10px] text-white">
                                                     </div>
                                                 </div>
                                                 <div class="space-y-4">
-                                                    <label class="text-[9px] font-black text-white/70 uppercase tracking-widest px-1">Visual Asset</label>
+                                                    <label class="text-[9px] font-black text-white/70 uppercase tracking-widest px-1">Tour Image</label>
                                                     <div class="relative h-24 rounded-xl overflow-hidden border border-white/5">
                                                         <img src="{{ $tour->photo_path }}" class="w-full h-full object-cover opacity-50">
                                                         <input type="file" name="tours[{{ $index }}][photo]" class="absolute inset-0 opacity-0 cursor-pointer">
                                                     </div>
                                                     <label class="flex items-center gap-2 px-1">
                                                         <input type="checkbox" name="tours[{{ $index }}][is_exclusive]" value="1" {{ $tour->is_exclusive ? 'checked' : '' }} class="w-4 h-4 rounded border-white/10 bg-white/5 text-tawa-gold focus:ring-tawa-gold/20">
-                                                        <span class="text-[10px] font-black text-white/30 uppercase tracking-widest">Premium Exclusive</span>
+                                                        <span class="text-[10px] font-black text-white/30 uppercase tracking-widest">Premium Package</span>
                                                     </label>
                                                 </div>
                                                 <div class="md:col-span-2 space-y-2">
-                                                    <label class="text-[9px] font-black text-white/50 uppercase tracking-widest px-1">Narrative (Itinerary / Experience)</label>
+                                                    <label class="text-[9px] font-black text-white/50 uppercase tracking-widest px-1">Tour Description</label>
                                                     <textarea name="tours[{{ $index }}][description]" rows="3" class="w-full bg-white/5 rounded-xl border border-white/5 px-5 py-3 text-[11px] font-bold text-white/80 outline-none focus:border-tawa-gold resize-none">{{ $tour->description }}</textarea>
                                                 </div>
                                             </div>
@@ -95,14 +95,14 @@
                                         </div>
                                     @endforeach
                                 </div>
-                                <button type="button" onclick="addTour()" class="w-full py-4 bg-white/5 border border-dashed border-white/10 rounded-2xl text-[10px] font-black text-white/50 uppercase tracking-[0.3em] hover:bg-white/10 transition-all">+ Initialize New Safari Module</button>
+                                <button type="button" onclick="addTour()" class="w-full py-4 bg-white/5 border border-dashed border-white/10 rounded-2xl text-[10px] font-black text-white/50 uppercase tracking-[0.3em] hover:bg-white/10 transition-all">+ Add New Tour Package</button>
                             </div>
                         </div>
                     </div>
 
                     <div class="bg-white/[0.04] p-10 rounded-[3rem] border border-white/5 shadow-2xl">
                         <div class="border-b border-white/10 pb-6 mb-8">
-                            <h3 class="text-xs font-black text-white/50 uppercase tracking-[0.4em]">Prime Attractions & Metrics</h3>
+                            <h3 class="text-xs font-black text-white/50 uppercase tracking-[0.4em]">Property Attractions</h3>
                         </div>
                         <div id="attractions-deck" class="space-y-4">
                             @foreach(old('attractions', $destination->attractions ?? ['']) as $item)
@@ -113,11 +113,11 @@
                                 </div>
                             @endforeach
                         </div>
-                        <button type="button" onclick="addAttraction()" class="mt-8 px-8 py-4 bg-white/5 border border-dashed border-white/10 rounded-2xl text-[10px] font-black text-white/30 uppercase tracking-[0.2em] hover:bg-white/10 transition-all">+ Register New Attraction Metric</button>
+                        <button type="button" onclick="addAttraction()" class="mt-8 px-8 py-4 bg-white/5 border border-dashed border-white/10 rounded-2xl text-[10px] font-black text-white/30 uppercase tracking-[0.2em] hover:bg-white/10 transition-all">+ Add Property Attraction</button>
                     </div>
 
                     <div class="bg-white/[0.04] p-10 rounded-[3rem] border border-white/5">
-                        <h3 class="text-xs font-black text-white/80 uppercase tracking-[0.4em] mb-8">Destination Personnel</h3>
+                        <h3 class="text-xs font-black text-white/80 uppercase tracking-[0.4em] mb-8">Assigned Staff Members</h3>
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 max-h-[300px] overflow-y-auto custom-scrollbar p-2">
                             @php $assignedIds = $destination->users->pluck('id')->toArray(); @endphp
                             @foreach($users as $u)
@@ -230,15 +230,15 @@
         <div class="lg:col-span-4 sticky top-4 space-y-8">
             <!-- Main Photo Control -->
             <div class="bg-white/[0.04] p-8 rounded-[3rem] border border-white/5 shadow-2xl relative overflow-hidden backdrop-blur-xl">
-                <p class="text-[9px] font-black text-white/20 uppercase tracking-[0.3em] mb-4">Core Visual Identity</p>
+                <p class="text-[9px] font-black text-white/70 uppercase tracking-[0.3em] mb-4">Main Profile Photo</p>
                 <div class="relative w-full aspect-[4/5] rounded-[2rem] bg-black/20 overflow-hidden group/id border border-white/5 shadow-2xl cursor-pointer" onclick="document.querySelector('[name=profile_image]').click()">
                     @if($destination->getRawOriginal('image'))
                         <img id="id-preview-img" src="{{ $destination->image }}" class="w-full h-full object-cover group-hover/id:scale-110 transition-all duration-1000">
                     @else
-                        <div class="w-full h-full flex items-center justify-center text-white/5 font-black text-[10px] italic">NO_AVATAR</div>
+                        <div class="w-full h-full flex items-center justify-center text-white/5 font-black text-[10px] italic">NO_PHOTO</div>
                     @endif
                     <div class="absolute inset-0 bg-black/60 opacity-0 group-hover/id:opacity-100 transition-all flex items-center justify-center backdrop-blur-sm">
-                        <span class="text-[9px] font-black text-white uppercase tracking-widest px-5 py-2.5 border border-white/30 rounded-full bg-white/10">Modify Identity visual</span>
+                        <span class="text-[9px] font-black text-white uppercase tracking-widest px-5 py-2.5 border border-white/30 rounded-full bg-white/10">Change Photo</span>
                     </div>
                 </div>
                 <input type="file" name="profile_image" onchange="document.getElementById('id-preview-img').src = URL.createObjectURL(this.files[0])" class="hidden">
@@ -247,9 +247,9 @@
             <!-- Terminal Controls -->
             <div class="bg-white/[0.04] p-8 rounded-[3rem] border border-white/5 shadow-2xl space-y-6">
                 <div class="space-y-4">
-                    <label class="block text-[10px] font-black text-white/40 uppercase tracking-widest">Zone Connection</label>
+                    <label class="block text-[10px] font-black text-white/70 uppercase tracking-widest">Connect to Zone</label>
                     <select name="zone_slug" class="w-full bg-white/5 rounded-2xl border border-white/10 px-5 py-3.5 text-xs text-white outline-none focus:border-tawa-gold transition-all cursor-pointer">
-                        <option value="" class="bg-[#0A0F0A]">-- Field Status --</option>
+                        <option value="" class="bg-[#0A0F0A]">-- Select Zone --</option>
                         @foreach($zones as $z)
                             <option value="{{ $z->slug }}" {{ old('zone_slug', $destination->zone_slug) === $z->slug ? 'selected' : '' }} class="bg-[#0A0F0A]">{{ $z->name }}</option>
                         @endforeach
@@ -258,18 +258,18 @@
 
                 <div class="grid grid-cols-2 gap-4">
                     <div class="bg-white/5 p-4 rounded-2xl border border-white/5 text-center">
-                        <p class="text-[8px] font-black text-white/20 uppercase tracking-widest mb-2">Live Status</p>
+                        <p class="text-[8px] font-black text-white/50 uppercase tracking-widest mb-2">Show Online</p>
                         <input type="checkbox" name="is_active" value="1" {{ $destination->is_active ? 'checked' : '' }} class="w-10 h-5 rounded-full bg-white/10 border-0 focus:ring-0 text-tawa-green cursor-pointer">
                     </div>
                     <div class="bg-white/5 p-4 rounded-2xl border border-white/5 text-center">
-                        <p class="text-[8px] font-black text-white/20 uppercase tracking-widest mb-2">Promote</p>
+                        <p class="text-[8px] font-black text-white/50 uppercase tracking-widest mb-2">Feature Post</p>
                         <input type="checkbox" name="is_featured" value="1" {{ $destination->is_featured ? 'checked' : '' }} class="w-10 h-5 rounded-full bg-white/10 border-0 focus:ring-0 text-tawa-gold cursor-pointer">
                     </div>
                 </div>
 
                 <button type="submit" class="w-full bg-tawa-gold hover:bg-white text-tawa-green px-8 py-5 rounded-[2rem] font-black text-[11px] uppercase tracking-[0.3em] shadow-2xl transition-all border border-tawa-gold flex items-center justify-center gap-4 group">
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 group-hover:rotate-180 transition-transform duration-700" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg>
-                    Commit Changes
+                    Save Updates
                 </button>
             </div>
 
@@ -306,7 +306,7 @@
         const activeBtn = document.getElementById('btn-' + tabId);
         activeBtn.classList.add('bg-tawa-gold', 'text-tawa-green', 'shadow-xl');
         activeBtn.classList.remove('text-white/40');
-       function addTour() {
+    function addTour() {
         const deck = document.getElementById('tours-deck');
         const count = deck.children.length;
         const div = document.createElement('div');
@@ -314,7 +314,7 @@
         div.innerHTML = `
             <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
                 <div class="space-y-4">
-                    <label class="text-[9px] font-black text-white/70 uppercase tracking-widest px-1">Package Name</label>
+                    <label class="text-[9px] font-black text-white/70 uppercase tracking-widest px-1">Package Title</label>
                     <input type="text" name="tours[${count}][name]" value="" class="w-full bg-white/5 rounded-xl border border-white/10 px-5 py-3 text-xs font-bold text-white outline-none focus:border-tawa-gold">
                     
                     <div class="grid grid-cols-3 gap-2">
@@ -324,19 +324,19 @@
                     </div>
                 </div>
                 <div class="space-y-4">
-                    <label class="text-[9px] font-black text-white/70 uppercase tracking-widest px-1">Visual Asset</label>
+                    <label class="text-[9px] font-black text-white/70 uppercase tracking-widest px-1">Tour Image</label>
                     <div class="relative h-24 rounded-xl overflow-hidden border border-white/5 bg-black/20 flex items-center justify-center">
-                        <span class="text-[8px] font-black text-white/10 italic font-black">UPLOAD_REQUIRED</span>
+                        <span class="text-[8px] font-black text-white/10 italic font-black">IMAGE_REQUIRED</span>
                         <input type="file" name="tours[${count}][photo]" class="absolute inset-0 opacity-0 cursor-pointer">
                     </div>
                     <label class="flex items-center gap-2 px-1">
                         <input type="checkbox" name="tours[${count}][is_exclusive]" value="1" class="w-4 h-4 rounded border-white/10 bg-white/5 text-tawa-gold focus:ring-tawa-gold/20">
-                        <span class="text-[10px] font-black text-white/50 uppercase tracking-widest">Premium Exclusive</span>
+                        <span class="text-[10px] font-black text-white/50 uppercase tracking-widest">Premium Package</span>
                     </label>
                 </div>
                 <div class="md:col-span-2 space-y-2">
-                    <label class="text-[9px] font-black text-white/60 uppercase tracking-widest px-1">Narrative (Itinerary / Experience)</label>
-                    <textarea name="tours[${count}][description]" rows="3" class="w-full bg-white/5 rounded-xl border border-white/5 px-5 py-3 text-[11px] font-bold text-white/80 outline-none focus:border-tawa-gold resize-none" placeholder="Describe the mission itinerary..."></textarea>
+                    <label class="text-[9px] font-black text-white/60 uppercase tracking-widest px-1">Tour Description</label>
+                    <textarea name="tours[${count}][description]" rows="3" class="w-full bg-white/5 rounded-xl border border-white/5 px-5 py-3 text-[11px] font-bold text-white/80 outline-none focus:border-tawa-gold resize-none" placeholder="Enter tour itinerary..."></textarea>
                 </div>
             </div>
             <button type="button" onclick="this.parentElement.remove()" class="absolute top-4 right-4 text-white/10 hover:text-red-400 p-2 text-xl">×</button>
@@ -350,7 +350,7 @@
         div.className = 'flex items-center gap-4 animate-fade-in group/attr';
         div.innerHTML = `
             <div class="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center text-[10px] font-black text-white/20 border border-white/5 group-hover/attr:text-tawa-gold transition-all">ID</div>
-            <input type="text" name="attractions[]" value="" class="flex-1 bg-white/5 rounded-xl border border-white/10 px-6 py-4 text-xs font-bold text-white outline-none focus:border-tawa-gold/40 transition-all shadow-inner">
+            <input type="text" name="attractions[]" value="" class="flex-1 bg-white/5 rounded-xl border border-white/10 px-6 py-4 text-xs font-bold text-white outline-none focus:border-tawa-gold/40 transition-all shadow-inner" placeholder="Enter attraction name...">
             <button type="button" onclick="this.parentElement.remove()" class="text-white/10 hover:text-red-400 transition-colors p-2 text-2xl">×</button>
         `;
         deck.appendChild(div);
