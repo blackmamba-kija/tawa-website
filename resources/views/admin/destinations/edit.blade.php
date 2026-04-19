@@ -184,9 +184,18 @@
                                     <p class="text-[10px] text-white/20 uppercase italic text-center py-8">No news found</p>
                                 @endforelse
                             </div>
+                            <!-- Quick News Post -->
                             <div class="pt-6 border-t border-white/10 space-y-4">
-                                <p class="text-[9px] font-black text-white/30 uppercase tracking-[0.2em] text-center">Add New News</p>
-                                <button type="button" onclick="alert('Please use the News & Events menu to post full stories.')" class="w-full py-4 bg-tawa-gold/10 border border-tawa-gold/20 text-tawa-gold text-[10px] font-black uppercase tracking-[0.1em] rounded-xl hover:bg-tawa-gold hover:text-tawa-green transition-all">Post News Now</button>
+                                <div class="grid grid-cols-2 gap-3">
+                                    <input type="text" name="news_title" placeholder="News Headline..." class="w-full bg-white/5 rounded-xl border border-white/10 px-4 py-3 text-[11px] text-white outline-none focus:border-tawa-gold">
+                                    <input type="date" name="news_date" class="bg-white/5 rounded-xl border border-white/10 px-4 py-3 text-[10px] text-white/50 outline-none">
+                                </div>
+                                <textarea name="news_content" rows="2" placeholder="Brief story content..." class="w-full bg-white/5 rounded-xl border border-white/10 px-4 py-3 text-[11px] text-white outline-none focus:border-tawa-gold resize-none"></textarea>
+                                <div class="relative group/newsf">
+                                    <input type="file" name="news_image" class="absolute inset-0 opacity-0 cursor-pointer z-10">
+                                    <div class="w-full py-2 bg-white/5 border border-dashed border-white/10 rounded-xl text-center text-[8px] font-black text-white/20 uppercase group-hover/newsf:bg-white/10 transition-all">Upload Photo</div>
+                                </div>
+                                <button type="submit" class="w-full py-3.5 bg-tawa-gold text-tawa-green text-[10px] font-black uppercase tracking-widest rounded-xl hover:bg-white transition-all shadow-xl shadow-tawa-gold/10">Post News Now</button>
                             </div>
                         </div>
 
@@ -209,9 +218,10 @@
                                     <p class="text-[10px] text-white/20 uppercase italic text-center py-8">No announcements found</p>
                                 @endforelse
                             </div>
+                            <!-- Quick Announcement -->
                             <div class="pt-6 border-t border-white/10 space-y-4">
-                                <p class="text-[9px] font-black text-white/30 uppercase tracking-[0.2em] text-center">Add Announcement</p>
-                                <button type="button" onclick="alert('Please use the Announcements menu for global broadcasts.')" class="w-full py-4 bg-tawa-green/40 border border-white/10 text-white text-[10px] font-black uppercase tracking-[0.1em] rounded-xl hover:bg-white hover:text-tawa-green transition-all">Quick Broadcast</button>
+                                <textarea name="broadcast_message" rows="3" placeholder="Tape message for instant broadcast..." class="w-full bg-white/5 rounded-xl border border-white/10 px-4 py-3 text-[11px] text-white outline-none focus:border-tawa-gold resize-none"></textarea>
+                                <button type="submit" class="w-full py-3.5 bg-tawa-green/40 border border-white/10 text-white text-[10px] font-black uppercase tracking-widest rounded-xl hover:bg-white hover:text-tawa-green transition-all shadow-xl">Quick Broadcast</button>
                             </div>
                         </div>
 
@@ -221,23 +231,34 @@
                                 <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.168 0.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332 0.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332 0.477-4.5 1.253" /></svg>
                                 Books & Publications
                             </h4>
-                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                                @forelse($destination->publications ?? [] as $pub)
-                                    <div class="p-4 bg-white/5 rounded-2xl border border-white/5 flex items-center justify-between group">
-                                        <div class="min-w-0 flex-1 pr-4">
-                                            <p class="text-[11px] font-black text-white truncate">{{ $pub->title }}</p>
-                                            <p class="text-[8px] text-white/20 uppercase tracking-widest mt-1">{{ $pub->type }}</p>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                                <div class="space-y-4 max-h-[220px] overflow-y-auto pr-4 custom-scrollbar">
+                                    @forelse($destination->publications ?? [] as $pub)
+                                        <div class="p-4 bg-white/5 rounded-2xl border border-white/5 flex items-center justify-between group">
+                                            <div class="min-w-0 flex-1 pr-4">
+                                                <p class="text-[11px] font-black text-white truncate">{{ $pub->title }}</p>
+                                                <p class="text-[8px] text-white/20 uppercase tracking-widest mt-1">{{ $pub->type }}</p>
+                                            </div>
+                                            <form method="POST" action="{{ route('admin.media-centre.publications.destroy', $pub) }}">
+                                                @csrf @method('DELETE')
+                                                <button class="text-white/10 hover:text-red-400 p-2 text-xl">×</button>
+                                            </form>
                                         </div>
-                                        <form method="POST" action="{{ route('admin.media-centre.publications.destroy', $pub) }}">
-                                            @csrf @method('DELETE')
-                                            <button class="text-white/10 hover:text-red-400 p-2 text-xl">×</button>
-                                        </form>
+                                    @empty
+                                        <div class="text-center py-6">
+                                            <p class="text-[10px] text-white/20 uppercase italic font-black">No manuals found</p>
+                                        </div>
+                                    @endforelse
+                                </div>
+                                <div class="bg-white/5 p-6 rounded-3xl border border-white/5 space-y-4">
+                                    <p class="text-[9px] font-black text-white/30 uppercase tracking-widest">Upload Publication</p>
+                                    <input type="text" name="publication_title" placeholder="Document Title..." class="w-full bg-white/5 rounded-xl border border-white/10 px-4 py-3 text-[11px] text-white outline-none focus:border-tawa-gold">
+                                    <div class="relative group/pubf">
+                                        <input type="file" name="publication_file" class="absolute inset-0 opacity-0 cursor-pointer z-10">
+                                        <div class="w-full py-3 bg-white/5 border border-dashed border-white/10 rounded-xl text-center text-[8px] font-black text-white/20 uppercase group-hover/pubf:bg-white/10 transition-all">Select File</div>
                                     </div>
-                                @empty
-                                    <div class="md:col-span-2 text-center py-6">
-                                        <p class="text-[10px] text-white/20 uppercase italic font-black">No manuals or guides linked</p>
-                                    </div>
-                                @endforelse
+                                    <button type="submit" class="w-full py-4 bg-white/10 border border-white/10 text-white text-[10px] font-black uppercase tracking-widest rounded-xl hover:bg-white hover:text-tawa-green transition-all shadow-xl">Archive Document</button>
+                                </div>
                             </div>
                         </div>
                     </div>
