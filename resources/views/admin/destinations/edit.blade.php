@@ -86,13 +86,34 @@
                                                         <span class="text-[10px] font-black text-white/30 uppercase tracking-widest">Premium Exclusive</span>
                                                     </label>
                                                 </div>
+                                                <div class="md:col-span-2 space-y-2">
+                                                    <label class="text-[9px] font-black text-white/50 uppercase tracking-widest px-1">Narrative (Itinerary / Experience)</label>
+                                                    <textarea name="tours[{{ $index }}][description]" rows="3" class="w-full bg-white/5 rounded-xl border border-white/5 px-5 py-3 text-[11px] font-bold text-white/80 outline-none focus:border-tawa-gold resize-none">{{ $tour->description }}</textarea>
+                                                </div>
                                             </div>
+                                            <button type="button" onclick="this.parentElement.remove()" class="absolute top-4 right-4 text-white/10 hover:text-red-400 p-2 text-xl">×</button>
                                         </div>
                                     @endforeach
                                 </div>
-                                <button type="button" onclick="addTour()" class="w-full py-4 bg-white/5 border border-dashed border-white/10 rounded-2xl text-[10px] font-black text-white/20 uppercase tracking-[0.3em] hover:bg-white/10 transition-all">+ Initialize New Safari Module</button>
+                                <button type="button" onclick="addTour()" class="w-full py-4 bg-white/5 border border-dashed border-white/10 rounded-2xl text-[10px] font-black text-white/50 uppercase tracking-[0.3em] hover:bg-white/10 transition-all">+ Initialize New Safari Module</button>
                             </div>
                         </div>
+                    </div>
+
+                    <div class="bg-white/[0.04] p-10 rounded-[3rem] border border-white/5 shadow-2xl">
+                        <div class="border-b border-white/10 pb-6 mb-8">
+                            <h3 class="text-xs font-black text-white/50 uppercase tracking-[0.4em]">Prime Attractions & Metrics</h3>
+                        </div>
+                        <div id="attractions-deck" class="space-y-4">
+                            @foreach(old('attractions', $destination->attractions ?? ['']) as $item)
+                                <div class="flex items-center gap-4 group/attr">
+                                    <div class="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center text-[10px] font-black text-white/20 border border-white/5 group-hover/attr:text-tawa-gold transition-all">ID</div>
+                                    <input type="text" name="attractions[]" value="{{ $item }}" class="flex-1 bg-white/5 rounded-xl border border-white/10 px-6 py-4 text-xs font-bold text-white outline-none focus:border-tawa-gold/40 transition-all shadow-inner">
+                                    <button type="button" onclick="this.parentElement.remove()" class="text-white/10 hover:text-red-400 transition-colors p-2 text-2xl">×</button>
+                                </div>
+                            @endforeach
+                        </div>
+                        <button type="button" onclick="addAttraction()" class="mt-8 px-8 py-4 bg-white/5 border border-dashed border-white/10 rounded-2xl text-[10px] font-black text-white/30 uppercase tracking-[0.2em] hover:bg-white/10 transition-all">+ Register New Attraction Metric</button>
                     </div>
 
                     <div class="bg-white/[0.04] p-10 rounded-[3rem] border border-white/5">
@@ -285,17 +306,15 @@
         const activeBtn = document.getElementById('btn-' + tabId);
         activeBtn.classList.add('bg-tawa-gold', 'text-tawa-green', 'shadow-xl');
         activeBtn.classList.remove('text-white/40');
-    }
-
-    function addTour() {
+       function addTour() {
         const deck = document.getElementById('tours-deck');
         const count = deck.children.length;
         const div = document.createElement('div');
-        div.className = 'bg-white/5 p-8 rounded-[2rem] border border-white/5 animate-fade-in group/tour relative';
+        div.className = 'bg-white/5 p-8 rounded-[2rem] border border-white/5 animate-fade-in group/tour relative mt-6';
         div.innerHTML = `
             <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
                 <div class="space-y-4">
-                    <label class="text-[9px] font-black text-white/40 uppercase tracking-widest px-1">Package Name</label>
+                    <label class="text-[9px] font-black text-white/70 uppercase tracking-widest px-1">Package Name</label>
                     <input type="text" name="tours[${count}][name]" value="" class="w-full bg-white/5 rounded-xl border border-white/10 px-5 py-3 text-xs font-bold text-white outline-none focus:border-tawa-gold">
                     
                     <div class="grid grid-cols-3 gap-2">
@@ -305,18 +324,34 @@
                     </div>
                 </div>
                 <div class="space-y-4">
-                    <label class="text-[9px] font-black text-white/40 uppercase tracking-widest px-1">Visual Asset</label>
+                    <label class="text-[9px] font-black text-white/70 uppercase tracking-widest px-1">Visual Asset</label>
                     <div class="relative h-24 rounded-xl overflow-hidden border border-white/5 bg-black/20 flex items-center justify-center">
-                        <span class="text-[8px] font-black text-white/10 italic">UPLOAD_PENDING</span>
+                        <span class="text-[8px] font-black text-white/10 italic font-black">UPLOAD_REQUIRED</span>
                         <input type="file" name="tours[${count}][photo]" class="absolute inset-0 opacity-0 cursor-pointer">
                     </div>
                     <label class="flex items-center gap-2 px-1">
                         <input type="checkbox" name="tours[${count}][is_exclusive]" value="1" class="w-4 h-4 rounded border-white/10 bg-white/5 text-tawa-gold focus:ring-tawa-gold/20">
-                        <span class="text-[10px] font-black text-white/30 uppercase tracking-widest">Premium Exclusive</span>
+                        <span class="text-[10px] font-black text-white/50 uppercase tracking-widest">Premium Exclusive</span>
                     </label>
                 </div>
+                <div class="md:col-span-2 space-y-2">
+                    <label class="text-[9px] font-black text-white/60 uppercase tracking-widest px-1">Narrative (Itinerary / Experience)</label>
+                    <textarea name="tours[${count}][description]" rows="3" class="w-full bg-white/5 rounded-xl border border-white/5 px-5 py-3 text-[11px] font-bold text-white/80 outline-none focus:border-tawa-gold resize-none" placeholder="Describe the mission itinerary..."></textarea>
+                </div>
             </div>
-            <button type="button" onclick="this.parentElement.remove()" class="absolute top-4 right-4 text-white/10 hover:text-red-400">×</button>
+            <button type="button" onclick="this.parentElement.remove()" class="absolute top-4 right-4 text-white/10 hover:text-red-400 p-2 text-xl">×</button>
+        `;
+        deck.appendChild(div);
+    }
+
+    function addAttraction() {
+        const deck = document.getElementById('attractions-deck');
+        const div = document.createElement('div');
+        div.className = 'flex items-center gap-4 animate-fade-in group/attr';
+        div.innerHTML = `
+            <div class="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center text-[10px] font-black text-white/20 border border-white/5 group-hover/attr:text-tawa-gold transition-all">ID</div>
+            <input type="text" name="attractions[]" value="" class="flex-1 bg-white/5 rounded-xl border border-white/10 px-6 py-4 text-xs font-bold text-white outline-none focus:border-tawa-gold/40 transition-all shadow-inner">
+            <button type="button" onclick="this.parentElement.remove()" class="text-white/10 hover:text-red-400 transition-colors p-2 text-2xl">×</button>
         `;
         deck.appendChild(div);
     }
