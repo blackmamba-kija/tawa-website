@@ -61,34 +61,34 @@
 
                             <div class="md:col-span-2 space-y-6">
                                 <div id="tours-deck" class="grid grid-cols-1 gap-6">
-                                    @foreach($destination->tours as $index => $tour)
+                                    @foreach(($destination->tours ?: []) as $index => $tour)
                                         <div class="bg-white/5 p-8 rounded-[2rem] border border-white/5 group/tour relative">
-                                            <input type="hidden" name="tours[{{ $index }}][id]" value="{{ $tour->id }}">
+                                            <input type="hidden" name="tours[{{ $index }}][id]" value="{{ $tour['id'] ?? '' }}">
                                             <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
                                                 <div class="space-y-4">
                                                     <label class="text-[9px] font-black text-white/70 uppercase tracking-widest px-1">Package Title</label>
-                                                    <input type="text" name="tours[{{ $index }}][name]" value="{{ $tour->name }}" class="w-full bg-white/5 rounded-xl border border-white/10 px-5 py-3 text-xs font-bold text-white outline-none focus:border-tawa-gold">
+                                                    <input type="text" name="tours[{{ $index }}][name]" value="{{ $tour['name'] ?? '' }}" class="w-full bg-white/5 rounded-xl border border-white/10 px-5 py-3 text-xs font-bold text-white outline-none focus:border-tawa-gold">
                                                     
                                                     <div class="grid grid-cols-3 gap-2">
-                                                        <input type="text" name="tours[{{ $index }}][domestic_price]" value="{{ $tour->domestic_price }}" placeholder="Tsh" class="bg-white/5 rounded-xl border border-white/5 px-4 py-3 text-[10px] text-white" title="Domestic Price">
-                                                        <input type="text" name="tours[{{ $index }}][international_price]" value="{{ $tour->international_price }}" placeholder="USD" class="bg-white/5 rounded-xl border border-white/5 px-4 py-3 text-[10px] text-white" title="USD Price">
-                                                        <input type="text" name="tours[{{ $index }}][children_price]" value="{{ $tour->children_price }}" placeholder="Child" class="bg-white/5 rounded-xl border border-white/5 px-4 py-3 text-[10px] text-white">
+                                                        <input type="text" name="tours[{{ $index }}][domestic_price]" value="{{ $tour['domestic_price'] ?? '' }}" placeholder="Tsh" class="bg-white/5 rounded-xl border border-white/5 px-4 py-3 text-[10px] text-white" title="Domestic Price">
+                                                        <input type="text" name="tours[{{ $index }}][international_price]" value="{{ $tour['international_price'] ?? '' }}" placeholder="USD" class="bg-white/5 rounded-xl border border-white/5 px-4 py-3 text-[10px] text-white" title="USD Price">
+                                                        <input type="text" name="tours[{{ $index }}][children_price]" value="{{ $tour['children_price'] ?? '' }}" placeholder="Child" class="bg-white/5 rounded-xl border border-white/5 px-4 py-3 text-[10px] text-white">
                                                     </div>
                                                 </div>
                                                 <div class="space-y-4">
                                                     <label class="text-[9px] font-black text-white/70 uppercase tracking-widest px-1">Tour Image</label>
                                                     <div class="relative h-24 rounded-xl overflow-hidden border border-white/5">
-                                                        <img src="{{ $tour->photo_path }}" class="w-full h-full object-cover opacity-50">
+                                                        <img src="{{ isset($tour['image']) ? asset('storage/' . $tour['image']) : '' }}" class="w-full h-full object-cover opacity-50">
                                                         <input type="file" name="tours[{{ $index }}][photo]" class="absolute inset-0 opacity-0 cursor-pointer">
                                                     </div>
                                                     <label class="flex items-center gap-2 px-1">
-                                                        <input type="checkbox" name="tours[{{ $index }}][is_exclusive]" value="1" {{ $tour->is_exclusive ? 'checked' : '' }} class="w-4 h-4 rounded border-white/10 bg-white/5 text-tawa-gold focus:ring-tawa-gold/20">
+                                                        <input type="checkbox" name="tours[{{ $index }}][is_exclusive]" value="1" {{ !empty($tour['is_exclusive']) ? 'checked' : '' }} class="w-4 h-4 rounded border-white/10 bg-white/5 text-tawa-gold focus:ring-tawa-gold/20">
                                                         <span class="text-[10px] font-black text-white/30 uppercase tracking-widest">Premium Package</span>
                                                     </label>
                                                 </div>
                                                 <div class="md:col-span-2 space-y-2">
                                                     <label class="text-[9px] font-black text-white/50 uppercase tracking-widest px-1">Tour Description</label>
-                                                    <textarea name="tours[{{ $index }}][description]" rows="3" class="w-full bg-white/5 rounded-xl border border-white/5 px-5 py-3 text-[11px] font-bold text-white/80 outline-none focus:border-tawa-gold resize-none">{{ $tour->description }}</textarea>
+                                                    <textarea name="tours[{{ $index }}][description]" rows="3" class="w-full bg-white/5 rounded-xl border border-white/5 px-5 py-3 text-[11px] font-bold text-white/80 outline-none focus:border-tawa-gold resize-none">{{ $tour['description'] ?? '' }}</textarea>
                                                 </div>
                                             </div>
                                             <button type="button" onclick="this.parentElement.remove()" class="absolute top-4 right-4 text-white/10 hover:text-red-400 p-2 text-xl">×</button>
