@@ -11,6 +11,35 @@ class DestinationController extends Controller
     {
         $user = auth()->user();
         
+        // AUTO-HEAL: Ensure Pande and Wami-Mbiki are always active and exist
+        if ($user->isAdmin()) {
+            $required = [
+                ['name' => 'Wami-Mbiki Game Reserve', 'slug' => 'wami-mbiki', 'category' => 'Game Reserve', 'area' => '2,500 km²'],
+                ['name' => 'Pande Game Reserve', 'slug' => 'pande', 'category' => 'Game Reserve', 'area' => '15.39 km²']
+            ];
+            foreach ($required as $req) {
+                $dest = Destination::where('slug', $req['slug'])
+                    ->orWhere('name', 'like', '%' . explode(' ', $req['name'])[0] . '%')
+                    ->first();
+                if ($dest) {
+                    if (!$dest->is_active || $dest->slug !== $req['slug']) {
+                        $dest->is_active = true;
+                        $dest->slug = $req['slug'];
+                        $dest->save();
+                    }
+                } else {
+                    Destination::create([
+                        'name' => $req['name'],
+                        'slug' => $req['slug'],
+                        'category' => $req['category'],
+                        'area' => $req['area'],
+                        'is_active' => true,
+                        'is_featured' => false,
+                    ]);
+                }
+            }
+        }
+
         if ($user->isAdmin()) {
             $destinations = Destination::orderBy('name')->get();
         } else {
