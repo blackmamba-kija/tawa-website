@@ -60,4 +60,9 @@ class Destination extends Model
     {
         return $this->hasMany(Publication::class)->orderBy('created_at', 'desc');
     }
+
+    public function broadcasts()
+    {
+        return $this->hasMany(Announcement::class)->orderBy('created_at', 'desc');
+    }
 }
