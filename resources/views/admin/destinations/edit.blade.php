@@ -137,11 +137,12 @@
 
                 <!-- ZONE 03: MEDIA & LIBRARY -->
                 <div id="tab-library" class="tab-content space-y-8 hidden animate-fade-up">
+                    <!-- Photo Gallery -->
                     <div class="bg-white/[0.04] p-10 rounded-[3rem] border border-white/5 shadow-2xl">
                         <div class="flex items-center justify-between mb-8">
                             <div>
-                                <h3 class="text-xs font-black text-white/90 uppercase tracking-widest">Visual Discovery Gallery</h3>
-                                <p class="text-[9px] font-bold text-white/30 uppercase mt-1">Institutional Photo Collection</p>
+                                <h3 class="text-xs font-black text-white/90 uppercase tracking-widest">Photo Gallery</h3>
+                                <p class="text-[9px] font-bold text-white/30 uppercase mt-1">Property Visual Collection</p>
                             </div>
                             <input type="file" name="gallery_new[]" multiple class="hidden" id="gallery-input" accept="image/*">
                             <button type="button" onclick="document.getElementById('gallery-input').click()" class="px-8 py-3 bg-tawa-gold text-tawa-green text-[10px] font-black uppercase tracking-widest rounded-full hover:bg-white transition-all shadow-xl shadow-tawa-gold/20">Add Photos</button>
@@ -151,53 +152,76 @@
                             @foreach($destination->gallery as $g)
                                 <div class="group relative aspect-square rounded-3xl overflow-hidden border border-white/5 shadow-2xl">
                                     <img src="{{ $g->image_path }}" class="w-full h-full object-cover group-hover:scale-110 transition-all duration-700">
-                                    <div class="absolute inset-0 bg-red-600/90 flex items-center justify-center translate-y-full group-hover:translate-y-0 transition-transform backdrop-blur-sm cursor-pointer" onclick="if(confirm('Wipe Asset?')) document.getElementById('wipe-photo-{{ $g->id }}').submit()">
-                                        <span class="text-[10px] font-black text-white uppercase tracking-widest">Wipe Photo</span>
+                                    <div class="absolute inset-0 bg-red-600/90 flex items-center justify-center translate-y-full group-hover:translate-y-0 transition-transform backdrop-blur-sm cursor-pointer" onclick="if(confirm('Delete Photo?')) document.getElementById('wipe-photo-{{ $g->id }}').submit()">
+                                        <span class="text-[10px] font-black text-white uppercase tracking-widest">Delete</span>
                                     </div>
                                 </div>
                             @endforeach
                         </div>
                     </div>
 
-                    <!-- Unified Content Modules -->
+                    <!-- Simplified Media Modules -->
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-                        <!-- Intelligence Station (News) -->
-                        <div class="bg-white/[0.04] p-10 rounded-[3rem] border border-white/5">
+                        <!-- News & Events -->
+                        <div class="bg-white/[0.04] p-10 rounded-[3rem] border border-white/5 shadow-xl">
                             <h4 class="text-xs font-black text-white/50 uppercase tracking-[0.3em] mb-6 flex items-center gap-2">
                                 <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z" /></svg>
-                                Intelligence Feed
+                                Latest News & Events
                             </h4>
-                            <div class="space-y-4 max-h-48 overflow-y-auto pr-4 mb-8 custom-scrollbar">
+                            <div class="space-y-4 max-h-[200px] overflow-y-auto pr-4 mb-4 custom-scrollbar">
                                 @forelse($destination->news as $news)
                                     <div class="p-4 bg-white/5 rounded-2xl border border-white/5 flex items-center justify-between group">
                                         <div class="min-w-0 flex-1 pr-4">
                                             <p class="text-[11px] font-black text-white truncate">{{ $news->title }}</p>
-                                            <p class="text-[8px] text-white/20 uppercase tracking-widest mt-1">{{ $news->date }}</p>
+                                            <p class="text-[8px] text-white/40 uppercase tracking-widest mt-1">{{ $news->date }}</p>
                                         </div>
                                         <form method="POST" action="{{ route('admin.media-centre.news.destroy', $news) }}">
                                             @csrf @method('DELETE')
-                                            <button class="text-white/10 hover:text-red-400 p-2 text-lg">×</button>
+                                            <button class="text-white/10 hover:text-red-400 p-2 text-xl">×</button>
                                         </form>
                                     </div>
                                 @empty
-                                    <p class="text-[10px] text-white/10 uppercase italic text-center py-4 font-black">Empty Bulletin</p>
+                                    <p class="text-[10px] text-white/20 uppercase italic text-center py-8">No news found</p>
                                 @endforelse
                             </div>
-                            <!-- Publish Sub-Form (Simplified) -->
                             <div class="pt-6 border-t border-white/10 space-y-4">
-                                <p class="text-[9px] font-black text-white/20 uppercase tracking-widest text-center">New Intelligence Unit</p>
-                                <input type="text" placeholder="Headline..." class="w-full bg-white/5 rounded-xl border border-white/10 px-5 py-3.5 text-xs text-white outline-none focus:border-tawa-gold">
-                                <button type="button" onclick="alert('Please use the News & Events main menu for advanced publishing. This quick-link is currently in sync mode.')" class="w-full py-3.5 bg-tawa-gold/10 border border-tawa-gold/20 text-tawa-gold text-[9px] font-black uppercase tracking-[0.2em] rounded-xl hover:bg-tawa-gold hover:text-tawa-green transition-all shadow-lg">Draft Broadcast</button>
+                                <p class="text-[9px] font-black text-white/30 uppercase tracking-[0.2em] text-center">Add New News</p>
+                                <button type="button" onclick="alert('Please use the News & Events menu to post full stories.')" class="w-full py-4 bg-tawa-gold/10 border border-tawa-gold/20 text-tawa-gold text-[10px] font-black uppercase tracking-[0.1em] rounded-xl hover:bg-tawa-gold hover:text-tawa-green transition-all">Post News Now</button>
                             </div>
                         </div>
 
-                        <!-- Archive Vault (Books) -->
-                        <div class="bg-white/[0.04] p-10 rounded-[3rem] border border-white/5">
+                        <!-- Announcements / Broadcasts -->
+                        <div class="bg-white/[0.04] p-10 rounded-[3rem] border border-white/5 shadow-xl">
+                            <h4 class="text-xs font-black text-white/50 uppercase tracking-[0.3em] mb-6 flex items-center gap-2">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z" /></svg>
+                                Property Announcements
+                            </h4>
+                            <div class="space-y-4 max-h-[200px] overflow-y-auto pr-4 mb-4 custom-scrollbar">
+                                @forelse($destination->broadcasts as $bc)
+                                    <div class="p-4 bg-white/5 rounded-2xl border border-white/5 flex items-center justify-between group">
+                                        <div class="min-w-0 flex-1 pr-4">
+                                            <p class="text-[11px] font-black text-white truncate">{{ $bc->message }}</p>
+                                            <p class="text-[8px] text-white/40 uppercase tracking-widest mt-1">{{ $bc->created_at->format('d M Y') }}</p>
+                                        </div>
+                                        <button type="button" class="text-white/10 hover:text-red-400 p-2 text-xl">×</button>
+                                    </div>
+                                @empty
+                                    <p class="text-[10px] text-white/20 uppercase italic text-center py-8">No announcements found</p>
+                                @endforelse
+                            </div>
+                            <div class="pt-6 border-t border-white/10 space-y-4">
+                                <p class="text-[9px] font-black text-white/30 uppercase tracking-[0.2em] text-center">Add Announcement</p>
+                                <button type="button" onclick="alert('Please use the Announcements menu for global broadcasts.')" class="w-full py-4 bg-tawa-green/40 border border-white/10 text-white text-[10px] font-black uppercase tracking-[0.1em] rounded-xl hover:bg-white hover:text-tawa-green transition-all">Quick Broadcast</button>
+                            </div>
+                        </div>
+
+                        <!-- Books & Guides -->
+                        <div class="bg-white/[0.04] p-10 rounded-[3rem] border border-white/5 shadow-xl md:col-span-2">
                             <h4 class="text-xs font-black text-white/50 uppercase tracking-[0.3em] mb-6 flex items-center gap-2">
                                 <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.168 0.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332 0.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332 0.477-4.5 1.253" /></svg>
-                                Archive Vault
+                                Books & Publications
                             </h4>
-                            <div class="space-y-4 max-h-48 overflow-y-auto pr-4 mb-8 custom-scrollbar">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                                 @forelse($destination->publications as $pub)
                                     <div class="p-4 bg-white/5 rounded-2xl border border-white/5 flex items-center justify-between group">
                                         <div class="min-w-0 flex-1 pr-4">
@@ -206,17 +230,14 @@
                                         </div>
                                         <form method="POST" action="{{ route('admin.media-centre.publications.destroy', $pub) }}">
                                             @csrf @method('DELETE')
-                                            <button class="text-white/10 hover:text-red-400 p-2 text-lg">×</button>
+                                            <button class="text-white/10 hover:text-red-400 p-2 text-xl">×</button>
                                         </form>
                                     </div>
                                 @empty
-                                    <p class="text-[10px] text-white/10 uppercase italic text-center py-4 font-black">No Records</p>
+                                    <div class="md:col-span-2 text-center py-6">
+                                        <p class="text-[10px] text-white/20 uppercase italic font-black">No manuals or guides linked</p>
+                                    </div>
                                 @endforelse
-                            </div>
-                            <div class="pt-6 border-t border-white/10 space-y-4">
-                                <p class="text-[9px] font-black text-white/20 uppercase tracking-widest text-center">New Publication</p>
-                                <input type="text" placeholder="Document Title..." class="w-full bg-white/5 rounded-xl border border-white/10 px-5 py-3.5 text-xs text-white outline-none focus:border-tawa-gold">
-                                <button type="button" onclick="alert('Please use the Publications main menu for document uploads.')" class="w-full py-3.5 bg-tawa-gold/10 border border-tawa-gold/20 text-tawa-gold text-[9px] font-black uppercase tracking-[0.2em] rounded-xl hover:bg-tawa-gold hover:text-tawa-green transition-all shadow-lg italic">Archive Document</button>
                             </div>
                         </div>
                     </div>
