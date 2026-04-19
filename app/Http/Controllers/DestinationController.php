@@ -296,16 +296,14 @@ class DestinationController extends Controller
         }
 
         // Handle Publication Upload
-        if ($request->filled('publication_title')) {
+        if ($request->filled('publication_title') && $request->hasFile('publication_file')) {
             $pubData = [
                 'title' => $request->publication_title,
                 'slug' => \Illuminate\Support\Str::slug($request->publication_title) . '-' . time(),
                 'destination_id' => $destination->id,
-                'is_active' => true
+                'is_active' => true,
+                'file_path' => $request->file('publication_file')->store('publications', 'public')
             ];
-            if ($request->hasFile('publication_file')) {
-                $pubData['file_path'] = $request->file('publication_file')->store('publications', 'public');
-            }
             \App\Models\Publication::create($pubData);
         }
 
