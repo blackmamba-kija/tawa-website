@@ -16,36 +16,36 @@
                 
                 <!-- Terminal Tab Switcher -->
                 <div class="flex items-center gap-1 bg-white/[0.03] p-1.5 rounded-full border border-white/5 backdrop-blur-xl sticky top-4 z-50 shadow-2xl">
-                    <button type="button" onclick="switchTab('tab-identity')" id="btn-tab-identity" class="tab-btn flex-1 py-3.5 px-6 rounded-full text-[10px] font-black uppercase tracking-[0.2em] transition-all bg-tawa-gold text-tawa-green shadow-xl">01. Identity</button>
-                    <button type="button" onclick="switchTab('tab-safari')" id="btn-tab-safari" class="tab-btn flex-1 py-3.5 px-6 rounded-full text-[10px] font-black uppercase tracking-[0.2em] transition-all text-white/40 hover:text-white">02. Safari Deck</button>
-                    <button type="button" onclick="switchTab('tab-library')" id="btn-tab-library" class="tab-btn flex-1 py-3.5 px-6 rounded-full text-[10px] font-black uppercase tracking-[0.2em] transition-all text-white/40 hover:text-white">03. Library</button>
+                    <button type="button" onclick="switchTab('tab-identity')" id="btn-tab-identity" class="tab-btn flex-1 py-3.5 px-6 rounded-full text-[10px] font-black uppercase tracking-[0.2em] transition-all bg-tawa-gold text-tawa-green shadow-xl">01. Identity Architecture</button>
+                    <button type="button" onclick="switchTab('tab-safari')" id="btn-tab-safari" class="tab-btn flex-1 py-3.5 px-6 rounded-full text-[10px] font-black uppercase tracking-[0.2em] transition-all text-white/70 hover:text-white">02. Safari Deck</button>
+                    <button type="button" onclick="switchTab('tab-library')" id="btn-tab-library" class="tab-btn flex-1 py-3.5 px-6 rounded-full text-[10px] font-black uppercase tracking-[0.2em] transition-all text-white/70 hover:text-white">03. Media Library</button>
                 </div>
 
                 <!-- ZONE 01: IDENTITY ARCHITECTURE -->
                 <div id="tab-identity" class="tab-content space-y-8 animate-fade-up">
                     <div class="bg-white/[0.04] p-10 rounded-[3rem] border border-white/5 shadow-2xl relative overflow-hidden">
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
-                            <div class="md:col-span-2 border-b border-white/5 pb-6">
-                                <h3 class="text-xs font-black text-white/20 uppercase tracking-[0.4em]">Institutional DNA</h3>
+                            <div class="md:col-span-2 border-b border-white/10 pb-6">
+                                <h3 class="text-xs font-black text-white/60 uppercase tracking-[0.4em]">Institutional DNA Architecture</h3>
                             </div>
                             
                             <div class="space-y-3">
-                                <label class="text-[9px] font-black text-white/40 uppercase tracking-widest px-1">Institutional Name</label>
+                                <label class="text-[9px] font-black text-white/70 uppercase tracking-widest px-1">Institutional Name</label>
                                 <input type="text" name="name" value="{{ old('name', $destination->name) }}" class="w-full bg-white/5 rounded-2xl border border-white/10 px-6 py-4 text-sm font-bold text-white focus:border-tawa-gold outline-none transition-all" required>
                             </div>
 
                             <div class="space-y-3">
-                                <label class="text-[9px] font-black text-white/40 uppercase tracking-widest px-1">Classification / Type</label>
+                                <label class="text-[9px] font-black text-white/70 uppercase tracking-widest px-1">Classification / Type</label>
                                 <input type="text" name="category" value="{{ old('category', $destination->category) }}" class="w-full bg-white/5 rounded-2xl border border-white/10 px-6 py-4 text-sm font-bold text-white focus:border-tawa-gold outline-none transition-all" placeholder="e.g. Game Reserve">
                             </div>
 
                             <div class="md:col-span-2 space-y-3">
-                                <label class="text-[9px] font-black text-white/40 uppercase tracking-widest px-1">Executive Summary (Brief)</label>
+                                <label class="text-[9px] font-black text-white/70 uppercase tracking-widest px-1">Executive Summary (Brief)</label>
                                 <textarea name="description" rows="3" class="w-full bg-white/5 rounded-2xl border border-white/10 px-6 py-4 text-sm font-bold text-white focus:border-tawa-gold outline-none transition-all resize-none">{{ old('description', $destination->description) }}</textarea>
                             </div>
 
                             <div class="md:col-span-2 space-y-3">
-                                <label class="text-[9px] font-black text-white/40 uppercase tracking-widest px-1">Detailed Heritage & Environment</label>
+                                <label class="text-[9px] font-black text-white/70 uppercase tracking-widest px-1">Detailed Heritage & Environment</label>
                                 <textarea name="about_content" rows="12" class="w-full bg-white/5 rounded-2xl border border-white/10 px-6 py-4 text-sm font-bold text-white focus:border-tawa-gold outline-none transition-all custom-scrollbar">{{ old('about_content', $destination->about_content) }}</textarea>
                             </div>
                         </div>
@@ -106,11 +106,14 @@
 
                 <!-- ZONE 03: MEDIA & LIBRARY -->
                 <div id="tab-library" class="tab-content space-y-8 hidden animate-fade-up">
-                    <div class="bg-white/[0.04] p-10 rounded-[3rem] border border-white/5">
+                    <div class="bg-white/[0.04] p-10 rounded-[3rem] border border-white/5 shadow-2xl">
                         <div class="flex items-center justify-between mb-8">
-                            <h3 class="text-[10px] font-black text-white/20 uppercase tracking-widest">Visual Discovery Gallery</h3>
-                            <input type="file" name="gallery_new[]" multiple class="hidden" id="gallery-input" onchange="this.form.submit()">
-                            <button type="button" onclick="document.getElementById('gallery-input').click()" class="px-5 py-2 bg-tawa-gold/10 border border-tawa-gold/20 text-tawa-gold text-[9px] font-black uppercase tracking-widest rounded-full hover:bg-tawa-gold hover:text-tawa-green transition-all">Upload Assets</button>
+                            <div>
+                                <h3 class="text-xs font-black text-white/90 uppercase tracking-widest">Visual Discovery Gallery</h3>
+                                <p class="text-[9px] font-bold text-white/30 uppercase mt-1">Institutional Photo Collection</p>
+                            </div>
+                            <input type="file" name="gallery_new[]" multiple class="hidden" id="gallery-input" accept="image/*">
+                            <button type="button" onclick="document.getElementById('gallery-input').click()" class="px-8 py-3 bg-tawa-gold text-tawa-green text-[10px] font-black uppercase tracking-widest rounded-full hover:bg-white transition-all shadow-xl shadow-tawa-gold/20">Add Photos</button>
                         </div>
                         
                         <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
