@@ -175,10 +175,7 @@
                                             <p class="text-[11px] font-black text-white truncate">{{ $news->title }}</p>
                                             <p class="text-[8px] text-white/40 uppercase tracking-widest mt-1">{{ $news->date }}</p>
                                         </div>
-                                        <form method="POST" action="{{ route('admin.media-centre.news.destroy', $news) }}">
-                                            @csrf @method('DELETE')
-                                            <button class="text-white/10 hover:text-red-400 p-2 text-xl">×</button>
-                                        </form>
+                                        <button type="button" onclick="if(confirm('Delete News?')) document.getElementById('delete-news-{{ $news->id }}').submit()" class="text-white/10 hover:text-red-400 p-2 text-xl">×</button>
                                     </div>
                                 @empty
                                     <p class="text-[10px] text-white/20 uppercase italic text-center py-8">No news found</p>
@@ -239,10 +236,7 @@
                                                 <p class="text-[11px] font-black text-white truncate">{{ $pub->title }}</p>
                                                 <p class="text-[8px] text-white/20 uppercase tracking-widest mt-1">{{ $pub->type }}</p>
                                             </div>
-                                            <form method="POST" action="{{ route('admin.media-centre.publications.destroy', $pub) }}">
-                                                @csrf @method('DELETE')
-                                                <button class="text-white/10 hover:text-red-400 p-2 text-xl">×</button>
-                                            </form>
+                                            <button type="button" onclick="if(confirm('Delete Publication?')) document.getElementById('delete-pub-{{ $pub->id }}').submit()" class="text-white/10 hover:text-red-400 p-2 text-xl">×</button>
                                         </div>
                                     @empty
                                         <div class="text-center py-6">
@@ -301,10 +295,12 @@
                 <div class="grid grid-cols-2 gap-4">
                     <div class="bg-white/5 p-4 rounded-2xl border border-white/5 text-center">
                         <p class="text-[8px] font-black text-white/50 uppercase tracking-widest mb-2">Show Online</p>
+                        <input type="hidden" name="is_active" value="0">
                         <input type="checkbox" name="is_active" value="1" {{ $destination->is_active ? 'checked' : '' }} class="w-10 h-5 rounded-full bg-white/10 border-0 focus:ring-0 text-tawa-green cursor-pointer">
                     </div>
                     <div class="bg-white/5 p-4 rounded-2xl border border-white/5 text-center">
                         <p class="text-[8px] font-black text-white/50 uppercase tracking-widest mb-2">Feature Post</p>
+                        <input type="hidden" name="is_featured" value="0">
                         <input type="checkbox" name="is_featured" value="1" {{ $destination->is_featured ? 'checked' : '' }} class="w-10 h-5 rounded-full bg-white/10 border-0 focus:ring-0 text-tawa-gold cursor-pointer">
                     </div>
                 </div>
@@ -332,6 +328,18 @@
 <div class="hidden">
     @foreach($destination->gallery as $g)
         <form id="wipe-photo-{{ $g->id }}" action="{{ route('admin.destinations.gallery.destroy', ['id' => $g->id]) }}" method="POST">
+            @csrf @method('DELETE')
+        </form>
+    @endforeach
+
+    @foreach($destination->news as $news)
+        <form id="delete-news-{{ $news->id }}" action="{{ route('admin.media-centre.news.destroy', $news) }}" method="POST">
+            @csrf @method('DELETE')
+        </form>
+    @endforeach
+
+    @foreach($destination->publications as $pub)
+        <form id="delete-pub-{{ $pub->id }}" action="{{ route('admin.media-centre.publications.destroy', $pub) }}" method="POST">
             @csrf @method('DELETE')
         </form>
     @endforeach
