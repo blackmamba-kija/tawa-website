@@ -301,11 +301,13 @@
         document.getElementById(tabId).classList.remove('hidden');
         document.querySelectorAll('.tab-btn').forEach(b => {
             b.classList.remove('bg-tawa-gold', 'text-tawa-green', 'shadow-xl');
-            b.classList.add('text-white/40');
+            b.classList.add('text-white/60');
         });
         const activeBtn = document.getElementById('btn-' + tabId);
         activeBtn.classList.add('bg-tawa-gold', 'text-tawa-green', 'shadow-xl');
-        activeBtn.classList.remove('text-white/40');
+        activeBtn.classList.remove('text-white/60');
+    }
+
     function addTour() {
         const deck = document.getElementById('tours-deck');
         const count = deck.children.length;
