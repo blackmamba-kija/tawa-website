@@ -78,8 +78,9 @@
                                                 <div class="space-y-4">
                                                     <label class="text-[9px] font-black text-white/70 uppercase tracking-widest px-1">Tour Image</label>
                                                     <div class="relative h-24 rounded-xl overflow-hidden border border-white/5">
-                                                        <img src="{{ isset($tour['image']) ? asset('storage/' . $tour['image']) : '' }}" class="w-full h-full object-cover opacity-50">
-                                                        <input type="file" name="tours[{{ $index }}][photo]" class="absolute inset-0 opacity-0 cursor-pointer">
+                                                        <input type="hidden" name="tours[{{ $index }}][existing_image]" value="{{ $tour['image'] ?? '' }}">
+                                                        <img src="{{ !empty($tour['image']) ? asset('storage/' . $tour['image']) : '' }}" class="w-full h-full object-cover opacity-50">
+                                                        <input type="file" name="tours[{{ $index }}][photo]" onchange="this.previousElementSibling.src = URL.createObjectURL(this.files[0]); this.previousElementSibling.classList.remove('opacity-50')" class="absolute inset-0 opacity-0 cursor-pointer">
                                                     </div>
                                                     <label class="flex items-center gap-2 px-1">
                                                         <input type="checkbox" name="tours[{{ $index }}][is_exclusive]" value="1" {{ !empty($tour['is_exclusive']) ? 'checked' : '' }} class="w-4 h-4 rounded border-white/10 bg-white/5 text-tawa-gold focus:ring-tawa-gold/20">
@@ -268,16 +269,15 @@
             <div class="bg-white/[0.04] p-8 rounded-[3rem] border border-white/5 shadow-2xl relative overflow-hidden backdrop-blur-xl">
                 <p class="text-[9px] font-black text-white/70 uppercase tracking-[0.3em] mb-4">Main Profile Photo</p>
                 <div class="relative w-full aspect-[4/5] rounded-[2rem] bg-black/20 overflow-hidden group/id border border-white/5 shadow-2xl cursor-pointer" onclick="document.querySelector('[name=profile_image]').click()">
-                    @if($destination->getRawOriginal('image'))
-                        <img id="id-preview-img" src="{{ $destination->image }}" class="w-full h-full object-cover group-hover/id:scale-110 transition-all duration-1000">
-                    @else
-                        <div class="w-full h-full flex items-center justify-center text-white/5 font-black text-[10px] italic">NO_PHOTO</div>
+                    <img id="id-preview-img" src="{{ $destination->image ?: '' }}" class="w-full h-full object-cover group-hover/id:scale-110 transition-all duration-1000 {{ $destination->getRawOriginal('image') ? '' : 'hidden' }}">
+                    @if(!$destination->getRawOriginal('image'))
+                        <div id="no-photo-overlay" class="absolute inset-0 w-full h-full flex items-center justify-center text-white/5 font-black text-[10px] italic">NO_PHOTO</div>
                     @endif
                     <div class="absolute inset-0 bg-black/60 opacity-0 group-hover/id:opacity-100 transition-all flex items-center justify-center backdrop-blur-sm">
                         <span class="text-[9px] font-black text-white uppercase tracking-widest px-5 py-2.5 border border-white/30 rounded-full bg-white/10">Change Photo</span>
                     </div>
                 </div>
-                <input type="file" name="profile_image" onchange="document.getElementById('id-preview-img').src = URL.createObjectURL(this.files[0])" class="hidden">
+                <input type="file" name="profile_image" onchange="document.getElementById('id-preview-img').src = URL.createObjectURL(this.files[0]); document.getElementById('id-preview-img').classList.remove('hidden'); if(document.getElementById('no-photo-overlay')) document.getElementById('no-photo-overlay').classList.add('hidden');" class="hidden">
             </div>
 
             <!-- Terminal Controls -->
