@@ -41,23 +41,22 @@
     @endif
     
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-        <!-- Main Architecture Column -->
-        <div class="lg:col-span-8 space-y-10">
-            <div class="bg-white/[0.04] p-10 rounded-[2.5rem] shadow-2xl border border-white/5 backdrop-blur-sm relative overflow-hidden">
-                <div class="absolute top-0 left-0 w-2 h-full bg-tawa-gold/20"></div>
-                
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-8">
-                    <div class="md:col-span-2 border-b border-white/5 pb-6 mb-2">
-                        <div class="flex items-center justify-between">
-                            <h3 class="text-xl font-display font-black text-white tracking-tight uppercase flex items-center gap-3">
-                                <span class="w-10 h-10 rounded-xl bg-tawa-gold/10 flex items-center justify-center text-tawa-gold text-xs border border-tawa-gold/20 font-mono">01</span>
-                                Identity Architecture
-                            </h3>
-                            <div class="px-3 py-1 bg-tawa-gold/5 border border-tawa-gold/20 rounded-full">
-                                <span class="text-[8px] font-black text-tawa-gold uppercase tracking-widest">Public Data</span>
-                            </div>
+        <!-- Dashboard Main Wing (Col 8) -->
+        <div class="lg:col-span-8">
+            <!-- Content Tab Switcher -->
+            <div class="flex items-center gap-1 bg-white/5 p-1.5 rounded-[1.5rem] border border-white/5 mb-8 backdrop-blur-md">
+                <button type="button" onclick="switchTab('tab-core')" id="btn-tab-core" class="tab-btn flex-1 py-3 px-6 rounded-2xl text-[10px] font-black uppercase tracking-[0.2em] transition-all bg-tawa-gold text-tawa-green shadow-xl">01. Identity</button>
+                <button type="button" onclick="switchTab('tab-safari')" id="btn-tab-safari" class="tab-btn flex-1 py-3 px-6 rounded-2xl text-[10px] font-black uppercase tracking-[0.2em] transition-all text-white/40 hover:text-white">02. Safari Deck</button>
+                <button type="button" onclick="switchTab('tab-media')" id="btn-tab-media" class="tab-btn flex-1 py-3 px-6 rounded-2xl text-[10px] font-black uppercase tracking-[0.2em] transition-all text-white/40 hover:text-white">03. Library</button>
+            </div>
+
+            <!-- Tab: Core Identity -->
+            <div id="tab-core" class="tab-content space-y-8 animate-fade-in">
+                <div class="bg-white/[0.04] p-10 rounded-[2.5rem] shadow-2xl border border-white/5 relative overflow-hidden">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div class="md:col-span-2 border-b border-white/5 pb-4 mb-2">
+                            <h3 class="text-xs font-black text-white/20 uppercase tracking-[0.3em]">Institutional DNA</h3>
                         </div>
-                    </div>
                     
                     <div>
                         <label class="block text-[10px] font-black text-white/40 uppercase tracking-widest mb-3">Institutional Name</label>
@@ -142,19 +141,72 @@
             </div>
         </div>
 
-        <!-- Global Intelligence & Media (Col Span 4) -->
-        <div class="lg:col-span-4 space-y-10">
-            <div class="bg-white/[0.04] p-8 rounded-[2.5rem] shadow-2xl border border-white/5 backdrop-blur-sm relative overflow-hidden">
+        <!-- Dashboard Command Center (Col 4) -->
+        <div class="lg:col-span-4 space-y-8">
+            <div class="bg-white/[0.04] p-8 rounded-[2.5rem] shadow-2xl border border-white/5 backdrop-blur-md relative overflow-hidden">
                 <div class="absolute top-0 right-0 w-full h-1 bg-gradient-to-l from-tawa-gold/40 to-transparent"></div>
                 
-                <div class="border-b border-white/5 pb-5 mb-8 flex items-center justify-between">
-                    <div class="flex items-center gap-2">
-                        <div class="w-8 h-8 rounded-lg bg-tawa-gold/10 flex items-center justify-center text-tawa-gold border border-tawa-gold/10 shadow-lg">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
+                <p class="text-[9px] font-black text-white/20 uppercase tracking-[0.2em] mb-4">Core Identity Preview</p>
+                <div class="space-y-6">
+                    <!-- Photo Control -->
+                    <div class="relative w-full aspect-[4/3] rounded-2xl bg-black/20 overflow-hidden group/id border border-white/5 shadow-inner cursor-pointer" onclick="document.querySelector('[name=featured_image]').click()">
+                        @if($destination->getRawOriginal('image'))
+                            <img id="id-visual" src="{{ $destination->image }}" class="w-full h-full object-cover group-hover/id:scale-110 transition-all duration-1000">
+                        @else
+                            <div class="w-full h-full flex items-center justify-center text-white/5 font-black text-[10px] italic">NO_VISUAL_SET</div>
+                        @endif
+                        <div class="absolute inset-0 bg-black/60 opacity-0 group-hover/id:opacity-100 transition-all flex items-center justify-center backdrop-blur-sm">
+                            <span class="text-[9px] font-black text-white uppercase tracking-widest px-4 py-2 border border-white/20 rounded-full bg-white/10 italic">Modify Console Visual</span>
                         </div>
-                        <h3 class="text-[10px] font-black text-white/30 tracking-[0.2em] uppercase">Visual Assets</h3>
+                    </div>
+                    <input type="file" name="featured_image" onchange="document.getElementById('id-visual').src = URL.createObjectURL(this.files[0])" class="hidden">
+
+                    <!-- Metric Toggle Deck -->
+                    <div class="grid grid-cols-2 gap-4 pt-4 border-t border-white/5">
+                        <div class="bg-white/5 p-4 rounded-2xl border border-white/5">
+                            <p class="text-[8px] font-black text-white/20 uppercase tracking-widest mb-2">Unit Status</p>
+                            <label class="relative inline-flex items-center cursor-pointer">
+                                <input type="checkbox" name="is_active" value="1" {{ $destination->is_active ? 'checked' : '' }} class="sr-only peer">
+                                <div class="w-10 h-5 bg-white/10 rounded-full peer peer-checked:bg-tawa-green after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:after:translate-x-5"></div>
+                            </label>
+                        </div>
+                        <div class="bg-white/5 p-4 rounded-2xl border border-white/5">
+                            <p class="text-[8px] font-black text-white/20 uppercase tracking-widest mb-2">Promote</p>
+                            <label class="relative inline-flex items-center cursor-pointer">
+                                <input type="checkbox" name="is_featured" value="1" {{ $destination->is_featured ? 'checked' : '' }} class="sr-only peer">
+                                <div class="w-10 h-5 bg-white/10 rounded-full peer peer-checked:bg-tawa-gold after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:after:translate-x-5"></div>
+                            </label>
+                        </div>
                     </div>
                 </div>
+            </div>
+
+            <div class="sticky top-10 space-y-4">
+                <button type="submit" class="w-full bg-tawa-gold hover:bg-white text-tawa-green px-8 py-5 rounded-[2rem] font-black text-[11px] uppercase tracking-[0.3em] shadow-2xl transition-all transform hover:scale-[1.02] active:scale-95 border border-tawa-gold flex items-center justify-center gap-4">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg>
+                    Commit Changes
+                </button>
+                <div class="p-6 bg-tawa-green/30 border border-white/5 rounded-[2rem] backdrop-blur-md">
+                    <p class="text-[9px] font-black text-white/40 uppercase tracking-widest leading-relaxed italic text-center">Finalize console parameters to synchronize with the Global Terminal.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tab Script System -->
+    <script>
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.add('hidden'));
+            document.getElementById(tabId).classList.remove('hidden');
+            document.querySelectorAll('.tab-btn').forEach(b => {
+                b.classList.remove('bg-tawa-gold', 'text-tawa-green', 'shadow-xl');
+                b.classList.add('text-white/40');
+            });
+            const activeBtn = document.getElementById('btn-' + tabId);
+            activeBtn.classList.add('bg-tawa-gold', 'text-tawa-green', 'shadow-xl');
+            activeBtn.classList.remove('text-white/40');
+        }
+    </script>
 
                 <div class="space-y-8 mb-8">
                     <!-- Carousel Portrait Preview -->
