@@ -174,7 +174,7 @@
                                     <div class="p-4 bg-white/5 rounded-2xl border border-white/5 flex items-center justify-between group">
                                         <div class="min-w-0 flex-1 pr-4">
                                             <p class="text-[11px] font-black text-white truncate">{{ $news->title }}</p>
-                                            <p class="text-[8px] text-white/40 uppercase tracking-widest mt-1">{{ $news->date }}</p>
+                                            <p class="text-[8px] text-white/40 uppercase tracking-widest mt-1">{{ $news->date ? $news->date->format('d M Y') : 'N/A' }}</p>
                                         </div>
                                         <button type="button" onclick="if(confirm('Delete News?')) document.getElementById('delete-news-{{ $news->id }}').submit()" class="text-white/10 hover:text-red-400 p-2 text-xl">×</button>
                                     </div>
