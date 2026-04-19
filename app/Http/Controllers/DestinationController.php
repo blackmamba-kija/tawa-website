@@ -279,4 +279,24 @@ class DestinationController extends Controller
         
         return back()->with('success', 'Gallery image wiped successfully.');
     }
+    public function repair()
+    {
+        $essential = [
+            ['id' => 33, 'name' => 'Wami Mbiki Game Reserve', 'slug' => 'wami-mbiki', 'category' => 'Game Reserve', 'is_active' => true],
+            ['name' => 'Pande Game Reserve', 'slug' => 'pande', 'category' => 'Game Reserve', 'is_active' => true],
+            ['name' => 'Selous Game Reserve', 'slug' => 'selous', 'category' => 'Game Reserve', 'is_active' => true],
+            ['name' => 'Kijereshi Game Reserve', 'slug' => 'kijereshi', 'category' => 'Game Reserve', 'is_active' => true],
+            ['name' => 'Maswa Game Reserve', 'slug' => 'maswa', 'category' => 'Game Reserve', 'is_active' => true],
+        ];
+
+        $restored = 0;
+        foreach ($essential as $item) {
+            if (!\App\Models\Destination::where('slug', $item['slug'])->exists()) {
+                \App\Models\Destination::create($item);
+                $restored++;
+            }
+        }
+
+        return redirect()->route('admin.destinations.index')->with('success', "$restored destinations have been restored! Check your list now.");
+    }
 }
