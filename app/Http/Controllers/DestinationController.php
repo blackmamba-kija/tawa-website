@@ -241,19 +241,42 @@ class DestinationController extends Controller
     {
         if (!auth()->user()->isAdmin()) abort(403);
         
-        // Delete gallery images if they exist
+        // Delete gallery images if they exist - with null safety
         foreach ($destination->gallery as $item) {
-            \Illuminate\Support\Facades\Storage::disk('public')->delete($item->image_path);
+            if (!empty($item->getRawOriginal('image_path'))) {
+                try {
+                    \Illuminate\Support\Facades\Storage::disk('public')->delete($item->getRawOriginal('image_path'));
+                } catch (\Exception $e) {}
+            }
             $item->delete();
         }
 
-        // Delete main image
-        if ($destination->image) {
-            \Illuminate\Support\Facades\Storage::disk('public')->delete($destination->image);
+        // Delete main image - with null safety
+        $mainImage = $destination->getRawOriginal('image');
+        if (!empty($mainImage)) {
+            try {
+                \Illuminate\Support\Facades\Storage::disk('public')->delete($mainImage);
+            } catch (\Exception $e) {}
         }
 
         $destination->delete();
 
         return redirect()->route('admin.destinations.index')->with('success', 'Protected area decommissioned successfully.');
+    }
+
+    public function destroyGallery($id)
+    {
+        $item = \App\Models\DestinationGallery::findOrFail($id);
+        
+        $path = $item->getRawOriginal('image_path');
+        if (!empty($path)) {
+            try {
+                \Illuminate\Support\Facades\Storage::disk('public')->delete($path);
+            } catch (\Exception $e) {}
+        }
+
+        $item->delete();
+        
+        return back()->with('success', 'Gallery image wiped successfully.');
     }
 }
