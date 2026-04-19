@@ -197,7 +197,7 @@
                                 Property Announcements
                             </h4>
                             <div class="space-y-4 max-h-[200px] overflow-y-auto pr-4 mb-4 custom-scrollbar">
-                                @forelse($destination->broadcasts as $bc)
+                                @forelse($destination->broadcasts ?? [] as $bc)
                                     <div class="p-4 bg-white/5 rounded-2xl border border-white/5 flex items-center justify-between group">
                                         <div class="min-w-0 flex-1 pr-4">
                                             <p class="text-[11px] font-black text-white truncate">{{ $bc->message }}</p>
@@ -222,7 +222,7 @@
                                 Books & Publications
                             </h4>
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                                @forelse($destination->publications as $pub)
+                                @forelse($destination->publications ?? [] as $pub)
                                     <div class="p-4 bg-white/5 rounded-2xl border border-white/5 flex items-center justify-between group">
                                         <div class="min-w-0 flex-1 pr-4">
                                             <p class="text-[11px] font-black text-white truncate">{{ $pub->title }}</p>
