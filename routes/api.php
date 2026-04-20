@@ -97,7 +97,6 @@ Route::get('/home', function () {
 
 Route::get('/destinations', function () {
     return response()->json(Destination::with('gallery')
-    return response()->json(Destination::with('gallery')
         ->where('is_active', true)
         ->orderBy('sort_order')
         ->get());
