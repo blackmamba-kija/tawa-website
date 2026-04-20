@@ -54,8 +54,14 @@ class ModerationController extends Controller
                     $item->item_type = $table;
                     $history->push($item);
                 }
-            } catch (\Exception $e) {
+            } catch (\Exception $e) {}
         }
+
+        $history = $history->sortByDesc(function($item) {
+            return $item->moderated_at ?? $item->updated_at;
+        })->take(50);
+
+        $totalPending = $pendingNews->count() + $pendingAnnouncements->count() + $pendingPublications->count() + $pendingDestinations->count() + $pendingMediaPhotos->count() + $pendingMediaVideos->count() + $pendingGalleryItems->count() + $pendingTestimonials->count();
 
         return view('admin.moderation.index', compact(
             'pendingNews', 
@@ -66,7 +72,8 @@ class ModerationController extends Controller
             'pendingMediaVideos',
             'pendingGalleryItems',
             'pendingTestimonials',
-            'history'
+            'history',
+            'totalPending'
         ));
     }
 
