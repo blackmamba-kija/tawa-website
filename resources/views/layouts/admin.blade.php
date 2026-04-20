@@ -230,7 +230,6 @@
             </a>
             @endif
             @endif
-            @endif
         </nav>
 
         <!-- User Profile -->

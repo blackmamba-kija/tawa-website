@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 class MediaVideo extends Model
 {
     protected $fillable = [
-        'video_url', 'video_file_path', 'is_youtube', 'thumbnail', 'title', 'description', 'category', 'is_featured', 'sort_order', 'status', 'created_by'
+        'video_url', 'video_file_path', 'is_youtube', 'thumbnail', 'title', 'description', 'category', 'is_featured', 'sort_order', 'status', 'created_by', 'moderated_by', 'moderated_at'
     ];
 
     protected $casts = [
@@ -38,5 +38,9 @@ class MediaVideo extends Model
         $value = str_replace(['http://localhost:8000', 'http://127.0.0.1:8000', '/storage/'], '', $value);
         if (str_starts_with($value, 'http')) return $value;
         return '/assets-media/' . ltrim($value, '/');
+    }
+    public function moderator()
+    {
+        return $this->belongsTo(User::class, 'moderated_by');
     }
 }

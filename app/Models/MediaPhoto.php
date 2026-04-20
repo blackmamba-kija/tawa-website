@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 class MediaPhoto extends Model
 {
     protected $fillable = [
-        'image_path', 'title', 'caption', 'category', 'is_featured', 'sort_order', 'status', 'created_by'
+        'image_path', 'title', 'caption', 'category', 'is_featured', 'sort_order', 'status', 'created_by', 'moderated_by', 'moderated_at'
     ];
 
     protected $casts = [
@@ -20,5 +20,9 @@ class MediaPhoto extends Model
         $value = preg_replace('#^https?://[^/]+#', '', $value);
         $value = preg_replace('/^\/?(storage\/|assets-media\/)+/', '', $value);
         return url('assets-media/' . ltrim($value, '/'));
+    }
+    public function moderator()
+    {
+        return $this->belongsTo(User::class, 'moderated_by');
     }
 }

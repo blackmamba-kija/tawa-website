@@ -9,7 +9,7 @@ class Destination extends Model
     protected $fillable = [
         'name', 'slug', 'image', 'area', 'highlight', 'description', 
         'about_content', 'category', 'is_active', 'is_featured', 'sort_order',
-        'tours', 'attractions', 'contact_phone', 'contact_email', 'zone_slug', 'safari_bg', 'status'
+        'tours', 'attractions', 'contact_phone', 'contact_email', 'zone_slug', 'safari_bg', 'status', 'moderated_by', 'moderated_at'
     ];
 
     protected static function boot()
@@ -74,5 +74,10 @@ class Destination extends Model
     public function broadcasts()
     {
         return $this->hasMany(Announcement::class)->orderBy('created_at', 'desc');
+    }
+
+    public function moderator()
+    {
+        return $this->belongsTo(User::class, 'moderated_by');
     }
 }
