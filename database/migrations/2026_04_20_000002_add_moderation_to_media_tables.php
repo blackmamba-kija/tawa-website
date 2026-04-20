@@ -20,6 +20,8 @@ return new class extends Migration
                 }
                 if (!Schema::hasColumn($t, 'created_by')) {
                     $table->unsignedBigInteger('created_by')->nullable();
+                    // Foreign key naming to avoid conflicts
+                    $table->foreign('created_by', $t.'_created_by_foreign')->references('id')->on('users')->onDelete('set null');
                 }
             });
         }
