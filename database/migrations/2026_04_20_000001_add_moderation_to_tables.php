@@ -15,18 +15,23 @@ return new class extends Migration
         
         foreach ($tables as $t) {
             Schema::table($t, function (Blueprint $table) use ($t) {
-                // Determine placement
-                $after = Schema::hasColumn($t, 'is_active') ? 'is_active' : (Schema::hasColumn($t, 'is_published') ? 'is_published' : null);
-                
                 // status: published, pending, rejected
-                if ($after) {
-                    $table->string('status')->default('published')->after($after);
-                } else {
-                    $table->string('status')->default('published');
+                if (!Schema::hasColumn($t, 'status')) {
+                    // Determine placement
+                    $after = Schema::hasColumn($t, 'is_active') ? 'is_active' : (Schema::hasColumn($t, 'is_published') ? 'is_published' : null);
+                    
+                    if ($after) {
+                        $table->string('status')->default('published')->after($after);
+                    } else {
+                        $table->string('status')->default('published');
+                    }
                 }
                 
-                if ($t !== 'destinations') {
-                    $table->unsignedBigInteger('created_by')->nullable()->after('status');
+                if ($t !== 'destinations' && !Schema::hasColumn($t, 'created_by')) {
+                    $table->unsignedBigInteger('created_by')->nullable();
+                    if (Schema::hasColumn($t, 'status')) {
+                        // Use a raw alter if we want specific placement but it's risky in migrations
+                    }
                     // Foreign key naming to avoid conflicts
                     $table->foreign('created_by', $t.'_created_by_foreign')->references('id')->on('users')->onDelete('set null');
                 }
