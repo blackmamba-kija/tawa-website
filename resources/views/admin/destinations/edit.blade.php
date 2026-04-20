@@ -388,11 +388,18 @@
         activeBtn.classList.remove('text-white/60');
     }
 
-    // Auto-restore last active tab on reload
+    // Auto-restore last active tab on reload or via URL
     window.onload = function() {
-        const lastTab = localStorage.getItem('tawa_active_tab');
-        if (lastTab && document.getElementById(lastTab)) {
-            switchTab(lastTab);
+        const urlParams = new URLSearchParams(window.location.search);
+        const urlTab = urlParams.get('tab');
+        
+        if (urlTab === 'safari') {
+            switchTab('tab-safari');
+        } else {
+            const lastTab = localStorage.getItem('tawa_active_tab');
+            if (lastTab && document.getElementById(lastTab)) {
+                switchTab(lastTab);
+            }
         }
     };
 

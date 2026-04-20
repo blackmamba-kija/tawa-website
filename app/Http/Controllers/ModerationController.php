@@ -24,6 +24,7 @@ class ModerationController extends Controller
         $pendingMediaPhotos = MediaPhoto::where('status', 'pending')->latest()->get();
         $pendingMediaVideos = MediaVideo::where('status', 'pending')->latest()->get();
         $pendingGalleryItems = DestinationGallery::where('status', 'pending')->with('destination')->latest()->get();
+        $pendingTestimonials = \App\Models\Testimonial::where('status', 'pending')->latest()->get();
 
         return view('admin.moderation.index', compact(
             'pendingNews', 
@@ -32,7 +33,8 @@ class ModerationController extends Controller
             'pendingDestinations',
             'pendingMediaPhotos',
             'pendingMediaVideos',
-            'pendingGalleryItems'
+            'pendingGalleryItems',
+            'pendingTestimonials'
         ));
     }
 
@@ -93,6 +95,7 @@ class ModerationController extends Controller
             case 'media_photo': return MediaPhoto::find($id);
             case 'media_video': return MediaVideo::find($id);
             case 'gallery_item': return DestinationGallery::find($id);
+            case 'testimonial': return \App\Models\Testimonial::find($id);
             default: return null;
         }
     }
