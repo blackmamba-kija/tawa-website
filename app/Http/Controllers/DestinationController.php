@@ -274,6 +274,7 @@ class DestinationController extends Controller
                 'title' => $request->news_title,
                 'slug' => \Illuminate\Support\Str::slug($request->news_title) . '-' . time(),
                 'content' => $request->news_content,
+                'category' => $request->news_category ?? 'News',
                 'date' => $request->news_date ?? now(),
                 'destination_id' => $destination->id,
                 'is_published' => true,
@@ -287,12 +288,15 @@ class DestinationController extends Controller
 
         // Handle Quick Announcement
         if ($request->filled('broadcast_message')) {
+            $msg = $request->broadcast_message;
+            $defaultTitle = strlen($msg) > 40 ? substr($msg, 0, 37) . '...' : $msg;
+            
             \App\Models\Announcement::create([
-                'title' => $request->broadcast_title ?: 'Important Update: ' . $destination->name,
-                'content' => $request->broadcast_message,
+                'title' => $request->broadcast_title ?: $defaultTitle,
+                'content' => $msg,
                 'destination_id' => $destination->id,
                 'is_active' => true,
-                'type' => 'Broadcast',
+                'type' => 'Announcement',
                 'show_on_main' => $request->boolean('broadcast_show_on_main')
             ]);
         }
