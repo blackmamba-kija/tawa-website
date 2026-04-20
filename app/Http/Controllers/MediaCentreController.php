@@ -184,15 +184,21 @@ class MediaCentreController extends Controller
 
         $path = $request->file('image')->store('gallery', 'public');
 
+        $user = auth()->user();
+        $status = $user->role === 'admin' ? 'published' : 'pending';
+
         MediaPhoto::create([
             'image_path' => $path,
             'title' => $request->title,
             'category' => $request->category,
+            'status' => $status,
+            'created_by' => $user->id,
             'is_featured' => $request->has('is_featured'),
             'sort_order' => MediaPhoto::max('sort_order') + 1
         ]);
 
-        return back()->with('success', 'Photo added to gallery!');
+        $msg = $status === 'pending' ? 'Photo submitted for admin approval.' : 'Photo added to gallery!';
+        return back()->with('success', $msg);
     }
 
     public function deletePhoto(MediaPhoto $photo)
@@ -234,10 +240,16 @@ class MediaCentreController extends Controller
                 $video->thumbnail = $request->file('thumbnail')->store('thumbnails', 'public');
             }
 
+            $user = auth()->user();
+            $status = $user->role === 'admin' ? 'published' : 'pending';
+
             $video->sort_order = MediaVideo::max('sort_order') + 1;
+            $video->status = $status;
+            $video->created_by = $user->id;
             $video->save();
 
-            return back()->with('success', 'Video added successfully!');
+            $msg = $status === 'pending' ? 'Video submitted for admin approval.' : 'Video added successfully!';
+            return back()->with('success', $msg);
         } catch (\Exception $e) {
             return back()->withErrors(['error' => 'Server Error: ' . $e->getMessage()])->withInput();
         }

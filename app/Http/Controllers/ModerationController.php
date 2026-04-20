@@ -18,12 +18,18 @@ class ModerationController extends Controller
         $pendingAnnouncements = Announcement::where('status', 'pending')->with('destination')->latest()->get();
         $pendingPublications = Publication::where('status', 'pending')->with('destination')->latest()->get();
         $pendingDestinations = Destination::where('status', 'pending')->latest()->get();
+        $pendingMediaPhotos = MediaPhoto::where('status', 'pending')->latest()->get();
+        $pendingMediaVideos = MediaVideo::where('status', 'pending')->latest()->get();
+        $pendingGalleryItems = DestinationGallery::where('status', 'pending')->with('destination')->latest()->get();
 
         return view('admin.moderation.index', compact(
             'pendingNews', 
             'pendingAnnouncements', 
             'pendingPublications', 
-            'pendingDestinations'
+            'pendingDestinations',
+            'pendingMediaPhotos',
+            'pendingMediaVideos',
+            'pendingGalleryItems'
         ));
     }
 
@@ -75,6 +81,9 @@ class ModerationController extends Controller
             case 'announcement': return Announcement::find($id);
             case 'publication': return Publication::find($id);
             case 'destination': return Destination::find($id);
+            case 'media_photo': return MediaPhoto::find($id);
+            case 'media_video': return MediaVideo::find($id);
+            case 'gallery_item': return DestinationGallery::find($id);
             default: return null;
         }
     }

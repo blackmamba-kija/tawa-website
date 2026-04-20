@@ -167,7 +167,110 @@
         </section>
         @endif
 
-        @if($pendingNews->isEmpty() && $pendingPublications->isEmpty() && $pendingAnnouncements->isEmpty() && $pendingDestinations->isEmpty())
+        @if($pendingGalleryItems->isNotEmpty())
+        <section>
+            <div class="flex items-center justify-between mb-6">
+                <h3 class="text-xl font-black text-white flex items-center gap-3">
+                    <span class="w-2 h-8 bg-tawa-gold rounded-full"></span>
+                    Pending Destination Gallery
+                </h3>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                @foreach($pendingGalleryItems as $item)
+                <div class="dashboard-card p-6 rounded-3xl border border-white/5 flex flex-col justify-between group hover:border-tawa-gold/20">
+                    <div class="flex items-center gap-6 mb-4">
+                        <div class="w-20 h-20 rounded-2xl overflow-hidden shadow-2xl bg-white/5 flex-shrink-0">
+                                <img src="{{ $item->image_path }}" class="w-full h-full object-cover">
+                        </div>
+                        <div>
+                            <h4 class="text-sm font-bold text-white uppercase tracking-wider">{{ $item->destination->name ?? 'Unknown' }}</h4>
+                            <p class="text-[10px] text-white/40 font-semibold mt-1">
+                                Photo Upload • {{ $item->created_at->diffForHumans() }}
+                            </p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <form action="{{ route('admin.moderation.approve', ['type' => 'gallery_item', 'id' => $item->id]) }}" method="POST" class="flex-1">
+                            @csrf
+                            <button type="submit" class="w-full px-4 py-2.5 rounded-xl bg-emerald-500 text-[#0A0F0A] text-[10px] font-black uppercase tracking-widest hover:scale-105 transition-all shadow-lg active:scale-95">Approve</button>
+                        </form>
+                        <form action="{{ route('admin.moderation.reject', ['type' => 'gallery_item', 'id' => $item->id]) }}" method="POST" class="flex-1">
+                            @csrf
+                            <button type="submit" class="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-red-500/30 text-red-400 text-[10px] font-black uppercase tracking-widest hover:bg-red-500/10 transition-all active:scale-95">Reject</button>
+                        </form>
+                    </div>
+                </div>
+                @endforeach
+            </div>
+        </section>
+        @endif
+
+        @if($pendingMediaPhotos->isNotEmpty() || $pendingMediaVideos->isNotEmpty())
+        <section>
+            <div class="flex items-center justify-between mb-6">
+                <h3 class="text-xl font-black text-white flex items-center gap-3">
+                    <span class="w-2 h-8 bg-tawa-gold rounded-full"></span>
+                    General Media Centre (Photos/Videos)
+                </h3>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                @foreach($pendingMediaPhotos as $photo)
+                <div class="dashboard-card p-6 rounded-3xl border border-white/5 flex flex-col justify-between group hover:border-tawa-gold/20">
+                    <div class="flex items-center gap-6 mb-4">
+                        <div class="w-20 h-20 rounded-2xl overflow-hidden shadow-2xl bg-white/5 flex-shrink-0">
+                                <img src="{{ $photo->image_path }}" class="w-full h-full object-cover">
+                        </div>
+                        <div>
+                            <h4 class="text-sm font-bold text-white uppercase tracking-wider">MEDIA PHOTO</h4>
+                            <p class="text-[10px] text-white/40 font-semibold mt-1">
+                                Category: {{ $photo->category }} • {{ $photo->created_at->diffForHumans() }}
+                            </p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <form action="{{ route('admin.moderation.approve', ['type' => 'media_photo', 'id' => $photo->id]) }}" method="POST" class="flex-1">
+                            @csrf
+                            <button type="submit" class="w-full px-4 py-2.5 rounded-xl bg-emerald-500 text-[#0A0F0A] text-[10px] font-black uppercase tracking-widest hover:scale-105 transition-all shadow-lg active:scale-95">Approve</button>
+                        </form>
+                        <form action="{{ route('admin.moderation.reject', ['type' => 'media_photo', 'id' => $photo->id]) }}" method="POST" class="flex-1">
+                            @csrf
+                            <button type="submit" class="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-red-500/30 text-red-400 text-[10px] font-black uppercase tracking-widest hover:bg-red-500/10 transition-all active:scale-95">Reject</button>
+                        </form>
+                    </div>
+                </div>
+                @endforeach
+
+                @foreach($pendingMediaVideos as $video)
+                <div class="dashboard-card p-6 rounded-3xl border border-white/5 flex flex-col justify-between group hover:border-tawa-gold/20 text-white">
+                    <div class="flex items-center gap-6 mb-4">
+                        <div class="w-20 h-20 rounded-2xl overflow-hidden shadow-2xl bg-black flex-shrink-0 flex items-center justify-center relative">
+                            <img src="{{ $video->thumbnail }}" class="w-full h-full object-cover opacity-50">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 absolute text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                        </div>
+                        <div>
+                             <h4 class="text-sm font-bold text-white uppercase tracking-wider">{{ $video->title }}</h4>
+                             <p class="text-[10px] text-white/40 font-semibold mt-1">
+                                Video Upload • {{ $video->created_at->diffForHumans() }}
+                            </p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3">
+                         <form action="{{ route('admin.moderation.approve', ['type' => 'media_video', 'id' => $video->id]) }}" method="POST" class="flex-1">
+                            @csrf
+                            <button type="submit" class="w-full px-4 py-2.5 rounded-xl bg-emerald-500 text-[#0A0F0A] text-[10px] font-black uppercase tracking-widest hover:scale-105 transition-all shadow-lg active:scale-95">Approve</button>
+                        </form>
+                        <form action="{{ route('admin.moderation.reject', ['type' => 'media_video', 'id' => $video->id]) }}" method="POST" class="flex-1">
+                            @csrf
+                            <button type="submit" class="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-red-500/30 text-red-400 text-[10px] font-black uppercase tracking-widest hover:bg-red-500/10 transition-all active:scale-95">Reject</button>
+                        </form>
+                    </div>
+                </div>
+                @endforeach
+            </div>
+        </section>
+        @endif
+
+        @if($pendingNews->isEmpty() && $pendingPublications->isEmpty() && $pendingAnnouncements->isEmpty() && $pendingDestinations->isEmpty() && $pendingGalleryItems->isEmpty() && $pendingMediaPhotos->isEmpty() && $pendingMediaVideos->isEmpty())
         <div class="flex flex-col items-center justify-center py-32 text-center">
             <div class="w-24 h-24 rounded-full bg-white/5 flex items-center justify-center text-white/10 mb-6 scale-150">
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12" fill="none" viewBox="0 0 24 24" stroke="currentColor">

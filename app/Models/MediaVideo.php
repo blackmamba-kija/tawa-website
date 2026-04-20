@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 class MediaVideo extends Model
 {
     protected $fillable = [
-        'video_url', 'video_file_path', 'is_youtube', 'thumbnail', 'title', 'description', 'category', 'is_featured', 'sort_order'
+        'video_url', 'video_file_path', 'is_youtube', 'thumbnail', 'title', 'description', 'category', 'is_featured', 'sort_order', 'status', 'created_by'
     ];
 
     protected $casts = [
