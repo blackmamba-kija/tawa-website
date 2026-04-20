@@ -200,11 +200,25 @@ Route::middleware(['auth', 'verified'])->prefix('admin')->name('admin.')->group(
                     $report[] = "MANUAL: Created 'navbar_settings' table.";
                 }
 
+                // Manually ensure testimonials table exists
+                if (!\Illuminate\Support\Facades\Schema::hasTable('testimonials')) {
+                    \Illuminate\Support\Facades\Schema::create('testimonials', function (\Illuminate\Database\Schema\Blueprint $table) {
+                        $table->id();
+                        $table->string('name');
+                        $table->string('country')->nullable();
+                        $table->text('content');
+                        $table->integer('rating')->default(5);
+                        $table->string('status')->default('pending');
+                        $table->timestamps();
+                    });
+                    $report[] = "MANUAL: Created 'testimonials' table.";
+                }
+
                 // Comprehensive Moderation Column Check
                 $tables = [
                     'news_events', 'announcements', 'publications', 
                     'destinations', 'media_photos', 'media_videos', 
-                    'destination_gallery'
+                    'destination_gallery', 'testimonials'
                 ];
 
                 foreach ($tables as $t) {
