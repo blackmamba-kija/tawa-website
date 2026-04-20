@@ -69,8 +69,9 @@ class User extends Authenticatable
     {
         if ($this->role === 'admin') return true;
 
-        // Automatically allow destination management and media tools if user is assigned to any destination
-        if (in_array($module, ['manage_destinations', 'manage_news', 'manage_announcements', 'manage_publications', 'manage_media'])) {
+        // Automatically allow destination management ONLY if user is assigned to any destination
+        // Other modules (news, media, etc) must be explicitly granted even for focal points
+        if ($module === 'manage_destinations') {
             if ($this->destinations()->count() > 0) {
                 return true;
             }
