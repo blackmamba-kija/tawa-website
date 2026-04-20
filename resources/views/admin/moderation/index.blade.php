@@ -361,7 +361,7 @@
         </section>
         @endif
 
-        @if($pendingNews->isEmpty() && $pendingPublications->isEmpty() && $pendingAnnouncements->isEmpty() && $pendingDestinations->isEmpty() && $pendingGalleryItems->isEmpty() && $pendingMediaPhotos->isEmpty() && $pendingMediaVideos->isEmpty())
+        @if($pendingNews->isEmpty() && $pendingPublications->isEmpty() && $pendingAnnouncements->isEmpty() && $pendingDestinations->isEmpty() && $pendingGalleryItems->isEmpty() && $pendingMediaPhotos->isEmpty() && $pendingMediaVideos->isEmpty() && $pendingTestimonials->isEmpty())
         <div class="flex flex-col items-center justify-center py-32 text-center">
             <div class="w-24 h-24 rounded-full bg-white/5 flex items-center justify-center text-white/10 mb-6 scale-150">
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -381,6 +381,7 @@
                     <span class="w-2 h-8 bg-purple-500 rounded-full"></span>
                     Pending Testimonials
                 </h3>
+                <a href="{{ route('admin.media-centre.testimonials.index') }}" class="text-[10px] font-black uppercase tracking-widest text-tawa-gold hover:underline">Manage All</a>
             </div>
             <div class="grid grid-cols-1 gap-4">
                 @foreach($pendingTestimonials as $test)
