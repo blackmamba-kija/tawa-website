@@ -119,6 +119,11 @@ Route::middleware(['auth', 'verified'])->prefix('admin')->name('admin.')->group(
         Route::patch('/users/{user}/toggle', [UserController::class, 'toggleStatus'])->name('users.toggle');
         Route::delete('/users/{user}', [UserController::class, 'destroy'])->name('users.destroy');
         
+        // Moderation Console
+        Route::get('/moderation', [\App\Http\Controllers\ModerationController::class, 'index'])->name('moderation.index');
+        Route::post('/moderation/approve/{type}/{id}', [\App\Http\Controllers\ModerationController::class, 'approve'])->name('moderation.approve');
+        Route::post('/moderation/reject/{type}/{id}', [\App\Http\Controllers\ModerationController::class, 'reject'])->name('moderation.reject');
+        
         // Diagnostic Utilities
         Route::get('/storage-link', function () {
             try {
