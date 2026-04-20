@@ -17,14 +17,14 @@ class ModerationController extends Controller
     {
         if (!auth()->user()->isAdmin()) abort(403);
 
-        $pendingNews = NewsEvent::where('status', 'pending')->with('destination')->latest()->get();
-        $pendingAnnouncements = Announcement::where('status', 'pending')->with('destination')->latest()->get();
-        $pendingPublications = Publication::where('status', 'pending')->with('destination')->latest()->get();
-        $pendingDestinations = Destination::where('status', 'pending')->latest()->get();
-        $pendingMediaPhotos = MediaPhoto::where('status', 'pending')->latest()->get();
-        $pendingMediaVideos = MediaVideo::where('status', 'pending')->latest()->get();
-        $pendingGalleryItems = DestinationGallery::where('status', 'pending')->with('destination')->latest()->get();
-        $pendingTestimonials = \App\Models\Testimonial::where('status', 'pending')->latest()->get();
+        $pendingNews = NewsEvent::where('status', 'pending')->with(['destination', 'creator'])->latest()->get();
+        $pendingAnnouncements = Announcement::where('status', 'pending')->with(['destination', 'creator'])->latest()->get();
+        $pendingPublications = Publication::where('status', 'pending')->with(['destination', 'creator'])->latest()->get();
+        $pendingDestinations = Destination::where('status', 'pending')->with(['creator'])->latest()->get();
+        $pendingMediaPhotos = MediaPhoto::where('status', 'pending')->with(['creator'])->latest()->get();
+        $pendingMediaVideos = MediaVideo::where('status', 'pending')->with(['creator'])->latest()->get();
+        $pendingGalleryItems = DestinationGallery::where('status', 'pending')->with(['destination', 'creator'])->latest()->get();
+        $pendingTestimonials = \App\Models\Testimonial::where('status', 'pending')->with(['creator'])->latest()->get();
 
         // History: Get recently moderated items (published or rejected)
         $history = collect();
