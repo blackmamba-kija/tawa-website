@@ -176,10 +176,11 @@ Route::middleware(['auth', 'verified'])->prefix('admin')->name('admin.')->group(
         })->name('fix-permissions');
         // Database Repair & Table Creation Utility
         Route::get('/fix-db', function () {
+            $report = [];
             try {
                 // Try standard migration first
                 \Illuminate\Support\Facades\Artisan::call('migrate', ['--force' => true]);
-                $output = \Illuminate\Support\Facades\Artisan::output();
+                $report[] = "Migration Command Run: " . \Illuminate\Support\Facades\Artisan::output();
 
                 // Manually ensure navbar_settings table exists
                 if (!\Illuminate\Support\Facades\Schema::hasTable('navbar_settings')) {
@@ -189,66 +190,54 @@ Route::middleware(['auth', 'verified'])->prefix('admin')->name('admin.')->group(
                         $table->string('bg_image')->nullable();
                         $table->timestamps();
                     });
-                    $output .= "\nManually created 'navbar_settings' table.";
+                    $report[] = "MANUAL: Created 'navbar_settings' table.";
                 }
 
-                // Manually ensure moderation columns exist (status, created_by)
-                $moderationTables = ['news_events', 'announcements', 'publications', 'destinations', 'media_photos', 'media_videos', 'destination_gallery'];
-                foreach ($moderationTables as $t) {
+                // Comprehensive Moderation Column Check
+                $tables = [
+                    'news_events', 'announcements', 'publications', 
+                    'destinations', 'media_photos', 'media_videos', 
+                    'destination_gallery'
+                ];
+
+                foreach ($tables as $t) {
                     if (\Illuminate\Support\Facades\Schema::hasTable($t)) {
-                        \Illuminate\Support\Facades\Schema::table($t, function (\Illuminate\Database\Schema\Blueprint $table) use ($t) {
-                            if (!\Illuminate\Support\Facades\Schema::hasColumn($t, 'status')) {
-                                $table->string('status')->default('published');
-                            }
-                            if ($t !== 'destinations' && !\Illuminate\Support\Facades\Schema::hasColumn($t, 'created_by')) {
-                                $table->unsignedBigInteger('created_by')->nullable();
-                            }
-                        });
-                        $output .= "\nModeration columns ensured for $t.";
-                    }
-                }
-
-                return "Database repair synchronization complete: " . $output;
-            } catch (\Exception $e) {
-                // Fallback to manual creation if migration fails
-                try {
-                    $manualLogs = "Standard Migration Failed: " . $e->getMessage();
-                    
-                    if (!\Illuminate\Support\Facades\Schema::hasTable('navbar_settings')) {
-                        \Illuminate\Support\Facades\Schema::create('navbar_settings', function (\Illuminate\Database\Schema\Blueprint $table) {
-                            $table->id();
-                            $table->string('label')->unique();
-                            $table->string('bg_image')->nullable();
-                            $table->timestamps();
-                        });
-                        $manualLogs .= "\n'navbar_settings' table MANUALLY CREATED.";
-                    }
-
-                    $tables = ['news_events', 'announcements', 'publications', 'destinations', 'media_photos', 'media_videos', 'destination_gallery'];
-                    foreach ($tables as $t) {
-                        if (\Illuminate\Support\Facades\Schema::hasTable($t)) {
+                        try {
                             \Illuminate\Support\Facades\Schema::table($t, function (\Illuminate\Database\Schema\Blueprint $table) use ($t) {
-                                if (\Illuminate\Support\Facades\Schema::hasColumn($t, 'is_active') || \Illuminate\Support\Facades\Schema::hasColumn($t, 'is_published')) {
-                                     // Common column base
-                                }
+                                // Status column
                                 if (!\Illuminate\Support\Facades\Schema::hasColumn($t, 'status')) {
                                     $table->string('status')->default('published');
                                 }
+                                // Created By column (id of user)
                                 if ($t !== 'destinations' && !\Illuminate\Support\Facades\Schema::hasColumn($t, 'created_by')) {
                                     $table->unsignedBigInteger('created_by')->nullable();
                                 }
+                                // Show on Main column
                                 if (!\Illuminate\Support\Facades\Schema::hasColumn($t, 'show_on_main') && in_array($t, ['news_events', 'announcements', 'publications'])) {
                                     $table->boolean('show_on_main')->default(false);
                                 }
                             });
+                            $report[] = "SUCCESS: Checked/Updated columns for table '$t'.";
+                        } catch (\Exception $subE) {
+                            $report[] = "FAILED: Table '$t' error: " . $subE->getMessage();
                         }
+                    } else {
+                        $report[] = "SKIPPED: Table '$t' does not exist in database.";
                     }
-
-                    return "Partial Repair Successful: " . $manualLogs;
-                } catch (\Exception $manualError) {
-                    \Illuminate\Support\Facades\Log::error("Manual Fix Failed: " . $manualError->getMessage());
-                    return "Fatal Repair Error: " . $manualError->getMessage();
                 }
+
+                return response()->json([
+                    'status' => 'Synchronization Complete',
+                    'report' => $report,
+                    'note' => 'Please refresh the Moderation Center now.'
+                ]);
+
+            } catch (\Exception $e) {
+                return response()->json([
+                    'status' => 'Fatal Synchronization Error',
+                    'error' => $e->getMessage(),
+                    'report' => $report
+                ], 500);
             }
         })->name('fix-db');
     });
