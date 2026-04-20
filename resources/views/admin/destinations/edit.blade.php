@@ -191,6 +191,10 @@
                                     <input type="date" name="news_date" class="bg-white/5 rounded-xl border border-white/10 px-4 py-3 text-[10px] text-white/50 outline-none">
                                 </div>
                                 <textarea name="news_content" rows="2" placeholder="Brief story content..." class="w-full bg-white/5 rounded-xl border border-white/10 px-4 py-3 text-[11px] text-white outline-none focus:border-tawa-gold resize-none"></textarea>
+                                <div class="flex items-center gap-2 px-2">
+                                    <input type="checkbox" name="news_show_on_main" value="1" class="w-4 h-4 rounded border-white/10 bg-white/5 text-tawa-gold focus:ring-tawa-gold/20">
+                                    <span class="text-[9px] font-black text-white/50 uppercase tracking-widest">Allow on Main Site News</span>
+                                </div>
                                 <div class="relative group/newsf">
                                     <input type="file" name="news_image" class="absolute inset-0 opacity-0 cursor-pointer z-10">
                                     <div class="w-full py-2 bg-white/5 border border-dashed border-white/10 rounded-xl text-center text-[8px] font-black text-white/20 uppercase group-hover/newsf:bg-white/10 transition-all">Upload Photo</div>
@@ -220,7 +224,12 @@
                             </div>
                             <!-- Quick Announcement -->
                             <div class="pt-6 border-t border-white/10 space-y-4">
+                                <input type="text" name="broadcast_title" placeholder="Broadcast Subject/Title..." class="w-full bg-white/5 rounded-xl border border-white/10 px-4 py-3 text-[11px] text-white outline-none focus:border-tawa-gold">
                                 <textarea name="broadcast_message" rows="3" placeholder="Tape message for instant broadcast..." class="w-full bg-white/5 rounded-xl border border-white/10 px-4 py-3 text-[11px] text-white outline-none focus:border-tawa-gold resize-none"></textarea>
+                                <div class="flex items-center gap-2 px-2">
+                                    <input type="checkbox" name="broadcast_show_on_main" value="1" class="w-4 h-4 rounded border-white/10 bg-white/5 text-tawa-gold focus:ring-tawa-gold/20">
+                                    <span class="text-[9px] font-black text-white/50 uppercase tracking-widest">Allow on Main Site Board</span>
+                                </div>
                                 <button type="submit" class="w-full py-3.5 bg-tawa-green/40 border border-white/10 text-white text-[10px] font-black uppercase tracking-widest rounded-xl hover:bg-white hover:text-tawa-green transition-all shadow-xl">Quick Broadcast</button>
                             </div>
                         </div>

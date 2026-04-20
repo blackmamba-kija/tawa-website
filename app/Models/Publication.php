@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 class Publication extends Model
 {
     protected $fillable = [
-        'title', 'slug', 'description', 'category', 'type', 'file_path', 'file_size', 'date', 'year', 'downloads', 'is_active', 'destination_id'
+        'title', 'slug', 'description', 'category', 'type', 'file_path', 'file_size', 'date', 'year', 'downloads', 'is_active', 'destination_id', 'show_on_main'
     ];
 
     protected static function boot()
@@ -22,6 +22,7 @@ class Publication extends Model
 
     protected $casts = [
         'is_active' => 'boolean',
+        'show_on_main' => 'boolean',
     ];
 
     public function getFilePathAttribute($value)

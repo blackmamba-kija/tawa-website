@@ -115,8 +115,10 @@ Route::get('/destinations/{slug}', function ($slug) {
     // Attach related news and announcements
     $news = \App\Models\NewsEvent::where('destination_id', $dest->id)->where('is_published', true)->latest()->get();
     $announcements = \App\Models\Announcement::where('destination_id', $dest->id)->where('is_active', true)->latest()->get();
+    $publications = \App\Models\Publication::where('destination_id', $dest->id)->where('is_active', true)->latest()->get();
     
     $dest->news = $news->merge($announcements)->sortByDesc('created_at')->values();
+    $dest->publications = $publications;
     
     return response()->json($dest);
 });
@@ -135,6 +137,12 @@ Route::get('/publications', function (Request $request) {
     $cat = $request->query('category');
     $query = Publication::where('is_active', true);
     
+    // On the main site (no direct destination filter), only show global or promoted ones
+    $query->where(function($q) {
+        $q->whereNull('destination_id')
+          ->orWhere('show_on_main', true);
+    });
+
     if ($cat && $cat !== 'All Publications') {
         $query->where('category', $cat);
     }
@@ -148,13 +156,24 @@ Route::get('/news', function (Request $request) {
     
     if ($destId) {
         $query->where('destination_id', $destId);
+    } else {
+        // Main page request: only show global news or news explicitly pushed to main
+        $query->where(function($q) {
+            $q->whereNull('destination_id')
+              ->orWhere('show_on_main', true);
+        });
     }
     
     return response()->json($query->latest()->get());
 });
 
 Route::get('/news/latest', function () {
-    return response()->json(NewsEvent::where('is_published', true)->latest()->take(6)->get());
+    return response()->json(NewsEvent::where('is_published', true)
+        ->where(function($q) {
+            $q->whereNull('destination_id')
+              ->orWhere('show_on_main', true);
+        })
+        ->latest()->take(6)->get());
 });
 
 Route::get('/news/{slug}', function ($slug) {
@@ -183,7 +202,12 @@ Route::get('/news/{slug}', function ($slug) {
 });
 
 Route::get('/announcements', function () {
-    return response()->json(Announcement::where('is_active', true)->latest()->get());
+    return response()->json(Announcement::where('is_active', true)
+        ->where(function($q) {
+            $q->whereNull('destination_id')
+              ->orWhere('show_on_main', true);
+        })
+        ->latest()->get());
 });
 
 Route::get('/media/featured', function () {

@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 class NewsEvent extends Model
 {
     protected $fillable = [
-        'title', 'slug', 'category', 'content', 'date', 'image', 'is_published', 'is_featured', 'destination_id'
+        'title', 'slug', 'category', 'content', 'date', 'image', 'is_published', 'is_featured', 'destination_id', 'show_on_main'
     ];
 
     protected static function boot()
@@ -23,7 +23,9 @@ class NewsEvent extends Model
     protected $casts = [
         'date' => 'date',
         'is_published' => 'boolean',
-        'is_featured' => 'boolean'
+        'is_featured' => 'boolean',
+        'destination_id' => 'integer',
+        'show_on_main' => 'boolean',
     ];
 
     public function getImageAttribute($value)

@@ -42,15 +42,17 @@ class PublicationController extends Controller
 
         Publication::create([
             'title' => $request->title,
-            'slug' => \Str::slug($request->title) . '-' . time(),
+            'slug' => \Illuminate\Support\Str::slug($request->title) . '-' . time(),
             'description' => $request->description,
             'category' => $request->category,
             'year' => $request->year,
             'date' => now()->format('F Y'),
             'type' => strtoupper($file->getClientOriginalExtension()),
-            'file_path' => Storage::url($path),
+            'file_path' => $path, // Store relative path, accessor handles the rest
             'file_size' => $sizeStr,
             'is_active' => true,
+            'destination_id' => $request->destination_id,
+            'show_on_main' => $request->boolean('show_on_main'),
         ]);
 
         return redirect()->route('admin.publications.index')->with('success', 'Publication added successfully.');
@@ -78,15 +80,17 @@ class PublicationController extends Controller
 
             $publication = Publication::create([
                 'title' => $request->title,
-                'slug' => \Str::slug($request->title) . '-' . time(),
+                'slug' => \Illuminate\Support\Str::slug($request->title) . '-' . uniqid(),
                 'description' => $request->description,
                 'category' => $request->category,
                 'year' => $request->year ?? now()->year,
                 'date' => now()->format('F Y'),
                 'type' => strtoupper($file->getClientOriginalExtension()),
-                'file_path' => Storage::url($path),
+                'file_path' => $path, // Store relative path, accessor handles the rest
                 'file_size' => $sizeStr,
                 'is_active' => true,
+                'destination_id' => $request->destination_id,
+                'show_on_main' => $request->boolean('show_on_main'),
             ]);
 
             return response()->json([
