@@ -29,38 +29,32 @@ class ModerationController extends Controller
         // History: Get recently moderated items (published or rejected)
         $history = collect();
 
-        $models = [
-            'news' => NewsEvent::class,
-            'announcement' => Announcement::class,
-            'publication' => Publication::class,
-            'destination' => Destination::class,
-            'photo' => MediaPhoto::class,
-            'video' => MediaVideo::class,
-            'gallery' => DestinationGallery::class,
-            'testimonial' => \App\Models\Testimonial::class
+        // Map table names to Models
+        $modelMap = [
+            'news_events' => \App\Models\NewsEvent::class,
+            'announcements' => \App\Models\Announcement::class,
+            'publications' => \App\Models\Publication::class,
+            'destinations' => \App\Models\Destination::class,
+            'media_photos' => \App\Models\MediaPhoto::class,
+            'media_videos' => \App\Models\MediaVideo::class,
+            'destination_gallery' => \App\Models\DestinationGallery::class,
+            'testimonials' => \App\Models\Testimonial::class,
         ];
 
-        foreach ($models as $type => $class) {
+        foreach ($modelMap as $table => $modelClass) {
             try {
-                $items = $class::where('status', '!=', 'pending')
-                    ->whereNotNull('moderated_at')
-                    ->with(['moderator']) // Assuming we add moderator relation to models or just use ID
-                    ->latest('moderated_at')
-                    ->limit(10)
-                    ->get()
-                    ->map(function($item) use ($type) {
-                        $item->item_type = $type;
-                        return $item;
-                    });
-                $history = $history->concat($items);
-            } catch (\Exception $e) {
-                // Gracefully handle cases where moderated_at column might be missing
-                continue;
-            }
-        }
+                // Fetch items that are NOT pending
+                $items = $modelClass::where('status', '!=', 'pending')
+                    ->with(['moderator', 'creator'])
+                    ->latest('updated_at') // Use updated_at as fallback for older items
+                    ->limit(20)
+                    ->get();
 
-        if ($history->isNotEmpty()) {
-            $history = $history->sortByDesc('moderated_at')->values();
+                foreach ($items as $item) {
+                    $item->item_type = $table;
+                    $history->push($item);
+                }
+            } catch (\Exception $e) {
         }
 
         return view('admin.moderation.index', compact(
