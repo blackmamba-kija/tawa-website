@@ -105,6 +105,17 @@
         .text-gray-500, .text-gray-400 {
             color: rgba(255, 255, 255, 0.4) !important;
         }
+        @keyframes marquee {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+        .animate-marquee {
+            display: inline-block;
+            animation: marquee 30s linear infinite;
+        }
+        .animate-marquee:hover {
+            animation-play-state: paused;
+        }
     </style>
 </head>
 <body class="bg-[#0A0F0A] font-sans text-gray-100 antialiased flex min-h-screen">
@@ -267,6 +278,26 @@
                 <p class="text-xs font-semibold text-white/40 mt-0.5">Welcome back to your command center.</p>
             </div>
             
+            <div class="flex-1 max-w-2xl mx-12 hidden xl:block">
+                <div class="flex items-center gap-3 bg-white/5 border border-white/10 rounded-full px-6 py-2.5 overflow-hidden">
+                    <span class="flex-shrink-0 text-[10px] font-black text-tawa-gold uppercase tracking-[0.2em] bg-tawa-gold/10 px-3 py-1 rounded-full border border-tawa-gold/20">Latest Updates</span>
+                    <div class="flex-1 overflow-hidden relative">
+                        <div class="whitespace-nowrap animate-marquee inline-block text-[11px] font-bold text-white/60">
+                            @php
+                                $tickerItems = \App\Models\NewsEvent::latest()->take(3)->get()->pluck('title')->concat(
+                                    \App\Models\Announcement::latest()->take(2)->get()->pluck('title')
+                                );
+                            @endphp
+                            @forelse($tickerItems as $item)
+                                <span class="mx-8">• {{ $item }}</span>
+                            @empty
+                                <span class="mx-8">• System operating at peak efficiency. No new broadcasts.</span>
+                            @endforelse
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
             <div class="flex items-center gap-4">
                 <!-- Notification Bell -->
                 <div class="relative">
@@ -278,7 +309,11 @@
                             $pendingCount = \App\Models\NewsEvent::where('status', 'pending')->count() +
                                            \App\Models\Announcement::where('status', 'pending')->count() +
                                            \App\Models\Publication::where('status', 'pending')->count() +
-                                           \App\Models\Destination::where('status', 'pending')->count();
+                                           \App\Models\Destination::where('status', 'pending')->count() +
+                                           \App\Models\MediaPhoto::where('status', 'pending')->count() +
+                                           \App\Models\MediaVideo::where('status', 'pending')->count() +
+                                           \App\Models\DestinationGallery::where('status', 'pending')->count() +
+                                           \App\Models\Testimonial::where('status', 'pending')->count();
                         @endphp
                         @if($pendingCount > 0)
                             <span class="absolute -top-1 -right-1 w-4 h-4 bg-red-500 rounded-full border-2 border-[#0A0F0A] text-[8px] font-black text-white flex items-center justify-center animate-pulse">{{ $pendingCount }}</span>
