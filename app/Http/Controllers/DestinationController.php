@@ -43,15 +43,22 @@ class DestinationController extends Controller
         if ($user->isAdmin()) {
             $destinations = Destination::orderBy('name')->get();
         } else {
-            // Fetch destinations assigned to the user's zone OR explicitly assigned to the user
+            // Fetch destinations assigned to the user's zone AND explicitly assigned to the user
             $destinations = Destination::where(function ($query) use ($user) {
-                    $query->where('zone_slug', $user->zone_slug)
-                          ->orWhereHas('users', function($q) use ($user) {
-                              $q->where('users.id', $user->id);
-                          });
+                    if ($user->zone_slug) {
+                        $query->where('zone_slug', $user->zone_slug);
+                    }
+                })
+                ->orWhereHas('users', function($q) use ($user) {
+                    $q->where('users.id', $user->id);
                 })
                 ->orderBy('name')
                 ->get();
+            
+            // If user has no zone and no assignments, ensure they see nothing
+            if (!$user->zone_slug && $user->destinations()->count() === 0) {
+                $destinations = collect();
+            }
         }
         
         $zones = \App\Models\Zone::orderBy('name')->get();
