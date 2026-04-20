@@ -232,7 +232,20 @@
                     <div id="modulePermissionsWrapper" class="bg-white/5 rounded-2xl p-6 border border-white/5 mb-6">
                         <p class="text-[10px] font-black text-white/30 uppercase tracking-widest mb-4">Module Access Control (Tick to enable)</p>
                         <div class="grid grid-cols-2 gap-y-3 gap-x-6">
-                            @foreach(['manage_news' => 'News/Events', 'manage_announcements' => 'Announcements', 'manage_media' => 'Media (Gallery)', 'manage_publications' => 'Publications', 'manage_destinations' => 'Destinations', 'manage_about' => 'About Content', 'manage_users' => 'User Management'] as $val => $label)
+                            @foreach([
+                                'manage_news' => 'News/Events', 
+                                'manage_announcements' => 'Announcements', 
+                                'manage_media' => 'Media Centre', 
+                                'manage_publications' => 'Publications', 
+                                'manage_destinations' => 'Destinations', 
+                                'manage_about' => 'Home About (Mini)', 
+                                'manage_about_page' => 'Full About & History',
+                                'manage_sliders' => 'Home Sliders',
+                                'manage_zones' => 'Zone Control',
+                                'manage_users' => 'User Management',
+                                'manage_testimonials' => 'Visitor Feedback',
+                                'manage_moderation' => 'Moderation Console'
+                            ] as $val => $label)
                             <label class="flex items-center gap-3 cursor-pointer group">
                                 <input type="checkbox" name="permissions[]" value="{{ $val }}" class="w-4 h-4 rounded border-white/10 bg-white/5 text-tawa-green focus:ring-tawa-green transition-all" />
                                 <span class="text-xs font-bold text-white/60 group-hover:text-tawa-gold transition-colors">{{ $label }}</span>
@@ -354,7 +367,20 @@
                     <div id="editPermissionsWrapper" class="bg-white/5 rounded-2xl p-6 border border-white/5 mb-6">
                         <p class="text-[10px] font-black text-white/30 uppercase tracking-widest mb-4">Module Access Control (Tick to enable)</p>
                         <div class="grid grid-cols-2 gap-y-3 gap-x-6">
-                            @foreach(['manage_news' => 'News/Events', 'manage_announcements' => 'Announcements', 'manage_media' => 'Media (Gallery)', 'manage_publications' => 'Publications', 'manage_destinations' => 'Destinations', 'manage_about' => 'About Content', 'manage_users' => 'User Management'] as $val => $label)
+                            @foreach([
+                                'manage_news' => 'News/Events', 
+                                'manage_announcements' => 'Announcements', 
+                                'manage_media' => 'Media Centre', 
+                                'manage_publications' => 'Publications', 
+                                'manage_destinations' => 'Destinations', 
+                                'manage_about' => 'Home About (Mini)', 
+                                'manage_about_page' => 'Full About & History',
+                                'manage_sliders' => 'Home Sliders',
+                                'manage_zones' => 'Zone Control',
+                                'manage_users' => 'User Management',
+                                'manage_testimonials' => 'Visitor Feedback',
+                                'manage_moderation' => 'Moderation Console'
+                            ] as $val => $label)
                             <label class="flex items-center gap-3 cursor-pointer group">
                                 <input type="checkbox" name="permissions[]" value="{{ $val }}" class="edit-perm-check w-4 h-4 rounded border-white/10 bg-white/5 text-tawa-green focus:ring-tawa-green transition-all" />
                                 <span class="text-xs font-bold text-white/60 group-hover:text-tawa-gold transition-colors">{{ $label }}</span>
