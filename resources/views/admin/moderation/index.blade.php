@@ -50,7 +50,8 @@
                         </div>
                         <div>
                             <h4 class="text-lg font-bold text-white group-hover:text-tawa-gold transition-colors">{{ $news->title }}</h4>
-                            <p class="text-xs text-white/40 font-semibold mt-1">
+                            <p class="text-xs text-white/40 font-semibold mt-1 italic line-clamp-1">"{{ strip_tags($news->content) }}"</p>
+                            <p class="text-[10px] text-white/20 font-black uppercase tracking-widest mt-2">
                                 Submitted for: <span class="text-tawa-gold">{{ $news->destination->name ?? 'Global' }}</span> • 
                                 {{ $news->created_at->diffForHumans() }}
                             </p>
@@ -95,6 +96,7 @@
                                 Category: <span class="text-blue-400">{{ $pub->category }}</span> • 
                                 {{ $pub->created_at->diffForHumans() }}
                             </p>
+                            <a href="{{ $pub->file_path }}" target="_blank" class="text-[9px] font-black text-tawa-gold uppercase tracking-[0.2em] mt-2 block hover:underline">Preview Document &nearr;</a>
                         </div>
                     </div>
                     <div class="flex items-center gap-3">
@@ -126,8 +128,13 @@
                 @foreach($pendingAnnouncements as $ann)
                 <div class="dashboard-card p-6 rounded-3xl border border-white/5 flex items-center justify-between group hover:border-yellow-500/20">
                     <div class="flex-1">
-                        <p class="text-sm font-bold text-white leading-relaxed">{{ Str::limit(strip_tags($ann->content), 150) }}</p>
-                        <p class="text-[10px] text-white/30 font-black uppercase tracking-widest mt-2">{{ $ann->created_at->diffForHumans() }}</p>
+                        <p class="text-sm font-bold text-white leading-relaxed">{{ Str::limit(strip_tags($ann->content), 250) }}</p>
+                        <div class="flex items-center gap-4 mt-3">
+                            <span class="text-[10px] text-white/30 font-black uppercase tracking-widest">{{ $ann->created_at->diffForHumans() }}</span>
+                            @if($ann->destination)
+                                <span class="text-[10px] bg-white/5 px-2 py-0.5 rounded text-tawa-gold font-bold uppercase tracking-widest">Zone: {{ $ann->destination->name }}</span>
+                            @endif
+                        </div>
                     </div>
                     <div class="flex items-center gap-3">
                         <form action="{{ route('admin.moderation.approve', ['type' => 'announcement', 'id' => $ann->id]) }}" method="POST">
@@ -163,15 +170,20 @@
                         </div>
                         <div>
                             <h4 class="text-lg font-bold text-white uppercase tracking-wider">{{ $dest->name }}</h4>
-                            <p class="text-[10px] text-white/40 font-semibold mt-1">
+                            <p class="text-xs text-white/40 font-semibold mt-1">
                                 Category: {{ $dest->category }} • Updated: {{ $dest->updated_at->diffForHumans() }}
                             </p>
+                            <p class="text-[10px] text-white/20 italic mt-1 line-clamp-1">"{{ Str::limit(strip_tags($dest->description), 100) }}"</p>
                         </div>
                     </div>
                     <div class="flex items-center gap-3">
                         <form action="{{ route('admin.moderation.approve', ['type' => 'destination', 'id' => $dest->id]) }}" method="POST">
                             @csrf
                             <button type="submit" class="px-6 py-2.5 rounded-xl bg-emerald-500 text-[#0A0F0A] text-[10px] font-black uppercase tracking-widest hover:scale-105 transition-all shadow-lg active:scale-95">Approve</button>
+                        </form>
+                        <form action="{{ route('admin.moderation.reject', ['type' => 'destination', 'id' => $dest->id]) }}" method="POST">
+                            @csrf
+                            <button type="submit" class="px-6 py-2.5 rounded-xl bg-white/5 border border-red-500/30 text-red-400 text-[10px] font-black uppercase tracking-widest hover:bg-red-500/10 transition-all active:scale-95">Reject</button>
                         </form>
                     </div>
                 </div>
@@ -206,6 +218,10 @@
                             @csrf
                             <button type="submit" class="w-full px-4 py-2.5 rounded-xl bg-emerald-500 text-[#0A0F0A] text-[10px] font-black uppercase tracking-widest hover:scale-105 transition-all shadow-lg active:scale-95">Approve</button>
                         </form>
+                        <form action="{{ route('admin.moderation.reject', ['type' => 'gallery_item', 'id' => $item->id]) }}" method="POST" class="flex-1">
+                            @csrf
+                            <button type="submit" class="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-red-500/30 text-red-400 text-[10px] font-black uppercase tracking-widest hover:bg-red-500/10 transition-all active:scale-95">Reject</button>
+                        </form>
                     </div>
                 </div>
                 @endforeach
@@ -239,6 +255,10 @@
                             @csrf
                             <button type="submit" class="w-full px-4 py-2.5 rounded-xl bg-emerald-500 text-[#0A0F0A] text-[10px] font-black uppercase tracking-widest hover:scale-105 transition-all shadow-lg active:scale-95">Approve</button>
                         </form>
+                        <form action="{{ route('admin.moderation.reject', ['type' => 'media_photo', 'id' => $photo->id]) }}" method="POST" class="flex-1">
+                            @csrf
+                            <button type="submit" class="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-red-500/30 text-red-400 text-[10px] font-black uppercase tracking-widest hover:bg-red-500/10 transition-all active:scale-95">Reject</button>
+                        </form>
                     </div>
                 </div>
                 @endforeach
@@ -261,6 +281,10 @@
                         <form action="{{ route('admin.moderation.approve', ['type' => 'media_video', 'id' => $video->id]) }}" method="POST" class="flex-1">
                             @csrf
                             <button type="submit" class="w-full px-4 py-2.5 rounded-xl bg-emerald-500 text-[#0A0F0A] text-[10px] font-black uppercase tracking-widest hover:scale-105 transition-all shadow-lg active:scale-95">Approve</button>
+                        </form>
+                        <form action="{{ route('admin.moderation.reject', ['type' => 'media_video', 'id' => $video->id]) }}" method="POST" class="flex-1">
+                            @csrf
+                            <button type="submit" class="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-red-500/30 text-red-400 text-[10px] font-black uppercase tracking-widest hover:bg-red-500/10 transition-all active:scale-95">Reject</button>
                         </form>
                     </div>
                 </div>
@@ -287,7 +311,14 @@
                         </div>
                         <div>
                             <h4 class="text-base font-bold text-white">{{ $test->name }}</h4>
-                            <p class="text-[10px] text-white/40 italic mt-1 line-clamp-1">"{{ $test->content }}"</p>
+                            <p class="text-[11px] text-white/50 italic mt-1 leading-relaxed">"{{ $test->content }}"</p>
+                            @if($test->rating)
+                            <div class="flex gap-0.5 mt-2">
+                                @for($i=0; $i<$test->rating; $i++)
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-2.5 w-2.5 text-yellow-500 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" /></svg>
+                                @endfor
+                            </div>
+                            @endif
                         </div>
                     </div>
                     <div class="flex items-center gap-3">
@@ -328,7 +359,8 @@
                         <th class="px-6 py-6">Type & Content</th>
                         <th class="px-6 py-6 text-center">Outcome</th>
                         <th class="px-6 py-6 transition-all">Moderator</th>
-                        <th class="px-6 py-6 text-right">Moderated At</th>
+                        <th class="px-6 py-6 text-center">Moderated At</th>
+                        <th class="px-6 py-6 text-right">Actions</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-white/[0.02]">
@@ -341,7 +373,7 @@
                                 </div>
                                 <div class="min-w-0">
                                     <p class="text-sm font-bold text-white truncate max-w-xs">{{ $item->title ?? $item->name ?? 'Untitled Item' }}</p>
-                                    <p class="text-[10px] text-white/30 font-black uppercase tracking-widest">{{ $item->item_type }}</p>
+                                    <p class="text-[10px] text-white/30 font-black uppercase tracking-widest">{{ str_replace('_', ' ', $item->item_type) }}</p>
                                 </div>
                             </div>
                         </td>
@@ -352,19 +384,42 @@
                         </td>
                         <td class="px-6 py-5">
                             <div class="flex items-center gap-2">
-                                <div class="w-5 h-5 rounded-full bg-tawa-gold/20 flex items-center justify-center text-[8px] font-black text-tawa-gold uppercase">
-                                    M
+                                <div class="w-6 h-6 rounded-full bg-tawa-gold/20 flex items-center justify-center text-[8px] font-black text-tawa-gold uppercase">
+                                    {{ substr($item->moderator->name ?? 'M', 0, 1) }}
                                 </div>
-                                <span class="text-xs font-bold text-white/60">Administrator</span>
+                                <span class="text-xs font-bold text-white/60">{{ $item->moderator->name ?? 'Administrator' }}</span>
                             </div>
                         </td>
-                        <td class="px-6 py-5 text-right text-xs font-bold text-white/30 tabular-nums">
+                        <td class="px-6 py-5 text-center text-xs font-bold text-white/30 tabular-nums">
                             {{ $item->moderated_at ? $item->moderated_at->format('M d, H:i') : 'N/A' }}
+                        </td>
+                        <td class="px-6 py-5 text-right">
+                            <div class="flex items-center justify-end gap-2">
+                                @if($item->status === 'published')
+                                <form action="{{ route('admin.moderation.reject', ['type' => $item->item_type, 'id' => $item->id]) }}" method="POST">
+                                    @csrf
+                                    <button type="submit" class="p-2 rounded-lg bg-white/5 text-red-400 hover:bg-red-500/10 transition-all shadow border border-white/5" title="Revert Approval">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h10a8 8 0 018 8v2M3 10l6 6m-6-6l6-6" />
+                                        </svg>
+                                    </button>
+                                </form>
+                                @else
+                                <form action="{{ route('admin.moderation.approve', ['type' => $item->item_type, 'id' => $item->id]) }}" method="POST">
+                                    @csrf
+                                    <button type="submit" class="p-2 rounded-lg bg-white/5 text-emerald-400 hover:bg-emerald-500/10 transition-all shadow border border-white/5" title="Approve Item">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                                        </svg>
+                                    </button>
+                                </form>
+                                @endif
+                            </div>
                         </td>
                     </tr>
                     @empty
                     <tr>
-                        <td colspan="4" class="px-6 py-32 text-center">
+                        <td colspan="5" class="px-6 py-32 text-center">
                             <p class="text-xs font-black text-white/20 uppercase tracking-[0.2em]">No historical data found in the tactical logs.</p>
                         </td>
                     </tr>
