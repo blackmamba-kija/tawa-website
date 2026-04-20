@@ -44,11 +44,15 @@ class ModerationController extends Controller
         
         if ($model) {
             $model->status = 'published';
-            if ($type === 'news') {
+            
+            // Handle specialized flags only for models that have them
+            if (isset($model->is_published)) {
                 $model->is_published = true;
-            } else {
+            } 
+            if (isset($model->is_active)) {
                 $model->is_active = true;
             }
+
             $model->save();
             return back()->with('success', 'Content approved and published successfully.');
         }
@@ -64,12 +68,14 @@ class ModerationController extends Controller
         
         if ($model) {
             $model->status = 'rejected';
-            // Optionally we could keep is_active false
-            if ($type === 'news') {
+            
+            if (isset($model->is_published)) {
                 $model->is_published = false;
-            } else {
+            } 
+            if (isset($model->is_active)) {
                 $model->is_active = false;
             }
+
             $model->save();
             return back()->with('success', 'Content rejected and returned to draft.');
         }
