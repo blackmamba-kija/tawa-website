@@ -145,6 +145,130 @@
         </section>
         @endif
 
+        <!-- Destinations -->
+        @if($pendingDestinations->isNotEmpty())
+        <section>
+            <div class="flex items-center justify-between mb-6">
+                <h3 class="text-xl font-black text-white flex items-center gap-3">
+                    <span class="w-2 h-8 bg-emerald-500 rounded-full"></span>
+                    Pending Destination Intelligence
+                </h3>
+            </div>
+            <div class="grid grid-cols-1 gap-4">
+                @foreach($pendingDestinations as $dest)
+                <div class="dashboard-card p-6 rounded-3xl border border-white/5 flex items-center justify-between group hover:border-emerald-500/20">
+                    <div class="flex items-center gap-6">
+                        <div class="w-16 h-16 rounded-2xl overflow-hidden shadow-2xl bg-white/5 flex-shrink-0">
+                             <img src="{{ $dest->image }}" class="w-full h-full object-cover">
+                        </div>
+                        <div>
+                            <h4 class="text-lg font-bold text-white uppercase tracking-wider">{{ $dest->name }}</h4>
+                            <p class="text-[10px] text-white/40 font-semibold mt-1">
+                                Category: {{ $dest->category }} • Updated: {{ $dest->updated_at->diffForHumans() }}
+                            </p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <form action="{{ route('admin.moderation.approve', ['type' => 'destination', 'id' => $dest->id]) }}" method="POST">
+                            @csrf
+                            <button type="submit" class="px-6 py-2.5 rounded-xl bg-emerald-500 text-[#0A0F0A] text-[10px] font-black uppercase tracking-widest hover:scale-105 transition-all shadow-lg active:scale-95">Approve</button>
+                        </form>
+                    </div>
+                </div>
+                @endforeach
+            </div>
+        </section>
+        @endif
+
+        <!-- Gallery Items -->
+        @if($pendingGalleryItems->isNotEmpty())
+        <section>
+            <div class="flex items-center justify-between mb-6">
+                <h3 class="text-xl font-black text-white flex items-center gap-3">
+                    <span class="w-2 h-8 bg-tawa-gold rounded-full"></span>
+                    Pending Gallery Assets
+                </h3>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                @foreach($pendingGalleryItems as $item)
+                <div class="dashboard-card p-6 rounded-3xl border border-white/5 flex flex-col justify-between group">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="w-20 h-20 rounded-2xl overflow-hidden shadow-2xl bg-white/5 flex-shrink-0">
+                                <img src="{{ $item->image_path }}" class="w-full h-full object-cover">
+                        </div>
+                        <div>
+                            <h4 class="text-sm font-bold text-white uppercase tracking-wider line-clamp-1">{{ $item->destination->name ?? 'Unknown' }}</h4>
+                            <p class="text-[10px] text-white/40 font-semibold mt-1">Photo Upload • {{ $item->created_at->diffForHumans() }}</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <form action="{{ route('admin.moderation.approve', ['type' => 'gallery_item', 'id' => $item->id]) }}" method="POST" class="flex-1">
+                            @csrf
+                            <button type="submit" class="w-full px-4 py-2.5 rounded-xl bg-emerald-500 text-[#0A0F0A] text-[10px] font-black uppercase tracking-widest hover:scale-105 transition-all shadow-lg active:scale-95">Approve</button>
+                        </form>
+                    </div>
+                </div>
+                @endforeach
+            </div>
+        </section>
+        @endif
+
+        <!-- Media Photos/Videos -->
+        @if($pendingMediaPhotos->isNotEmpty() || $pendingMediaVideos->isNotEmpty())
+        <section>
+            <div class="flex items-center justify-between mb-6">
+                <h3 class="text-xl font-black text-white flex items-center gap-3">
+                    <span class="w-2 h-8 bg-orange-500 rounded-full"></span>
+                    Pending Media Assets (Photos/Videos)
+                </h3>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                @foreach($pendingMediaPhotos as $photo)
+                <div class="dashboard-card p-6 rounded-3xl border border-white/5 flex flex-col justify-between group">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="w-20 h-20 rounded-2xl overflow-hidden shadow-2xl bg-white/5 flex-shrink-0">
+                                <img src="{{ $photo->image_path }}" class="w-full h-full object-cover">
+                        </div>
+                        <div>
+                            <h4 class="text-sm font-bold text-white uppercase tracking-wider line-clamp-1">Media Photo</h4>
+                            <p class="text-[10px] text-white/40 font-semibold mt-1">{{ $photo->category }} • {{ $photo->created_at->diffForHumans() }}</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <form action="{{ route('admin.moderation.approve', ['type' => 'media_photo', 'id' => $photo->id]) }}" method="POST" class="flex-1">
+                            @csrf
+                            <button type="submit" class="w-full px-4 py-2.5 rounded-xl bg-emerald-500 text-[#0A0F0A] text-[10px] font-black uppercase tracking-widest hover:scale-105 transition-all shadow-lg active:scale-95">Approve</button>
+                        </form>
+                    </div>
+                </div>
+                @endforeach
+
+                @foreach($pendingMediaVideos as $video)
+                <div class="dashboard-card p-6 rounded-3xl border border-white/5 flex flex-col justify-between group">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="w-20 h-20 rounded-2xl overflow-hidden shadow-2xl bg-black flex-shrink-0 flex items-center justify-center relative">
+                            @if($video->is_youtube)
+                                <img src="{{ $video->thumbnail }}" class="w-full h-full object-cover opacity-50">
+                            @endif
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 absolute text-white/60" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" /></svg>
+                        </div>
+                        <div>
+                            <h4 class="text-sm font-bold text-white uppercase tracking-wider line-clamp-1">{{ $video->title }}</h4>
+                            <p class="text-[10px] text-white/40 font-semibold mt-1">Video • {{ $video->created_at->diffForHumans() }}</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <form action="{{ route('admin.moderation.approve', ['type' => 'media_video', 'id' => $video->id]) }}" method="POST" class="flex-1">
+                            @csrf
+                            <button type="submit" class="w-full px-4 py-2.5 rounded-xl bg-emerald-500 text-[#0A0F0A] text-[10px] font-black uppercase tracking-widest hover:scale-105 transition-all shadow-lg active:scale-95">Approve</button>
+                        </form>
+                    </div>
+                </div>
+                @endforeach
+            </div>
+        </section>
+        @endif
+
         <!-- Testimonials -->
         @if($pendingTestimonials->isNotEmpty())
         <section>
