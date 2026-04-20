@@ -28,19 +28,19 @@
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
                 <div class="md:col-span-2">
                     <label class="block text-sm font-bold text-gray-700 mb-1">Introduction (Subtitle)</label>
-                    <textarea name="intro_text" rows="2" class="w-full rounded border-gray-300 px-3 py-2 border outline-none">{{ $content->intro_text ?? "Learn about our history, mission, vision, and the diverse conservation efforts across the United Republic of Tanzania." }}</textarea>
+                    <textarea name="intro_text" rows="2" class="w-full rounded border-gray-100 bg-gray-100 px-3 py-2 border outline-none focus:bg-white transition-colors">{{ $content->intro_text ?? "Learn about our history, mission, vision, and the diverse conservation efforts across the United Republic of Tanzania." }}</textarea>
                 </div>
                 <div>
                     <label class="block text-sm font-bold text-gray-700 mb-1">Our Vision</label>
-                    <textarea name="vision_text" rows="3" class="w-full rounded border-gray-300 px-3 py-2 border outline-none">{{ $content->vision_text ?? "To become a leading institution in the sustainable management of wildlife resources for the benefit of present and future generations of Tanzanians and the global community." }}</textarea>
+                    <textarea name="vision_text" rows="3" class="w-full rounded border-gray-100 bg-gray-100 px-3 py-2 border outline-none focus:bg-white transition-colors">{{ $content->vision_text ?? "To become a leading institution in the sustainable management of wildlife resources for the benefit of present and future generations of Tanzanians and the global community." }}</textarea>
                 </div>
                 <div>
                     <label class="block text-sm font-bold text-gray-700 mb-1">Our Mission</label>
-                    <textarea name="mission_text" rows="3" class="w-full rounded border-gray-300 px-3 py-2 border outline-none">{{ $content->mission_text ?? "To conserve and sustainably manage wildlife resources in Game Reserves, Game Controlled Areas, and wildlife corridors through effective partnerships, anti-poaching operations, and community engagement." }}</textarea>
+                    <textarea name="mission_text" rows="3" class="w-full rounded border-gray-100 bg-gray-100 px-3 py-2 border outline-none focus:bg-white transition-colors">{{ $content->mission_text ?? "To conserve and sustainably manage wildlife resources in Game Reserves, Game Controlled Areas, and wildlife corridors through effective partnerships, anti-poaching operations, and community engagement." }}</textarea>
                 </div>
                 <div class="md:col-span-2">
                     <label class="block text-sm font-bold text-gray-700 mb-1">History & Establishment Text</label>
-                    <textarea name="history_text" rows="5" class="w-full rounded border-gray-300 px-3 py-2 border outline-none">{{ $content->history_text ?? "Tanzania Wildlife Management Authority (TAWA) was established as a body corporate with perpetual succession and a common seal..." }}</textarea>
+                    <textarea name="history_text" rows="5" class="w-full rounded border-gray-100 bg-gray-100 px-3 py-2 border outline-none focus:bg-white transition-colors">{{ $content->history_text ?? "Tanzania Wildlife Management Authority (TAWA) was established as a body corporate with perpetual succession and a common seal..." }}</textarea>
                 </div>
             </div>
 
@@ -48,15 +48,15 @@
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
                 <div>
                     <label class="block text-sm font-bold text-gray-700 mb-1">Established Date</label>
-                    <input type="text" name="established_year" value="{{ $content->established_year ?? 'May 2014' }}" class="w-full rounded border-gray-300 px-3 py-2 border outline-none">
+                    <input type="text" name="established_year" value="{{ $content->established_year ?? 'May 2014' }}" class="w-full rounded border-gray-100 bg-gray-100 px-3 py-2 border outline-none focus:bg-white transition-colors">
                 </div>
                 <div>
                     <label class="block text-sm font-bold text-gray-700 mb-1">Legal Status</label>
-                    <input type="text" name="legal_status" value="{{ $content->legal_status ?? 'Body Corporate' }}" class="w-full rounded border-gray-300 px-3 py-2 border outline-none">
+                    <input type="text" name="legal_status" value="{{ $content->legal_status ?? 'Body Corporate' }}" class="w-full rounded border-gray-100 bg-gray-100 px-3 py-2 border outline-none focus:bg-white transition-colors">
                 </div>
                 <div>
                     <label class="block text-sm font-bold text-gray-700 mb-1">Managed Area</label>
-                    <input type="text" name="managed_area" value="{{ $content->managed_area ?? '163,056.96 km²' }}" class="w-full rounded border-gray-300 px-3 py-2 border outline-none">
+                    <input type="text" name="managed_area" value="{{ $content->managed_area ?? '163,056.96 km²' }}" class="w-full rounded border-gray-100 bg-gray-100 px-3 py-2 border outline-none focus:bg-white transition-colors">
                 </div>
             </div>
             
@@ -102,11 +102,11 @@
             <div class="grid grid-cols-1 md:grid-cols-4 gap-4 items-end">
                 <div class="md:col-span-2">
                     <label class="block text-sm font-bold text-gray-700 mb-1">Full Name</label>
-                    <input type="text" name="name" required class="w-full rounded border-gray-300 px-3 py-2 border outline-none">
+                    <input type="text" name="name" required class="w-full rounded border-gray-100 bg-gray-100 px-3 py-2 border outline-none focus:bg-white transition-colors">
                 </div>
                 <div>
                     <label class="block text-sm font-bold text-gray-700 mb-1">Role/Title</label>
-                    <input type="text" name="role" required class="w-full rounded border-gray-300 px-3 py-2 border outline-none" placeholder="Board Member">
+                    <input type="text" name="role" required class="w-full rounded border-gray-100 bg-gray-100 px-3 py-2 border outline-none focus:bg-white transition-colors" placeholder="Board Member">
                 </div>
                 <div>
                     <label class="block text-sm font-bold text-gray-700 mb-1">Image</label>
@@ -192,15 +192,15 @@
             <div class="grid grid-cols-1 md:grid-cols-4 gap-4 items-end">
                 <div>
                     <label class="block text-sm font-bold text-gray-700 mb-1">Full Name</label>
-                    <input type="text" name="name" required class="w-full rounded border-gray-300 px-3 py-2 border outline-none">
+                    <input type="text" name="name" required class="w-full rounded border-gray-100 bg-gray-100 px-3 py-2 border outline-none focus:bg-white transition-colors">
                 </div>
                 <div>
                     <label class="block text-sm font-bold text-gray-700 mb-1">Role/Title</label>
-                    <input type="text" name="role" required class="w-full rounded border-gray-300 px-3 py-2 border outline-none">
+                    <input type="text" name="role" required class="w-full rounded border-gray-100 bg-gray-100 px-3 py-2 border outline-none focus:bg-white transition-colors">
                 </div>
                 <div>
                     <label class="block text-sm font-bold text-gray-700 mb-1">Category</label>
-                    <select name="category" class="w-full rounded border-gray-300 px-3 py-2 border outline-none">
+                    <select name="category" class="w-full rounded border-gray-100 bg-gray-100 px-3 py-2 border outline-none focus:bg-white transition-colors">
                         <option value="commissioner">Commissioner</option>
                         <option value="deputy">Deputy Commissioner</option>
                         <option value="assistant">Assistant Commissioner</option>
