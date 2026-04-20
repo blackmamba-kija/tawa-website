@@ -105,7 +105,7 @@ class MediaCentreController extends Controller
         }
 
         $news->is_featured = $request->has('is_featured');
-        $data['show_on_main'] = $request->boolean('show_on_main');
+        $news->show_on_main = $request->boolean('show_on_main');
         $news->update($data);
         return back()->with('success', 'News article updated!');
     }
@@ -174,6 +174,7 @@ class MediaCentreController extends Controller
         }
 
         $announcement->is_featured = $request->has('is_featured');
+        $announcement->show_on_main = $request->boolean('show_on_main');
         $announcement->update($data);
         return back()->with('success', 'Announcement updated!');
     }

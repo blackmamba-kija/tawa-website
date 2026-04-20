@@ -65,8 +65,8 @@
                                 Submitted for: <span class="text-tawa-gold">{{ $news->destination->name ?? 'Global' }}</span> • 
                                 {{ $news->created_at->diffForHumans() }}
                             </p>
-                            <div class="mt-3 p-3 bg-white/5 rounded-xl border border-white/5">
-                                <p class="text-[10px] text-white/60 line-clamp-2 leading-relaxed italic">"{{ strip_tags($news->content) }}"</p>
+                            <div class="mt-3 p-3 bg-white/5 rounded-xl border border-white/5 max-w-2xl">
+                                <p class="text-[10px] text-white/60 line-clamp-1 leading-relaxed italic">"{{ strip_tags($news->content) }}"</p>
                             </div>
                         </div>
                     </div>
@@ -151,29 +151,103 @@
                                 Category: <span class="text-tawa-gold">{{ $dest->category }}</span> • 
                                 Updated: {{ $dest->updated_at->diffForHumans() }}
                             </p>
-                            <div class="mt-3 grid grid-cols-1 md:grid-cols-2 gap-2">
+                            <div class="mt-3 grid grid-cols-1 md:grid-cols-2 gap-4">
                                 @if(!empty($dest->attractions))
-                                    <div class="p-2 bg-white/5 rounded-lg border border-white/5">
-                                        <p class="text-[9px] font-black text-tawa-gold uppercase tracking-widest mb-1">Attractions</p>
-                                        <p class="text-[10px] text-white/50">{{ count($dest->attractions) }} Items Sync'd</p>
+                                    <div class="p-3 bg-white/5 rounded-2xl border border-white/5">
+                                        <p class="text-[9px] font-black text-tawa-gold uppercase tracking-widest mb-2 border-b border-tawa-gold/10 pb-1">Attractions ({{ count($dest->attractions) }})</p>
+                                        <div class="flex flex-wrap gap-2">
+                                            @foreach(array_slice($dest->attractions, 0, 5) as $attr)
+                                                <span class="bg-white/5 px-2 py-1 rounded text-[8px] text-white/40 uppercase font-bold">{{ $attr }}</span>
+                                            @endforeach
+                                            @if(count($dest->attractions) > 5)
+                                                <span class="text-[8px] text-white/20">...</span>
+                                            @endif
+                                        </div>
                                     </div>
                                 @endif
                                 @if(!empty($dest->tours))
-                                    <div class="p-2 bg-white/5 rounded-lg border border-white/5">
-                                        <p class="text-[9px] font-black text-blue-400 uppercase tracking-widest mb-1">Tour Sectors</p>
-                                        <p class="text-[10px] text-white/50">{{ count($dest->tours) }} Sectors Updated</p>
+                                    <div class="p-3 bg-white/5 rounded-2xl border border-white/5">
+                                        <p class="text-[9px] font-black text-blue-400 uppercase tracking-widest mb-2 border-b border-blue-500/10 pb-1">Activity Sectors ({{ count($dest->tours) }})</p>
+                                        <div class="space-y-1">
+                                            @foreach(array_slice($dest->tours, 0, 3) as $tour)
+                                                <div class="text-[9px] text-white/50 flex items-center gap-2">
+                                                    <span class="w-1 h-1 bg-blue-500 rounded-full"></span>
+                                                    {{ $tour['name'] ?? 'Unnamed Activity' }}
+                                                </div>
+                                            @endforeach
+                                            @if(count($dest->tours) > 3)
+                                                <p class="text-[8px] text-white/20 pl-3">+ {{ count($dest->tours) - 3 }} more activities</p>
+                                            @endif
+                                        </div>
                                     </div>
                                 @endif
                             </div>
                         </div>
                     </div>
                     <div class="flex items-center gap-3">
-                        <a href="{{ route('admin.destinations.edit', $dest) }}" class="px-6 py-2.5 rounded-xl bg-white/5 text-white text-[10px] font-black uppercase tracking-widest hover:bg-white/10 transition-all active:scale-95 border border-white/10">View Changes</a>
+                        <a href="{{ route('admin.destinations.edit', $dest) }}" class="px-6 py-2.5 rounded-xl bg-white/5 text-white text-[10px] font-black uppercase tracking-widest hover:bg-white/10 transition-all active:scale-95 border border-white/10">View Profile</a>
+                        @if(!empty($dest->tours))
+                            <a href="{{ route('admin.destinations.edit', $dest) }}?tab=safari" class="px-6 py-2.5 rounded-xl bg-blue-500/10 text-blue-400 text-[10px] font-black uppercase tracking-widest hover:bg-blue-500/20 transition-all active:scale-95 border border-blue-500/30">View Activities</a>
+                        @endif
                         <form action="{{ route('admin.moderation.approve', ['type' => 'destination', 'id' => $dest->id]) }}" method="POST">
                             @csrf
                             <button type="submit" class="px-6 py-2.5 rounded-xl bg-emerald-500 text-[#0A0F0A] text-[10px] font-black uppercase tracking-widest hover:scale-105 transition-all shadow-lg active:scale-95">Approve</button>
                         </form>
                         <form action="{{ route('admin.moderation.reject', ['type' => 'destination', 'id' => $dest->id]) }}" method="POST">
+                            @csrf
+                            <button type="submit" class="px-6 py-2.5 rounded-xl bg-white/5 border border-red-500/30 text-red-400 text-[10px] font-black uppercase tracking-widest hover:bg-red-500/10 transition-all active:scale-95">Reject</button>
+                        </form>
+                    </div>
+                </div>
+                @endforeach
+            </div>
+        </section>
+        @endif
+
+        <!-- Announcements Moderation -->
+        @if($pendingAnnouncements->isNotEmpty())
+        <section>
+            <div class="flex items-center justify-between mb-6">
+                <h3 class="text-xl font-black text-white flex items-center gap-3">
+                    <span class="w-2 h-8 bg-yellow-500 rounded-full"></span>
+                    Pending Announcements
+                </h3>
+            </div>
+            <div class="grid grid-cols-1 gap-4">
+                @foreach($pendingAnnouncements as $ann)
+                <div class="dashboard-card p-6 rounded-3xl border border-white/5 flex items-center justify-between group hover:border-yellow-500/20">
+                    <div class="flex items-center gap-6">
+                        <div class="w-16 h-16 rounded-2xl bg-white/5 flex items-center justify-center text-yellow-400">
+                             <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
+                            </svg>
+                        </div>
+                        <div>
+                            @php 
+                                $isGenericTitle = str_contains(strtolower($ann->title), 'important update') || str_contains(strtolower($ann->title), 'announcement');
+                            @endphp
+                            
+                            <h4 class="text-base font-bold text-white leading-relaxed">
+                                {{ Str::limit(strip_tags($ann->content), 120) }}
+                            </h4>
+                            
+                            <div class="flex items-center gap-3 mt-2">
+                                @if(!$isGenericTitle)
+                                    <span class="text-[10px] bg-white/10 px-2 py-0.5 rounded text-white/60 font-black uppercase tracking-widest">{{ $ann->title }}</span>
+                                @endif
+                                <p class="text-[10px] text-white/40 font-semibold italic">
+                                    Destination: <span class="text-tawa-gold">{{ $ann->destination->name ?? 'Global' }}</span> • 
+                                    {{ $ann->created_at->diffForHumans() }}
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <form action="{{ route('admin.moderation.approve', ['type' => 'announcement', 'id' => $ann->id]) }}" method="POST">
+                            @csrf
+                            <button type="submit" class="px-6 py-2.5 rounded-xl bg-emerald-500 text-[#0A0F0A] text-[10px] font-black uppercase tracking-widest hover:scale-105 transition-all shadow-lg active:scale-95">Approve</button>
+                        </form>
+                        <form action="{{ route('admin.moderation.reject', ['type' => 'announcement', 'id' => $ann->id]) }}" method="POST">
                             @csrf
                             <button type="submit" class="px-6 py-2.5 rounded-xl bg-white/5 border border-red-500/30 text-red-400 text-[10px] font-black uppercase tracking-widest hover:bg-red-500/10 transition-all active:scale-95">Reject</button>
                         </form>
@@ -300,5 +374,57 @@
         @endif
 
     </div>
-</div>
+        @if($pendingTestimonials->isNotEmpty())
+        <section>
+            <div class="flex items-center justify-between mb-6">
+                <h3 class="text-xl font-black text-white flex items-center gap-3">
+                    <span class="w-2 h-8 bg-purple-500 rounded-full"></span>
+                    Pending Testimonials
+                </h3>
+            </div>
+            <div class="grid grid-cols-1 gap-4">
+                @foreach($pendingTestimonials as $test)
+                <div class="dashboard-card p-6 rounded-3xl border border-white/5 flex items-center justify-between group hover:border-purple-500/20">
+                    <div class="flex items-center gap-6">
+                        <div class="w-16 h-16 rounded-2xl bg-white/5 flex items-center justify-center text-purple-400">
+                             <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <h4 class="text-lg font-bold text-white">{{ $test->name }}</h4>
+                                <div class="flex gap-0.5">
+                                    @for($i=0; $i<$test->rating; $i++)
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3 text-yellow-500 fill-current" viewBox="0 0 20 20">
+                                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                                        </svg>
+                                    @endfor
+                                </div>
+                            </div>
+                            <p class="text-xs text-white/40 font-semibold mt-1">
+                                Country: <span class="text-tawa-gold">{{ $test->country ?? 'N/A' }}</span> • 
+                                {{ $test->created_at->diffForHumans() }}
+                            </p>
+                            <div class="mt-3 p-3 bg-white/5 rounded-xl border border-white/5 max-w-2xl">
+                                <p class="text-[10px] text-white/60 line-clamp-2 leading-relaxed italic">"{{ $test->content }}"</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <form action="{{ route('admin.moderation.approve', ['type' => 'testimonial', 'id' => $test->id]) }}" method="POST">
+                            @csrf
+                            <button type="submit" class="px-6 py-2.5 rounded-xl bg-emerald-500 text-[#0A0F0A] text-[10px] font-black uppercase tracking-widest hover:scale-105 transition-all shadow-lg active:scale-95">Approve</button>
+                        </form>
+                        <form action="{{ route('admin.moderation.reject', ['type' => 'testimonial', 'id' => $test->id]) }}" method="POST">
+                            @csrf
+                            <button type="submit" class="px-6 py-2.5 rounded-xl bg-white/5 border border-red-500/30 text-red-400 text-[10px] font-black uppercase tracking-widest hover:bg-red-500/10 transition-all active:scale-95">Reject</button>
+                        </form>
+                    </div>
+                </div>
+                @endforeach
+            </div>
+        </section>
+        @endif
+    </div>
 @endsection

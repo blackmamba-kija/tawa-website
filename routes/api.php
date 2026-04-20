@@ -82,8 +82,20 @@ Route::get('/home', function () {
         'board' => BoardMember::orderBy('sort_order')->get(),
         'publications' => Publication::where('is_active', true)->latest()->take(3)->get(),
         'media' => MediaPhoto::where('status', 'published')->latest()->take(6)->get(),
-        'announcements' => Announcement::where('is_active', true)->latest()->take(10)->get(), 
-        'news' => NewsEvent::where('is_published', true)->where('is_featured', true)->latest()->take(3)->get(),
+        'announcements' => Announcement::where('is_active', true)
+            ->where('status', 'published')
+            ->where(function($q) {
+                $q->whereNull('destination_id')
+                  ->orWhere('show_on_main', true);
+            })
+            ->latest()->take(10)->get(), 
+        'news' => NewsEvent::where('is_published', true)
+            ->where('status', 'published')
+            ->where(function($q) {
+                $q->whereNull('destination_id')
+                  ->orWhere('show_on_main', true);
+            })
+            ->latest()->take(3)->get(),
         // Exclusive Safaris
         'featured_destinations' => Destination::where('is_active', true)
             ->where(function($q) {
@@ -221,6 +233,10 @@ Route::get('/media/videos', function () {
     return response()->json(MediaVideo::orderBy('sort_order')->get());
 });
 
+
+// Testimonials
+Route::get('/testimonials', [\App\Http\Controllers\TestimonialController::class, 'index']);
+Route::post('/testimonials', [\App\Http\Controllers\TestimonialController::class, 'store']);
 
 // Public About Page Data
 Route::get('/about-page', [\App\Http\Controllers\AboutPageController::class, 'getApiData']);

@@ -109,6 +109,13 @@ Route::middleware(['auth', 'verified'])->prefix('admin')->name('admin.')->group(
             Route::post('/publications', [\App\Http\Controllers\MediaCentreController::class, 'storePublication'])->name('publications.store');
             Route::delete('/publications/{publication}', [\App\Http\Controllers\MediaCentreController::class, 'deletePublication'])->name('publications.destroy');
         });
+
+        // Testimonials (New Module)
+        Route::middleware('can_manage:manage_testimonials')->group(function() {
+            Route::get('/testimonials', [\App\Http\Controllers\TestimonialController::class, 'adminIndex'])->name('testimonials.index');
+            Route::post('/testimonials/{id}/approve', [\App\Http\Controllers\TestimonialController::class, 'approve'])->name('testimonials.approve');
+            Route::delete('/testimonials/{id}', [\App\Http\Controllers\TestimonialController::class, 'destroy'])->name('testimonials.destroy');
+        });
     });
     
     // User Control (Admin Only)

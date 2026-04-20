@@ -86,10 +86,14 @@
                                 <img src="" class="w-full h-full object-cover">
                             </div>
                         </div>
-                        <div class="pt-4">
+                        <div class="pt-4 flex flex-col gap-3">
                             <label class="flex items-center gap-3 cursor-pointer group">
                                 <input type="checkbox" name="is_featured" value="1" class="w-5 h-5 rounded border-white/10 bg-white/5 text-tawa-gold focus:ring-tawa-gold/20">
-                                <span class="text-[10px] font-black text-white/40 group-hover:text-white uppercase tracking-widest transition-colors">Surface as Primary Story (Homepage)</span>
+                                <span class="text-[10px] font-black text-white/40 group-hover:text-white uppercase tracking-widest transition-colors">Surface as Primary Story (Featured)</span>
+                            </label>
+                            <label class="flex items-center gap-3 cursor-pointer group">
+                                <input type="checkbox" name="show_on_main" value="1" checked class="w-5 h-5 rounded border-white/10 bg-white/5 text-tawa-blue focus:ring-tawa-blue/20">
+                                <span class="text-[10px] font-black text-white/40 group-hover:text-white uppercase tracking-widest transition-colors">Show on Main Site (Global News)</span>
                             </label>
                         </div>
                     </div>
@@ -270,10 +274,14 @@
                                 <img src="" class="w-full h-full object-cover">
                             </div>
                         </div>
-                        <div class="pt-4">
+                        <div class="pt-4 flex flex-col gap-3">
                             <label class="flex items-center gap-3 cursor-pointer group">
                                 <input type="checkbox" name="is_featured" value="1" class="w-5 h-5 rounded border-white/10 bg-white/5 text-tawa-gold focus:ring-tawa-gold/20">
                                 <span class="text-[10px] font-black text-white/40 group-hover:text-white uppercase tracking-widest transition-colors">Feature in Home Priority Bar (Marquee)</span>
+                            </label>
+                            <label class="flex items-center gap-3 cursor-pointer group">
+                                <input type="checkbox" name="show_on_main" value="1" checked class="w-5 h-5 rounded border-white/10 bg-white/5 text-tawa-blue focus:ring-tawa-blue/20">
+                                <span class="text-[10px] font-black text-white/40 group-hover:text-white uppercase tracking-widest transition-colors">Show on Main Site (Global Announcement)</span>
                             </label>
                         </div>
                     </div>
