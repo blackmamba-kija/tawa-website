@@ -106,8 +106,8 @@
             color: rgba(255, 255, 255, 0.4) !important;
         }
         @keyframes marquee {
-            0% { transform: translateX(100%); }
-            100% { transform: translateX(-100%); }
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-50%); }
         }
         .animate-marquee {
             display: inline-block;
@@ -290,18 +290,26 @@
                             @php
                                 $upEvents = \App\Models\NewsEvent::where('category', 'Upcoming')->latest()->take(2)->get();
                                 $ltNews = \App\Models\NewsEvent::where('category', '!=', 'Upcoming')->latest()->take(2)->get();
-                                $announcements = \App\Models\Announcement::latest()->take(2)->get();
+                                $announcements = \App\Models\Announcement::latest()->take(2) ->get();
                                 
                                 $tickerItems = collect();
                                 foreach($upEvents as $e) $tickerItems->push("UPCOMING: {$e->title}");
                                 foreach($ltNews as $n) $tickerItems->push("NEWS: {$n->title}");
                                 foreach($announcements as $a) $tickerItems->push("ANNOUNCEMENT: {$a->title}");
                             @endphp
-                            @forelse($tickerItems as $item)
-                                <span class="mx-10">{{ $item }}</span>
-                            @empty
+                            
+                            @if($tickerItems->isNotEmpty())
+                                @foreach($tickerItems as $item)
+                                    <span class="mx-10">{{ $item }}</span>
+                                @endforeach
+                                {{-- Duplicate for seamless loop --}}
+                                @foreach($tickerItems as $item)
+                                    <span class="mx-10">{{ $item }}</span>
+                                @endforeach
+                            @else
                                 <span class="mx-10">All systems operational. Ecosystem monitoring active. No active broadcasts.</span>
-                            @endforelse
+                                <span class="mx-10">All systems operational. Ecosystem monitoring active. No active broadcasts.</span>
+                            @endif
                         </div>
                     </div>
                 </div>
