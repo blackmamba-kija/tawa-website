@@ -3,7 +3,101 @@
 @section('header', 'Moderation Center')
 
 @section('content')
-<div class="space-y-8" x-data="{ tab: 'queue' }">
+<div class="space-y-8" x-data="{ 
+    tab: 'queue', 
+    previewModal: false, 
+    pItem: {},
+    openPreview(data, type) {
+        this.pItem = {...data, type: type};
+        this.previewModal = true;
+    }
+}">
+    <!-- Preview Modal -->
+    <template x-if="previewModal">
+        <div class="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm" @click.self="previewModal = false">
+            <div class="bg-[#0A0F0A] border border-white/10 w-full max-w-4xl max-h-[90vh] rounded-[2.5rem] overflow-hidden shadow-2xl flex flex-col" x-transition>
+                <!-- Modal Header -->
+                <div class="p-8 border-b border-white/5 flex items-center justify-between">
+                    <div>
+                        <h3 class="text-2xl font-black text-white uppercase tracking-tight" x-text="pItem.title || pItem.name || 'Item Preview'"></h3>
+                        <p class="text-[10px] text-tawa-gold font-black uppercase tracking-[0.2em] mt-1" x-text="pItem.type + ' moderation'"></p>
+                    </div>
+                    <button @click="previewModal = false" class="p-3 rounded-2xl bg-white/5 text-white/40 hover:text-white transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Modal Body -->
+                <div class="p-8 overflow-y-auto custom-scrollbar flex-1">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div>
+                            <!-- Primary Image if exists -->
+                            <template x-if="pItem.image || pItem.image_path || pItem.thumbnail">
+                                <div class="rounded-3xl overflow-hidden border border-white/10 bg-white/5 aspect-video mb-6">
+                                    <img :src="pItem.image || pItem.image_path || pItem.thumbnail" class="w-full h-full object-cover">
+                                </div>
+                            </template>
+                            
+                            <!-- Content -->
+                            <div class="space-y-6">
+                                <template x-if="pItem.content || pItem.description || pItem.summary">
+                                    <div>
+                                        <h5 class="text-[10px] text-white/30 font-black uppercase tracking-[0.2em] mb-3">Content / Description</h5>
+                                        <div class="text-white/70 text-sm leading-relaxed space-y-4 prose prose-invert max-w-none" x-html="pItem.content || pItem.description || pItem.summary"></div>
+                                    </div>
+                                </template>
+
+                                <template x-if="pItem.category">
+                                    <div class="flex items-center gap-2">
+                                        <span class="text-[10px] text-white/30 font-black uppercase tracking-[0.2em]">Category:</span>
+                                        <span class="px-3 py-1 rounded-full bg-white/5 text-white text-[10px] font-bold" x-text="pItem.category"></span>
+                                    </div>
+                                </template>
+                            </div>
+                        </div>
+
+                        <!-- Meta Info -->
+                        <div class="space-y-8 bg-white/[0.02] p-6 rounded-3xl border border-white/5 h-fit">
+                             <div>
+                                <h5 class="text-[10px] text-white/30 font-black uppercase tracking-[0.2em] mb-4">Tactical Information</h5>
+                                <div class="space-y-4">
+                                    <div class="flex justify-between items-center py-2 border-b border-white/5">
+                                        <span class="text-xs text-white/40">Creation Date</span>
+                                        <span class="text-xs font-bold text-white" x-text="new Date(pItem.created_at).toLocaleDateString()"></span>
+                                    </div>
+                                    <div class="flex justify-between items-center py-2 border-b border-white/5">
+                                        <span class="text-xs text-white/40">Status</span>
+                                        <span class="px-2 py-0.5 rounded bg-yellow-500/10 text-yellow-500 text-[9px] font-black uppercase tracking-widest">Pending Review</span>
+                                    </div>
+                                    <template x-if="pItem.destination_id">
+                                        <div class="flex justify-between items-center py-2 border-b border-white/5">
+                                            <span class="text-xs text-white/40">Location/Zone</span>
+                                            <span class="text-xs font-bold text-tawa-gold">Tactical Asset ID: <span x-text='pItem.destination_id'></span></span>
+                                        </div>
+                                    </template>
+                                </div>
+                             </div>
+
+                             <!-- Actions in Modal -->
+                             <div class="grid grid-cols-1 gap-3 pt-4">
+                                <form :action="'/admin/moderation/approve/' + pItem.type + '/' + pItem.id" method="POST">
+                                    <input type="hidden" name="_token" value="{{ csrf_token() }}">
+                                    <button type="submit" class="w-full py-4 rounded-2xl bg-emerald-500 text-[#0A0F0A] font-black uppercase tracking-widest text-xs hover:scale-[1.02] transition-all shadow-xl">Confirm & Publish</button>
+                                </form>
+                                <form :action="'/admin/moderation/reject/' + pItem.type + '/' + pItem.id" method="POST">
+                                    <input type="hidden" name="_token" value="{{ csrf_token() }}">
+                                    <button type="submit" class="w-full py-4 rounded-2xl bg-white/5 border border-red-500/20 text-red-500 font-black uppercase tracking-widest text-xs hover:bg-red-500/5 transition-all">Reject Request</button>
+                                </form>
+                             </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </template>
+
     <!-- Header Summary & Navigation -->
     <div class="flex flex-col gap-6">
         <div class="flex items-center gap-2 p-1.5 bg-white/5 rounded-2xl w-fit border border-white/5">
@@ -58,6 +152,7 @@
                         </div>
                     </div>
                     <div class="flex items-center gap-3">
+                        <button @click="openPreview({{ $news->toJson() }}, 'news')" class="px-6 py-2.5 rounded-xl bg-white/5 text-white text-[10px] font-black uppercase tracking-widest hover:bg-white/10 transition-all active:scale-95 border border-white/10">Preview</button>
                         <form action="{{ route('admin.moderation.approve', ['type' => 'news', 'id' => $news->id]) }}" method="POST">
                             @csrf
                             <button type="submit" class="px-6 py-2.5 rounded-xl bg-emerald-500 text-[#0A0F0A] text-[10px] font-black uppercase tracking-widest hover:scale-105 transition-all shadow-lg active:scale-95">Approve</button>
@@ -100,6 +195,7 @@
                         </div>
                     </div>
                     <div class="flex items-center gap-3">
+                        <button @click="openPreview({{ $pub->toJson() }}, 'publication')" class="px-6 py-2.5 rounded-xl bg-white/5 text-white text-[10px] font-black uppercase tracking-widest hover:bg-white/10 transition-all active:scale-95 border border-white/10">Quick View</button>
                         <form action="{{ route('admin.moderation.approve', ['type' => 'publication', 'id' => $pub->id]) }}" method="POST">
                             @csrf
                             <button type="submit" class="px-6 py-2.5 rounded-xl bg-emerald-500 text-[#0A0F0A] text-[10px] font-black uppercase tracking-widest hover:scale-105 transition-all shadow-lg active:scale-95">Approve</button>
@@ -137,6 +233,7 @@
                         </div>
                     </div>
                     <div class="flex items-center gap-3">
+                        <button @click="openPreview({{ $ann->toJson() }}, 'announcement')" class="px-6 py-2.5 rounded-xl bg-white/5 text-white text-[10px] font-black uppercase tracking-widest hover:bg-white/10 transition-all active:scale-95 border border-white/10">Inspect</button>
                         <form action="{{ route('admin.moderation.approve', ['type' => 'announcement', 'id' => $ann->id]) }}" method="POST">
                             @csrf
                             <button type="submit" class="px-6 py-2.5 rounded-xl bg-emerald-500 text-[#0A0F0A] text-[10px] font-black uppercase tracking-widest hover:scale-105 transition-all shadow-lg active:scale-95">Approve</button>
@@ -177,6 +274,7 @@
                         </div>
                     </div>
                     <div class="flex items-center gap-3">
+                        <button @click="openPreview({{ $dest->toJson() }}, 'destination')" class="px-6 py-2.5 rounded-xl bg-white/5 text-white text-[10px] font-black uppercase tracking-widest hover:bg-white/10 transition-all active:scale-95 border border-white/10">Full Profile</button>
                         <form action="{{ route('admin.moderation.approve', ['type' => 'destination', 'id' => $dest->id]) }}" method="POST">
                             @csrf
                             <button type="submit" class="px-6 py-2.5 rounded-xl bg-emerald-500 text-[#0A0F0A] text-[10px] font-black uppercase tracking-widest hover:scale-105 transition-all shadow-lg active:scale-95">Approve</button>
@@ -211,6 +309,7 @@
                         <div>
                             <h4 class="text-sm font-bold text-white uppercase tracking-wider line-clamp-1">{{ $item->destination->name ?? 'Unknown' }}</h4>
                             <p class="text-[10px] text-white/40 font-semibold mt-1">Photo Upload • {{ $item->created_at->diffForHumans() }}</p>
+                            <button @click="openPreview({{ $item->toJson() }}, 'gallery_item')" class="text-[9px] font-black text-tawa-gold mt-2 uppercase tracking-widest hover:underline">Full Image Preview</button>
                         </div>
                     </div>
                     <div class="flex items-center gap-3">
@@ -248,6 +347,7 @@
                         <div>
                             <h4 class="text-sm font-bold text-white uppercase tracking-wider line-clamp-1">Media Photo</h4>
                             <p class="text-[10px] text-white/40 font-semibold mt-1">{{ $photo->category }} • {{ $photo->created_at->diffForHumans() }}</p>
+                            <button @click="openPreview({{ $photo->toJson() }}, 'media_photo')" class="text-[9px] font-black text-tawa-gold mt-2 uppercase tracking-widest hover:underline">Full View</button>
                         </div>
                     </div>
                     <div class="flex items-center gap-3">
@@ -275,6 +375,7 @@
                         <div>
                             <h4 class="text-sm font-bold text-white uppercase tracking-wider line-clamp-1">{{ $video->title }}</h4>
                             <p class="text-[10px] text-white/40 font-semibold mt-1">Video • {{ $video->created_at->diffForHumans() }}</p>
+                            <button @click="openPreview({{ $video->toJson() }}, 'media_video')" class="text-[9px] font-black text-tawa-gold mt-2 uppercase tracking-widest hover:underline">Watch Preview</button>
                         </div>
                     </div>
                     <div class="flex items-center gap-3">
@@ -306,7 +407,7 @@
                 @foreach($pendingTestimonials as $test)
                 <div class="dashboard-card p-6 rounded-3xl border border-white/5 flex items-center justify-between group hover:border-purple-500/20">
                     <div class="flex items-center gap-6">
-                        <div class="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center text-purple-400">
+                        <div class="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center text-purple-400" @click="openPreview({{ $test->toJson() }}, 'testimonial')" style="cursor: pointer">
                              <span class="font-black">{{ substr($test->name, 0, 1) }}</span>
                         </div>
                         <div>
@@ -322,6 +423,7 @@
                         </div>
                     </div>
                     <div class="flex items-center gap-3">
+                        <button @click="openPreview({{ $test->toJson() }}, 'testimonial')" class="px-6 py-2.5 rounded-xl bg-white/5 text-white text-[10px] font-black uppercase tracking-widest hover:bg-white/10 transition-all active:scale-95 border border-white/10">Read More</button>
                         <form action="{{ route('admin.moderation.approve', ['type' => 'testimonial', 'id' => $test->id]) }}" method="POST">
                             @csrf
                             <button type="submit" class="px-6 py-2.5 rounded-xl bg-emerald-500 text-[#0A0F0A] text-[10px] font-black uppercase tracking-widest hover:scale-105 transition-all shadow-lg active:scale-95">Approve</button>
@@ -395,6 +497,12 @@
                         </td>
                         <td class="px-6 py-5 text-right">
                             <div class="flex items-center justify-end gap-2">
+                                <button @click="openPreview({{ $item->toJson() }}, '{{ $item->item_type }}')" class="p-2 rounded-lg bg-white/5 text-white/40 hover:text-white transition-all border border-white/5" title="View Full Log">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                                    </svg>
+                                </button>
                                 @if($item->status === 'published')
                                 <form action="{{ route('admin.moderation.reject', ['type' => $item->item_type, 'id' => $item->id]) }}" method="POST">
                                     @csrf
