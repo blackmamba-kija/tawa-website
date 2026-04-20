@@ -6,6 +6,9 @@ use App\Models\NewsEvent;
 use App\Models\Announcement;
 use App\Models\Publication;
 use App\Models\Destination;
+use App\Models\MediaPhoto;
+use App\Models\MediaVideo;
+use App\Models\DestinationGallery;
 use Illuminate\Http\Request;
 
 class ModerationController extends Controller
