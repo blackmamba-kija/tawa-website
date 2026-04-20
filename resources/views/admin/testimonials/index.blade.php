@@ -66,7 +66,7 @@
                         <td class="px-6 py-5 text-right rounded-r-2xl">
                             <div class="flex items-center justify-end gap-2">
                                 @if($test->status === 'pending')
-                                <form action="{{ route('admin.testimonials.approve', $test->id) }}" method="POST">
+                                <form action="{{ route('admin.media-centre.testimonials.approve', $test->id) }}" method="POST">
                                     @csrf
                                     <button type="submit" class="p-2 rounded-lg bg-emerald-500/10 text-emerald-400 hover:bg-emerald-500/20 transition-all shadow-sm" title="Approve">
                                         <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -75,7 +75,7 @@
                                     </button>
                                 </form>
                                 @endif
-                                <form action="{{ route('admin.testimonials.destroy', $test->id) }}" method="POST" onsubmit="return confirm('Delete this testimonial permanently?')">
+                                <form action="{{ route('admin.media-centre.testimonials.destroy', $test->id) }}" method="POST" onsubmit="return confirm('Delete this testimonial permanently?')">
                                     @csrf
                                     @method('DELETE')
                                     <button type="submit" class="p-2 rounded-lg bg-red-500/10 text-red-400 hover:bg-red-500/20 transition-all shadow-sm" title="Delete">
