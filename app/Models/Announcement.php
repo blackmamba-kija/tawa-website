@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 class Announcement extends Model
 {
     protected $fillable = [
-        'title', 'content', 'image_path', 'author', 'type', 'is_active', 'is_featured', 'start_date', 'end_date', 'destination_id'
+        'title', 'content', 'image_path', 'author', 'type', 'is_active', 'is_featured', 'start_date', 'end_date', 'destination_id', 'show_on_main'
     ];
 
     protected $casts = [
@@ -15,6 +15,7 @@ class Announcement extends Model
         'end_date' => 'date',
         'is_active' => 'boolean',
         'is_featured' => 'boolean',
+        'show_on_main' => 'boolean',
     ];
 
     protected $appends = ['image_path'];

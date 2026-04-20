@@ -48,6 +48,7 @@ class MediaCentreController extends Controller
         $data['slug'] = Str::slug($request->title) . '-' . time();
         $data['is_published'] = true;
         $data['is_featured'] = $request->has('is_featured');
+        $data['show_on_main'] = $request->boolean('show_on_main');
 
         if ($request->hasFile('image')) {
             $data['image'] = $request->file('image')->store('news', 'public');
@@ -76,6 +77,7 @@ class MediaCentreController extends Controller
         }
 
         $news->is_featured = $request->has('is_featured');
+        $data['show_on_main'] = $request->boolean('show_on_main');
         $news->update($data);
         return back()->with('success', 'News article updated!');
     }
@@ -103,6 +105,7 @@ class MediaCentreController extends Controller
 
         $data['is_active'] = true;
         $data['is_featured'] = $request->has('is_featured');
+        $data['show_on_main'] = $request->boolean('show_on_main');
 
         if ($request->hasFile('image')) {
             $data['image_path'] = $request->file('image')->store('announcements', 'public');

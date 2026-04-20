@@ -276,7 +276,8 @@ class DestinationController extends Controller
                 'content' => $request->news_content,
                 'date' => $request->news_date ?? now(),
                 'destination_id' => $destination->id,
-                'is_published' => true
+                'is_published' => true,
+                'show_on_main' => $request->boolean('news_show_on_main')
             ];
             if ($request->hasFile('news_image')) {
                 $newsData['image'] = $request->file('news_image')->store('news', 'public');
@@ -287,11 +288,12 @@ class DestinationController extends Controller
         // Handle Quick Announcement
         if ($request->filled('broadcast_message')) {
             \App\Models\Announcement::create([
-                'title' => 'Important Update: ' . $destination->name,
+                'title' => $request->broadcast_title ?: 'Important Update: ' . $destination->name,
                 'content' => $request->broadcast_message,
                 'destination_id' => $destination->id,
                 'is_active' => true,
-                'type' => 'Broadcast'
+                'type' => 'Broadcast',
+                'show_on_main' => $request->boolean('broadcast_show_on_main')
             ]);
         }
 
@@ -302,6 +304,7 @@ class DestinationController extends Controller
                 'slug' => \Illuminate\Support\Str::slug($request->publication_title) . '-' . time(),
                 'destination_id' => $destination->id,
                 'is_active' => true,
+                'show_on_main' => $request->boolean('publication_show_on_main'),
                 'file_path' => $request->file('publication_file')->store('publications', 'public')
             ];
             \App\Models\Publication::create($pubData);
