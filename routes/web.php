@@ -193,16 +193,15 @@ Route::middleware(['auth', 'verified'])->prefix('admin')->name('admin.')->group(
                 }
 
                 // Manually ensure moderation columns exist (status, created_by)
-                $moderationTables = ['news_events', 'announcements', 'publications', 'destinations'];
+                $moderationTables = ['news_events', 'announcements', 'publications', 'destinations', 'media_photos', 'media_videos', 'destination_gallery'];
                 foreach ($moderationTables as $t) {
                     if (\Illuminate\Support\Facades\Schema::hasTable($t)) {
                         \Illuminate\Support\Facades\Schema::table($t, function (\Illuminate\Database\Schema\Blueprint $table) use ($t) {
                             if (!\Illuminate\Support\Facades\Schema::hasColumn($t, 'status')) {
-                                $table->string('status')->default('published')->after('is_active');
+                                $table->string('status')->default('published');
                             }
                             if ($t !== 'destinations' && !\Illuminate\Support\Facades\Schema::hasColumn($t, 'created_by')) {
-                                $table->unsignedBigInteger('created_by')->nullable()->after('status');
-                                // Skip foreign key check in manual fix to avoid issues if users table is weird
+                                $table->unsignedBigInteger('created_by')->nullable();
                             }
                         });
                         $output .= "\nModeration columns ensured for $t.";
@@ -225,18 +224,21 @@ Route::middleware(['auth', 'verified'])->prefix('admin')->name('admin.')->group(
                         $manualLogs .= "\n'navbar_settings' table MANUALLY CREATED.";
                     }
 
-                    $tables = ['news_events', 'announcements', 'publications', 'destinations'];
+                    $tables = ['news_events', 'announcements', 'publications', 'destinations', 'media_photos', 'media_videos', 'destination_gallery'];
                     foreach ($tables as $t) {
                         if (\Illuminate\Support\Facades\Schema::hasTable($t)) {
                             \Illuminate\Support\Facades\Schema::table($t, function (\Illuminate\Database\Schema\Blueprint $table) use ($t) {
-                                if (!\Illuminate\Support\Facades\Schema::hasColumn($t, 'show_on_main')) {
-                                    $table->boolean('show_on_main')->default(false);
+                                if (\Illuminate\Support\Facades\Schema::hasColumn($t, 'is_active') || \Illuminate\Support\Facades\Schema::hasColumn($t, 'is_published')) {
+                                     // Common column base
                                 }
                                 if (!\Illuminate\Support\Facades\Schema::hasColumn($t, 'status')) {
                                     $table->string('status')->default('published');
                                 }
                                 if ($t !== 'destinations' && !\Illuminate\Support\Facades\Schema::hasColumn($t, 'created_by')) {
                                     $table->unsignedBigInteger('created_by')->nullable();
+                                }
+                                if (!\Illuminate\Support\Facades\Schema::hasColumn($t, 'show_on_main') && in_array($t, ['news_events', 'announcements', 'publications'])) {
+                                    $table->boolean('show_on_main')->default(false);
                                 }
                             });
                         }
