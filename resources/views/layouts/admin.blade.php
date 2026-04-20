@@ -278,20 +278,29 @@
                 <p class="text-xs font-semibold text-white/40 mt-0.5">Welcome back to your command center.</p>
             </div>
             
-            <div class="flex-1 max-w-2xl mx-12 hidden xl:block">
-                <div class="flex items-center gap-3 bg-white/5 border border-white/10 rounded-full px-6 py-2.5 overflow-hidden">
-                    <span class="flex-shrink-0 text-[10px] font-black text-tawa-gold uppercase tracking-[0.2em] bg-tawa-gold/10 px-3 py-1 rounded-full border border-tawa-gold/20">Latest Updates</span>
+            <div class="flex-1 max-w-4xl mx-8 hidden lg:flex items-center">
+                <div class="w-full flex items-center gap-3 bg-white/5 border border-white/10 rounded-full px-5 py-2 overflow-hidden backdrop-blur-md">
+                    <div class="flex-shrink-0 flex items-center gap-2">
+                        <span class="w-2 h-2 bg-tawa-gold rounded-full animate-ping"></span>
+                        <span class="text-[9px] font-black text-tawa-gold uppercase tracking-[0.2em] whitespace-nowrap">Intelligence Stream</span>
+                    </div>
+                    <div class="w-px h-4 bg-white/10 mx-2"></div>
                     <div class="flex-1 overflow-hidden relative">
-                        <div class="whitespace-nowrap animate-marquee inline-block text-[11px] font-bold text-white/60">
+                        <div class="whitespace-nowrap animate-marquee inline-block text-[11px] font-bold text-white/50">
                             @php
-                                $tickerItems = \App\Models\NewsEvent::latest()->take(3)->get()->pluck('title')->concat(
-                                    \App\Models\Announcement::latest()->take(2)->get()->pluck('title')
-                                );
+                                $upEvents = \App\Models\NewsEvent::where('category', 'Upcoming')->latest()->take(2)->get();
+                                $ltNews = \App\Models\NewsEvent::where('category', '!=', 'Upcoming')->latest()->take(2)->get();
+                                $announcements = \App\Models\Announcement::latest()->take(2)->get();
+                                
+                                $tickerItems = collect();
+                                foreach($upEvents as $e) $tickerItems->push("UPCOMING: {$e->title}");
+                                foreach($ltNews as $n) $tickerItems->push("NEWS: {$n->title}");
+                                foreach($announcements as $a) $tickerItems->push("ANNOUNCEMENT: {$a->title}");
                             @endphp
                             @forelse($tickerItems as $item)
-                                <span class="mx-8">• {{ $item }}</span>
+                                <span class="mx-10">{{ $item }}</span>
                             @empty
-                                <span class="mx-8">• System operating at peak efficiency. No new broadcasts.</span>
+                                <span class="mx-10">All systems operational. Ecosystem monitoring active. No active broadcasts.</span>
                             @endforelse
                         </div>
                     </div>

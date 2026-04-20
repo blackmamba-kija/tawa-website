@@ -182,6 +182,61 @@
 </div>
 
 <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-10">
+    <!-- Live Intelligence Feed -->
+    <div class="animate-fade-up delay-1 bg-white/[0.05] rounded-[2.5rem] border border-white/5 shadow-2xl overflow-hidden">
+        <div class="px-8 py-6 border-b border-white/5 flex items-center justify-between bg-white/[0.02]">
+            <h4 class="font-display font-black text-white tracking-tight flex items-center gap-3">
+                <span class="w-2 h-6 bg-tawa-gold rounded-full"></span>
+                Strategic Updates Feed
+            </h4>
+            <div class="flex gap-2">
+                <span class="px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-400 text-[8px] font-black uppercase tracking-widest border border-emerald-500/20">Active Stream</span>
+            </div>
+        </div>
+        <div class="divide-y divide-white/5 max-h-[500px] overflow-y-auto custom-scrollbar">
+            @php
+                $stream = collect();
+                // Fetch Upcoming Events
+                $up = \App\Models\NewsEvent::where('category', 'Upcoming')->latest()->take(3)->get()->map(function($i){ $i->feed_type = 'UPCOMING'; return $i; });
+                // Fetch Latest News
+                $ns = \App\Models\NewsEvent::where('category', '!=', 'Upcoming')->latest()->take(3)->get()->map(function($i){ $i->feed_type = 'NEWS'; return $i; });
+                // Fetch Announcements
+                $an = \App\Models\Announcement::latest()->take(3)->get()->map(function($i){ $i->feed_type = 'BROADCAST'; return $i; });
+                
+                $stream = $stream->concat($up)->concat($ns)->concat($an)->sortByDesc('created_at');
+            @endphp
+
+            @forelse($stream as $item)
+                <div class="px-8 py-5 flex items-start gap-4 hover:bg-white/[0.03] transition-all group">
+                    <div class="w-12 h-12 rounded-2xl flex-shrink-0 flex items-center justify-center border border-white/10 bg-white/5 font-black text-[10px] text-white">
+                        @if($item->feed_type === 'UPCOMING')
+                             <span class="text-emerald-400">EVT</span>
+                        @elseif($item->feed_type === 'NEWS')
+                             <span class="text-blue-400">NWS</span>
+                        @else
+                             <span class="text-tawa-gold">ANN</span>
+                        @endif
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <div class="flex items-center justify-between mb-1">
+                            <span class="text-[9px] font-black uppercase tracking-widest @if($item->feed_type==='UPCOMING') text-emerald-400 @elseif($item->feed_type==='NEWS') text-blue-400 @else text-tawa-gold @endif">{{ $item->feed_type }}</span>
+                            <span class="text-[9px] font-bold text-white/20">{{ $item->created_at->diffForHumans() }}</span>
+                        </div>
+                        <p class="font-bold text-white group-hover:text-tawa-gold transition-colors truncate">@if(isset($item->title)) {{ $item->title }} @else {{ Str::limit(strip_tags($item->content), 50) }} @endif</p>
+                        <p class="text-[10px] text-white/40 mt-1 line-clamp-1">@if(isset($item->content)) {{ strip_tags($item->content) }} @endif</p>
+                    </div>
+                </div>
+            @empty
+                <div class="px-8 py-20 text-center">
+                    <p class="text-sm font-bold text-white/20">Intelligence feed silent. No tactical updates logged.</p>
+                </div>
+            @endforelse
+        </div>
+        <div class="px-8 py-4 bg-white/[0.02] border-t border-white/5">
+             <a href="{{ route('admin.media-centre.index') }}" class="text-[9px] font-black text-white/40 uppercase tracking-widest hover:text-tawa-gold transition-colors">Go to Media Centre Management &nearr;</a>
+        </div>
+    </div>
+
     <div class="animate-fade-up delay-1 bg-white/[0.05] rounded-[2.5rem] p-8 border border-white/5 shadow-2xl">
         <h4 class="font-display font-black text-white text-xl tracking-tight mb-6 flex items-center gap-3">
              <div class="w-2 h-6 bg-tawa-gold rounded-full"></div>
@@ -194,27 +249,12 @@
             @endphp
             <div>
                 <div class="flex justify-between items-center mb-2">
-                    <span class="text-xs font-black text-white uppercase tracking-widest">{{ $z->name }}</span>
+                    <span class="text-xs font-black text-white uppercase tracking-widest group-hover:text-tawa-gold transition-colors">{{ $z->name }}</span>
                     <span class="text-[10px] font-black text-tawa-gold">{{ $z->destinations_count }} units</span>
                 </div>
                 <div class="w-full h-2 bg-white/5 rounded-full overflow-hidden">
-                    <div class="h-full bg-tawa-gold rounded-full transition-all duration-1000" style="width: {{ $percent }}%"></div>
+                    <div class="h-full bg-tawa-gold rounded-full transition-all duration-1000 shadow-[0_0_10px_rgba(212,175,55,0.3)]" style="width: {{ $percent }}%"></div>
                 </div>
-            </div>
-            @endforeach
-        </div>
-    </div>
-
-    <div class="animate-fade-up delay-2 bg-white/[0.05] rounded-[2.5rem] p-8 border border-white/5 shadow-2xl">
-        <h4 class="font-display font-black text-white text-xl tracking-tight mb-6 flex items-center gap-3">
-             <div class="w-2 h-6 bg-emerald-500 rounded-full"></div>
-             Human Resource Mix
-        </h4>
-        <div class="grid grid-cols-2 gap-4">
-            @foreach($user_roles as $role => $count)
-            <div class="bg-white/5 p-4 rounded-2xl border border-white/5">
-                <p class="text-[9px] font-black text-white/30 uppercase tracking-[0.2em] mb-1">{{ $role }}</p>
-                <p class="text-2xl font-black text-white">{{ $count }}</p>
             </div>
             @endforeach
         </div>
