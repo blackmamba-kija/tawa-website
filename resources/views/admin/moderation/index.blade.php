@@ -65,6 +65,9 @@
                                 Submitted for: <span class="text-tawa-gold">{{ $news->destination->name ?? 'Global' }}</span> • 
                                 {{ $news->created_at->diffForHumans() }}
                             </p>
+                            <div class="mt-3 p-3 bg-white/5 rounded-xl border border-white/5">
+                                <p class="text-[10px] text-white/60 line-clamp-2 leading-relaxed italic">"{{ strip_tags($news->content) }}"</p>
+                            </div>
                         </div>
                     </div>
                     <div class="flex items-center gap-3">
@@ -148,6 +151,20 @@
                                 Category: <span class="text-tawa-gold">{{ $dest->category }}</span> • 
                                 Updated: {{ $dest->updated_at->diffForHumans() }}
                             </p>
+                            <div class="mt-3 grid grid-cols-1 md:grid-cols-2 gap-2">
+                                @if(!empty($dest->attractions))
+                                    <div class="p-2 bg-white/5 rounded-lg border border-white/5">
+                                        <p class="text-[9px] font-black text-tawa-gold uppercase tracking-widest mb-1">Attractions</p>
+                                        <p class="text-[10px] text-white/50">{{ count($dest->attractions) }} Items Sync'd</p>
+                                    </div>
+                                @endif
+                                @if(!empty($dest->tours))
+                                    <div class="p-2 bg-white/5 rounded-lg border border-white/5">
+                                        <p class="text-[9px] font-black text-blue-400 uppercase tracking-widest mb-1">Tour Sectors</p>
+                                        <p class="text-[10px] text-white/50">{{ count($dest->tours) }} Sectors Updated</p>
+                                    </div>
+                                @endif
+                            </div>
                         </div>
                     </div>
                     <div class="flex items-center gap-3">

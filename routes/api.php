@@ -80,13 +80,12 @@ Route::get('/home', function () {
         'about' => \App\Models\HomeAbout::first(),
         'management' => ManagementMember::orderBy('sort_order')->get(),
         'board' => BoardMember::orderBy('sort_order')->get(),
-        'publications' => Publication::where('is_active', true)->where('status', 'published')->latest()->take(3)->get(),
-        'media' => MediaPhoto::latest()->take(6)->get(),
-        'announcements' => Announcement::where('is_active', true)->where('status', 'published')->latest()->take(10)->get(), 
-        'news' => NewsEvent::where('is_published', true)->where('status', 'published')->where('is_featured', true)->latest()->take(3)->get(),
+        'publications' => Publication::where('is_active', true)->latest()->take(3)->get(),
+        'media' => MediaPhoto::where('status', 'published')->latest()->take(6)->get(),
+        'announcements' => Announcement::where('is_active', true)->latest()->take(10)->get(), 
+        'news' => NewsEvent::where('is_published', true)->where('is_featured', true)->latest()->take(3)->get(),
         // Exclusive Safaris
         'featured_destinations' => Destination::where('is_active', true)
-            ->where('status', 'published')
             ->where(function($q) {
                 $q->where('is_featured', true)
                   ->orWhere('tours', 'like', '%"is_exclusive":true%')
@@ -98,14 +97,14 @@ Route::get('/home', function () {
 
 Route::get('/destinations', function () {
     return response()->json(Destination::with('gallery')
+    return response()->json(Destination::with('gallery')
         ->where('is_active', true)
-        ->where('status', 'published')
         ->orderBy('sort_order')
         ->get());
 });
 
 Route::get('/destinations/{slug}', function ($slug) {
-    $query = Destination::with('gallery')->where('status', 'published');
+    $query = Destination::with('gallery')->where('is_active', true);
     if (is_numeric($slug)) {
         $dest = $query->find($slug);
     } else {
