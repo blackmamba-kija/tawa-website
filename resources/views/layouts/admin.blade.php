@@ -203,6 +203,7 @@
                 </svg>
                 <span class="font-semibold text-sm">Home About (Mini)</span>
             </a>
+            @endif
 
             @if(auth()->user()->isAdmin() || auth()->user()->hasPermission('manage_about_page'))
             <a href="{{ route('admin.about-page.index') }}" class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 group {{ request()->routeIs('admin.about-page.*') ? 'nav-item-active' : 'text-white/60 hover:text-white hover:bg-white/5' }}">
@@ -211,6 +212,7 @@
                 </svg>
                 <span class="font-semibold text-sm">Full About & History</span>
             </a>
+            @endif
 
             @if(auth()->user()->isAdmin() || auth()->user()->hasPermission('manage_moderation'))
             <a href="{{ route('admin.moderation.index') }}" class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 group {{ request()->routeIs('admin.moderation.*') ? 'nav-item-active' : 'text-white/60 hover:text-white hover:bg-white/5' }}">
