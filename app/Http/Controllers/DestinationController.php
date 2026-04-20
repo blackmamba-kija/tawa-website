@@ -242,10 +242,14 @@ class DestinationController extends Controller
         }
         $data['tours'] = $normalizedTours;
 
+        $user = auth()->user();
+        $status = $user->role === 'admin' ? 'published' : 'pending';
+        $data['status'] = $status;
+
         $destination->update($data);
 
-        // Handle User Assignments
-        if ($request->has('assigned_users')) {
+        // Handle User Assignments (Admin Only)
+        if ($user->role === 'admin' && $request->has('assigned_users')) {
             $destination->users()->sync($request->assigned_users);
         }
 
@@ -263,7 +267,8 @@ class DestinationController extends Controller
                 $path = $file->store($galleryFolder, 'public');
                 $destination->gallery()->create([
                     'image_path' => $path,
-                    'sort_order' => $destination->gallery()->count()
+                    'sort_order' => $destination->gallery()->count(),
+                    'status' => $status
                 ]);
             }
         }
@@ -277,7 +282,9 @@ class DestinationController extends Controller
                 'category' => $request->news_category ?? 'News',
                 'date' => $request->news_date ?? now(),
                 'destination_id' => $destination->id,
-                'is_published' => true,
+                'is_published' => ($status === 'published'),
+                'status' => $status,
+                'created_by' => $user->id,
                 'show_on_main' => $request->boolean('news_show_on_main')
             ];
             if ($request->hasFile('news_image')) {
@@ -295,7 +302,9 @@ class DestinationController extends Controller
                 'title' => $request->broadcast_title ?: $defaultTitle,
                 'content' => $msg,
                 'destination_id' => $destination->id,
-                'is_active' => true,
+                'is_active' => ($status === 'published'),
+                'status' => $status,
+                'created_by' => $user->id,
                 'type' => 'Announcement',
                 'show_on_main' => $request->boolean('broadcast_show_on_main')
             ]);
@@ -307,14 +316,20 @@ class DestinationController extends Controller
                 'title' => $request->publication_title,
                 'slug' => \Illuminate\Support\Str::slug($request->publication_title) . '-' . time(),
                 'destination_id' => $destination->id,
-                'is_active' => true,
+                'is_active' => ($status === 'published'),
+                'status' => $status,
+                'created_by' => $user->id,
                 'show_on_main' => $request->boolean('publication_show_on_main'),
                 'file_path' => $request->file('publication_file')->store('publications', 'public')
             ];
             \App\Models\Publication::create($pubData);
         }
 
-        return redirect()->route('admin.destinations.edit', $destination)->with('success', 'Full property intelligence synchronized successfully!');
+        $msg = ($status === 'pending') 
+            ? 'Changes submitted! An administrator will review and publish your updates shortly.' 
+            : 'Protected area intelligence synchronized successfully!';
+
+        return redirect()->route('admin.destinations.edit', $destination)->with('success', $msg);
     }
 
     public function destroy(Destination $destination)

@@ -187,14 +187,20 @@ Route::middleware(['auth', 'verified'])->prefix('admin')->name('admin.')->group(
                     $output .= "\nManually created 'navbar_settings' table.";
                 }
 
-                // Manually ensure show_on_main column exists in key tables
-                $tables = ['news_events', 'announcements', 'publications'];
-                foreach ($tables as $t) {
-                    if (\Illuminate\Support\Facades\Schema::hasTable($t) && !\Illuminate\Support\Facades\Schema::hasColumn($t, 'show_on_main')) {
-                        \Illuminate\Support\Facades\Schema::table($t, function (\Illuminate\Database\Schema\Blueprint $table) {
-                            $table->boolean('show_on_main')->default(false);
+                // Manually ensure moderation columns exist (status, created_by)
+                $moderationTables = ['news_events', 'announcements', 'publications', 'destinations'];
+                foreach ($moderationTables as $t) {
+                    if (\Illuminate\Support\Facades\Schema::hasTable($t)) {
+                        \Illuminate\Support\Facades\Schema::table($t, function (\Illuminate\Database\Schema\Blueprint $table) use ($t) {
+                            if (!\Illuminate\Support\Facades\Schema::hasColumn($t, 'status')) {
+                                $table->string('status')->default('published')->after('is_active');
+                            }
+                            if ($t !== 'destinations' && !\Illuminate\Support\Facades\Schema::hasColumn($t, 'created_by')) {
+                                $table->unsignedBigInteger('created_by')->nullable()->after('status');
+                                // Skip foreign key check in manual fix to avoid issues if users table is weird
+                            }
                         });
-                        $output .= "\nManually added 'show_on_main' to $t table.";
+                        $output .= "\nModeration columns ensured for $t.";
                     }
                 }
 
@@ -214,13 +220,20 @@ Route::middleware(['auth', 'verified'])->prefix('admin')->name('admin.')->group(
                         $manualLogs .= "\n'navbar_settings' table MANUALLY CREATED.";
                     }
 
-                    $tables = ['news_events', 'announcements', 'publications'];
+                    $tables = ['news_events', 'announcements', 'publications', 'destinations'];
                     foreach ($tables as $t) {
-                        if (\Illuminate\Support\Facades\Schema::hasTable($t) && !\Illuminate\Support\Facades\Schema::hasColumn($t, 'show_on_main')) {
-                            \Illuminate\Support\Facades\Schema::table($t, function (\Illuminate\Database\Schema\Blueprint $table) {
-                                $table->boolean('show_on_main')->default(false);
+                        if (\Illuminate\Support\Facades\Schema::hasTable($t)) {
+                            \Illuminate\Support\Facades\Schema::table($t, function (\Illuminate\Database\Schema\Blueprint $table) use ($t) {
+                                if (!\Illuminate\Support\Facades\Schema::hasColumn($t, 'show_on_main')) {
+                                    $table->boolean('show_on_main')->default(false);
+                                }
+                                if (!\Illuminate\Support\Facades\Schema::hasColumn($t, 'status')) {
+                                    $table->string('status')->default('published');
+                                }
+                                if ($t !== 'destinations' && !\Illuminate\Support\Facades\Schema::hasColumn($t, 'created_by')) {
+                                    $table->unsignedBigInteger('created_by')->nullable();
+                                }
                             });
-                            $manualLogs .= "\n'show_on_main' added to $t table.";
                         }
                     }
 

@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 class Publication extends Model
 {
     protected $fillable = [
-        'title', 'slug', 'description', 'category', 'type', 'file_path', 'file_size', 'date', 'year', 'downloads', 'is_active', 'destination_id', 'show_on_main'
+        'title', 'slug', 'description', 'category', 'type', 'file_path', 'file_size', 'date', 'year', 'downloads', 'is_active', 'destination_id', 'show_on_main', 'status', 'created_by'
     ];
 
     protected static function boot()
