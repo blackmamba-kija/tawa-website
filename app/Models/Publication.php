@@ -33,4 +33,13 @@ class Publication extends Model
         $value = preg_replace('/^\/?(storage\/|assets-media\/)+/', '', $value);
         return '/assets-media/' . ltrim($value, '/');
     }
+    public function destination()
+    {
+        return $this->belongsTo(Destination::class);
+    }
+
+    public function moderator()
+    {
+        return $this->belongsTo(User::class, 'moderated_by');
+    }
 }

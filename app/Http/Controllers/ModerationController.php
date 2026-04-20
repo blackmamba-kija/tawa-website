@@ -26,6 +26,36 @@ class ModerationController extends Controller
         $pendingGalleryItems = DestinationGallery::where('status', 'pending')->with('destination')->latest()->get();
         $pendingTestimonials = \App\Models\Testimonial::where('status', 'pending')->latest()->get();
 
+        // History: Get recently moderated items (published or rejected)
+        $history = collect();
+
+        $models = [
+            'news' => NewsEvent::class,
+            'announcement' => Announcement::class,
+            'publication' => Publication::class,
+            'destination' => Destination::class,
+            'photo' => MediaPhoto::class,
+            'video' => MediaVideo::class,
+            'gallery' => DestinationGallery::class,
+            'testimonial' => \App\Models\Testimonial::class
+        ];
+
+        foreach ($models as $type => $class) {
+            $items = $class::where('status', '!=', 'pending')
+                ->whereNotNull('moderated_at')
+                ->with(['moderator']) // Assuming we add moderator relation to models or just use ID
+                ->latest('moderated_at')
+                ->limit(10)
+                ->get()
+                ->map(function($item) use ($type) {
+                    $item->item_type = $type;
+                    return $item;
+                });
+            $history = $history->concat($items);
+        }
+
+        $history = $history->sortByDesc('moderated_at')->values();
+
         return view('admin.moderation.index', compact(
             'pendingNews', 
             'pendingAnnouncements', 
@@ -34,7 +64,8 @@ class ModerationController extends Controller
             'pendingMediaPhotos',
             'pendingMediaVideos',
             'pendingGalleryItems',
-            'pendingTestimonials'
+            'pendingTestimonials',
+            'history'
         ));
     }
 
@@ -46,6 +77,8 @@ class ModerationController extends Controller
         
         if ($model) {
             $model->status = 'published';
+            $model->moderated_by = auth()->id();
+            $model->moderated_at = now();
             
             // Handle specialized flags only for models that have them
             if (isset($model->is_published)) {
@@ -70,6 +103,8 @@ class ModerationController extends Controller
         
         if ($model) {
             $model->status = 'rejected';
+            $model->moderated_by = auth()->id();
+            $model->moderated_at = now();
             
             if (isset($model->is_published)) {
                 $model->is_published = false;

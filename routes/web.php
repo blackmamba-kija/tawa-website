@@ -237,6 +237,14 @@ Route::middleware(['auth', 'verified'])->prefix('admin')->name('admin.')->group(
                                 if ($t !== 'destinations' && !\Illuminate\Support\Facades\Schema::hasColumn($t, 'created_by')) {
                                     $table->unsignedBigInteger('created_by')->nullable();
                                 }
+                                // Moderated By column
+                                if (!\Illuminate\Support\Facades\Schema::hasColumn($t, 'moderated_by')) {
+                                    $table->unsignedBigInteger('moderated_by')->nullable();
+                                }
+                                // Moderated At column
+                                if (!\Illuminate\Support\Facades\Schema::hasColumn($t, 'moderated_at')) {
+                                    $table->timestamp('moderated_at')->nullable();
+                                }
                                 // Show on Main column
                                 if (!\Illuminate\Support\Facades\Schema::hasColumn($t, 'show_on_main') && in_array($t, ['news_events', 'announcements', 'publications'])) {
                                     $table->boolean('show_on_main')->default(false);

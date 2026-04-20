@@ -33,4 +33,13 @@ class Announcement extends Model
         $value = preg_replace('/^\/?(storage\/|assets-media\/)+/', '', $value);
         return url('assets-media/' . ltrim($value, '/'));
     }
+    public function destination()
+    {
+        return $this->belongsTo(Destination::class);
+    }
+
+    public function moderator()
+    {
+        return $this->belongsTo(User::class, 'moderated_by');
+    }
 }

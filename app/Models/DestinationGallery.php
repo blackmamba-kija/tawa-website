@@ -9,7 +9,7 @@ class DestinationGallery extends Model
     protected $table = 'destination_gallery';
 
     protected $fillable = [
-        'destination_id', 'image_path', 'caption', 'sort_order', 'status', 'created_by'
+        'destination_id', 'image_path', 'caption', 'sort_order', 'status', 'created_by', 'moderated_by', 'moderated_at'
     ];
 
     public function getImagePathAttribute($value)
@@ -30,5 +30,15 @@ class DestinationGallery extends Model
     public function destination()
     {
         return $this->belongsTo(Destination::class);
+    }
+
+    public function moderator()
+    {
+        return $this->belongsTo(User::class, 'moderated_by');
+    }
+
+    public function creator()
+    {
+        return $this->belongsTo(User::class, 'created_by');
     }
 }
