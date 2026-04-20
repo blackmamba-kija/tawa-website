@@ -64,6 +64,14 @@
                                 <h5 class="text-[10px] text-white/30 font-black uppercase tracking-[0.2em] mb-4">Tactical Information</h5>
                                 <div class="space-y-4">
                                     <div class="flex justify-between items-center py-2 border-b border-white/5">
+                                        <span class="text-xs text-white/40">Moderation Purpose</span>
+                                        <span class="text-xs font-black text-tawa-gold uppercase tracking-tighter">New Content Approval</span>
+                                    </div>
+                                    <div class="flex justify-between items-center py-2 border-b border-white/5">
+                                        <span class="text-xs text-white/40">Submitted By</span>
+                                        <span class="text-xs font-bold text-white" x-text="pItem.creator ? pItem.creator.name : (pItem.author || 'System User')"></span>
+                                    </div>
+                                    <div class="flex justify-between items-center py-2 border-b border-white/5">
                                         <span class="text-xs text-white/40">Creation Date</span>
                                         <span class="text-xs font-bold text-white" x-text="new Date(pItem.created_at).toLocaleDateString()"></span>
                                     </div>
