@@ -145,16 +145,18 @@
                                 <h3 class="text-xs font-black text-white/90 uppercase tracking-widest">Photo Gallery</h3>
                                 <p class="text-[9px] font-bold text-white/30 uppercase mt-1">Property Visual Collection</p>
                             </div>
-                            <input type="file" name="gallery_new[]" multiple class="hidden" id="gallery-input" accept="image/*">
+                            <input type="file" name="gallery_new[]" multiple class="hidden" id="gallery-input" accept="image/*" onchange="previewGalleryImages(this)">
                             <button type="button" onclick="document.getElementById('gallery-input').click()" class="px-8 py-3 bg-tawa-gold text-tawa-green text-[10px] font-black uppercase tracking-widest rounded-full hover:bg-white transition-all shadow-xl shadow-tawa-gold/20">Add Photos</button>
                         </div>
                         
-                        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-4" id="gallery-grid">
                             @foreach($destination->gallery as $g)
                                 <div class="group relative aspect-square rounded-3xl overflow-hidden border border-white/5 shadow-2xl">
                                     <img src="{{ $g->image_path }}" class="w-full h-full object-cover group-hover:scale-110 transition-all duration-700">
-                                    <div class="absolute inset-0 bg-red-600/90 flex items-center justify-center translate-y-full group-hover:translate-y-0 transition-transform backdrop-blur-sm cursor-pointer" onclick="if(confirm('Delete Photo?')) document.getElementById('wipe-photo-{{ $g->id }}').submit()">
-                                        <span class="text-[10px] font-black text-white uppercase tracking-widest">Delete</span>
+                                    <div class="absolute top-3 right-3 flex items-center gap-2 z-10">
+                                        <button type="button" onclick="if(confirm('Delete Photo?')) document.getElementById('wipe-photo-{{ $g->id }}').submit()" class="w-8 h-8 rounded-full bg-black/40 border border-white/10 text-white hover:text-red-400 hover:bg-black/80 hover:border-red-500/50 flex items-center justify-center backdrop-blur shadow-xl transition-all">
+                                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+                                        </button>
                                     </div>
                                 </div>
                             @endforeach
@@ -417,6 +419,30 @@
             <button type="button" onclick="this.parentElement.remove()" class="text-white/10 hover:text-red-400 transition-colors p-2 text-2xl">×</button>
         `;
         deck.appendChild(div);
+    }
+
+    function previewGalleryImages(input) {
+        const grid = document.getElementById('gallery-grid');
+        if (!input.files || input.files.length === 0) return;
+        
+        // Clear old previews
+        document.querySelectorAll('.is-new-preview').forEach(el => el.remove());
+        
+        Array.from(input.files).forEach(file => {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const div = document.createElement('div');
+                div.className = 'group relative aspect-square rounded-3xl overflow-hidden border-2 border-tawa-gold/50 shadow-[0_0_20px_rgba(255,215,0,0.15)] is-new-preview animate-fade-in';
+                div.innerHTML = `
+                    <img src="${e.target.result}" class="w-full h-full object-cover opacity-60">
+                    <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+                        <span class="bg-black/70 backdrop-blur-md text-tawa-gold border border-tawa-gold/30 px-4 py-2 rounded-full text-[9px] font-black uppercase tracking-widest shadow-2xl">Pending Save</span>
+                    </div>
+                `;
+                grid.appendChild(div);
+            }
+            reader.readAsDataURL(file);
+        });
     }
 </script>
 
