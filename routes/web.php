@@ -185,10 +185,6 @@ Route::middleware(['auth', 'verified'])->prefix('admin')->name('admin.')->group(
         Route::get('/fix-db', function () {
             $report = [];
             try {
-                // Try standard migration first
-                \Illuminate\Support\Facades\Artisan::call('migrate', ['--force' => true]);
-                $report[] = "Migration Command Run: " . \Illuminate\Support\Facades\Artisan::output();
-
                 // Manually ensure navbar_settings table exists
                 if (!\Illuminate\Support\Facades\Schema::hasTable('navbar_settings')) {
                     \Illuminate\Support\Facades\Schema::create('navbar_settings', function (\Illuminate\Database\Schema\Blueprint $table) {
@@ -212,6 +208,14 @@ Route::middleware(['auth', 'verified'])->prefix('admin')->name('admin.')->group(
                         $table->timestamps();
                     });
                     $report[] = "MANUAL: Created 'testimonials' table.";
+                }
+
+                // Standard Migration (Attempt but don't fail)
+                try {
+                    \Illuminate\Support\Facades\Artisan::call('migrate', ['--force' => true]);
+                    $report[] = "Migration Strategy: " . \Illuminate\Support\Facades\Artisan::output();
+                } catch (\Exception $migE) {
+                    $report[] = "Migration Warning: Standard update skipped (Handled manually). " . $migE->getMessage();
                 }
 
                 // Comprehensive Moderation Column Check
