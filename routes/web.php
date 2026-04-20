@@ -176,7 +176,7 @@ Route::middleware(['auth', 'verified'])->prefix('admin')->name('admin.')->group(
                 \Illuminate\Support\Facades\Artisan::call('migrate', ['--force' => true]);
                 $output = \Illuminate\Support\Facades\Artisan::output();
 
-                // Manually ensure navbar_settings table exists just in case
+                // Manually ensure navbar_settings table exists
                 if (!\Illuminate\Support\Facades\Schema::hasTable('navbar_settings')) {
                     \Illuminate\Support\Facades\Schema::create('navbar_settings', function (\Illuminate\Database\Schema\Blueprint $table) {
                         $table->id();
@@ -187,10 +187,23 @@ Route::middleware(['auth', 'verified'])->prefix('admin')->name('admin.')->group(
                     $output .= "\nManually created 'navbar_settings' table.";
                 }
 
-                return "Database fixed successfully (Live): " . $output;
+                // Manually ensure show_on_main column exists in key tables
+                $tables = ['news_events', 'announcements', 'publications'];
+                foreach ($tables as $t) {
+                    if (\Illuminate\Support\Facades\Schema::hasTable($t) && !\Illuminate\Support\Facades\Schema::hasColumn($t, 'show_on_main')) {
+                        \Illuminate\Support\Facades\Schema::table($t, function (\Illuminate\Database\Schema\Blueprint $table) {
+                            $table->boolean('show_on_main')->default(false);
+                        });
+                        $output .= "\nManually added 'show_on_main' to $t table.";
+                    }
+                }
+
+                return "Database repair synchronization complete: " . $output;
             } catch (\Exception $e) {
                 // Fallback to manual creation if migration fails
                 try {
+                    $manualLogs = "Standard Migration Failed: " . $e->getMessage();
+                    
                     if (!\Illuminate\Support\Facades\Schema::hasTable('navbar_settings')) {
                         \Illuminate\Support\Facades\Schema::create('navbar_settings', function (\Illuminate\Database\Schema\Blueprint $table) {
                             $table->id();
@@ -198,12 +211,23 @@ Route::middleware(['auth', 'verified'])->prefix('admin')->name('admin.')->group(
                             $table->string('bg_image')->nullable();
                             $table->timestamps();
                         });
-                        return "Standard Migration Failed, but 'navbar_settings' table was MANUALLY CREATED successfully!";
+                        $manualLogs .= "\n'navbar_settings' table MANUALLY CREATED.";
                     }
-                    return "Table already exists: " . $e->getMessage();
+
+                    $tables = ['news_events', 'announcements', 'publications'];
+                    foreach ($tables as $t) {
+                        if (\Illuminate\Support\Facades\Schema::hasTable($t) && !\Illuminate\Support\Facades\Schema::hasColumn($t, 'show_on_main')) {
+                            \Illuminate\Support\Facades\Schema::table($t, function (\Illuminate\Database\Schema\Blueprint $table) {
+                                $table->boolean('show_on_main')->default(false);
+                            });
+                            $manualLogs .= "\n'show_on_main' added to $t table.";
+                        }
+                    }
+
+                    return "Partial Repair Successful: " . $manualLogs;
                 } catch (\Exception $manualError) {
                     \Illuminate\Support\Facades\Log::error("Manual Fix Failed: " . $manualError->getMessage());
-                    return "Fatal Table Error: " . $manualError->getMessage();
+                    return "Fatal Repair Error: " . $manualError->getMessage();
                 }
             }
         })->name('fix-db');
