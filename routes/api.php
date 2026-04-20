@@ -80,12 +80,13 @@ Route::get('/home', function () {
         'about' => \App\Models\HomeAbout::first(),
         'management' => ManagementMember::orderBy('sort_order')->get(),
         'board' => BoardMember::orderBy('sort_order')->get(),
-        'publications' => Publication::where('is_active', true)->latest()->take(3)->get(),
+        'publications' => Publication::where('is_active', true)->where('status', 'published')->latest()->take(3)->get(),
         'media' => MediaPhoto::latest()->take(6)->get(),
-        'announcements' => Announcement::where('is_active', true)->latest()->take(10)->get(), // Includes featured and marquee items
-        'news' => NewsEvent::where('is_published', true)->where('is_featured', true)->latest()->take(3)->get(),
-        // Exclusive Safaris from destinations marked as featured or having exclusive tours
+        'announcements' => Announcement::where('is_active', true)->where('status', 'published')->latest()->take(10)->get(), 
+        'news' => NewsEvent::where('is_published', true)->where('status', 'published')->where('is_featured', true)->latest()->take(3)->get(),
+        // Exclusive Safaris
         'featured_destinations' => Destination::where('is_active', true)
+            ->where('status', 'published')
             ->where(function($q) {
                 $q->where('is_featured', true)
                   ->orWhere('tours', 'like', '%"is_exclusive":true%')
@@ -96,26 +97,26 @@ Route::get('/home', function () {
 });
 
 Route::get('/destinations', function () {
-    // Including relations carefully to not overload Payload
-    return response()->json(Destination::with('gallery')->where('is_active', true)->orderBy('sort_order')->get());
+    return response()->json(Destination::with('gallery')
+        ->where('is_active', true)
+        ->where('status', 'published')
+        ->orderBy('sort_order')
+        ->get());
 });
 
 Route::get('/destinations/{slug}', function ($slug) {
+    $query = Destination::with('gallery')->where('status', 'published');
     if (is_numeric($slug)) {
-        $dest = Destination::with('gallery')->find($slug);
+        $dest = $query->find($slug);
     } else {
-        $dest = Destination::with('gallery')->where('slug', $slug)->first();
+        $dest = $query->where('slug', $slug)->first();
     }
     
     if (!$dest) return response()->json(['message' => 'Destination not found'], 404);
     
-    
-    // Attach related news and announcements
-
-    // Attach related news and announcements
-    $news = \App\Models\NewsEvent::where('destination_id', $dest->id)->where('is_published', true)->latest()->get();
-    $announcements = \App\Models\Announcement::where('destination_id', $dest->id)->where('is_active', true)->latest()->get();
-    $publications = \App\Models\Publication::where('destination_id', $dest->id)->where('is_active', true)->latest()->get();
+    $news = \App\Models\NewsEvent::where('destination_id', $dest->id)->where('is_published', true)->where('status', 'published')->latest()->get();
+    $announcements = \App\Models\Announcement::where('destination_id', $dest->id)->where('is_active', true)->where('status', 'published')->latest()->get();
+    $publications = \App\Models\Publication::where('destination_id', $dest->id)->where('is_active', true)->where('status', 'published')->latest()->get();
     
     $dest->news = $news->merge($announcements)->sortByDesc('created_at')->values();
     $dest->publications = $publications;
@@ -124,20 +125,23 @@ Route::get('/destinations/{slug}', function ($slug) {
 });
 
 Route::get('/zones', function () {
-    return response()->json(\App\Models\Zone::with('destinations')->get());
+    return response()->json(\App\Models\Zone::with(['destinations' => function($q) {
+        $q->where('status', 'published')->where('is_active', true);
+    }])->get());
 });
 
 Route::get('/zones/{slug}', function ($slug) {
-    $zone = \App\Models\Zone::with('destinations')->where('slug', $slug)->first();
+    $zone = \App\Models\Zone::with(['destinations' => function($q) {
+        $q->where('status', 'published')->where('is_active', true);
+    }])->where('slug', $slug)->first();
     if (!$zone) return response()->json(['message' => 'Zone not found'], 404);
     return response()->json($zone);
 });
 
 Route::get('/publications', function (Request $request) {
     $cat = $request->query('category');
-    $query = Publication::where('is_active', true);
+    $query = Publication::where('is_active', true)->where('status', 'published');
     
-    // On the main site (no direct destination filter), only show global or promoted ones
     $query->where(function($q) {
         $q->whereNull('destination_id')
           ->orWhere('show_on_main', true);
@@ -152,12 +156,11 @@ Route::get('/publications', function (Request $request) {
 
 Route::get('/news', function (Request $request) {
     $destId = $request->query('destination_id');
-    $query = NewsEvent::where('is_published', true);
+    $query = NewsEvent::where('is_published', true)->where('status', 'published');
     
     if ($destId) {
         $query->where('destination_id', $destId);
     } else {
-        // Main page request: only show global news or news explicitly pushed to main
         $query->where(function($q) {
             $q->whereNull('destination_id')
               ->orWhere('show_on_main', true);
@@ -169,6 +172,7 @@ Route::get('/news', function (Request $request) {
 
 Route::get('/news/latest', function () {
     return response()->json(NewsEvent::where('is_published', true)
+        ->where('status', 'published')
         ->where(function($q) {
             $q->whereNull('destination_id')
               ->orWhere('show_on_main', true);
@@ -177,21 +181,17 @@ Route::get('/news/latest', function () {
 });
 
 Route::get('/news/{slug}', function ($slug) {
-    // Try NewsEvent slug first
-    $article = NewsEvent::where('slug', $slug)->first();
+    $article = NewsEvent::where('slug', $slug)->where('status', 'published')->first();
     
-    // Fallback to NewsEvent ID
     if (!$article && is_numeric($slug)) {
-        $article = NewsEvent::find($slug);
+        $article = NewsEvent::where('id', $slug)->where('status', 'published')->find($slug);
     }
     
-    // Fallback to Announcement
     if (!$article) {
         $id = str_replace('ann-', '', $slug);
         if (is_numeric($id)) {
-            $article = Announcement::find($id);
+            $article = Announcement::where('id', $id)->where('status', 'published')->first();
             if ($article) {
-                // Map Announcement fields to match NewsEvent structure for the frontend detail page
                 $article->category = $article->type ?? 'General';
                 $article->image = $article->image_path;
             }
@@ -203,6 +203,7 @@ Route::get('/news/{slug}', function ($slug) {
 
 Route::get('/announcements', function () {
     return response()->json(Announcement::where('is_active', true)
+        ->where('status', 'published')
         ->where(function($q) {
             $q->whereNull('destination_id')
               ->orWhere('show_on_main', true);

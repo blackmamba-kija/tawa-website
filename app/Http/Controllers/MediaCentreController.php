@@ -46,7 +46,17 @@ class MediaCentreController extends Controller
         ]);
 
         $data['slug'] = Str::slug($request->title) . '-' . time();
-        $data['is_published'] = true;
+        $user = auth()->user();
+        
+        // Moderation Logic: Non-admins create pending posts
+        if ($user->role === 'admin') {
+            $data['status'] = 'published';
+        } else {
+            $data['status'] = 'pending';
+        }
+        
+        $data['created_by'] = $user->id;
+        $data['is_published'] = $data['status'] === 'published';
         $data['is_featured'] = $request->has('is_featured');
         $data['show_on_main'] = $request->boolean('show_on_main');
 
@@ -55,7 +65,11 @@ class MediaCentreController extends Controller
         }
 
         NewsEvent::create($data);
-        return back()->with('success', 'News article published successfully!');
+        $message = $data['status'] === 'pending' 
+            ? 'News article submitted for admin approval.' 
+            : 'News article published successfully!';
+            
+        return back()->with('success', $message);
     }
 
     public function updateNews(Request $request, NewsEvent $news)
@@ -103,7 +117,15 @@ class MediaCentreController extends Controller
             'destination_id' => 'nullable|exists:destinations,id'
         ]);
 
-        $data['is_active'] = true;
+        $user = auth()->user();
+        if ($user->role === 'admin') {
+            $data['status'] = 'published';
+        } else {
+            $data['status'] = 'pending';
+        }
+
+        $data['created_by'] = $user->id;
+        $data['is_active'] = $data['status'] === 'published';
         $data['is_featured'] = $request->has('is_featured');
         $data['show_on_main'] = $request->boolean('show_on_main');
 
@@ -112,7 +134,11 @@ class MediaCentreController extends Controller
         }
 
         Announcement::create($data);
-        return back()->with('success', 'Announcement posted successfully!');
+        $message = $data['status'] === 'pending' 
+            ? 'Announcement submitted for admin approval.' 
+            : 'Announcement posted successfully!';
+
+        return back()->with('success', $message);
     }
 
     public function updateAnnouncement(Request $request, Announcement $announcement)
@@ -244,6 +270,9 @@ class MediaCentreController extends Controller
         $sizeBytes = $file->getSize();
         $sizeStr = round($sizeBytes / 1048576, 1) . ' MB';
 
+        $user = auth()->user();
+        $status = $user->role === 'admin' ? 'published' : 'pending';
+
         \App\Models\Publication::create([
             'title' => $request->title,
             'slug' => \Illuminate\Support\Str::slug($request->title) . '-' . time(),
@@ -254,11 +283,17 @@ class MediaCentreController extends Controller
             'type' => strtoupper($file->getClientOriginalExtension()),
             'file_path' => $path,
             'file_size' => $sizeStr,
-            'is_active' => true,
+            'is_active' => $status === 'published',
+            'status' => $status,
+            'created_by' => $user->id,
             'destination_id' => $request->destination_id,
         ]);
 
-        return back()->with('success', 'Publication added successfully!');
+        $message = $status === 'pending' 
+            ? 'Publication submitted for admin approval.' 
+            : 'Publication added successfully!';
+
+        return back()->with('success', $message);
     }
 
     public function deletePublication(\App\Models\Publication $publication)
