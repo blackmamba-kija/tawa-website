@@ -68,6 +68,14 @@ class User extends Authenticatable
     public function hasPermission($module)
     {
         if ($this->role === 'admin') return true;
+
+        // Automatically allow destination management and media tools if user is assigned to any destination
+        if (in_array($module, ['manage_destinations', 'manage_news', 'manage_announcements', 'manage_publications', 'manage_media'])) {
+            if ($this->destinations()->count() > 0) {
+                return true;
+            }
+        }
+
         $perms = $this->permissions ?? [];
         return in_array($module, $perms);
     }

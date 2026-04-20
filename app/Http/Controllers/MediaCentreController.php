@@ -22,14 +22,28 @@ class MediaCentreController extends Controller
             return response('Unauthorized. You do not have permission to access any Media Centre module.', 403);
         }
 
+        if ($user->isAdmin()) {
+            $destinations = \App\Models\Destination::orderBy('name')->get();
+            $newsQuery = NewsEvent::query();
+            $anniversaryQuery = Announcement::query();
+            $pubQuery = \App\Models\Publication::query();
+        } else {
+            $assignedIds = $user->destinations()->pluck('destinations.id')->toArray();
+            $destinations = \App\Models\Destination::whereIn('id', $assignedIds)->orderBy('name')->get();
+            
+            $newsQuery = NewsEvent::whereIn('destination_id', $assignedIds);
+            $anniversaryQuery = Announcement::whereIn('destination_id', $assignedIds);
+            $pubQuery = \App\Models\Publication::whereIn('destination_id', $assignedIds);
+        }
+
         return view('admin.media_centre.index', [
-            'upcomingEvents' => NewsEvent::where('category', 'Upcoming')->latest()->get(),
-            'latestEvents' => NewsEvent::where('category', '!=', 'Upcoming')->latest()->get(),
-            'announcements' => Announcement::latest()->get(),
+            'upcomingEvents' => (clone $newsQuery)->where('category', 'Upcoming')->latest()->get(),
+            'latestEvents' => (clone $newsQuery)->where('category', '!=', 'Upcoming')->latest()->get(),
+            'announcements' => $anniversaryQuery->latest()->get(),
             'photos' => MediaPhoto::orderBy('sort_order', 'desc')->get(),
             'videos' => MediaVideo::orderBy('sort_order', 'desc')->get(),
-            'publications' => \App\Models\Publication::latest()->get(),
-            'destinations' => \App\Models\Destination::orderBy('name')->get()
+            'publications' => $pubQuery->latest()->get(),
+            'destinations' => $destinations
         ]);
     }
 
