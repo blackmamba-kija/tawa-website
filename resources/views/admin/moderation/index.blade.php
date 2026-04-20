@@ -154,16 +154,16 @@
             <div class="grid grid-cols-1 gap-4">
                 @foreach($pendingNews as $news)
                 <div class="dashboard-card p-6 rounded-3xl border border-white/5 flex items-center justify-between group hover:border-tawa-gold/20">
-                    <div class="flex items-center gap-6">
-                        <div class="w-16 h-16 rounded-2xl overflow-hidden shadow-2xl bg-white/5 flex-shrink-0">
+                    <div class="flex items-center gap-6 cursor-pointer flex-1" @click="openPreview({{ $news->toJson() }}, 'news')">
+                        <div class="w-16 h-16 rounded-2xl overflow-hidden shadow-2xl bg-white/5 flex-shrink-0 group-hover:scale-105 transition-transform">
                             @if($news->image)
                                 <img src="{{ $news->image }}" class="w-full h-full object-cover">
                             @else
                                 <div class="w-full h-full flex items-center justify-center text-white/20 text-xl font-bold">TAWA</div>
                             @endif
                         </div>
-                        <div>
-                            <h4 class="text-lg font-bold text-white group-hover:text-tawa-gold transition-colors">{{ $news->title }}</h4>
+                        <div class="min-w-0">
+                            <h4 class="text-lg font-bold text-white group-hover:text-tawa-gold transition-colors truncate">{{ $news->title }}</h4>
                             <p class="text-xs text-white/40 font-semibold mt-1 italic line-clamp-1">"{{ strip_tags($news->content) }}"</p>
                             <p class="text-[10px] text-white/20 font-black uppercase tracking-widest mt-2">
                                 Submitted for: <span class="text-tawa-gold">{{ $news->destination->name ?? 'Global' }}</span> • 
@@ -171,8 +171,8 @@
                             </p>
                         </div>
                     </div>
-                    <div class="flex items-center gap-3">
-                        <button @click="openPreview({{ $news->toJson() }}, 'news')" class="px-6 py-2.5 rounded-xl bg-white/5 text-white text-[10px] font-black uppercase tracking-widest hover:bg-white/10 transition-all active:scale-95 border border-white/10">Preview</button>
+                    <div class="flex items-center gap-3 ml-6">
+                        <button @click="openPreview({{ $news->toJson() }}, 'news')" class="px-6 py-2.5 rounded-xl bg-white/5 text-white text-[10px] font-black uppercase tracking-widest hover:bg-white/10 transition-all active:scale-95 border border-white/10 hidden md:block">Preview</button>
                         <form action="{{ route('admin.moderation.approve', ['type' => 'news', 'id' => $news->id]) }}" method="POST">
                             @csrf
                             <button type="submit" class="px-6 py-2.5 rounded-xl bg-emerald-500 text-[#0A0F0A] text-[10px] font-black uppercase tracking-widest hover:scale-105 transition-all shadow-lg active:scale-95">Approve</button>
@@ -199,23 +199,23 @@
             <div class="grid grid-cols-1 gap-4">
                 @foreach($pendingPublications as $pub)
                 <div class="dashboard-card p-6 rounded-3xl border border-white/5 flex items-center justify-between group hover:border-blue-500/20">
-                    <div class="flex items-center gap-6">
-                        <div class="w-16 h-16 rounded-2xl bg-white/5 flex items-center justify-center text-blue-400">
+                    <div class="flex items-center gap-6 cursor-pointer flex-1" @click="openPreview({{ $pub->toJson() }}, 'publication')">
+                        <div class="w-16 h-16 rounded-2xl bg-white/5 flex items-center justify-center text-blue-400 group-hover:scale-105 transition-transform">
                              <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h12M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
                             </svg>
                         </div>
-                        <div>
-                            <h4 class="text-lg font-bold text-white">{{ $pub->title }}</h4>
+                        <div class="min-w-0">
+                            <h4 class="text-lg font-bold text-white group-hover:text-tawa-gold transition-colors truncate">{{ $pub->title }}</h4>
                             <p class="text-xs text-white/40 font-semibold mt-1">
                                 Category: <span class="text-blue-400">{{ $pub->category }}</span> • 
                                 {{ $pub->created_at->diffForHumans() }}
                             </p>
-                            <a href="{{ $pub->file_path }}" target="_blank" class="text-[9px] font-black text-tawa-gold uppercase tracking-[0.2em] mt-2 block hover:underline">Preview Document &nearr;</a>
+                            <span class="text-[9px] font-black text-tawa-gold uppercase tracking-[0.2em] mt-2 block hover:underline">Quick view item &nearr;</span>
                         </div>
                     </div>
-                    <div class="flex items-center gap-3">
-                        <button @click="openPreview({{ $pub->toJson() }}, 'publication')" class="px-6 py-2.5 rounded-xl bg-white/5 text-white text-[10px] font-black uppercase tracking-widest hover:bg-white/10 transition-all active:scale-95 border border-white/10">Quick View</button>
+                    <div class="flex items-center gap-3 ml-6">
+                        <a href="{{ $pub->file_path }}" target="_blank" class="px-6 py-2.5 rounded-xl bg-white/5 text-white/40 text-[10px] font-black uppercase tracking-widest hover:bg-white/10 transition-all border border-white/10 hidden md:block">Download</a>
                         <form action="{{ route('admin.moderation.approve', ['type' => 'publication', 'id' => $pub->id]) }}" method="POST">
                             @csrf
                             <button type="submit" class="px-6 py-2.5 rounded-xl bg-emerald-500 text-[#0A0F0A] text-[10px] font-black uppercase tracking-widest hover:scale-105 transition-all shadow-lg active:scale-95">Approve</button>
@@ -243,8 +243,8 @@
             <div class="grid grid-cols-1 gap-4">
                 @foreach($pendingAnnouncements as $ann)
                 <div class="dashboard-card p-6 rounded-3xl border border-white/5 flex items-center justify-between group hover:border-yellow-500/20">
-                    <div class="flex-1">
-                        <p class="text-sm font-bold text-white leading-relaxed">{{ Str::limit(strip_tags($ann->content), 250) }}</p>
+                    <div class="flex-1 cursor-pointer" @click="openPreview({{ $ann->toJson() }}, 'announcement')">
+                        <p class="text-sm font-bold text-white leading-relaxed group-hover:text-tawa-gold transition-colors">{{ Str::limit(strip_tags($ann->content), 250) }}</p>
                         <div class="flex items-center gap-4 mt-3">
                             <span class="text-[10px] text-white/30 font-black uppercase tracking-widest">{{ $ann->created_at->diffForHumans() }}</span>
                             @if($ann->destination)
@@ -252,8 +252,8 @@
                             @endif
                         </div>
                     </div>
-                    <div class="flex items-center gap-3">
-                        <button @click="openPreview({{ $ann->toJson() }}, 'announcement')" class="px-6 py-2.5 rounded-xl bg-white/5 text-white text-[10px] font-black uppercase tracking-widest hover:bg-white/10 transition-all active:scale-95 border border-white/10">Inspect</button>
+                    <div class="flex items-center gap-3 ml-6">
+                        <button @click="openPreview({{ $ann->toJson() }}, 'announcement')" class="px-6 py-2.5 rounded-xl bg-white/5 text-white/40 text-[10px] font-black uppercase tracking-widest hover:bg-white/10 transition-all border border-white/10 hidden md:block">Inspect</button>
                         <form action="{{ route('admin.moderation.approve', ['type' => 'announcement', 'id' => $ann->id]) }}" method="POST">
                             @csrf
                             <button type="submit" class="px-6 py-2.5 rounded-xl bg-emerald-500 text-[#0A0F0A] text-[10px] font-black uppercase tracking-widest hover:scale-105 transition-all shadow-lg active:scale-95">Approve</button>
@@ -281,20 +281,20 @@
             <div class="grid grid-cols-1 gap-4">
                 @foreach($pendingDestinations as $dest)
                 <div class="dashboard-card p-6 rounded-3xl border border-white/5 flex items-center justify-between group hover:border-emerald-500/20">
-                    <div class="flex items-center gap-6">
-                        <div class="w-16 h-16 rounded-2xl overflow-hidden shadow-2xl bg-white/5 flex-shrink-0">
+                    <div class="flex items-center gap-6 cursor-pointer flex-1" @click="openPreview({{ $dest->toJson() }}, 'destination')">
+                        <div class="w-16 h-16 rounded-2xl overflow-hidden shadow-2xl bg-white/5 flex-shrink-0 group-hover:scale-105 transition-transform">
                              <img src="{{ $dest->image }}" class="w-full h-full object-cover">
                         </div>
-                        <div>
-                            <h4 class="text-lg font-bold text-white uppercase tracking-wider">{{ $dest->name }}</h4>
+                        <div class="min-w-0">
+                            <h4 class="text-lg font-bold text-white uppercase tracking-wider group-hover:text-tawa-gold transition-colors truncate">{{ $dest->name }}</h4>
                             <p class="text-xs text-white/40 font-semibold mt-1">
                                 Category: {{ $dest->category }} • Updated: {{ $dest->updated_at->diffForHumans() }}
                             </p>
-                            <p class="text-[10px] text-white/20 italic mt-1 line-clamp-1">"{{ Str::limit(strip_tags($dest->description), 100) }}"</p>
+                            <p class="text-[10px] text-white/20 italic mt-1 line-clamp-1">"{{ Str::limit(strip_tags($dest->description), 150) }}"</p>
                         </div>
                     </div>
-                    <div class="flex items-center gap-3">
-                        <button @click="openPreview({{ $dest->toJson() }}, 'destination')" class="px-6 py-2.5 rounded-xl bg-white/5 text-white text-[10px] font-black uppercase tracking-widest hover:bg-white/10 transition-all active:scale-95 border border-white/10">Full Profile</button>
+                    <div class="flex items-center gap-3 ml-6">
+                        <button @click="openPreview({{ $dest->toJson() }}, 'destination')" class="px-6 py-2.5 rounded-xl bg-white/5 text-white/40 text-[10px] font-black uppercase tracking-widest hover:bg-white/10 transition-all border border-white/10 hidden md:block">Full Profile</button>
                         <form action="{{ route('admin.moderation.approve', ['type' => 'destination', 'id' => $dest->id]) }}" method="POST">
                             @csrf
                             <button type="submit" class="px-6 py-2.5 rounded-xl bg-emerald-500 text-[#0A0F0A] text-[10px] font-black uppercase tracking-widest hover:scale-105 transition-all shadow-lg active:scale-95">Approve</button>
@@ -308,9 +308,7 @@
                 @endforeach
             </div>
         </section>
-        @endif
-
-        <!-- Gallery Items -->
+        @e        <!-- Gallery Items -->
         @if($pendingGalleryItems->isNotEmpty())
         <section>
             <div class="flex items-center justify-between mb-6">
@@ -321,18 +319,18 @@
             </div>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                 @foreach($pendingGalleryItems as $item)
-                <div class="dashboard-card p-6 rounded-3xl border border-white/5 flex flex-col justify-between group">
+                <div class="dashboard-card p-6 rounded-3xl border border-white/5 flex flex-col justify-between group cursor-pointer" @click="openPreview({{ $item->toJson() }}, 'gallery_item')">
                     <div class="flex items-center gap-4 mb-4">
-                        <div class="w-20 h-20 rounded-2xl overflow-hidden shadow-2xl bg-white/5 flex-shrink-0">
+                        <div class="w-20 h-20 rounded-2xl overflow-hidden shadow-2xl bg-white/5 flex-shrink-0 group-hover:scale-105 transition-transform">
                                 <img src="{{ $item->image_path }}" class="w-full h-full object-cover">
                         </div>
-                        <div>
-                            <h4 class="text-sm font-bold text-white uppercase tracking-wider line-clamp-1">{{ $item->destination->name ?? 'Unknown' }}</h4>
-                            <p class="text-[10px] text-white/40 font-semibold mt-1">Photo Upload • {{ $item->created_at->diffForHumans() }}</p>
-                            <button @click="openPreview({{ $item->toJson() }}, 'gallery_item')" class="text-[9px] font-black text-tawa-gold mt-2 uppercase tracking-widest hover:underline">Full Image Preview</button>
+                        <div class="min-w-0">
+                            <h4 class="text-sm font-bold text-white uppercase tracking-wider line-clamp-1 group-hover:text-tawa-gold transition-colors">{{ $item->destination->name ?? 'Unknown' }}</h4>
+                            <p class="text-[10px] text-white/40 font-semibold mt-1">Photo Assets • {{ $item->created_at->diffForHumans() }}</p>
+                            <span class="text-[9px] font-black text-tawa-gold mt-2 uppercase tracking-widest">Tap for deep view</span>
                         </div>
                     </div>
-                    <div class="flex items-center gap-3">
+                    <div class="flex items-center gap-3" @click.stop>
                         <form action="{{ route('admin.moderation.approve', ['type' => 'gallery_item', 'id' => $item->id]) }}" method="POST" class="flex-1">
                             @csrf
                             <button type="submit" class="w-full px-4 py-2.5 rounded-xl bg-emerald-500 text-[#0A0F0A] text-[10px] font-black uppercase tracking-widest hover:scale-105 transition-all shadow-lg active:scale-95">Approve</button>
@@ -359,18 +357,18 @@
             </div>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                 @foreach($pendingMediaPhotos as $photo)
-                <div class="dashboard-card p-6 rounded-3xl border border-white/5 flex flex-col justify-between group">
+                <div class="dashboard-card p-6 rounded-3xl border border-white/5 flex flex-col justify-between group cursor-pointer" @click="openPreview({{ $photo->toJson() }}, 'media_photo')">
                     <div class="flex items-center gap-4 mb-4">
-                        <div class="w-20 h-20 rounded-2xl overflow-hidden shadow-2xl bg-white/5 flex-shrink-0">
+                        <div class="w-20 h-20 rounded-2xl overflow-hidden shadow-2xl bg-white/5 flex-shrink-0 group-hover:scale-105 transition-transform">
                                 <img src="{{ $photo->image_path }}" class="w-full h-full object-cover">
                         </div>
-                        <div>
-                            <h4 class="text-sm font-bold text-white uppercase tracking-wider line-clamp-1">Media Photo</h4>
+                        <div class="min-w-0">
+                            <h4 class="text-sm font-bold text-white uppercase tracking-wider line-clamp-1 group-hover:text-tawa-gold transition-colors">Media Photo</h4>
                             <p class="text-[10px] text-white/40 font-semibold mt-1">{{ $photo->category }} • {{ $photo->created_at->diffForHumans() }}</p>
-                            <button @click="openPreview({{ $photo->toJson() }}, 'media_photo')" class="text-[9px] font-black text-tawa-gold mt-2 uppercase tracking-widest hover:underline">Full View</button>
+                            <span class="text-[9px] font-black text-tawa-gold mt-2 uppercase tracking-widest">Full Aspect View</span>
                         </div>
                     </div>
-                    <div class="flex items-center gap-3">
+                    <div class="flex items-center gap-3" @click.stop>
                         <form action="{{ route('admin.moderation.approve', ['type' => 'media_photo', 'id' => $photo->id]) }}" method="POST" class="flex-1">
                             @csrf
                             <button type="submit" class="w-full px-4 py-2.5 rounded-xl bg-emerald-500 text-[#0A0F0A] text-[10px] font-black uppercase tracking-widest hover:scale-105 transition-all shadow-lg active:scale-95">Approve</button>
@@ -384,21 +382,20 @@
                 @endforeach
 
                 @foreach($pendingMediaVideos as $video)
-                <div class="dashboard-card p-6 rounded-3xl border border-white/5 flex flex-col justify-between group">
+                <div class="dashboard-card p-6 rounded-3xl border border-white/5 flex flex-col justify-between group cursor-pointer" @click="openPreview({{ $video->toJson() }}, 'media_video')">
                     <div class="flex items-center gap-4 mb-4">
-                        <div class="w-20 h-20 rounded-2xl overflow-hidden shadow-2xl bg-black flex-shrink-0 flex items-center justify-center relative">
+                        <div class="w-20 h-20 rounded-2xl overflow-hidden shadow-2xl bg-black flex-shrink-0 flex items-center justify-center relative group-hover:scale-105 transition-transform">
                             @if($video->is_youtube)
                                 <img src="{{ $video->thumbnail }}" class="w-full h-full object-cover opacity-50">
                             @endif
                             <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 absolute text-white/60" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" /></svg>
                         </div>
-                        <div>
-                            <h4 class="text-sm font-bold text-white uppercase tracking-wider line-clamp-1">{{ $video->title }}</h4>
-                            <p class="text-[10px] text-white/40 font-semibold mt-1">Video • {{ $video->created_at->diffForHumans() }}</p>
-                            <button @click="openPreview({{ $video->toJson() }}, 'media_video')" class="text-[9px] font-black text-tawa-gold mt-2 uppercase tracking-widest hover:underline">Watch Preview</button>
+                        <div class="min-w-0">
+                            <h4 class="text-sm font-bold text-white uppercase tracking-wider line-clamp-1 group-hover:text-tawa-gold transition-colors">{{ $video->title }}</h4>
+                            <p class="text-[10px] text-white/40 font-semibold mt-1">Video Component • {{ $video->created_at->diffForHumans() }}</p>
                         </div>
                     </div>
-                    <div class="flex items-center gap-3">
+                    <div class="flex items-center gap-3" @click.stop>
                         <form action="{{ route('admin.moderation.approve', ['type' => 'media_video', 'id' => $video->id]) }}" method="POST" class="flex-1">
                             @csrf
                             <button type="submit" class="w-full px-4 py-2.5 rounded-xl bg-emerald-500 text-[#0A0F0A] text-[10px] font-black uppercase tracking-widest hover:scale-105 transition-all shadow-lg active:scale-95">Approve</button>
@@ -426,13 +423,13 @@
             <div class="grid grid-cols-1 gap-4">
                 @foreach($pendingTestimonials as $test)
                 <div class="dashboard-card p-6 rounded-3xl border border-white/5 flex items-center justify-between group hover:border-purple-500/20">
-                    <div class="flex items-center gap-6">
-                        <div class="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center text-purple-400" @click="openPreview({{ $test->toJson() }}, 'testimonial')" style="cursor: pointer">
+                    <div class="flex items-center gap-6 cursor-pointer flex-1" @click="openPreview({{ $test->toJson() }}, 'testimonial')">
+                        <div class="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center text-purple-400 group-hover:scale-110 transition-transform">
                              <span class="font-black">{{ substr($test->name, 0, 1) }}</span>
                         </div>
-                        <div>
-                            <h4 class="text-base font-bold text-white">{{ $test->name }}</h4>
-                            <p class="text-[11px] text-white/50 italic mt-1 leading-relaxed">"{{ $test->content }}"</p>
+                        <div class="min-w-0">
+                            <h4 class="text-base font-bold text-white group-hover:text-tawa-gold transition-colors">{{ $test->name }}</h4>
+                            <p class="text-[11px] text-white/50 italic mt-1 leading-relaxed line-clamp-2">"{{ $test->content }}"</p>
                             @if($test->rating)
                             <div class="flex gap-0.5 mt-2">
                                 @for($i=0; $i<$test->rating; $i++)
@@ -442,8 +439,8 @@
                             @endif
                         </div>
                     </div>
-                    <div class="flex items-center gap-3">
-                        <button @click="openPreview({{ $test->toJson() }}, 'testimonial')" class="px-6 py-2.5 rounded-xl bg-white/5 text-white text-[10px] font-black uppercase tracking-widest hover:bg-white/10 transition-all active:scale-95 border border-white/10">Read More</button>
+                    <div class="flex items-center gap-3 ml-6">
+                        <button @click="openPreview({{ $test->toJson() }}, 'testimonial')" class="px-6 py-2.5 rounded-xl bg-white/5 text-white/40 text-[10px] font-black uppercase tracking-widest hover:bg-white/10 transition-all border border-white/10 hidden md:block">Read More</button>
                         <form action="{{ route('admin.moderation.approve', ['type' => 'testimonial', 'id' => $test->id]) }}" method="POST">
                             @csrf
                             <button type="submit" class="px-6 py-2.5 rounded-xl bg-emerald-500 text-[#0A0F0A] text-[10px] font-black uppercase tracking-widest hover:scale-105 transition-all shadow-lg active:scale-95">Approve</button>
@@ -458,6 +455,7 @@
             </div>
         </section>
         @endif
+     @endif
 
         @if($totalPending === 0)
         <div class="flex flex-col items-center justify-center py-32 text-center">
