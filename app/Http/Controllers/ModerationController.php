@@ -41,20 +41,27 @@ class ModerationController extends Controller
         ];
 
         foreach ($models as $type => $class) {
-            $items = $class::where('status', '!=', 'pending')
-                ->whereNotNull('moderated_at')
-                ->with(['moderator']) // Assuming we add moderator relation to models or just use ID
-                ->latest('moderated_at')
-                ->limit(10)
-                ->get()
-                ->map(function($item) use ($type) {
-                    $item->item_type = $type;
-                    return $item;
-                });
-            $history = $history->concat($items);
+            try {
+                $items = $class::where('status', '!=', 'pending')
+                    ->whereNotNull('moderated_at')
+                    ->with(['moderator']) // Assuming we add moderator relation to models or just use ID
+                    ->latest('moderated_at')
+                    ->limit(10)
+                    ->get()
+                    ->map(function($item) use ($type) {
+                        $item->item_type = $type;
+                        return $item;
+                    });
+                $history = $history->concat($items);
+            } catch (\Exception $e) {
+                // Gracefully handle cases where moderated_at column might be missing
+                continue;
+            }
         }
 
-        $history = $history->sortByDesc('moderated_at')->values();
+        if ($history->isNotEmpty()) {
+            $history = $history->sortByDesc('moderated_at')->values();
+        }
 
         return view('admin.moderation.index', compact(
             'pendingNews', 
@@ -77,8 +84,12 @@ class ModerationController extends Controller
         
         if ($model) {
             $model->status = 'published';
-            $model->moderated_by = auth()->id();
-            $model->moderated_at = now();
+            
+            // Check if moderation columns exist before assigning
+            if (\Illuminate\Support\Facades\Schema::hasColumn($model->getTable(), 'moderated_by')) {
+                $model->moderated_by = auth()->id();
+                $model->moderated_at = now();
+            }
             
             // Handle specialized flags only for models that have them
             if (isset($model->is_published)) {
@@ -103,8 +114,11 @@ class ModerationController extends Controller
         
         if ($model) {
             $model->status = 'rejected';
-            $model->moderated_by = auth()->id();
-            $model->moderated_at = now();
+            
+            if (\Illuminate\Support\Facades\Schema::hasColumn($model->getTable(), 'moderated_by')) {
+                $model->moderated_by = auth()->id();
+                $model->moderated_at = now();
+            }
             
             if (isset($model->is_published)) {
                 $model->is_published = false;
