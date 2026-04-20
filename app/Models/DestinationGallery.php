@@ -9,7 +9,7 @@ class DestinationGallery extends Model
     protected $table = 'destination_gallery';
 
     protected $fillable = [
-        'destination_id', 'image_path', 'caption', 'sort_order'
+        'destination_id', 'image_path', 'caption', 'sort_order', 'status', 'created_by'
     ];
 
     public function getImagePathAttribute($value)
