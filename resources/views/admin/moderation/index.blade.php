@@ -325,8 +325,13 @@
                                 <img src="{{ $item->image_path }}" class="w-full h-full object-cover">
                         </div>
                         <div class="min-w-0">
-                            <h4 class="text-sm font-bold text-white uppercase tracking-wider line-clamp-1 group-hover:text-tawa-gold transition-colors">{{ $item->destination->name ?? 'Unknown' }}</h4>
-                            <p class="text-[10px] text-white/40 font-semibold mt-1">Photo Assets • {{ $item->created_at->diffForHumans() }}</p>
+                            <h4 class="text-sm font-bold text-white uppercase tracking-wider line-clamp-1 group-hover:text-tawa-gold transition-colors">{{ $item->title ?? ($item->destination->name ?? 'Untitled Asset') }}</h4>
+                            <p class="text-[10px] text-white/40 font-semibold mt-1">
+                                {{ $item->category ?? 'Gallery Image' }} • {{ $item->created_at->diffForHumans() }}
+                            </p>
+                            @if($item->caption)
+                                <p class="text-[10px] text-white/30 italic mt-1 line-clamp-1">"{{ $item->caption }}"</p>
+                            @endif
                             <span class="text-[9px] font-black text-tawa-gold mt-2 uppercase tracking-widest">Tap for deep view</span>
                         </div>
                     </div>
@@ -363,8 +368,11 @@
                                 <img src="{{ $photo->image_path }}" class="w-full h-full object-cover">
                         </div>
                         <div class="min-w-0">
-                            <h4 class="text-sm font-bold text-white uppercase tracking-wider line-clamp-1 group-hover:text-tawa-gold transition-colors">Media Photo</h4>
+                            <h4 class="text-sm font-bold text-white uppercase tracking-wider line-clamp-1 group-hover:text-tawa-gold transition-colors">{{ $photo->title ?? 'Media Photo' }}</h4>
                             <p class="text-[10px] text-white/40 font-semibold mt-1">{{ $photo->category }} • {{ $photo->created_at->diffForHumans() }}</p>
+                            @if($photo->caption)
+                                <p class="text-[10px] text-white/30 italic mt-1 line-clamp-1">"{{ $photo->caption }}"</p>
+                            @endif
                             <span class="text-[9px] font-black text-tawa-gold mt-2 uppercase tracking-widest">Full Aspect View</span>
                         </div>
                     </div>
@@ -387,12 +395,15 @@
                         <div class="w-20 h-20 rounded-2xl overflow-hidden shadow-2xl bg-black flex-shrink-0 flex items-center justify-center relative group-hover:scale-105 transition-transform">
                             @if($video->is_youtube)
                                 <img src="{{ $video->thumbnail }}" class="w-full h-full object-cover opacity-50">
+                            @else
+                                <div class="text-white/20">Video</div>
                             @endif
                             <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 absolute text-white/60" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" /></svg>
                         </div>
                         <div class="min-w-0">
                             <h4 class="text-sm font-bold text-white uppercase tracking-wider line-clamp-1 group-hover:text-tawa-gold transition-colors">{{ $video->title }}</h4>
-                            <p class="text-[10px] text-white/40 font-semibold mt-1">Video Component • {{ $video->created_at->diffForHumans() }}</p>
+                            <p class="text-[10px] text-white/40 font-semibold mt-1">{{ $video->category }} • {{ $video->created_at->diffForHumans() }}</p>
+                            <span class="text-[9px] font-black text-tawa-gold mt-2 uppercase tracking-widest">Video Deep Review</span>
                         </div>
                     </div>
                     <div class="flex items-center gap-3" @click.stop>
