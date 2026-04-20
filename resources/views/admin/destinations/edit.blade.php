@@ -188,7 +188,17 @@
                             <div class="pt-6 border-t border-white/10 space-y-4">
                                 <div class="grid grid-cols-2 gap-3">
                                     <input type="text" name="news_title" placeholder="News Headline..." class="w-full bg-white/5 rounded-xl border border-white/10 px-4 py-3 text-[11px] text-white outline-none focus:border-tawa-gold">
+                                    <select name="news_category" class="bg-white/5 rounded-xl border border-white/10 px-4 py-3 text-[10px] text-white outline-none focus:border-tawa-gold">
+                                        <option value="News" class="bg-[#0A0F0A]">News Update</option>
+                                        <option value="Event" class="bg-[#0A0F0A]">Upcoming Event</option>
+                                    </select>
+                                </div>
+                                <div class="grid grid-cols-2 gap-3">
                                     <input type="date" name="news_date" class="bg-white/5 rounded-xl border border-white/10 px-4 py-3 text-[10px] text-white/50 outline-none">
+                                    <div class="relative group/newsf">
+                                        <input type="file" name="news_image" class="absolute inset-0 opacity-0 cursor-pointer z-10">
+                                        <div class="w-full h-full flex items-center justify-center bg-white/5 border border-dashed border-white/10 rounded-xl text-[8px] font-black text-white/20 uppercase group-hover/newsf:bg-white/10 transition-all">Upload Photo</div>
+                                    </div>
                                 </div>
                                 <textarea name="news_content" rows="2" placeholder="Brief story content..." class="w-full bg-white/5 rounded-xl border border-white/10 px-4 py-3 text-[11px] text-white outline-none focus:border-tawa-gold resize-none"></textarea>
                                 <div class="flex items-center gap-2 px-2">
@@ -259,9 +269,15 @@
                                 <div class="bg-white/5 p-6 rounded-3xl border border-white/5 space-y-4">
                                     <p class="text-[9px] font-black text-white/30 uppercase tracking-widest">Upload Publication</p>
                                     <input type="text" name="publication_title" placeholder="Document Title..." class="w-full bg-white/5 rounded-xl border border-white/10 px-4 py-3 text-[11px] text-white outline-none focus:border-tawa-gold">
-                                    <div class="relative group/pubf">
-                                        <input type="file" name="publication_file" class="absolute inset-0 opacity-0 cursor-pointer z-10">
-                                        <div class="w-full py-3 bg-white/5 border border-dashed border-white/10 rounded-xl text-center text-[8px] font-black text-white/20 uppercase group-hover/pubf:bg-white/10 transition-all">Select File</div>
+                                    <div class="flex items-center justify-between">
+                                        <div class="relative group/pubf flex-1">
+                                            <input type="file" name="publication_file" class="absolute inset-0 opacity-0 cursor-pointer z-10">
+                                            <div class="w-full py-3 bg-white/5 border border-dashed border-white/10 rounded-xl text-center text-[8px] font-black text-white/20 uppercase group-hover/pubf:bg-white/10 transition-all">Select File</div>
+                                        </div>
+                                        <label class="flex items-center gap-2 px-4 whitespace-nowrap">
+                                            <input type="checkbox" name="publication_show_on_main" value="1" class="w-4 h-4 rounded border-white/10 bg-white/5 text-tawa-gold focus:ring-tawa-gold/20">
+                                            <span class="text-[9px] font-black text-white/50 uppercase tracking-widest">Show on Main</span>
+                                        </label>
                                     </div>
                                     <button type="submit" class="w-full py-4 bg-white/10 border border-white/10 text-white text-[10px] font-black uppercase tracking-widest rounded-xl hover:bg-white hover:text-tawa-green transition-all shadow-xl">Archive Document</button>
                                 </div>
