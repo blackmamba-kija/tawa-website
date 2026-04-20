@@ -31,73 +31,85 @@
 
                 <!-- Modal Body -->
                 <div class="p-8 overflow-y-auto custom-scrollbar flex-1">
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-                        <div>
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                        <!-- Preview Column -->
+                        <div class="lg:col-span-2 space-y-6">
                             <!-- Primary Image if exists -->
                             <template x-if="pItem.image || pItem.image_path || pItem.thumbnail">
-                                <div class="rounded-3xl overflow-hidden border border-white/10 bg-white/5 aspect-video mb-6">
+                                <div class="rounded-3xl overflow-hidden border border-white/10 bg-white/5 aspect-video group relative">
                                     <img :src="pItem.image || pItem.image_path || pItem.thumbnail" class="w-full h-full object-cover">
+                                    <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
                                 </div>
                             </template>
                             
-                            <!-- Content -->
-                            <div class="space-y-6">
-                                <template x-if="pItem.content || pItem.description || pItem.summary">
-                                    <div>
-                                        <h5 class="text-[10px] text-white/30 font-black uppercase tracking-[0.2em] mb-3">Content / Description</h5>
-                                        <div class="text-white/70 text-sm leading-relaxed space-y-4 prose prose-invert max-w-none" x-html="pItem.content || pItem.description || pItem.summary"></div>
-                                    </div>
-                                </template>
-
-                                <template x-if="pItem.category">
-                                    <div class="flex items-center gap-2">
-                                        <span class="text-[10px] text-white/30 font-black uppercase tracking-[0.2em]">Category:</span>
-                                        <span class="px-3 py-1 rounded-full bg-white/5 text-white text-[10px] font-bold" x-text="pItem.category"></span>
-                                    </div>
-                                </template>
+                            <!-- Main Content Rendering -->
+                            <div class="dashboard-card p-8 rounded-3xl border border-white/5 bg-white/[0.01]">
+                                <h4 class="text-sm font-black text-white/40 uppercase tracking-[0.2em] mb-6 flex items-center gap-2">
+                                    <span class="w-1.5 h-1.5 bg-tawa-gold rounded-full"></span>
+                                    Primary Body Content
+                                </h4>
+                                <div class="text-white/80 text-lg leading-relaxed space-y-4 prose prose-invert max-w-none prose-p:text-white/70 prose-strong:text-tawa-gold" x-html="pItem.content || pItem.description || pItem.summary || '<p class=text-white/20 italic>No written content provided</p>'"></div>
                             </div>
                         </div>
 
-                        <!-- Meta Info -->
-                        <div class="space-y-8 bg-white/[0.02] p-6 rounded-3xl border border-white/5 h-fit">
-                             <div>
-                                <h5 class="text-[10px] text-white/30 font-black uppercase tracking-[0.2em] mb-4">Tactical Information</h5>
-                                <div class="space-y-4">
-                                    <div class="flex justify-between items-center py-2 border-b border-white/5">
-                                        <span class="text-xs text-white/40">Moderation Purpose</span>
-                                        <span class="text-xs font-black text-tawa-gold uppercase tracking-tighter">New Content Approval</span>
-                                    </div>
-                                    <div class="flex justify-between items-center py-2 border-b border-white/5">
-                                        <span class="text-xs text-white/40">Submitted By</span>
-                                        <span class="text-xs font-bold text-white" x-text="pItem.creator ? pItem.creator.name : (pItem.author || 'System User')"></span>
-                                    </div>
-                                    <div class="flex justify-between items-center py-2 border-b border-white/5">
-                                        <span class="text-xs text-white/40">Creation Date</span>
-                                        <span class="text-xs font-bold text-white" x-text="new Date(pItem.created_at).toLocaleDateString()"></span>
-                                    </div>
-                                    <div class="flex justify-between items-center py-2 border-b border-white/5">
-                                        <span class="text-xs text-white/40">Status</span>
-                                        <span class="px-2 py-0.5 rounded bg-yellow-500/10 text-yellow-500 text-[9px] font-black uppercase tracking-widest">Pending Review</span>
-                                    </div>
-                                    <template x-if="pItem.destination_id">
-                                        <div class="flex justify-between items-center py-2 border-b border-white/5">
-                                            <span class="text-xs text-white/40">Location/Zone</span>
-                                            <span class="text-xs font-bold text-tawa-gold">Tactical Asset ID: <span x-text='pItem.destination_id'></span></span>
-                                        </div>
-                                    </template>
+                        <!-- Data Column -->
+                        <div class="space-y-6">
+                             <!-- Action Card -->
+                             <div class="bg-tawa-gold p-6 rounded-3xl shadow-2xl space-y-4">
+                                <h5 class="text-[#0A0F0A] text-[10px] font-black uppercase tracking-[0.2em]">Immediate Action Required</h5>
+                                <div class="grid grid-cols-1 gap-2">
+                                    <form :action="'/admin/moderation/approve/' + pItem.type + '/' + pItem.id" method="POST">
+                                        <input type="hidden" name="_token" value="{{ csrf_token() }}">
+                                        <button type="submit" class="w-full py-4 rounded-2xl bg-white text-[#0A0F0A] font-black uppercase tracking-widest text-[10px] hover:scale-[1.02] active:scale-95 transition-all shadow-lg flex items-center justify-center gap-2">
+                                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" /></svg>
+                                            Confirm & Publish
+                                        </button>
+                                    </form>
+                                    <form :action="'/admin/moderation/reject/' + pItem.type + '/' + pItem.id" method="POST">
+                                        <input type="hidden" name="_token" value="{{ csrf_token() }}">
+                                        <button type="submit" class="w-full py-4 rounded-2xl bg-[#0A0F0A]/10 text-[#0A0F0A] font-black uppercase tracking-widest text-[10px] hover:bg-[#0A0F0A]/20 transition-all flex items-center justify-center gap-2">
+                                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M6 18L18 6M6 6l12 12" /></svg>
+                                            Deny Submission
+                                        </button>
+                                    </form>
                                 </div>
                              </div>
 
-                             <!-- Actions in Modal -->
-                             <div class="grid grid-cols-1 gap-3 pt-4">
-                                <form :action="'/admin/moderation/approve/' + pItem.type + '/' + pItem.id" method="POST">
-                                    <input type="hidden" name="_token" value="{{ csrf_token() }}">
-                                    <button type="submit" class="w-full py-4 rounded-2xl bg-emerald-500 text-[#0A0F0A] font-black uppercase tracking-widest text-xs hover:scale-[1.02] transition-all shadow-xl">Confirm & Publish</button>
-                                </form>
-                                <form :action="'/admin/moderation/reject/' + pItem.type + '/' + pItem.id" method="POST">
-                                    <input type="hidden" name="_token" value="{{ csrf_token() }}">
-                                    <button type="submit" class="w-full py-4 rounded-2xl bg-white/5 border border-red-500/20 text-red-500 font-black uppercase tracking-widest text-xs hover:bg-red-500/5 transition-all">Reject Request</button>
-                                </form>
+                             <!-- Attribution Card -->
+                             <div class="bg-white/[0.03] p-6 rounded-3xl border border-white/10">
+                                <h5 class="text-[10px] text-white/30 font-black uppercase tracking-[0.2em] mb-5">Submission DNA</h5>
+                                <div class="space-y-4">
+                                    <div class="flex flex-col gap-1">
+                                        <span class="text-[9px] text-white/20 font-black uppercase tracking-widest">Submitted By</span>
+                                        <div class="flex items-center gap-2">
+                                            <div class="w-6 h-6 rounded-full bg-tawa-gold/20 flex items-center justify-center text-[8px] font-black text-tawa-gold uppercase" x-text="(pItem.creator?.name || pItem.author || 'S').substring(0,1)"></div>
+                                            <span class="text-xs font-bold text-white/80" x-text="pItem.creator ? pItem.creator.name : (pItem.author || 'System User')"></span>
+                                        </div>
+                                    </div>
+                                    <div class="flex flex-col gap-1">
+                                        <span class="text-[9px] text-white/20 font-black uppercase tracking-widest">Temporal Log</span>
+                                        <span class="text-xs font-bold text-white/60" x-text="new Date(pItem.created_at).toLocaleString()"></span>
+                                    </div>
+                                    <div class="flex flex-col gap-1">
+                                        <span class="text-[9px] text-white/20 font-black uppercase tracking-widest">Internal Asset ID</span>
+                                        <span class="text-xs font-mono text-tawa-gold" x-text="pItem.id"></span>
+                                    </div>
+                                </div>
+                             </div>
+
+                             <!-- Specific Fields Discovery -->
+                             <div class="bg-white/[0.01] p-6 rounded-3xl border border-white/5">
+                                <h5 class="text-[10px] text-white/30 font-black uppercase tracking-[0.2em] mb-5">Field Analysis</h5>
+                                <div class="space-y-3">
+                                    <template x-for="(val, key) in pItem" :key="key">
+                                        <template x-if="val && !['content', 'description', 'summary', 'image', 'image_path', 'thumbnail', 'creator', 'created_at', 'updated_at', 'id', 'type', 'status'].includes(key)">
+                                            <div class="flex justify-between items-center py-2 border-b border-white/[0.03]">
+                                                <span class="text-[10px] text-white/40 capitalize" x-text="key.replace('_', ' ')"></span>
+                                                <span class="text-[10px] font-bold text-white" x-text="val"></span>
+                                            </div>
+                                        </template>
+                                    </template>
+                                </div>
                              </div>
                         </div>
                     </div>

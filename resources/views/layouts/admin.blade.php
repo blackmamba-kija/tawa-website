@@ -261,18 +261,59 @@
         <div class="absolute bottom-0 left-0 w-1/4 h-64 bg-tawa-green/5 blur-[100px] pointer-events-none"></div>
 
         <!-- Top Header -->
-        <header class="h-24 bg-white/[0.02] backdrop-blur-xl border-b border-white/5 flex items-center justify-between px-8 relative z-40">
+        <header class="h-24 bg-white/[0.02] backdrop-blur-xl border-b border-white/5 flex items-center justify-between px-8 relative z-40" x-data="{ notificationOpen: false }">
             <div>
                 <h1 class="text-2xl font-display font-black text-white tracking-tight">@yield('header', 'Dashboard Console')</h1>
                 <p class="text-xs font-semibold text-white/40 mt-0.5">Welcome back to your command center.</p>
             </div>
             
             <div class="flex items-center gap-4">
-                <button class="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white/30 hover:text-tawa-gold hover:border-tawa-gold/30 transition-all">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
-                    </svg>
-                </button>
+                <!-- Notification Bell -->
+                <div class="relative">
+                    <button @click="notificationOpen = !notificationOpen" class="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white/30 hover:text-tawa-gold hover:border-tawa-gold/30 transition-all relative">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
+                        </svg>
+                        @php 
+                            $pendingCount = \App\Models\NewsEvent::where('status', 'pending')->count() +
+                                           \App\Models\Announcement::where('status', 'pending')->count() +
+                                           \App\Models\Publication::where('status', 'pending')->count() +
+                                           \App\Models\Destination::where('status', 'pending')->count();
+                        @endphp
+                        @if($pendingCount > 0)
+                            <span class="absolute -top-1 -right-1 w-4 h-4 bg-red-500 rounded-full border-2 border-[#0A0F0A] text-[8px] font-black text-white flex items-center justify-center animate-pulse">{{ $pendingCount }}</span>
+                        @endif
+                    </button>
+
+                    <!-- Notification Dropdown -->
+                    <div x-show="notificationOpen" @click.away="notificationOpen = false" x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0 scale-95" x-transition:enter-end="opacity-100 scale-100" class="absolute right-0 mt-4 w-80 bg-[#121812] border border-white/10 rounded-3xl shadow-2xl overflow-hidden z-[100]">
+                        <div class="p-5 border-b border-white/5 bg-white/[0.02]">
+                            <h3 class="text-sm font-black text-white uppercase tracking-widest">Tactical Alerts</h3>
+                        </div>
+                        <div class="max-h-96 overflow-y-auto custom-scrollbar">
+                            @if($pendingCount > 0)
+                                <a href="{{ route('admin.moderation.index') }}" class="p-5 flex items-start gap-4 hover:bg-white/[0.03] transition-colors border-b border-white/[0.02] group">
+                                    <div class="w-10 h-10 rounded-2xl bg-tawa-gold/10 flex items-center justify-center text-tawa-gold group-hover:bg-tawa-gold group-hover:text-tawa-green transition-all">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" /></svg>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs font-bold text-white">Pending Approvals</p>
+                                        <p class="text-[10px] text-white/40 mt-1 uppercase tracking-tight">You have {{ $pendingCount }} items waiting for moderation review.</p>
+                                    </div>
+                                </a>
+                            @else
+                                <div class="p-12 text-center">
+                                    <div class="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center text-white/10 mx-auto mb-4">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4" /></svg>
+                                    </div>
+                                    <p class="text-[10px] font-black text-white/20 uppercase tracking-widest">No Alerts</p>
+                                </div>
+                            @endif
+                        </div>
+                        <a href="{{ route('admin.moderation.index') }}" class="p-4 bg-white/[0.03] block text-center text-[10px] font-black text-tawa-gold uppercase tracking-[0.2em] hover:bg-tawa-gold hover:text-tawa-green transition-all">View All Activity</a>
+                    </div>
+                </div>
+
                 <div class="h-8 w-px bg-white/5 mx-2"></div>
                 <div class="text-right hidden sm:block">
                     <p class="text-[10px] font-black text-white/20 uppercase tracking-widest">Local Server Time</p>
@@ -282,28 +323,37 @@
         </header>
 
         <!-- Scrollable Area -->
-        <div class="flex-1 overflow-y-auto p-8 custom-scrollbar relative z-30">
+        <div class="flex-1 overflow-y-auto p-8 custom-scrollbar relative z-30" x-data="{ 
+            successVisible: true, 
+            errorVisible: true,
+            init() {
+                setTimeout(() => this.successVisible = false, 5000);
+                setTimeout(() => this.errorVisible = false, 8000);
+            }
+        }">
             @if(session('success'))
-                <div class="mb-6 flex items-center gap-4 bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 px-6 py-4 rounded-2xl shadow-lg animate-in fade-in slide-in-from-top-4 duration-500 backdrop-blur-md">
+                <div x-show="successVisible" x-transition:leave="transition ease-in duration-500" x-transition:leave-start="opacity-100 translate-y-0" x-transition:leave-end="opacity-0 -translate-y-4" class="mb-6 flex items-center gap-4 bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 px-6 py-4 rounded-2xl shadow-lg animate-in fade-in slide-in-from-top-4 duration-500 backdrop-blur-md">
                     <div class="w-8 h-8 rounded-full bg-emerald-500 flex items-center justify-center text-[#0A0F0A]">
                         <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" /></svg>
                     </div>
-                    <div>
+                    <div class="flex-1">
                         <p class="font-bold text-sm">Success Resolution</p>
                         <p class="text-xs font-medium opacity-80">{{ session('success') }}</p>
                     </div>
+                    <button @click="successVisible = false" class="text-emerald-400/40 hover:text-emerald-400"><svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg></button>
                 </div>
             @endif
 
             @if(session('error'))
-                <div class="mb-6 flex items-center gap-4 bg-red-500/10 border border-red-500/20 text-red-400 px-6 py-4 rounded-2xl shadow-lg backdrop-blur-md">
+                <div x-show="errorVisible" x-transition:leave="transition ease-in duration-500" x-transition:leave-start="opacity-100 translate-y-0" x-transition:leave-end="opacity-0 -translate-y-4" class="mb-6 flex items-center gap-4 bg-red-500/10 border border-red-500/20 text-red-400 px-6 py-4 rounded-2xl shadow-lg backdrop-blur-md">
                     <div class="w-8 h-8 rounded-full bg-red-500 flex items-center justify-center text-[#0A0F0A]">
                         <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd" /></svg>
                     </div>
-                    <div>
+                    <div class="flex-1">
                         <p class="font-bold text-sm">Security Alert</p>
                         <p class="text-xs font-medium opacity-80">{{ session('error') }}</p>
                     </div>
+                    <button @click="errorVisible = false" class="text-red-400/40 hover:text-red-400"><svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg></button>
                 </div>
             @endif
             
