@@ -85,17 +85,14 @@
                                 {{ $section['icon'] }}
                             </div>
                         </div>
-
-                        {{-- Title overlay --}}
-                        <div class="absolute bottom-4 left-4 right-4">
-                            <h3 class="font-black text-white uppercase tracking-tight text-base group-hover:text-tawa-gold transition-colors leading-tight">
-                                {{ $page ? $page->title : $section['label'] }}
-                            </h3>
-                        </div>
                     </div>
 
                     {{-- Card Body --}}
                     <div class="p-6">
+                        {{-- Prominent Title --}}
+                        <h3 class="text-xl font-black text-white uppercase tracking-tight group-hover:text-tawa-gold transition-colors leading-tight mb-1">
+                            {{ $page ? $page->title : $section['label'] }}
+                        </h3>
                         <p class="text-xs text-white/40 leading-relaxed mb-4 line-clamp-2">{{ $section['desc'] }}</p>
 
                         @if($page && $page->content)
@@ -179,13 +176,15 @@
                         </span>
                     </div>
 
-                    <div class="absolute bottom-3 left-4 right-4">
-                        <h4 class="font-black text-white uppercase tracking-tight text-sm group-hover:text-tawa-gold transition-colors leading-tight">{{ $extra->title }}</h4>
-                        <p class="text-[9px] text-white/40 font-bold tracking-widest mt-0.5">Slug: {{ $extra->slug }}</p>
                     </div>
                 </div>
 
                 <div class="p-5">
+                    {{-- Prominent Title --}}
+                    <h4 class="text-lg font-black text-white uppercase tracking-tight group-hover:text-tawa-gold transition-colors leading-tight mb-0.5">
+                        {{ $extra->title }}
+                    </h4>
+                    <p class="text-[9px] text-white/30 font-bold tracking-widest uppercase mb-3">Slug: {{ $extra->slug }}</p>
                     @if($extra->content)
                         <p class="text-[10px] text-white/30 italic leading-relaxed line-clamp-2 mb-4">"{{ strip_tags(substr($extra->content, 0, 100)) }}..."</p>
                     @endif
