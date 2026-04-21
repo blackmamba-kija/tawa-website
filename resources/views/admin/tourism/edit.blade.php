@@ -50,7 +50,17 @@
                     <textarea name="content" rows="15" class="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 text-sm font-bold text-white focus:ring-4 focus:ring-tawa-gold/20 focus:border-tawa-gold outline-none transition-all shadow-inner custom-scrollbar">{{ old('content', $page->content) }}</textarea>
                 </div>
 
-                <div class="grid md:grid-cols-2 gap-8">
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div>
+                        <label class="block text-[10px] font-black uppercase tracking-[0.2em] text-white/30 mb-3 px-1">Section / Page Slug</label>
+                        <select name="slug" class="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 text-white font-bold text-sm focus:ring-4 focus:ring-tawa-gold/20 focus:border-tawa-gold outline-none transition-all shadow-inner appearance-none">
+                            <option value="overview" {{ $page->slug === 'overview' ? 'selected' : '' }} class="bg-zinc-900">Tourism Overview</option>
+                            <option value="activities" {{ $page->slug === 'activities' ? 'selected' : '' }} class="bg-zinc-900">Tourism Activities</option>
+                            <option value="products" {{ $page->slug === 'products' ? 'selected' : '' }} class="bg-zinc-900">Tourism Products</option>
+                            <option value="{{ $page->slug }}" {{ !in_array($page->slug, ['overview','activities','products']) ? 'selected' : '' }} class="bg-zinc-900">Custom: {{ $page->slug }}</option>
+                        </select>
+                        <p class="text-[9px] text-white/20 font-bold uppercase tracking-widest mt-2 px-1">Controls the navbar link that maps here</p>
+                    </div>
                     <div>
                         <label class="block text-[10px] font-black uppercase tracking-[0.2em] text-white/30 mb-3 px-1">Deployment Status</label>
                         <select name="status" class="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 text-white font-bold text-sm focus:ring-4 focus:ring-tawa-gold/20 focus:border-tawa-gold outline-none transition-all shadow-inner appearance-none">

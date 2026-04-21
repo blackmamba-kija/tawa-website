@@ -242,6 +242,8 @@
                                 'manage_about_page' => 'Full About & History',
                                 'manage_sliders' => 'Home Sliders',
                                 'manage_zones' => 'Zone Control',
+                                'manage_investments'  => 'Investments Portal',
+                                'manage_tourism'      => 'Tourism Portal',
                                 'manage_users' => 'User Management',
                                 'manage_testimonials' => 'Visitor Feedback',
                                 'manage_moderation' => 'Moderation Console'
@@ -377,6 +379,8 @@
                                 'manage_about_page' => 'Full About & History',
                                 'manage_sliders' => 'Home Sliders',
                                 'manage_zones' => 'Zone Control',
+                                'manage_investments'  => 'Investments Portal',
+                                'manage_tourism'      => 'Tourism Portal',
                                 'manage_users' => 'User Management',
                                 'manage_testimonials' => 'Visitor Feedback',
                                 'manage_moderation' => 'Moderation Console'

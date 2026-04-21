@@ -10,6 +10,14 @@ class InvestmentTourismSeeder extends Seeder
 {
     public function run(): void
     {
+        // Investments Overview
+        InvestmentPage::create([
+            'title' => 'Investment Overview',
+            'slug' => 'overview',
+            'content' => '<h2>Strategic Investment with TAWA</h2><p>Tanzania Wildlife Management Authority (TAWA) is committed to promoting sustainable investment in conservation and tourism. We offer transparent, secure, and highly profitable opportunities for both domestic and international investors.</p>',
+            'status' => 'published'
+        ]);
+
         // Investments
         InvestmentPage::create([
             'title' => 'Why Invest with TAWA',
@@ -41,6 +49,14 @@ class InvestmentTourismSeeder extends Seeder
             'content' => '<h2>Your Roadmap to Success</h2><p>Download the official TAWA Investment Guide to understand the legal, fiscal, and operational frameworks for wildlife investment in Tanzania.</p><p>This guide includes detailed maps, biodiversity data, and specific concession terms.</p>',
             'status' => 'published',
             'image' => 'investments/default-guide.jpg'
+        ]);
+
+        // Tourism Overview
+        TourismPage::create([
+            'title' => 'Tourism Overview',
+            'slug' => 'overview',
+            'content' => '<h2>Tourism Potentials</h2><p>Experience the vast, untouched wilderness of Tanzania through TAWA. Our reserves provide some of the most exclusive and authentic tourism experiences in Africa.</p>',
+            'status' => 'published'
         ]);
 
         // Tourism
