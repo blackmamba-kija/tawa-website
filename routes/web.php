@@ -220,6 +220,36 @@ Route::middleware(['auth', 'verified'])->prefix('admin')->name('admin.')->group(
                     $report[] = "MANUAL: Created 'testimonials' table.";
                 }
 
+                // Manually ensure investment_pages table exists
+                if (!\Illuminate\Support\Facades\Schema::hasTable('investment_pages')) {
+                    \Illuminate\Support\Facades\Schema::create('investment_pages', function (\Illuminate\Database\Schema\Blueprint $table) {
+                        $table->id();
+                        $table->string('title');
+                        $table->string('slug')->unique();
+                        $table->longText('content')->nullable();
+                        $table->string('image')->nullable();
+                        $table->text('meta_description')->nullable();
+                        $table->enum('status', ['published', 'draft'])->default('published');
+                        $table->timestamps();
+                    });
+                    $report[] = "MANUAL: Created 'investment_pages' table.";
+                }
+
+                // Manually ensure tourism_pages table exists
+                if (!\Illuminate\Support\Facades\Schema::hasTable('tourism_pages')) {
+                    \Illuminate\Support\Facades\Schema::create('tourism_pages', function (\Illuminate\Database\Schema\Blueprint $table) {
+                        $table->id();
+                        $table->string('title');
+                        $table->string('slug')->unique();
+                        $table->longText('content')->nullable();
+                        $table->string('image')->nullable();
+                        $table->text('meta_description')->nullable();
+                        $table->enum('status', ['published', 'draft'])->default('published');
+                        $table->timestamps();
+                    });
+                    $report[] = "MANUAL: Created 'tourism_pages' table.";
+                }
+
                 // Standard Migration (Attempt but don't fail)
                 try {
                     \Illuminate\Support\Facades\Artisan::call('migrate', ['--force' => true]);
