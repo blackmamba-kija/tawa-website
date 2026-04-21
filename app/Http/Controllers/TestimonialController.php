@@ -49,7 +49,7 @@ class TestimonialController extends Controller
 
     public function adminIndex()
     {
-        $testimonials = \App\Models\Testimonial::latest()->paginate(10);
+        $testimonials = \App\Models\Testimonial::latest()->paginate(30);
         return view('admin.testimonials.index', compact('testimonials'));
     }
 }

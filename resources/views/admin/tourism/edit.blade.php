@@ -57,7 +57,9 @@
                             <option value="overview" {{ $page->slug === 'overview' ? 'selected' : '' }} class="bg-zinc-900">Tourism Overview</option>
                             <option value="activities" {{ $page->slug === 'activities' ? 'selected' : '' }} class="bg-zinc-900">Tourism Activities</option>
                             <option value="products" {{ $page->slug === 'products' ? 'selected' : '' }} class="bg-zinc-900">Tourism Products</option>
-                            <option value="{{ $page->slug }}" {{ !in_array($page->slug, ['overview','activities','products']) ? 'selected' : '' }} class="bg-zinc-900">Custom: {{ $page->slug }}</option>
+                            <option value="hunting" {{ $page->slug === 'hunting' ? 'selected' : '' }} class="bg-zinc-900">Hunting Tourism</option>
+                            <option value="photographic" {{ $page->slug === 'photographic' ? 'selected' : '' }} class="bg-zinc-900">Photographic Tourism</option>
+                            <option value="{{ $page->slug }}" {{ !in_array($page->slug, ['overview','activities','products','hunting','photographic']) ? 'selected' : '' }} class="bg-zinc-900">Custom: {{ $page->slug }}</option>
                         </select>
                         <p class="text-[9px] text-white/20 font-bold uppercase tracking-widest mt-2 px-1">Controls the navbar link that maps here</p>
                     </div>

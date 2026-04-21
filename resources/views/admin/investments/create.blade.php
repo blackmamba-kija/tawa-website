@@ -50,7 +50,7 @@
                             <option value="how-invest" {{ $preSlug === 'how-invest' ? 'selected' : '' }} class="bg-zinc-900">How Invest with TAWA</option>
                             <option value="opportunities" {{ $preSlug === 'opportunities' ? 'selected' : '' }} class="bg-zinc-900">Investment Opportunities</option>
                             <option value="guide" {{ $preSlug === 'guide' ? 'selected' : '' }} class="bg-zinc-900">TAWA Investment Guide</option>
-                            <option value="custom" {{ $preSlug === 'custom' ? 'selected' : '' }} class="bg-zinc-900">Custom (enter title)</option>
+                            <option value="custom" {{ $preSlug === 'custom' ? 'selected' : '' }} class="bg-zinc-900">TAWA Investment Project (Non-Fixed)</option>
                         </select>
                         <p class="text-[9px] text-white/20 font-bold uppercase tracking-widest mt-2 px-1">Controls which nav link maps here</p>
                     </div>

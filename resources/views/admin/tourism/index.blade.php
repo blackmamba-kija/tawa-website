@@ -87,9 +87,8 @@
         @endforeach
     </div>
 
-    {{-- Extra custom sections --}}
     @php
-        $standardSlugs = ['overview', 'activities', 'products'];
+        $standardSlugs = ['overview', 'activities', 'products', 'hunting', 'photographic'];
         $extras = $pages->filter(fn($p) => !in_array($p->slug, $standardSlugs));
     @endphp
     @if($extras->count() > 0)

@@ -59,7 +59,7 @@
                             <option value="how-invest" {{ $page->slug === 'how-invest' ? 'selected' : '' }} class="bg-zinc-900">How Invest with TAWA</option>
                             <option value="opportunities" {{ $page->slug === 'opportunities' ? 'selected' : '' }} class="bg-zinc-900">Investment Opportunities</option>
                             <option value="guide" {{ $page->slug === 'guide' ? 'selected' : '' }} class="bg-zinc-900">TAWA Investment Guide</option>
-                            <option value="{{ $page->slug }}" {{ !in_array($page->slug, ['overview','why-invest','how-invest','opportunities','guide']) ? 'selected' : '' }} class="bg-zinc-900">Custom: {{ $page->slug }}</option>
+                            <option value="{{ $page->slug }}" {{ !in_array($page->slug, ['overview','why-invest','how-invest','opportunities','guide']) ? 'selected' : '' }} class="bg-zinc-900">TAWA Project (Non-Fixed): {{ $page->title }}</option>
                         </select>
                         <p class="text-[9px] text-white/20 font-bold uppercase tracking-widest mt-2 px-1">Controls the navbar link that maps here</p>
                     </div>
