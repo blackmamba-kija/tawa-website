@@ -1,119 +1,218 @@
 @extends('layouts.admin')
-
 @section('header', 'Investment Management')
 
 @section('content')
-<div class="animate-fade-up">
-    <div class="flex items-center justify-between mb-10">
+<div class="animate-fade-up space-y-12">
+
+    {{-- Header --}}
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div>
-            <h2 class="text-3xl font-black text-white uppercase tracking-tight">Investment Portal</h2>
-            <p class="text-[10px] font-black text-white/40 uppercase tracking-[0.3em] mt-2">Manage all 5 investment sections that appear on the frontend</p>
+            <div class="flex items-center gap-3 mb-2">
+                <span class="text-2xl">💼</span>
+                <h2 class="text-3xl font-black text-white uppercase tracking-tight">Investment <span class="text-tawa-gold">Portal</span></h2>
+            </div>
+            <p class="text-[10px] font-black text-white/30 uppercase tracking-[0.3em]">Manage all investment sections that appear on the frontend</p>
         </div>
-        {{-- Add custom section --}}
-        <a href="{{ route('admin.investments.create') }}" class="px-6 py-3 bg-white/5 border border-white/10 text-white/60 hover:text-tawa-gold hover:border-tawa-gold/40 font-black text-[10px] uppercase tracking-[0.2em] rounded-2xl transition-all">
-            + New TAWA Investment Project
+        <a href="{{ route('admin.investments.create') }}"
+           class="inline-flex items-center gap-2 px-6 py-3 bg-tawa-gold text-tawa-green font-black text-[10px] uppercase tracking-[0.2em] rounded-2xl hover:bg-white transition-all shadow-lg">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"/></svg>
+            New TAWA Investment Project
         </a>
     </div>
 
     @if(session('success'))
-        <div class="mb-8 p-4 bg-green-500/10 border border-green-500/20 rounded-2xl text-green-400 text-xs font-black uppercase tracking-widest">
+        <div class="p-4 bg-green-500/10 border border-green-500/20 rounded-2xl text-green-400 text-xs font-black uppercase tracking-widest">
             ✓ {{ session('success') }}
         </div>
     @endif
 
-    {{-- 5 Fixed Investment Sections --}}
-    @php
-        $sections = [
-            ['slug' => 'overview',      'label' => 'Investment Overview',       'desc' => 'The main hero and intro paragraph shown at the top of the Investments page.', 'icon' => '🌍'],
-            ['slug' => 'why-invest',    'label' => 'Why Invest with TAWA',      'desc' => 'Strategic reasons and advantages for investors choosing TAWA reserves.', 'icon' => '💡'],
-            ['slug' => 'how-invest',    'label' => 'How Invest with TAWA',      'desc' => 'Step-by-step process, legal framework, and contact guidance for investors.', 'icon' => '🗺️'],
-            ['slug' => 'opportunities', 'label' => 'Investment Opportunities',  'desc' => 'Specific opportunities: lodges, concessions, ballooning, eco-tourism, etc.', 'icon' => '🏕️'],
-            ['slug' => 'guide',         'label' => 'TAWA Investment Guide',     'desc' => 'Downloadable guide, biodiversity data, concession terms and reserve maps.', 'icon' => '📘'],
-        ];
-    @endphp
+    {{-- Core Investment Sections --}}
+    <div>
+        <div class="flex items-center gap-4 mb-8">
+            <div class="h-px flex-1 bg-white/5"></div>
+            <p class="text-[10px] font-black uppercase tracking-[0.3em] text-white/30">Core Investment Sections</p>
+            <div class="h-px flex-1 bg-white/5"></div>
+        </div>
 
-    <div class="grid grid-cols-1 gap-6">
-        @foreach($sections as $section)
-            @php $page = $pages->firstWhere('slug', $section['slug']); @endphp
-            <div class="flex flex-col md:flex-row items-start md:items-center gap-6 bg-white/5 border {{ $page ? 'border-tawa-gold/20' : 'border-white/5 border-dashed' }} rounded-[2rem] px-8 py-6 backdrop-blur-md hover:border-tawa-gold/40 transition-all group">
+        @php
+            $sections = [
+                ['slug' => 'overview',      'label' => 'Investment Overview',      'desc' => 'The main hero and intro paragraph shown at the top of the Investments page.', 'icon' => '🌍'],
+                ['slug' => 'why-invest',    'label' => 'Why Invest with TAWA',     'desc' => 'Strategic reasons and advantages for investors choosing TAWA reserves.', 'icon' => '💡'],
+                ['slug' => 'how-invest',    'label' => 'How to Invest with TAWA',  'desc' => 'Step-by-step process, legal framework, and contact guidance for investors.', 'icon' => '🗺️'],
+                ['slug' => 'opportunities', 'label' => 'Investment Opportunities', 'desc' => 'Specific opportunities: lodges, concessions, ballooning, eco-tourism, etc.', 'icon' => '🏕️'],
+                ['slug' => 'guide',         'label' => 'TAWA Investment Guide',    'desc' => 'Downloadable guide, biodiversity data, concession terms and reserve maps.', 'icon' => '📘'],
+            ];
+        @endphp
 
-                {{-- Icon & Label --}}
-                <div class="flex items-center gap-5 flex-1 min-w-0">
-                    <div class="w-14 h-14 rounded-2xl {{ $page ? 'bg-tawa-gold/10' : 'bg-white/5' }} flex items-center justify-center text-2xl shrink-0">
-                        {{ $section['icon'] }}
-                    </div>
-                    <div class="min-w-0">
-                        <div class="flex items-center gap-3 flex-wrap">
-                            <h3 class="text-lg font-black text-white group-hover:text-tawa-gold transition-colors">{{ $section['label'] }}</h3>
+        <div class="grid sm:grid-cols-2 xl:grid-cols-3 gap-6">
+            @foreach($sections as $i => $section)
+                @php $page = $pages->firstWhere('slug', $section['slug']); @endphp
+
+                <div class="group relative rounded-[2.5rem] overflow-hidden border transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl
+                    {{ $page ? 'border-tawa-gold/20 hover:border-tawa-gold/50 bg-white/[0.03]' : 'border-white/5 border-dashed bg-white/[0.01] hover:border-white/10' }}">
+
+                    {{-- Image Header --}}
+                    <div class="relative h-40 overflow-hidden bg-gradient-to-br from-white/5 to-white/[0.02]">
+                        @if($page && $page->image)
+                            <img src="{{ asset('storage/' . $page->image) }}"
+                                 class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 opacity-70"
+                                 alt="{{ $page->title }}">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+                        @else
+                            <div class="w-full h-full flex items-center justify-center">
+                                <span class="text-6xl opacity-20">{{ $section['icon'] }}</span>
+                            </div>
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div>
+                        @endif
+
+                        {{-- Status Badge --}}
+                        <div class="absolute top-4 left-4">
                             @if($page)
-                                <span class="px-3 py-1 rounded-full text-[8px] font-black uppercase tracking-widest {{ $page->status === 'published' ? 'bg-green-500/15 text-green-400 border border-green-500/20' : 'bg-yellow-500/15 text-yellow-400 border border-yellow-500/20' }}">
-                                    {{ $page->status }}
+                                <span class="px-3 py-1 rounded-full text-[8px] font-black uppercase tracking-widest
+                                    {{ $page->status === 'published' ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30' : 'bg-amber-500/20 text-amber-400 border border-amber-500/30' }}">
+                                    ● {{ $page->status }}
                                 </span>
                             @else
-                                <span class="px-3 py-1 rounded-full text-[8px] font-black uppercase tracking-widest bg-white/5 text-white/30 border border-white/10">
-                                    Not Created
+                                <span class="px-3 py-1 rounded-full text-[8px] font-black uppercase tracking-widest bg-white/10 text-white/40 border border-white/10">
+                                    ○ Not Created
                                 </span>
                             @endif
                         </div>
-                        <p class="text-xs text-white/30 font-medium mt-1 truncate">{{ $section['desc'] }}</p>
-                        @if($page)
-                            <p class="text-[10px] text-white/20 font-bold mt-1">Last updated: {{ $page->updated_at->format('d M Y, H:i') }}</p>
+
+                        {{-- Icon Badge --}}
+                        <div class="absolute top-4 right-4">
+                            <div class="w-10 h-10 rounded-xl bg-black/40 backdrop-blur-md flex items-center justify-center text-xl border border-white/10">
+                                {{ $section['icon'] }}
+                            </div>
+                        </div>
+
+                        {{-- Title overlay --}}
+                        <div class="absolute bottom-4 left-4 right-4">
+                            <h3 class="font-black text-white uppercase tracking-tight text-base group-hover:text-tawa-gold transition-colors leading-tight">
+                                {{ $page ? $page->title : $section['label'] }}
+                            </h3>
+                        </div>
+                    </div>
+
+                    {{-- Card Body --}}
+                    <div class="p-6">
+                        <p class="text-xs text-white/40 leading-relaxed mb-4 line-clamp-2">{{ $section['desc'] }}</p>
+
+                        @if($page && $page->content)
+                            <p class="text-[10px] text-white/20 leading-relaxed mb-5 line-clamp-2 italic">
+                                "{{ strip_tags(substr($page->content, 0, 120)) }}..."
+                            </p>
                         @endif
+
+                        @if($page)
+                            <p class="text-[9px] text-white/20 font-bold uppercase tracking-widest mb-5">
+                                Updated {{ $page->updated_at->format('d M Y · H:i') }}
+                            </p>
+                        @endif
+
+                        {{-- Actions --}}
+                        <div class="flex items-center gap-3">
+                            @if($page)
+                                <a href="{{ route('admin.investments.edit', $page) }}"
+                                   class="flex-1 py-2.5 bg-tawa-gold hover:bg-white text-tawa-green text-[9px] font-black uppercase tracking-[0.2em] rounded-xl transition-all text-center shadow-md">
+                                    Edit Content
+                                </a>
+                                <a href="{{ url('/investments/' . $page->slug) }}" target="_blank"
+                                   class="w-10 h-10 bg-white/5 hover:bg-white/10 border border-white/10 text-white/50 hover:text-white rounded-xl transition-all flex items-center justify-center" title="View on Frontend">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                                </a>
+                                <form action="{{ route('admin.investments.destroy', $page) }}" method="POST">
+                                    @csrf @method('DELETE')
+                                    <button type="submit"
+                                        onclick="return confirm('Delete {{ $section['label'] }}? This will leave the page empty on the frontend.')"
+                                        class="w-10 h-10 bg-red-500/10 hover:bg-red-500 text-red-400 hover:text-white rounded-xl border border-red-500/20 transition-all flex items-center justify-center">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                                    </button>
+                                </form>
+                            @else
+                                <a href="{{ route('admin.investments.create') }}?slug={{ $section['slug'] }}"
+                                   class="flex-1 py-2.5 bg-white/5 hover:bg-tawa-gold hover:text-tawa-green text-white/60 text-[9px] font-black uppercase tracking-[0.2em] rounded-xl border border-white/10 hover:border-tawa-gold transition-all text-center">
+                                    + Create Content
+                                </a>
+                            @endif
+                        </div>
                     </div>
                 </div>
-
-                {{-- Actions --}}
-                <div class="flex items-center gap-3 shrink-0">
-                    @if($page)
-                        <a href="{{ route('admin.investments.edit', $page) }}"
-                           class="px-6 py-3 bg-tawa-gold text-tawa-green font-black text-[10px] uppercase tracking-[0.2em] rounded-xl hover:bg-white transition-all shadow-lg">
-                            Edit Content
-                        </a>
-                        <form action="{{ route('admin.investments.destroy', $page) }}" method="POST">
-                            @csrf @method('DELETE')
-                            <button type="submit"
-                                onclick="return confirm('Delete this section? This will make the {{ $section['label'] }} page empty on the frontend.')"
-                                class="w-11 h-11 bg-red-500/10 hover:bg-red-500 text-red-500 hover:text-white rounded-xl border border-red-500/20 transition-all flex items-center justify-center">
-                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
-                            </button>
-                        </form>
-                    @else
-                        <a href="{{ route('admin.investments.create') }}?slug={{ $section['slug'] }}"
-                           class="px-6 py-3 bg-white/10 border border-white/10 text-white font-black text-[10px] uppercase tracking-[0.2em] rounded-xl hover:bg-tawa-gold hover:text-tawa-green hover:border-tawa-gold transition-all">
-                            + Create Content
-                        </a>
-                    @endif
-                </div>
-            </div>
-        @endforeach
+            @endforeach
+        </div>
     </div>
 
-    {{-- Any extra custom pages not in the 5 standard sections --}}
+    {{-- TAWA Investment Projects (Non-Fixed) --}}
     @php
         $standardSlugs = ['overview', 'why-invest', 'how-invest', 'opportunities', 'guide'];
         $extras = $pages->filter(fn($p) => !in_array($p->slug, $standardSlugs));
     @endphp
+
     @if($extras->count() > 0)
-        <div class="mt-12">
-            <h3 class="text-[10px] font-black uppercase tracking-[0.3em] text-white/30 mb-6">TAWA Investment Projects (Non-Fixed)</h3>
-            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-                @foreach($extras as $page)
-                <div class="bg-white/5 border border-white/5 rounded-[2rem] p-6 group hover:border-white/10 transition-all">
-                    <h4 class="font-black text-white mb-1 group-hover:text-tawa-gold transition-colors">{{ $page->title }}</h4>
-                    <p class="text-[10px] text-white/30 font-bold uppercase mb-4">Slug: {{ $page->slug }}</p>
+    <div>
+        <div class="flex items-center gap-4 mb-8">
+            <div class="h-px flex-1 bg-white/5"></div>
+            <p class="text-[10px] font-black uppercase tracking-[0.3em] text-white/30">TAWA Investment Projects ({{ $extras->count() }})</p>
+            <div class="h-px flex-1 bg-white/5"></div>
+        </div>
+        <div class="grid sm:grid-cols-2 xl:grid-cols-3 gap-6">
+            @foreach($extras as $extra)
+            <div class="group relative rounded-[2.5rem] overflow-hidden border border-white/5 hover:border-tawa-gold/20 bg-white/[0.02] transition-all hover:-translate-y-1 hover:shadow-xl">
+
+                <div class="relative h-36 overflow-hidden bg-gradient-to-br from-white/5 to-transparent">
+                    @if($extra->image)
+                        <img src="{{ asset('storage/' . $extra->image) }}"
+                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 opacity-60"
+                             alt="{{ $extra->title }}">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+                    @else
+                        <div class="w-full h-full flex items-center justify-center">
+                            <span class="text-5xl opacity-10">💼</span>
+                        </div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div>
+                    @endif
+
+                    <div class="absolute top-3 left-3">
+                        <span class="px-2.5 py-1 rounded-full text-[8px] font-black uppercase tracking-widest
+                            {{ $extra->status === 'published' ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30' : 'bg-amber-500/20 text-amber-400 border border-amber-500/30' }}">
+                            {{ $extra->status }}
+                        </span>
+                    </div>
+
+                    <div class="absolute bottom-3 left-4 right-4">
+                        <h4 class="font-black text-white uppercase tracking-tight text-sm group-hover:text-tawa-gold transition-colors leading-tight">{{ $extra->title }}</h4>
+                        <p class="text-[9px] text-white/40 font-bold tracking-widest mt-0.5">Slug: {{ $extra->slug }}</p>
+                    </div>
+                </div>
+
+                <div class="p-5">
+                    @if($extra->content)
+                        <p class="text-[10px] text-white/30 italic leading-relaxed line-clamp-2 mb-4">"{{ strip_tags(substr($extra->content, 0, 100)) }}..."</p>
+                    @endif
+                    <p class="text-[9px] text-white/20 font-bold uppercase tracking-widest mb-4">{{ $extra->updated_at->format('d M Y') }}</p>
                     <div class="flex gap-3">
-                        <a href="{{ route('admin.investments.edit', $page) }}" class="flex-1 py-2.5 bg-white/5 hover:bg-white/10 text-white text-[9px] font-black uppercase tracking-widest rounded-xl border border-white/5 transition-all text-center">Edit</a>
-                        <form action="{{ route('admin.investments.destroy', $page) }}" method="POST">
+                        <a href="{{ route('admin.investments.edit', $extra) }}"
+                           class="flex-1 py-2.5 bg-white/5 hover:bg-tawa-gold hover:text-tawa-green text-white text-[9px] font-black uppercase tracking-widest rounded-xl border border-white/5 hover:border-tawa-gold transition-all text-center">
+                            Edit
+                        </a>
+                        <a href="{{ url('/investments/' . $extra->slug) }}" target="_blank"
+                           class="w-9 h-9 bg-white/5 hover:bg-white/10 border border-white/5 text-white/40 hover:text-white rounded-xl transition-all flex items-center justify-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                        </a>
+                        <form action="{{ route('admin.investments.destroy', $extra) }}" method="POST">
                             @csrf @method('DELETE')
-                            <button type="submit" onclick="return confirm('Delete?')" class="w-10 h-10 bg-red-500/10 hover:bg-red-500 text-red-500 hover:text-white rounded-xl border border-red-500/20 transition-all flex items-center justify-center">
-                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
+                            <button type="submit" onclick="return confirm('Delete this project?')"
+                                class="w-9 h-9 bg-red-500/10 hover:bg-red-500 text-red-400 hover:text-white rounded-xl border border-red-500/20 transition-all flex items-center justify-center">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
                             </button>
                         </form>
                     </div>
                 </div>
-                @endforeach
             </div>
+            @endforeach
         </div>
+    </div>
     @endif
+
 </div>
 @endsection
