@@ -11,7 +11,7 @@
         </div>
         {{-- Add custom section --}}
         <a href="{{ route('admin.investments.create') }}" class="px-6 py-3 bg-white/5 border border-white/10 text-white/60 hover:text-tawa-gold hover:border-tawa-gold/40 font-black text-[10px] uppercase tracking-[0.2em] rounded-2xl transition-all">
-            + Custom Section
+            + New TAWA Investment Project
         </a>
     </div>
 
@@ -95,7 +95,7 @@
     @endphp
     @if($extras->count() > 0)
         <div class="mt-12">
-            <h3 class="text-[10px] font-black uppercase tracking-[0.3em] text-white/30 mb-6">Custom Sections</h3>
+            <h3 class="text-[10px] font-black uppercase tracking-[0.3em] text-white/30 mb-6">TAWA Investment Projects (Non-Fixed)</h3>
             <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
                 @foreach($extras as $page)
                 <div class="bg-white/5 border border-white/5 rounded-[2rem] p-6 group hover:border-white/10 transition-all">

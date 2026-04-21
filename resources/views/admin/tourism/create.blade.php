@@ -48,6 +48,8 @@
                             <option value="overview" {{ $preSlug === 'overview' ? 'selected' : '' }} class="bg-zinc-900">Tourism Overview</option>
                             <option value="activities" {{ $preSlug === 'activities' ? 'selected' : '' }} class="bg-zinc-900">Tourism Activities</option>
                             <option value="products" {{ $preSlug === 'products' ? 'selected' : '' }} class="bg-zinc-900">Tourism Products</option>
+                            <option value="hunting" {{ $preSlug === 'hunting' ? 'selected' : '' }} class="bg-zinc-900">Hunting Tourism</option>
+                            <option value="photographic" {{ $preSlug === 'photographic' ? 'selected' : '' }} class="bg-zinc-900">Photographic Tourism</option>
                             <option value="custom" {{ $preSlug === 'custom' ? 'selected' : '' }} class="bg-zinc-900">Custom (enter title)</option>
                         </select>
                         <p class="text-[9px] text-white/20 font-bold uppercase tracking-widest mt-2 px-1">Controls which nav link maps here</p>
