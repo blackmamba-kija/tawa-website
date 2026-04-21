@@ -240,3 +240,7 @@ Route::post('/testimonials', [\App\Http\Controllers\TestimonialController::class
 
 // Public About Page Data
 Route::get('/about-page', [\App\Http\Controllers\AboutPageController::class, 'getApiData']);
+
+// Investments & Tourism
+Route::get('/investments', [\App\Http\Controllers\InvestmentPageController::class, 'getApiData']);
+Route::get('/tourism', [\App\Http\Controllers\TourismPageController::class, 'getApiData']);
