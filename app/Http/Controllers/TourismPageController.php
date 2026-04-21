@@ -23,15 +23,27 @@ class TourismPageController extends Controller
     public function store(Request $request)
     {
         $data = $request->validate([
-            'title' => 'required|string|max:255',
-            'content' => 'required|string',
-            'status' => 'required|in:published,draft',
-            'image' => 'nullable|image|max:2048',
+            'title'            => 'required|string|max:255',
+            'content'          => 'nullable|string',
+            'status'           => 'required|in:published,draft',
+            'image'            => 'nullable|image|max:4096',
             'meta_description' => 'nullable|string|max:500',
+            'slug'             => 'nullable|string|max:255',
         ]);
 
-        $data['slug'] = Str::slug($request->title);
-        
+        // Use selected slug from dropdown; fall back to title-based slug
+        $baseSlug = ($request->slug && $request->slug !== 'custom')
+            ? $request->slug
+            : Str::slug($request->title);
+
+        // Ensure uniqueness
+        $slug = $baseSlug;
+        $i = 2;
+        while (TourismPage::where('slug', $slug)->exists()) {
+            $slug = $baseSlug . '-' . $i++;
+        }
+        $data['slug'] = $slug;
+
         if ($request->hasFile('image')) {
             $data['image'] = $request->file('image')->store('tourism', 'public');
         }
@@ -49,14 +61,26 @@ class TourismPageController extends Controller
     public function update(Request $request, TourismPage $tourism)
     {
         $data = $request->validate([
-            'title' => 'required|string|max:255',
-            'content' => 'required|string',
-            'status' => 'required|in:published,draft',
-            'image' => 'nullable|image|max:2048',
+            'title'            => 'required|string|max:255',
+            'content'          => 'nullable|string',
+            'status'           => 'required|in:published,draft',
+            'image'            => 'nullable|image|max:4096',
             'meta_description' => 'nullable|string|max:500',
+            'slug'             => 'nullable|string|max:255',
         ]);
 
-        $data['slug'] = Str::slug($request->title);
+        // Use the dropdown slug; fall back to title-based slug
+        $baseSlug = ($request->slug && $request->slug !== 'custom')
+            ? $request->slug
+            : Str::slug($request->title);
+
+        // Ensure uniqueness — allow same slug for current record
+        $slug = $baseSlug;
+        $i = 2;
+        while (TourismPage::where('slug', $slug)->where('id', '!=', $tourism->id)->exists()) {
+            $slug = $baseSlug . '-' . $i++;
+        }
+        $data['slug'] = $slug;
 
         if ($request->hasFile('image')) {
             if ($tourism->image) {

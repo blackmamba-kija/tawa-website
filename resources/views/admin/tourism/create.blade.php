@@ -40,7 +40,18 @@
                     <textarea name="content" rows="12" class="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 text-sm font-bold text-white focus:ring-4 focus:ring-tawa-gold/20 focus:border-tawa-gold outline-none transition-all shadow-inner custom-scrollbar" placeholder="Enter full activity details..."></textarea>
                 </div>
 
-                <div class="grid md:grid-cols-2 gap-8">
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div>
+                        <label class="block text-[10px] font-black uppercase tracking-[0.2em] text-white/30 mb-3 px-1">Section / Page Slug</label>
+                        <select name="slug" class="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 text-white font-bold text-sm focus:ring-4 focus:ring-tawa-gold/20 focus:border-tawa-gold outline-none transition-all shadow-inner appearance-none">
+                            @php $preSlug = request('slug', 'overview'); @endphp
+                            <option value="overview" {{ $preSlug === 'overview' ? 'selected' : '' }} class="bg-zinc-900">Tourism Overview</option>
+                            <option value="activities" {{ $preSlug === 'activities' ? 'selected' : '' }} class="bg-zinc-900">Tourism Activities</option>
+                            <option value="products" {{ $preSlug === 'products' ? 'selected' : '' }} class="bg-zinc-900">Tourism Products</option>
+                            <option value="custom" {{ $preSlug === 'custom' ? 'selected' : '' }} class="bg-zinc-900">Custom (enter title)</option>
+                        </select>
+                        <p class="text-[9px] text-white/20 font-bold uppercase tracking-widest mt-2 px-1">Controls which nav link maps here</p>
+                    </div>
                     <div>
                         <label class="block text-[10px] font-black uppercase tracking-[0.2em] text-white/30 mb-3 px-1">Deployment Status</label>
                         <select name="status" class="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 text-white font-bold text-sm focus:ring-4 focus:ring-tawa-gold/20 focus:border-tawa-gold outline-none transition-all shadow-inner appearance-none">

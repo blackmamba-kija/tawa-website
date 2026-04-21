@@ -50,7 +50,19 @@
                     <textarea name="content" rows="15" class="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 text-sm font-bold text-white focus:ring-4 focus:ring-tawa-gold/20 focus:border-tawa-gold outline-none transition-all shadow-inner custom-scrollbar">{{ old('content', $page->content) }}</textarea>
                 </div>
 
-                <div class="grid md:grid-cols-2 gap-8">
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div>
+                        <label class="block text-[10px] font-black uppercase tracking-[0.2em] text-white/30 mb-3 px-1">Section / Page Slug</label>
+                        <select name="slug" class="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 text-white font-bold text-sm focus:ring-4 focus:ring-tawa-gold/20 focus:border-tawa-gold outline-none transition-all shadow-inner appearance-none">
+                            <option value="overview" {{ $page->slug === 'overview' ? 'selected' : '' }} class="bg-zinc-900">Investment Overview</option>
+                            <option value="why-invest" {{ $page->slug === 'why-invest' ? 'selected' : '' }} class="bg-zinc-900">Why Invest with TAWA</option>
+                            <option value="how-invest" {{ $page->slug === 'how-invest' ? 'selected' : '' }} class="bg-zinc-900">How Invest with TAWA</option>
+                            <option value="opportunities" {{ $page->slug === 'opportunities' ? 'selected' : '' }} class="bg-zinc-900">Investment Opportunities</option>
+                            <option value="guide" {{ $page->slug === 'guide' ? 'selected' : '' }} class="bg-zinc-900">TAWA Investment Guide</option>
+                            <option value="{{ $page->slug }}" {{ !in_array($page->slug, ['overview','why-invest','how-invest','opportunities','guide']) ? 'selected' : '' }} class="bg-zinc-900">Custom: {{ $page->slug }}</option>
+                        </select>
+                        <p class="text-[9px] text-white/20 font-bold uppercase tracking-widest mt-2 px-1">Controls the navbar link that maps here</p>
+                    </div>
                     <div>
                         <label class="block text-[10px] font-black uppercase tracking-[0.2em] text-white/30 mb-3 px-1">Deployment Status</label>
                         <select name="status" class="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 text-white font-bold text-sm focus:ring-4 focus:ring-tawa-gold/20 focus:border-tawa-gold outline-none transition-all shadow-inner appearance-none">
