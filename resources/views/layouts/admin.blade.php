@@ -193,6 +193,24 @@
                 <span class="font-semibold text-sm">Publications</span>
             </a>
             @endif
+
+            @if(auth()->user()->isAdmin() || auth()->user()->hasPermission('manage_investments'))
+            <a href="{{ route('admin.investments.index') }}" class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 group {{ request()->routeIs('admin.investments.*') ? 'nav-item-active' : 'text-white/60 hover:text-white hover:bg-white/5' }}">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 {{ request()->routeIs('admin.investments.*') ? 'text-tawa-gold' : 'text-white/30 group-hover:text-tawa-gold' }}" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <span class="font-semibold text-sm">Investments</span>
+            </a>
+            @endif
+
+            @if(auth()->user()->isAdmin() || auth()->user()->hasPermission('manage_tourism'))
+            <a href="{{ route('admin.tourism.index') }}" class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 group {{ request()->routeIs('admin.tourism.*') ? 'nav-item-active' : 'text-white/60 hover:text-white hover:bg-white/5' }}">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 {{ request()->routeIs('admin.tourism.*') ? 'text-tawa-gold' : 'text-white/30 group-hover:text-tawa-gold' }}" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 002 2 2 2 0 012 2v.621M14.4 9L14 20M3 12a9 9 0 1118 0 9 9 0 01-18 0z" />
+                </svg>
+                <span class="font-semibold text-sm">Tourism</span>
+            </a>
+            @endif
             
             @if(auth()->user()->isAdmin() || auth()->user()->hasPermission('manage_testimonials'))
             <a href="{{ route('admin.media-centre.testimonials.index') }}" class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 group {{ request()->routeIs('admin.media-centre.testimonials.*') ? 'nav-item-active' : 'text-white/60 hover:text-white hover:bg-white/5' }}">

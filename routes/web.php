@@ -45,6 +45,16 @@ Route::middleware(['auth', 'verified'])->prefix('admin')->name('admin.')->group(
         Route::resource('zones', \App\Http\Controllers\ZoneController::class)->except(['create', 'store', 'destroy', 'show']);
     });
 
+    // Investments
+    Route::middleware('can_manage:manage_investments')->group(function () {
+        Route::resource('investments', \App\Http\Controllers\InvestmentPageController::class);
+    });
+
+    // Tourism
+    Route::middleware('can_manage:manage_tourism')->group(function () {
+        Route::resource('tourism', \App\Http\Controllers\TourismPageController::class);
+    });
+
     // Publications
     Route::middleware('can_manage:manage_publications')->group(function () {
         Route::resource('publications', PublicationController::class)->except(['show', 'edit', 'update']);
