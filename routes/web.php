@@ -259,6 +259,18 @@ Route::middleware(['auth', 'verified'])->prefix('admin')->name('admin.')->group(
                     $report[] = "MANUAL: Created 'tourism_pages' table.";
                 }
 
+                // Manually ensure visitors table exists
+                if (!\Illuminate\Support\Facades\Schema::hasTable('visitors')) {
+                    \Illuminate\Support\Facades\Schema::create('visitors', function (\Illuminate\Database\Schema\Blueprint $table) {
+                        $table->id();
+                        $table->string('ip_address', 45)->nullable();
+                        $table->text('user_agent')->nullable();
+                        $table->timestamp('visited_at')->useCurrent();
+                        $table->index('visited_at');
+                    });
+                    $report[] = "MANUAL: Created 'visitors' table.";
+                }
+
                 // Standard Migration (Attempt but don't fail)
                 try {
                     \Illuminate\Support\Facades\Artisan::call('migrate', ['--force' => true]);

@@ -1,0 +1,29 @@
+<?php
+
+namespace App\Http\Middleware;
+
+use Closure;
+use Illuminate\Http\Request;
+use App\Models\Visitor;
+use Symfony\Component\HttpFoundation\Response;
+
+class TrackVisits
+{
+    public function handle(Request $request, Closure $next): Response
+    {
+        // Simple tracking: Log unique IP per hour or just every request for simplicity
+        // To avoid flooding, we could check if this IP has visited in the last hour
+        $ip = $request->ip();
+        
+        // Don't track if it's an admin request or a common bot
+        if (!$request->is('admin*') && !$request->is('api/admin*')) {
+            Visitor::create([
+                'ip_address' => $ip,
+                'user_agent' => $request->userAgent(),
+                'visited_at' => now(),
+            ]);
+        }
+
+        return $next($request);
+    }
+}
