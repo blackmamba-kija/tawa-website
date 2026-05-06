@@ -40,7 +40,7 @@
                 </div>
                 <div class="md:col-span-2">
                     <label class="block text-sm font-bold text-white/60 mb-1">History & Establishment Text</label>
-                    <textarea name="history_text" rows="5" class="w-full rounded border border-white/10 px-3 py-2 outline-none focus:border-yellow-400/50 transition-colors text-white placeholder-white/30" style="background:rgba(255,255,255,0.07)">{{ $content->history_text ?? "Tanzania Wildlife Management Authority (TAWA) was established as a body corporate with perpetual succession and a common seal..." }}</textarea>
+                    <textarea name="history_text" rows="5" class="rich-editor w-full rounded border border-white/10 px-3 py-2 outline-none focus:border-yellow-400/50 transition-colors text-white placeholder-white/30" style="background:rgba(255,255,255,0.07)">{{ $content->history_text ?? "Tanzania Wildlife Management Authority (TAWA) was established as a body corporate with perpetual succession and a common seal..." }}</textarea>
                 </div>
             </div>
 
@@ -489,4 +489,23 @@ function showTab(tab) {
     }
 }
 </script>
-@endsection
+@push('scripts')
+<script src="https://cdn.tiny.cloud/1/no-api-key/tinymce/6/tinymce.min.js" referrerpolicy="origin"></script>
+<script>
+tinymce.init({
+    selector: '.rich-editor',
+    plugins: 'anchor autolink charmap codesample emoticons image link lists media searchreplace table visualblocks wordcount',
+    toolbar: 'undo redo | blocks fontfamily fontsize | bold italic underline strikethrough | link image media table | align lineheight | numlist bullist indent outdent | emoticons charmap | removeformat',
+    skin: 'oxide-dark',
+    content_css: 'dark',
+    height: 400,
+    promotion: false,
+    branding: false,
+    setup: function (editor) {
+        editor.on('change', function () {
+            tinymce.triggerSave();
+        });
+    }
+});
+</script>
+@endpush

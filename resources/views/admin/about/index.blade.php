@@ -42,7 +42,7 @@
 
                         <div>
                             <label class="block text-[10px] font-black text-white/40 uppercase tracking-widest mb-3 px-1">Mission Statement / Core Message</label>
-                            <textarea name="content" rows="6" class="w-full bg-white/5 rounded-2xl border-white/10 px-6 py-4 border text-white outline-none focus:ring-4 focus:ring-tawa-gold/10 transition-all font-medium leading-relaxed custom-scrollbar">{{ old('content', $about->content ?? "The Tanzania Wildlife Management Authority (TAWA) is entrusted with the management and conservation of wildlife resources outside national parks. We oversee game reserves, game controlled areas, and wildlife management areas — protecting one of Africa's greatest natural treasures.") }}</textarea>
+                            <textarea name="content" rows="6" class="rich-editor w-full bg-white/5 rounded-2xl border-white/10 px-6 py-4 border text-white outline-none focus:ring-4 focus:ring-tawa-gold/10 transition-all font-medium leading-relaxed custom-scrollbar">{{ old('content', $about->content ?? "The Tanzania Wildlife Management Authority (TAWA) is entrusted with the management and conservation of wildlife resources outside national parks. We oversee game reserves, game controlled areas, and wildlife management areas — protecting one of Africa's greatest natural treasures.") }}</textarea>
                         </div>
                     </div>
                 </div>
@@ -127,4 +127,24 @@
         </div>
     </form>
 </div>
+@push('scripts')
+<script src="https://cdn.tiny.cloud/1/no-api-key/tinymce/6/tinymce.min.js" referrerpolicy="origin"></script>
+<script>
+tinymce.init({
+    selector: '.rich-editor',
+    plugins: 'anchor autolink charmap codesample emoticons image link lists media searchreplace table visualblocks wordcount',
+    toolbar: 'undo redo | blocks fontfamily fontsize | bold italic underline strikethrough | link image media table | align lineheight | numlist bullist indent outdent | emoticons charmap | removeformat',
+    skin: 'oxide-dark',
+    content_css: 'dark',
+    height: 300,
+    promotion: false,
+    branding: false,
+    setup: function (editor) {
+        editor.on('change', function () {
+            tinymce.triggerSave();
+        });
+    }
+});
+</script>
+@endpush
 @endsection
