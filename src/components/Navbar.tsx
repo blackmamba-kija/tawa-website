@@ -208,7 +208,7 @@ const menuItems = [
     bgImage: "/images/destinations/general/services-min.jpeg",
     dropdownItems: [
       { name: "MNRT Portal", href: "https://portal.maliasili.go.tz/" },
-      { name: "TAWA Webmail", href: "https://mail.tawa.go.tz/" },
+      { name: "Staff mail", href: "https://mail.tawa.go.tz/" },
       { name: "Utalii Kiganjani", href: "https://utalii.maliasili.go.tz/" },
     ],
   },
