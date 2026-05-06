@@ -53,6 +53,9 @@ Route::middleware(['auth', 'verified'])->prefix('admin')->name('admin.')->group(
     // Tourism
     Route::middleware('can_manage:manage_tourism')->group(function () {
         Route::resource('tourism', \App\Http\Controllers\TourismPageController::class);
+        Route::resource('visitor-hub', \App\Http\Controllers\VisitorHubController::class)->parameters([
+            'visitor-hub' => 'tourism'
+        ]);
     });
 
     // Publications

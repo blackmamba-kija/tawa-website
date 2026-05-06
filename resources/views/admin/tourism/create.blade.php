@@ -2,20 +2,25 @@
 @section('header', 'Create Tourism Section')
 
 @section('content')
+@php
+    $isVisitorHub = request()->routeIs('admin.visitor-hub.*');
+    $indexRoute = $isVisitorHub ? 'admin.visitor-hub.index' : 'admin.tourism.index';
+    $storeRoute = $isVisitorHub ? 'admin.visitor-hub.store' : 'admin.tourism.store';
+@endphp
 <div class="animate-fade-up">
 
     {{-- Header --}}
     <div class="flex items-center gap-4 mb-8">
-        <a href="{{ route('admin.tourism.index') }}" class="w-12 h-12 rounded-2xl bg-white/5 flex items-center justify-center text-white/40 hover:text-tawa-gold hover:bg-white/10 border border-white/10 transition-all group">
+        <a href="{{ route($indexRoute) }}" class="w-12 h-12 rounded-2xl bg-white/5 flex items-center justify-center text-white/40 hover:text-tawa-gold hover:bg-white/10 border border-white/10 transition-all group">
             <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 group-hover:-translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
         </a>
         <div>
-            <h2 class="text-3xl font-black text-white uppercase tracking-tight">Create <span class="text-tawa-gold">Tourism Section</span></h2>
+            <h2 class="text-3xl font-black text-white uppercase tracking-tight">Create <span class="text-tawa-gold">{{ $isVisitorHub ? 'Visitor Hub' : 'Tourism' }} Section</span></h2>
             <p class="text-[10px] font-black text-white/30 uppercase tracking-[0.3em] mt-1">Live preview updates as you type · matches frontend exactly</p>
         </div>
     </div>
 
-    <form action="{{ route('admin.tourism.store') }}" method="POST" enctype="multipart/form-data">
+    <form action="{{ route($storeRoute) }}" method="POST" enctype="multipart/form-data">
         @csrf
 
         <div class="grid xl:grid-cols-2 gap-8 items-start">

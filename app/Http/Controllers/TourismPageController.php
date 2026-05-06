@@ -11,7 +11,8 @@ class TourismPageController extends Controller
 {
     public function index()
     {
-        $pages = TourismPage::latest()->get();
+        $visitorSlugs = ['tariffs', 'park-rules', 'permits-visas', 'overview-2'];
+        $pages = TourismPage::whereNotIn('slug', $visitorSlugs)->latest()->get();
         return view('admin.tourism.index', compact('pages'));
     }
 
