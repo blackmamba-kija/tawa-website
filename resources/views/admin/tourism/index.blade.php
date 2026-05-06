@@ -140,67 +140,6 @@
         </div>
     </div>
 
-    {{-- Visitor Hub Sections --}}
-    <div class="pt-12">
-        <div class="flex items-center gap-4 mb-8">
-            <div class="h-px flex-1 bg-white/5"></div>
-            <p class="text-[10px] font-black uppercase tracking-[0.3em] text-white/30">Visitor Hub (Plan Your Visit)</p>
-            <div class="h-px flex-1 bg-white/5"></div>
-        </div>
-
-        @php
-            $visitorSections = [
-                ['slug' => 'tariffs',        'label' => 'Conservation Tariffs', 'desc' => 'Fee schedules for entry, camping, and specialized activities.', 'icon' => '💵', 'color' => 'green'],
-                ['slug' => 'park-rules',     'label' => 'Park Rules',           'desc' => 'Code of conduct, safety guidelines, and prohibited activities.', 'icon' => '📜', 'color' => 'orange'],
-                ['slug' => 'permits-visas',  'label' => 'Permits & Visas',      'desc' => 'Requirements for filming, research, and specialized entry permits.', 'icon' => '🛂', 'color' => 'blue'],
-            ];
-        @endphp
-
-        <div class="grid sm:grid-cols-2 xl:grid-cols-3 gap-6">
-            @foreach($visitorSections as $section)
-                @php $page = $pages->firstWhere('slug', $section['slug']); @endphp
-
-                <div class="group relative rounded-[2.5rem] overflow-hidden border transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl
-                    {{ $page ? 'border-tawa-gold/20 hover:border-tawa-gold/50 bg-white/[0.03]' : 'border-white/5 border-dashed bg-white/[0.01] hover:border-white/10' }}">
-
-                    <div class="relative h-40 overflow-hidden bg-gradient-to-br from-white/5 to-white/[0.02]">
-                        @if($page && $page->image)
-                            <img src="{{ asset('storage/' . $page->image) }}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 opacity-70">
-                            <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
-                        @else
-                            <div class="w-full h-full flex items-center justify-center">
-                                <span class="text-6xl opacity-20">{{ $section['icon'] }}</span>
-                            </div>
-                            <div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div>
-                        @endif
-
-                        <div class="absolute top-4 left-4">
-                            @if($page)
-                                <span class="px-3 py-1 rounded-full text-[8px] font-black uppercase tracking-widest bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">● {{ $page->status }}</span>
-                            @else
-                                <span class="px-3 py-1 rounded-full text-[8px] font-black uppercase tracking-widest bg-white/10 text-white/40 border border-white/10">○ Not Created</span>
-                            @endif
-                        </div>
-                    </div>
-
-                    <div class="p-6">
-                        <h3 class="text-xl font-black text-white uppercase tracking-tight group-hover:text-tawa-gold transition-colors leading-tight mb-1">
-                            {{ $page ? $page->title : $section['label'] }}
-                        </h3>
-                        <p class="text-xs text-white/40 leading-relaxed mb-6">{{ $section['desc'] }}</p>
-
-                        <div class="flex items-center gap-3">
-                            @if($page)
-                                <a href="{{ route('admin.tourism.edit', $page) }}" class="flex-1 py-2.5 bg-tawa-gold hover:bg-white text-tawa-green text-[9px] font-black uppercase tracking-[0.2em] rounded-xl transition-all text-center">Edit Hub Content</a>
-                            @else
-                                <a href="{{ route('admin.tourism.create') }}?slug={{ $section['slug'] }}" class="flex-1 py-2.5 bg-white/5 hover:bg-tawa-gold hover:text-tawa-green text-white/60 text-[9px] font-black uppercase tracking-[0.2em] rounded-xl border border-white/10 text-center">+ Create Hub Page</a>
-                            @endif
-                        </div>
-                    </div>
-                </div>
-            @endforeach
-        </div>
-    </div>
 
     {{-- Custom Sections --}}
     @php
