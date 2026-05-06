@@ -97,10 +97,10 @@
                             </label>
                         </div>
                     </div>
-                    <div class="flex flex-col">
-                        <label class="block text-[10px] font-black text-white/40 uppercase tracking-widest mb-1.5 px-1">Article Content</label>
-                        <textarea name="content" rows="12" required class="flex-1 w-full bg-white/5 rounded-xl border-white/10 px-4 py-3 border text-white outline-none focus:ring-4 focus:ring-tawa-gold/10 transition-all custom-scrollbar"></textarea>
-                    </div>
+                        <div class="flex flex-col">
+                            <label class="block text-[10px] font-black text-white/40 uppercase tracking-widest mb-1.5 px-1">Article Content</label>
+                            <textarea name="content" id="news-content-create" rows="12" required class="rich-editor flex-1 w-full bg-white/5 rounded-xl border-white/10 px-4 py-3 border text-white outline-none focus:ring-4 focus:ring-tawa-gold/10 transition-all custom-scrollbar"></textarea>
+                        </div>
                 </div>
                 <div class="mt-8 flex justify-end">
                     <button type="submit" class="bg-tawa-gold hover:bg-white text-tawa-green font-black px-10 py-4 rounded-xl shadow-xl transition-all active:scale-95 uppercase tracking-[0.2em] text-[10px]">Publish Article Now</button>
@@ -186,7 +186,7 @@
                     </div>
                     <div class="flex flex-col">
                         <label class="block text-[10px] font-black text-white/40 uppercase tracking-widest mb-1.5 px-1">Event Details</label>
-                        <textarea name="content" rows="12" required class="flex-1 w-full bg-white/5 rounded-xl border-white/10 px-4 py-3 border text-white outline-none focus:ring-4 focus:ring-tawa-gold/10 transition-all custom-scrollbar"></textarea>
+                        <textarea name="content" id="upcoming-content-create" rows="12" required class="rich-editor flex-1 w-full bg-white/5 rounded-xl border-white/10 px-4 py-3 border text-white outline-none focus:ring-4 focus:ring-tawa-gold/10 transition-all custom-scrollbar"></textarea>
                     </div>
                 </div>
                 <div class="mt-8 flex justify-end">
@@ -287,7 +287,7 @@
                     </div>
                     <div class="flex flex-col">
                         <label class="block text-[10px] font-black text-white/40 uppercase tracking-widest mb-1.5 px-1">Detailed Info</label>
-                        <textarea name="content" rows="12" required class="flex-1 w-full bg-white/5 rounded-xl border-white/10 px-4 py-3 border text-white outline-none focus:ring-4 focus:ring-tawa-gold/10 transition-all custom-scrollbar"></textarea>
+                        <textarea name="content" id="ann-content-create" rows="12" required class="rich-editor flex-1 w-full bg-white/5 rounded-xl border-white/10 px-4 py-3 border text-white outline-none focus:ring-4 focus:ring-tawa-gold/10 transition-all custom-scrollbar"></textarea>
                     </div>
                 </div>
                 <div class="mt-8 flex justify-end">
@@ -552,7 +552,7 @@
                     </div>
                     <div class="flex flex-col">
                         <label class="block text-[10px] font-black text-white/40 uppercase tracking-widest mb-1.5 px-1">Executive Summary (Optional)</label>
-                        <textarea name="description" rows="8" class="flex-1 w-full bg-white/5 rounded-xl border-white/10 px-4 py-3 border text-white outline-none focus:ring-4 focus:ring-tawa-gold/10 transition-all custom-scrollbar"></textarea>
+                        <textarea name="description" id="pub-description-create" rows="8" class="rich-editor flex-1 w-full bg-white/5 rounded-xl border-white/10 px-4 py-3 border text-white outline-none focus:ring-4 focus:ring-tawa-gold/10 transition-all custom-scrollbar"></textarea>
                     </div>
                 </div>
                 <div class="mt-8 flex justify-end">
@@ -653,7 +653,7 @@
                     </div>
                     <div class="flex flex-col">
                         <label class="block text-[10px] font-black text-white/40 uppercase tracking-widest mb-2 px-1">Article Body</label>
-                        <textarea name="content" id="edit-news-content" rows="12" required class="flex-1 w-full bg-white/5 rounded-2xl border-white/10 px-6 py-4 border text-white font-medium outline-none focus:ring-4 focus:ring-tawa-gold/20 custom-scrollbar"></textarea>
+                        <textarea name="content" id="edit-news-content" rows="12" required class="rich-editor flex-1 w-full bg-white/5 rounded-2xl border-white/10 px-6 py-4 border text-white font-medium outline-none focus:ring-4 focus:ring-tawa-gold/20 custom-scrollbar"></textarea>
                     </div>
                 </div>
                 <div class="mt-10 flex justify-end">
@@ -723,7 +723,7 @@
                     </div>
                     <div class="flex flex-col">
                         <label class="block text-[10px] font-black text-white/40 uppercase tracking-widest mb-2 px-1">Broadcast Transmission Details</label>
-                        <textarea name="content" id="edit-ann-content" rows="12" required class="flex-1 w-full bg-white/5 rounded-2xl border-white/10 px-6 py-4 border text-white font-medium outline-none focus:ring-4 focus:ring-tawa-gold/20 custom-scrollbar"></textarea>
+                        <textarea name="content" id="edit-ann-content" rows="12" required class="rich-editor flex-1 w-full bg-white/5 rounded-2xl border-white/10 px-6 py-4 border text-white font-medium outline-none focus:ring-4 focus:ring-tawa-gold/20 custom-scrollbar"></textarea>
                     </div>
                 </div>
                 <div class="mt-10 flex justify-end">
@@ -865,7 +865,7 @@
                         </div>
                         <div class="md:col-span-2">
                             <label class="block text-[10px] font-black text-white/40 uppercase tracking-[0.2em] mb-2 px-1">Executive Summary</label>
-                            <textarea name="description" id="edit-pub-description" rows="4" class="w-full bg-white/5 border border-white/10 rounded-2xl px-5 py-4 text-white font-bold outline-none focus:border-tawa-gold/50 transition-all custom-scrollbar"></textarea>
+                            <textarea name="description" id="edit-pub-description" rows="4" class="rich-editor w-full bg-white/5 border border-white/10 rounded-2xl px-5 py-4 text-white font-bold outline-none focus:border-tawa-gold/50 transition-all custom-scrollbar"></textarea>
                         </div>
                         <div class="md:col-span-2">
                             <label class="block text-[10px] font-black text-white/40 uppercase tracking-[0.2em] mb-2 px-1">Replace Source Document (Optional)</label>
@@ -879,7 +879,26 @@
     </div>
 </div>
 
+@push('scripts')
+<script src="https://cdn.tiny.cloud/1/no-api-key/tinymce/6/tinymce.min.js" referrerpolicy="origin"></script>
 <script>
+tinymce.init({
+    selector: '.rich-editor',
+    plugins: 'anchor autolink charmap codesample emoticons image link lists media searchreplace table visualblocks wordcount',
+    toolbar: 'undo redo | blocks fontfamily fontsize | bold italic underline strikethrough | link image media table | align lineheight | numlist bullist indent outdent | emoticons charmap | removeformat',
+    skin: 'oxide-dark',
+    content_css: 'dark',
+    height: 400,
+    base_url: '/tinymce', // Fallback if needed
+    promotion: false,
+    branding: false,
+    setup: function (editor) {
+        editor.on('change', function () {
+            tinymce.triggerSave();
+        });
+    }
+});
+
 function showTab(tab) {
     document.querySelectorAll('.tab-pane').forEach(el => el.classList.add('hidden'));
     document.getElementById(tab + '-tab').classList.remove('hidden');
@@ -925,7 +944,14 @@ function openEditPublication(pub) {
     document.getElementById('edit-pub-title').value = pub.title || '';
     document.getElementById('edit-pub-category').value = pub.category || 'Newsletter';
     document.getElementById('edit-pub-year').value = pub.year || '';
-    document.getElementById('edit-pub-description').value = pub.description || '';
+    
+    // Set TinyMCE content
+    if (tinymce.get('edit-pub-description')) {
+        tinymce.get('edit-pub-description').setContent(pub.description || '');
+    } else {
+        document.getElementById('edit-pub-description').value = pub.description || '';
+    }
+
     modal.classList.remove('hidden');
     document.body.style.overflow = 'hidden';
 }
@@ -938,7 +964,14 @@ function openEditNews(article) {
     document.getElementById('edit-news-title').value = article.title;
     document.getElementById('edit-news-category').value = article.category;
     document.getElementById('edit-news-date').value = article.date.split('T')[0];
-    document.getElementById('edit-news-content').value = article.content;
+    
+    // Set TinyMCE content
+    if (tinymce.get('edit-news-content')) {
+        tinymce.get('edit-news-content').setContent(article.content || '');
+    } else {
+        document.getElementById('edit-news-content').value = article.content;
+    }
+
     document.getElementById('edit-news-destination').value = article.destination_id || '';
     document.getElementById('edit-news-featured').checked = article.is_featured;
     
@@ -963,7 +996,14 @@ function openEditAnnouncement(item) {
     document.getElementById('edit-ann-title').value = item.title;
     document.getElementById('edit-ann-author').value = item.author || '';
     document.getElementById('edit-ann-type').value = item.type;
-    document.getElementById('edit-ann-content').value = item.content;
+    
+    // Set TinyMCE content
+    if (tinymce.get('edit-ann-content')) {
+        tinymce.get('edit-ann-content').setContent(item.content || '');
+    } else {
+        document.getElementById('edit-ann-content').value = item.content;
+    }
+
     document.getElementById('edit-ann-destination').value = item.destination_id || '';
     document.getElementById('edit-ann-featured').checked = item.is_featured;
     
@@ -980,4 +1020,5 @@ function openEditAnnouncement(item) {
     document.body.style.overflow = 'hidden';
 }
 </script>
+@endpush
 @endsection

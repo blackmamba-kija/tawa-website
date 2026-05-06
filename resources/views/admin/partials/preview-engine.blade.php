@@ -109,7 +109,14 @@ function buildPreview(html) {
     const imagePreview = document.getElementById('imagePreview');
 
     function updatePreview() {
-        const html = buildPreview(textarea ? textarea.value : '');
+        let content = '';
+        if (window.tinymce && tinymce.get('liveContent')) {
+            content = tinymce.get('liveContent').getContent();
+        } else if (textarea) {
+            content = textarea.value;
+        }
+
+        const html = buildPreview(content);
         if (previewDiv) {
             previewDiv.innerHTML = html || '<div style="text-align:center;padding:2.5rem 0;color:rgba(255,255,255,.2);font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em">Start typing content to see the frontend layout →</div>';
         }
@@ -122,6 +129,27 @@ function buildPreview(html) {
 
     if (textarea)   textarea.addEventListener('input', updatePreview);
     if (titleInput) titleInput.addEventListener('input', updatePreview);
+
+    // TinyMCE Integration for Live Preview
+    document.addEventListener('focusin', function(e) {
+        if (window.tinymce) {
+            const editor = tinymce.get('liveContent');
+            if (editor && !editor._hasPreviewBound) {
+                editor.on('KeyUp Change input', updatePreview);
+                editor._hasPreviewBound = true;
+            }
+        }
+    });
+
+    // Check periodically for TinyMCE init (since it might load after this script)
+    const checkTiny = setInterval(() => {
+        if (window.tinymce && tinymce.get('liveContent')) {
+            updatePreview();
+            tinymce.get('liveContent').on('KeyUp Change input', updatePreview);
+            clearInterval(checkTiny);
+        }
+    }, 500);
+    setTimeout(() => clearInterval(checkTiny), 10000); // Stop after 10s
 
     if (imageInput) {
         imageInput.addEventListener('change', function () {

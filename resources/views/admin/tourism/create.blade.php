@@ -52,7 +52,7 @@
                             <span class="text-[9px] font-bold text-white/20 uppercase tracking-widest">Use "1. Title: Description" for card grid</span>
                         </div>
                         <textarea name="content" id="liveContent" rows="18" placeholder="TAWA offers a wide range of wildlife experiences...&#10;&#10;Key Tourism Attractions&#10;TAWA manages multiple protected areas...&#10;&#10;1. Game Viewing: Visitors can explore diverse game reserves...&#10;2. Bird Watching: TAWA reserves host numerous bird species...&#10;3. Heritage Tourism: Engage with local communities..."
-                                  class="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 text-sm font-mono text-white/80 focus:ring-4 focus:ring-tawa-gold/20 focus:border-tawa-gold outline-none transition-all custom-scrollbar resize-none leading-relaxed"></textarea>
+                                  class="rich-editor w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 text-sm font-mono text-white/80 focus:ring-4 focus:ring-tawa-gold/20 focus:border-tawa-gold outline-none transition-all custom-scrollbar resize-none leading-relaxed"></textarea>
                     </div>
 
                     <div class="grid md:grid-cols-3 gap-6">
@@ -125,4 +125,24 @@
 </div>
 
 @include('admin.partials.preview-engine')
+@push('scripts')
+<script src="https://cdn.tiny.cloud/1/no-api-key/tinymce/6/tinymce.min.js" referrerpolicy="origin"></script>
+<script>
+tinymce.init({
+    selector: '.rich-editor',
+    plugins: 'anchor autolink charmap codesample emoticons image link lists media searchreplace table visualblocks wordcount',
+    toolbar: 'undo redo | blocks fontfamily fontsize | bold italic underline strikethrough | link image media table | align lineheight | numlist bullist indent outdent | emoticons charmap | removeformat',
+    skin: 'oxide-dark',
+    content_css: 'dark',
+    height: 600,
+    promotion: false,
+    branding: false,
+    setup: function (editor) {
+        editor.on('change', function () {
+            tinymce.triggerSave();
+        });
+    }
+});
+</script>
+@endpush
 @endsection
