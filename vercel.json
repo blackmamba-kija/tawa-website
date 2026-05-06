@@ -1,0 +1,28 @@
+{
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": "/api/[...catchall]"
+    },
+    {
+      "source": "/sanctum/(.*)",
+      "destination": "/api/[...catchall]"
+    },
+    {
+      "source": "/storage/(.*)",
+      "destination": "/api/[...catchall]"
+    },
+    {
+      "source": "/assets-media/(.*)",
+      "destination": "/api/[...catchall]"
+    },
+    {
+      "source": "/images/(.*)",
+      "destination": "/api/[...catchall]"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
+}

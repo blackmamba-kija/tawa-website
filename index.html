@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tanzania Wildlife Management Authority</title>
+  <meta name="description"
+    content="Official website of the Tanzania Wildlife Management Authority (TAWA) - Conserving and managing Tanzania's wildlife heritage for future generations." />
+  <meta name="author" content="TAWA" />
+  <link rel="icon" type="image/png" href="/tawa_logo_transparent.png" />
+
+  <!-- Preconnect to Google Fonts for Performance -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,800;1,400&family=DM+Sans:wght@300;400;500;700&family=Outfit:wght@300;400;700;900&family=Inter:wght@300;400;500;700;900&family=Space+Grotesk:wght@300;400;700&family=Montserrat:wght@400;700;900&display=swap"
+    rel="stylesheet">
+
+  <!-- Preload Critical Assets -->
+  <link rel="preload" href="/tawa_logo_transparent.png" as="image" />
+
+  <!-- PWA & Mobile Meta -->
+  <meta name="theme-color" content="#2E4A30" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon-180x180.png" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="TAWA" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+
+  <style>
+    #initial-preloader {
+      position: fixed;
+      inset: 0;
+      background: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      transition: opacity 0.5s ease-out, visibility 0.5s;
+    }
+
+    .loader-logo {
+      width: 120px;
+      height: auto;
+      animation: pulse-scale 2s infinite ease-in-out;
+    }
+
+    .loader-bar {
+      width: 200px;
+      height: 3px;
+      background: #f0f0f0;
+      border-radius: 10px;
+      margin-top: 20px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .loader-progress {
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 100%;
+      width: 30%;
+      background: #5F7F2E;
+      border-radius: 10px;
+      animation: progress-move 1.5s infinite ease-in-out;
+    }
+
+    @keyframes pulse-scale {
+
+      0%,
+      100% {
+        transform: scale(1);
+        opacity: 0.8;
+      }
+
+      50% {
+        transform: scale(1.1);
+        opacity: 1;
+      }
+    }
+
+    @keyframes progress-move {
+      0% {
+        left: -30%;
+      }
+
+      100% {
+        left: 100%;
+      }
+    }
+
+    body.loaded #initial-preloader {
+      opacity: 0;
+      visibility: hidden;
+    }
+  </style>
+
+  <meta property="og:title" content="Tanzania Wildlife Management Authority (TAWA)" />
+  <meta property="og:description"
+    content="Conserving and managing Tanzania's wildlife heritage for future generations through sustainable management and community engagement." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="/images/hero-safari.jpg" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@TAWA_Tanzania" />
+  <meta name="twitter:image" content="/images/hero-safari.jpg" />
+</head>
+
+<body>
+  <div id="initial-preloader">
+    <img src="/tawa_logo_transparent.png" alt="TAWA Loader" class="loader-logo" />
+    <div class="loader-bar">
+      <div class="loader-progress"></div>
+    </div>
+  </div>
+
+  <div id="root"></div>
+  <script type="module" src="/src/main.tsx"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Immediate preloader removal if basics are ready
+      document.body.classList.add('loaded');
+      setTimeout(() => {
+        const preloader = document.getElementById('initial-preloader');
+        if (preloader) preloader.remove();
+      }, 500);
+    });
+
+    // Aggressive fallback for slow connections
+    setTimeout(() => {
+      if (!document.body.classList.contains('loaded')) {
+        document.body.classList.add('loaded');
+        const preloader = document.getElementById('initial-preloader');
+        if (preloader) preloader.remove();
+      }
+    }, 1500);
+
+    // Standards Mode & Scrolling Assurance
+    window.addEventListener('load', () => {
+      document.body.style.overflow = 'auto';
+      document.documentElement.style.overflow = 'auto';
+      
+      // Self-correction for Quirks Mode issues caused by cached scripts
+      if (document.compatMode !== "CSS1Compat") {
+        console.warn("Detected Quirks Mode - attempting force reload to apply Standards Mode.");
+        if (!window.location.search.includes('force_standards')) {
+            window.location.search += (window.location.search ? '&' : '?') + 'force_standards=1';
+        }
+      }
+    });
+
+    // Forced Service Worker Cleanup for major updates
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.getRegistrations().then(function(registrations) {
+        for(let registration of registrations) {
+          // Only unregister if we have a specific 'clear' flag or if stuck in old state
+          if (window.location.search.includes('clear_sw')) {
+            registration.unregister();
+            console.log('Service Worker cleared.');
+          }
+        }
+      });
+    }
+  </script>
+</body>
+
+</html>
