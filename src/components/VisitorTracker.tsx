@@ -12,8 +12,9 @@ const VisitorTracker = () => {
             try {
                 // In a real environment, this fetches from the backend we just created
                 const res = await api.getTourism(); // Placeholder for now or use the new endpoint
-                // Actually let's use a direct fetch to the new endpoint
-                const response = await fetch(`${import.meta.env.VITE_API_BASE_URL || '/api'}/visitor-stats`);
+                let baseUrl = import.meta.env.VITE_API_BASE_URL || '/api';
+                if (baseUrl.endsWith('/')) baseUrl = baseUrl.slice(0, -1);
+                const response = await fetch(`${baseUrl}/visitor-stats`);
                 const data = await response.json();
                 setStats(data);
             } catch (err) {
