@@ -244,3 +244,6 @@ Route::get('/about-page', [\App\Http\Controllers\AboutPageController::class, 'ge
 // Investments & Tourism
 Route::get('/investments', [\App\Http\Controllers\InvestmentPageController::class, 'getApiData']);
 Route::get('/tourism', [\App\Http\Controllers\TourismPageController::class, 'getApiData']);
+
+// Visitor Stats
+Route::get('/visitor-stats', [\App\Http\Controllers\VisitorStatsController::class, 'getStats']);
