@@ -3,53 +3,37 @@
 @section('header', 'About Us Page Management')
 
 @section('content')
-<div class="flex flex-col lg:flex-row gap-8 min-h-[calc(100vh-12rem)]">
-    <!-- Vertical Local Sidebar -->
-    <aside class="w-full lg:w-72 shrink-0 flex flex-col gap-4">
-        <div class="dashboard-card p-6 rounded-3xl border border-white/5 bg-white/[0.02] backdrop-blur-xl sticky top-8">
-            <div class="mb-6 pb-4 border-b border-white/5">
-                <h3 class="text-xs font-black text-tawa-gold uppercase tracking-[0.2em]">Page Sections</h3>
-                <p class="text-[10px] text-white/40 font-bold mt-1 uppercase">Configure About Us data</p>
-            </div>
-            
-            <nav class="flex flex-col gap-2" aria-label="Tabs">
-                <button onclick="showTab('content')" id="tab-content" class="tab-btn w-full flex items-center gap-3 px-4 py-3.5 rounded-2xl transition-all duration-300 text-sm font-black uppercase tracking-wider group text-tawa-gold bg-tawa-gold/10 border border-tawa-gold/20 shadow-[0_8px_20px_rgba(212,175,55,0.1)]">
-                    <span class="w-2 h-2 rounded-full bg-tawa-gold animate-pulse"></span>
-                    General Content
-                </button>
-                <button onclick="showTab('board')" id="tab-board" class="tab-btn w-full flex items-center gap-3 px-4 py-3.5 rounded-2xl transition-all duration-300 text-sm font-black uppercase tracking-wider group text-white/40 hover:text-white hover:bg-white/5 border border-transparent">
-                    <span class="w-2 h-2 rounded-full bg-white/10 group-hover:bg-tawa-gold/50 transition-all"></span>
-                    Board of Directors
-                </button>
-                <button onclick="showTab('management')" id="tab-management" class="tab-btn w-full flex items-center gap-3 px-4 py-3.5 rounded-2xl transition-all duration-300 text-sm font-black uppercase tracking-wider group text-white/40 hover:text-white hover:bg-white/5 border border-transparent">
-                    <span class="w-2 h-2 rounded-full bg-white/10 group-hover:bg-tawa-gold/50 transition-all"></span>
-                    Executive Management
-                </button>
-                <button onclick="showTab('design')" id="tab-design" class="tab-btn w-full flex items-center gap-3 px-4 py-3.5 rounded-2xl transition-all duration-300 text-sm font-black uppercase tracking-wider group text-white/40 hover:text-white hover:bg-white/5 border border-transparent">
-                    <span class="w-2 h-2 rounded-full bg-white/10 group-hover:bg-tawa-gold/50 transition-all"></span>
-                    Design & Navbar
-                </button>
-                <button onclick="showTab('footer')" id="tab-footer" class="tab-btn w-full flex items-center gap-3 px-4 py-3.5 rounded-2xl transition-all duration-300 text-sm font-black uppercase tracking-wider group text-white/40 hover:text-white hover:bg-white/5 border border-transparent">
-                    <span class="w-2 h-2 rounded-full bg-white/10 group-hover:bg-tawa-gold/50 transition-all"></span>
-                    Footer & Contacts
-                </button>
-            </nav>
+<div class="animate-fade-up space-y-10" x-data="{ tab: 'content' }">
 
-            <div class="mt-12 pt-6 border-t border-white/5">
-                <button onclick="submitActiveForm()" class="w-full bg-blue-600 hover:bg-blue-700 text-white p-4 rounded-2xl font-black shadow-xl transition-all flex items-center justify-center gap-3 active:scale-95 group">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 group-hover:translate-y-[-2px] transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4" /></svg>
-                    SAVE CHANGES
-                </button>
-                <p class="text-[9px] text-white/20 font-black uppercase tracking-[0.2em] text-center mt-4">Security Level: Administrative</p>
+    {{-- Page Header --}}
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div>
+            <div class="flex items-center gap-3 mb-2">
+                <span class="text-2xl">📋</span>
+                <h2 class="text-3xl font-black text-white uppercase tracking-tight">About Us <span class="text-tawa-gold">Page</span></h2>
             </div>
+            <p class="text-[10px] font-black text-white/30 uppercase tracking-[0.3em]">Manage all sections of the About Us page</p>
         </div>
-    </aside>
+    </div>
 
-    <!-- Main Tab Content Area -->
-    <div class="flex-1 flex flex-col gap-8 pb-24">
+    @if(session('success'))
+    <div class="p-4 bg-green-500/10 border border-green-500/20 rounded-2xl text-green-400 text-sm font-black flex items-center gap-3">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" /></svg>
+        {{ session('success') }}
+    </div>
+    @endif
 
-<!-- General Content Tab -->
-<div id="content-tab" class="tab-pane">
+    {{-- Tab Navigation Pills --}}
+    <div class="flex flex-wrap items-center gap-2 p-1.5 bg-white/5 rounded-2xl w-fit border border-white/5">
+        <button @click="tab = 'content'" :class="tab === 'content' ? 'bg-tawa-gold text-tawa-green shadow-lg' : 'text-white/40 hover:text-white'" class="px-5 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all">General Content</button>
+        <button @click="tab = 'board'" :class="tab === 'board' ? 'bg-tawa-gold text-tawa-green shadow-lg' : 'text-white/40 hover:text-white'" class="px-5 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all">Board of Directors</button>
+        <button @click="tab = 'management'" :class="tab === 'management' ? 'bg-tawa-gold text-tawa-green shadow-lg' : 'text-white/40 hover:text-white'" class="px-5 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all">Executive Management</button>
+        <button @click="tab = 'design'" :class="tab === 'design' ? 'bg-tawa-gold text-tawa-green shadow-lg' : 'text-white/40 hover:text-white'" class="px-5 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all">Design &amp; Navbar</button>
+        <button @click="tab = 'footer'" :class="tab === 'footer' ? 'bg-tawa-gold text-tawa-green shadow-lg' : 'text-white/40 hover:text-white'" class="px-5 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all">Footer &amp; Contacts</button>
+    </div>
+
+{{-- General Content Tab --}}
+<div x-show="tab === 'content'" x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0 translate-y-4" x-transition:enter-end="opacity-100 translate-y-0">
     <div class="bg-white/5 p-6 rounded-lg border border-white/10 mb-8">
         <h3 class="text-lg font-bold mb-4 text-white">Vision, Mission & History</h3>
         <form action="{{ route('admin.about-page.update-content') }}" method="POST" enctype="multipart/form-data">
@@ -122,8 +106,8 @@
     </div>
 </div>
 
-<!-- Board of Directors Tab -->
-<div id="board-tab" class="tab-pane hidden">
+{{-- Board of Directors Tab --}}
+<div x-show="tab === 'board'" x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0 translate-y-4" x-transition:enter-end="opacity-100 translate-y-0">
     <div class="bg-white/5 p-6 rounded-lg border border-white/10 mb-8">
         <h3 class="text-lg font-bold mb-4 text-white">Add Board Member</h3>
         <form action="{{ route('admin.about-page.add-board') }}" method="POST" enctype="multipart/form-data">
@@ -211,8 +195,8 @@
     </div>
 </div>
 
-<!-- Management Tab -->
-<div id="management-tab" class="tab-pane hidden">
+{{-- Executive Management Tab --}}
+<div x-show="tab === 'management'" x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0 translate-y-4" x-transition:enter-end="opacity-100 translate-y-0">
     <div class="bg-white/5 p-6 rounded-lg border border-white/10 mb-8">
         <h3 class="text-lg font-bold mb-4 text-white">Add Management Member</h3>
         <form action="{{ route('admin.about-page.add-management') }}" method="POST" enctype="multipart/form-data">
@@ -334,8 +318,8 @@
     </div>
 </div>
 
-<!-- Design & Navbar Tab -->
-<div id="design-tab" class="tab-pane hidden">
+{{-- Design & Navbar Tab --}}
+<div x-show="tab === 'design'" x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0 translate-y-4" x-transition:enter-end="opacity-100 translate-y-0">
     <div class="p-8 rounded-xl border border-white/10 mb-8" style="background:rgba(255,255,255,0.04)">
         <h3 class="text-xl font-black mb-6 flex items-center gap-2 text-yellow-400">
             <span class="p-2 rounded-lg" style="background:rgba(212,175,55,0.15)">
@@ -387,8 +371,8 @@
     </div>
 </div>
 
-<!-- Footer Tab -->
-<div id="footer-tab" class="tab-pane hidden">
+{{-- Footer & Contacts Tab --}}
+<div x-show="tab === 'footer'" x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0 translate-y-4" x-transition:enter-end="opacity-100 translate-y-0">
     <div class="p-8 rounded-xl border border-white/10 mb-8" style="background:rgba(255,255,255,0.04)">
         <h3 class="text-xl font-black mb-6 flex items-center gap-2 text-purple-400">
             <span class="p-2 rounded-lg" style="background:rgba(168,85,247,0.15)">
@@ -491,58 +475,10 @@ Pande Game Reserve|/destinations @endif</textarea>
     </div>
 </div>
 
-<!-- Success Message Toast -->
-@if(session('success'))
-<div id="success-toast" class="fixed top-20 right-10 z-[100] animate-bounce">
-    <div class="bg-green-600 text-white px-8 py-4 rounded-2xl shadow-2xl font-black flex items-center gap-3 text-lg">
-        <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" /></svg>
-        {{ session('success') }}
-    </div>
-</div>
-<script>setTimeout(() => document.getElementById('success-toast').remove(), 3000);</script>
-@endif
+</div>{{-- end Alpine wrapper --}}
 
-<!-- Floating Save Button -->
-<div id="global-save-btn" class="fixed bottom-10 right-10 z-[100]">
-    <button onclick="submitActiveForm()" class="group bg-blue-600 hover:bg-blue-700 text-white p-5 rounded-full shadow-[0_20px_50px_rgba(37,99,235,0.4)] transition-all hover:scale-110 active:scale-95 flex items-center gap-3">
-        <span class="max-w-0 overflow-hidden group-hover:max-w-xs transition-all duration-500 font-black whitespace-nowrap text-lg">SAVE ALL CHANGES</span>
-        <svg xmlns="http://www.w3.org/2000/svg" class="h-9 w-9" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4" /></svg>
-    </button>
-</div>
+<script src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
 
-<script>
-function submitActiveForm() {
-    const activeTab = document.querySelector('.tab-pane:not(.hidden)');
-    if (!activeTab || activeTab.id === 'board-tab' || activeTab.id === 'management-tab') {
-        alert("Please use the individual 'Update Member' buttons on this tab to save specific members.");
-        return;
-    }
-    const form = activeTab.querySelector('form');
-    if (form) form.submit();
-}
-
-function showTab(tab) {
-    document.querySelectorAll('.tab-pane').forEach(el => el.classList.add('hidden'));
-    document.getElementById(tab + '-tab').classList.remove('hidden');
-    
-    document.querySelectorAll('.tab-btn').forEach(el => {
-        el.classList.remove('border-yellow-400', 'text-yellow-400');
-        el.classList.add('border-transparent', 'text-white/40');
-    });
-    
-    document.getElementById('tab-' + tab).classList.remove('border-transparent', 'text-white/40');
-    document.getElementById('tab-' + tab).classList.add('border-yellow-400', 'text-yellow-400');
-
-    const floatingSaveBtn = document.getElementById('global-save-btn');
-    if (floatingSaveBtn) {
-        if (tab === 'board' || tab === 'management') {
-            floatingSaveBtn.classList.add('hidden');
-        } else {
-            floatingSaveBtn.classList.remove('hidden');
-        }
-    }
-}
-</script>
 @push('scripts')
 <script src="https://cdn.tiny.cloud/1/no-api-key/tinymce/6/tinymce.min.js" referrerpolicy="origin"></script>
 <script>
@@ -563,3 +499,4 @@ tinymce.init({
 });
 </script>
 @endpush
+@endsection
