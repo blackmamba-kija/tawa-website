@@ -65,6 +65,9 @@
                                 <option value="products" {{ $preSlug==='products'?'selected':'' }} class="bg-zinc-900">Tourism Products</option>
                                 <option value="hunting" {{ $preSlug==='hunting'?'selected':'' }} class="bg-zinc-900">Hunting Tourism</option>
                                 <option value="photographic" {{ $preSlug==='photographic'?'selected':'' }} class="bg-zinc-900">Photographic Tourism</option>
+                                <option value="tariffs" {{ $preSlug==='tariffs'?'selected':'' }} class="bg-zinc-900">Visitor: Tariffs & Fees</option>
+                                <option value="park-rules" {{ $preSlug==='park-rules'?'selected':'' }} class="bg-zinc-900">Visitor: Park Rules</option>
+                                <option value="permits-visas" {{ $preSlug==='permits-visas'?'selected':'' }} class="bg-zinc-900">Visitor: Permits & Visas</option>
                                 <option value="custom" class="bg-zinc-900">Custom (auto from title)</option>
                             </select>
                         </div>
