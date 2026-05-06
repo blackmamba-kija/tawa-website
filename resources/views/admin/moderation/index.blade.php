@@ -522,7 +522,7 @@
                             </div>
                         </td>
                         <td class="px-6 py-5 text-center text-xs font-bold text-white/30 tabular-nums">
-                            {{ $item->moderated_at ? $item->moderated_at->format('M d, H:i') : 'N/A' }}
+                            {{ $item->moderated_at ? \Carbon\Carbon::parse($item->moderated_at)->format('M d, H:i') : 'N/A' }}
                         </td>
                         <td class="px-6 py-5 text-right">
                             <div class="flex items-center justify-end gap-2">
