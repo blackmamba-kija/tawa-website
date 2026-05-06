@@ -1,0 +1,95 @@
+{
+    "system_info": {
+        "name": "Tanzania Wildlife Management Authority (TAWA)",
+        "tagline": "Guardians of Tanzania's Wild Legacy",
+        "mission": "To conserve and sustainably manage wildlife resources in Game Reserves, Game Controlled Areas, and wildlife corridors through effective partnerships, anti-poaching operations, and community engagement.",
+        "vision": "To become a leading institution in the sustainable management of wildlife resources for the benefit of present and future generations of Tanzanians and the global community.",
+        "history": "Established in 2014 under the Wildlife Conservation Act (Cap. 283), TAWA is an autonomous public institution under the Ministry of Natural Resources and Tourism. It formally commenced operations on July 1, 2016.",
+        "contact": {
+            "headquarters": "Morogoro, Tanzania",
+            "address": "TAFORI Building, P.O. Box 1351, Morogoro",
+            "phone": "+255 23 293 4204",
+            "email": "cc@tawa.go.tz",
+            "website": "www.tawa.go.tz",
+            "social": {
+                "instagram": "@tawa_tanzania",
+                "twitter": "@tawatanzania",
+                "facebook": "Tanzania Wildlife Management Authority"
+            }
+        },
+        "statistics": {
+            "game_reserves_count": 13,
+            "total_area": "100,000+ Square Kilometers",
+            "wildlife_species": "Over 500 major species including the Big Five",
+            "annual_visitors": "250,000+ local and international tourists"
+        },
+        "zonal_offices": [
+            { "name": "Central Zone", "location": "Dodoma" },
+            { "name": "Northern Zone", "location": "Arusha" },
+            { "name": "Southern Zone", "location": "Songea" },
+            { "name": "Western Zone", "location": "Tabora" },
+            { "name": "Lake Zone", "location": "Mwanza" },
+            { "name": "Coastal Zone", "location": "Dar es Salaam" }
+        ],
+        "how_to_reach": [
+            { "destination": "Selous Game Reserve", "directions": "Can be reached via road from Dar es Salaam (approx 6-8 hours) or via chartered flights to various airstrips like Mtemere or Matambwe." },
+            { "destination": "Maswa Game Reserve", "directions": "Borders Serengeti; accessible via road from Mwanza or Shinyanga, or via light aircraft to Serengeti airstrips." },
+            { "destination": "Pande Game Reserve", "directions": "Located within Dar es Salaam, accessible via Kilwa Road towards the outskirts of the city." },
+            { "destination": "Wami-Mbiki", "directions": "Located between Morogoro and Pwani regions, accessible via the Morogoro-Dar highway." }
+        ],
+        "faqs": [
+            { 
+                "question": "How do I get a hunting or tourism permit?", 
+                "answer": "Permits must be applied for through the MNRT (Ministry of Natural Resources and Tourism) portal. TAWA monitors compliance but individual permits are processed through the government's centralized system." 
+            },
+            {
+                "question": "What are the entry fees?",
+                "answer": "Fees vary by reserve and nationality (Tanzanian, East African, or Foreign). Generally, they range from 10,000 TZS for locals to $20-50 USD for foreigners per day. Please contact the specific reserve office for current rates."
+            }
+        ],
+    "services": [
+            {
+                "name": "Consumptive Wildlife Use",
+                "detail": "Management of tourist hunting and community-based wildlife utilization through sustainable off-take levels."
+            },
+            {
+                "name": "Non-Consumptive Tourism",
+                "detail": "Photographic safaris, walking safaris, boat safaris, bird watching, and camping in our vast networks of game reserves."
+            },
+            {
+                "name": "Anti-Poaching",
+                "detail": "Operationalizing the Paramilitary nature of conservation to protect elephants, rhinos, and critical heritage."
+            }
+        ],
+        "conservation": {
+            "focus": "Protecting biodiversity in 28 Game Reserves and 42 Game Controlled Areas.",
+            "programs": [
+                "Anti-poaching and intelligence operations",
+                "Wildlife health and veterinary services",
+                "Collaborative management with communities (WMAs)",
+                "Ecological monitoring and research"
+            ]
+        },
+        "tourism": {
+            "highlights": "We manage iconic destinations like Selous (Nyerere North), Maswa, and Moyowosi. Activities include hiking, game drives, and cultural tours.",
+            "booking": "Bookings can be made directly at Zonal Offices or via authorized tour operators."
+        },
+        "investments": {
+            "opportunities": [
+                "Setting up permanent luxury tented camps",
+                "Infrastructure development in reserves",
+                "Eco-tourism joint ventures",
+                "Wildlife ranching and farming"
+            ],
+            "process": "Investors should submit an expression of interest to the Conservation Commissioner for evaluation."
+        },
+        "e_services": {
+            "portal": "Official government portal for permits: https://maliasili.go.tz",
+            "usage": "Use the portal for hunting licenses, entry permits, and filming authorizations."
+        },
+        "publications": {
+            "types": "Annual reports, Conservation journals, Wildlife census data, and Tourism brochures.",
+            "location": "Available in the 'Downloads' section of the TAWA website."
+        }
+    }
+}
