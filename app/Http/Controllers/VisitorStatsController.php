@@ -10,9 +10,13 @@ class VisitorStatsController extends Controller
 {
     public function getStats()
     {
-        $today = Visitor::whereDate('visited_at', Carbon::today())->count();
-        $week = Visitor::where('visited_at', '>=', Carbon::now()->startOfWeek())->count();
-        $month = Visitor::where('visited_at', '>=', Carbon::now()->startOfMonth())->count();
+        try {
+            $today = Visitor::whereDate('visited_at', Carbon::today())->count();
+            $week = Visitor::where('visited_at', '>=', Carbon::now()->startOfWeek())->count();
+            $month = Visitor::where('visited_at', '>=', Carbon::now()->startOfMonth())->count();
+        } catch (\Exception $e) {
+            $today = $week = $month = 0;
+        }
 
         return response()->json([
             'today' => $today,

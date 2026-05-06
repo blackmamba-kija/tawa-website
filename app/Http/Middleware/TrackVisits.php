@@ -17,11 +17,15 @@ class TrackVisits
         
         // Don't track if it's an admin request or a common bot
         if (!$request->is('admin*') && !$request->is('api/admin*')) {
-            Visitor::create([
-                'ip_address' => $ip,
-                'user_agent' => $request->userAgent(),
-                'visited_at' => now(),
-            ]);
+            try {
+                Visitor::create([
+                    'ip_address' => $ip,
+                    'user_agent' => $request->userAgent(),
+                    'visited_at' => now(),
+                ]);
+            } catch (\Exception $e) {
+                // Table might not exist yet, skip tracking silently
+            }
         }
 
         return $next($request);
