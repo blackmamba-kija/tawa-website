@@ -7,6 +7,8 @@ use App\Models\Destination;
 use App\Models\Publication;
 use App\Models\MediaPhoto;
 use App\Models\User;
+use App\Models\Visitor;
+use Carbon\Carbon;
 
 class DashboardController extends Controller
 {
@@ -21,6 +23,13 @@ class DashboardController extends Controller
                 'media' => MediaPhoto::count(),
                 'users' => User::count(),
             ];
+
+            // Visitor Stats
+            $visitor_stats = [
+                'today' => Visitor::whereDate('visited_at', Carbon::today())->count(),
+                'week' => Visitor::where('visited_at', '>=', Carbon::now()->startOfWeek())->count(),
+                'month' => Visitor::where('visited_at', '>=', Carbon::now()->startOfMonth())->count(),
+            ];
             
             $recent_destinations = Destination::latest()->take(5)->get();
             $recent_publications = Publication::latest()->take(5)->get();
@@ -30,7 +39,7 @@ class DashboardController extends Controller
             $zone_stats = \App\Models\Zone::withCount('destinations')->get();
             $user_roles = User::select('role')->get()->groupBy('role')->map->count();
 
-            return view('admin.dashboard.admin', compact('stats', 'recent_destinations', 'recent_publications', 'board_members', 'management_members', 'zone_stats', 'user_roles'));
+            return view('admin.dashboard.admin', compact('stats', 'visitor_stats', 'recent_destinations', 'recent_publications', 'board_members', 'management_members', 'zone_stats', 'user_roles'));
         }
 
         // Target Destinations for destination_user
