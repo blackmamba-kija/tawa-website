@@ -201,7 +201,21 @@ Route::middleware(['auth', 'verified'])->prefix('admin')->name('admin.')->group(
             }
         })->name('fix-permissions');
         // Database Repair & Table Creation Utility
-        Route::get('/fix-db', function () {
+        // Diagnostic for visitors
+    Route::get('/admin/debug-visitors', function() {
+        try {
+            return response()->json([
+                'total_rows' => \App\Models\Visitor::count(),
+                'unique_ips' => \App\Models\Visitor::distinct('ip_address')->count(),
+                'latest' => \App\Models\Visitor::latest('visited_at')->take(5)->get(),
+                'today' => \App\Models\Visitor::whereDate('visited_at', \Carbon\Carbon::today())->count(),
+            ]);
+        } catch (\Exception $e) {
+            return response()->json(['error' => $e->getMessage()]);
+        }
+    });
+
+    Route::get('/admin/fix-db', function () {
             $report = [];
             try {
                 // Manually ensure navbar_settings table exists
