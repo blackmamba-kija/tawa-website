@@ -108,6 +108,8 @@ const Index = () => {
     <div className="min-h-screen bg-background text-foreground relative">
       <Navbar />
 
+      <VisitorTracker />
+
       {/* Dynamic Content or Static Fallback */}
       {pageData && pageData.content ? (
         pageData.content.map((section: any, idx: number) => renderSection(section, idx))
@@ -115,7 +117,6 @@ const Index = () => {
         <>
           <HeroSection sliders={sliders} />
           <NewsMarquee announcements={homeData?.announcements} />
-          <VisitorTracker />
           <ExclusiveSafarisSection destinations={exclusiveDestinations || homeData?.featured_destinations?.slice(0, 3)} />
           <AboutSection
             title={homeData?.about?.title}
