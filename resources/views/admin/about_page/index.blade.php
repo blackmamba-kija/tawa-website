@@ -220,61 +220,86 @@
             <span>Executive Management</span>
             <span class="text-xs text-white/30 font-normal">Edit details and click "Update"</span>
         </div>
-        <div class="p-6 grid grid-cols-1 md:grid-cols-4 gap-6">
-            @foreach($management as $member)
+        <div class="p-6 space-y-12">
+            @php
+                $categories = [
+                    'commissioner' => 'Commissioners',
+                    'deputy' => 'Deputy Commissioners',
+                    'assistant' => 'Assistant Commissioners',
+                    'director' => 'Directors & Managers'
+                ];
+            @endphp
+
+            @foreach($categories as $slug => $label)
                 @php
-                    $displayMImage = $member->image_path;
-                    if ($displayMImage && !str_starts_with($displayMImage, 'http')) {
-                        $displayMImage = (str_starts_with($displayMImage, '/') ? '' : '/') . $displayMImage;
-                    }
+                    $members = $management->filter(fn($m) => $m->category === $slug);
                 @endphp
-                <div class="border border-white/10 rounded-xl p-6 flex flex-col items-center transition-all hover:border-green-400/30" style="background:rgba(255,255,255,0.04)">
-                    <div class="relative mb-4">
-                        <img src="{{ $displayMImage ?? 'https://via.placeholder.com/150' }}" class="w-24 h-24 rounded-full object-cover border-4 border-white/10 shadow-lg">
+                
+                @if($members->count() > 0)
+                    <div>
+                        <h4 class="text-tawa-gold font-black uppercase tracking-widest text-xs mb-6 border-b border-tawa-gold/20 pb-2 flex items-center gap-2">
+                            <span class="w-1.5 h-4 bg-tawa-gold rounded-full"></span>
+                            {{ $label }}
+                        </h4>
+                        <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                            @foreach($members as $member)
+                                @php
+                                    $displayMImage = $member->image_path;
+                                    if ($displayMImage && !str_starts_with($displayMImage, 'http')) {
+                                        $displayMImage = (str_starts_with($displayMImage, '/') ? '' : '/') . $displayMImage;
+                                    }
+                                @endphp
+                                <div class="border border-white/10 rounded-xl p-6 flex flex-col items-center transition-all hover:border-green-400/30" style="background:rgba(255,255,255,0.04)">
+                                    <div class="relative mb-4">
+                                        <img src="{{ $displayMImage ?? 'https://via.placeholder.com/150' }}" class="w-24 h-24 rounded-full object-cover border-4 border-white/10 shadow-lg">
+                                    </div>
+                                    
+                                    <div class="w-full">
+                                        <form action="{{ route('admin.about-page.update-management', $member) }}" method="POST" enctype="multipart/form-data" class="space-y-4">
+                                            @csrf @method('PUT')
+                                            
+                                            <div>
+                                                <label class="text-[10px] uppercase text-white/40 font-bold block mb-1 px-1">Full Name</label>
+                                                <input type="text" name="name" value="{{ $member->name }}" class="w-full text-sm rounded-lg border border-white/10 px-3 py-2 outline-none focus:border-green-400/50 transition-all text-white" style="background:rgba(255,255,255,0.07)">
+                                            </div>
+
+                                            <div>
+                                                <label class="text-[10px] uppercase text-white/40 font-bold block mb-1 px-1">Role / Job Title</label>
+                                                <input type="text" name="role" value="{{ $member->role }}" class="w-full text-sm rounded-lg border border-white/10 px-3 py-2 outline-none text-green-300 font-medium focus:border-green-400/50 transition-all" style="background:rgba(255,255,255,0.07)">
+                                            </div>
+
+                                            <div>
+                                                <label class="text-[10px] uppercase text-white/40 font-bold block mb-1 px-1">Category</label>
+                                                <select name="category" class="w-full text-xs rounded-lg border border-white/10 px-3 py-2 outline-none focus:border-green-400/50 transition-all text-white" style="background:rgba(30,45,30,0.95)">
+                                                    <option value="commissioner" {{ $member->category == 'commissioner' ? 'selected' : '' }}>Commissioner</option>
+                                                    <option value="deputy" {{ $member->category == 'deputy' ? 'selected' : '' }}>Deputy Commissioner</option>
+                                                    <option value="assistant" {{ $member->category == 'assistant' ? 'selected' : '' }}>Assistant Commissioner</option>
+                                                    <option value="director" {{ $member->category == 'director' ? 'selected' : '' }}>Director/Manager</option>
+                                                </select>
+                                            </div>
+
+                                            <div>
+                                                <label class="text-[10px] uppercase text-white/40 font-bold block mb-1 px-1">Update Photo</label>
+                                                <input type="file" name="image" class="w-full text-[10px] text-white/40 file:mr-2 file:py-1 file:px-2 file:rounded file:border-0 file:bg-white/10 hover:file:bg-white/20 file:text-white">
+                                            </div>
+
+                                            <div class="flex gap-2 pt-2">
+                                                <button type="submit" class="flex-1 py-2.5 bg-green-600 text-white text-xs font-black rounded-lg hover:bg-green-700 shadow-sm transition-all active:scale-95">Update</button>
+                                                <button type="button" onclick="if(confirm('Delete {{ $member->name }}?')) this.nextElementSibling.submit()" class="px-3 py-2.5 bg-red-900/30 text-red-400 font-bold text-xs rounded-lg hover:bg-red-900/50 transition-all">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
+                                                </button>
+                                            </div>
+                                        </form>
+                                        
+                                        <form action="{{ route('admin.about-page.delete-management', $member) }}" method="POST" class="hidden">
+                                            @csrf @method('DELETE')
+                                        </form>
+                                    </div>
+                                </div>
+                            @endforeach
+                        </div>
                     </div>
-                    
-                    <div class="w-full">
-                        <form action="{{ route('admin.about-page.update-management', $member) }}" method="POST" enctype="multipart/form-data" class="space-y-4">
-                            @csrf @method('PUT')
-                            
-                            <div>
-                                <label class="text-[10px] uppercase text-white/40 font-bold block mb-1 px-1">Full Name</label>
-                                <input type="text" name="name" value="{{ $member->name }}" class="w-full text-sm rounded-lg border border-white/10 px-3 py-2 outline-none focus:border-green-400/50 transition-all text-white" style="background:rgba(255,255,255,0.07)">
-                            </div>
-
-                            <div>
-                                <label class="text-[10px] uppercase text-white/40 font-bold block mb-1 px-1">Role / Job Title</label>
-                                <input type="text" name="role" value="{{ $member->role }}" class="w-full text-sm rounded-lg border border-white/10 px-3 py-2 outline-none text-green-300 font-medium focus:border-green-400/50 transition-all" style="background:rgba(255,255,255,0.07)">
-                            </div>
-
-                            <div>
-                                <label class="text-[10px] uppercase text-white/40 font-bold block mb-1 px-1">Category</label>
-                                <select name="category" class="w-full text-xs rounded-lg border border-white/10 px-3 py-2 outline-none focus:border-green-400/50 transition-all text-white" style="background:rgba(30,45,30,0.95)">
-                                    <option value="commissioner" {{ $member->category == 'commissioner' ? 'selected' : '' }}>Commissioner</option>
-                                    <option value="deputy" {{ $member->category == 'deputy' ? 'selected' : '' }}>Deputy Commissioner</option>
-                                    <option value="assistant" {{ $member->category == 'assistant' ? 'selected' : '' }}>Assistant Commissioner</option>
-                                    <option value="director" {{ $member->category == 'director' ? 'selected' : '' }}>Director/Manager</option>
-                                </select>
-                            </div>
-
-                            <div>
-                                <label class="text-[10px] uppercase text-white/40 font-bold block mb-1 px-1">Update Photo</label>
-                                <input type="file" name="image" class="w-full text-[10px] text-white/40 file:mr-2 file:py-1 file:px-2 file:rounded file:border-0 file:bg-white/10 hover:file:bg-white/20 file:text-white">
-                            </div>
-
-                            <div class="flex gap-2 pt-2">
-                                <button type="submit" class="flex-1 py-2.5 bg-green-600 text-white text-xs font-black rounded-lg hover:bg-green-700 shadow-sm transition-all active:scale-95">Update</button>
-                                <button type="button" onclick="if(confirm('Delete {{ $member->name }}?')) this.nextElementSibling.submit()" class="px-3 py-2.5 bg-red-900/30 text-red-400 font-bold text-xs rounded-lg hover:bg-red-900/50 transition-all">
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
-                                </button>
-                            </div>
-                        </form>
-                        
-                        <form action="{{ route('admin.about-page.delete-management', $member) }}" method="POST" class="hidden">
-                            @csrf @method('DELETE')
-                        </form>
-                    </div>
-                </div>
+                @endif
             @endforeach
         </div>
     </div>
