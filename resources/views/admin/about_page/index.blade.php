@@ -3,21 +3,50 @@
 @section('header', 'About Us Page Management')
 
 @section('content')
-<div class="mb-8 border-b border-white/10 flex justify-between items-center">
-    <nav class="flex space-x-8" aria-label="Tabs">
-        <button onclick="showTab('content')" id="tab-content" class="tab-btn border-b-2 border-yellow-400 text-yellow-400 px-1 py-4 text-sm font-medium">General Content</button>
-        <button onclick="showTab('board')" id="tab-board" class="tab-btn border-transparent text-white/40 hover:text-white/70 hover:border-white/30 px-1 py-4 text-sm font-medium">Board of Directors</button>
-        <button onclick="showTab('management')" id="tab-management" class="tab-btn border-transparent text-white/40 hover:text-white/70 hover:border-white/30 px-1 py-4 text-sm font-medium">Executive Management</button>
-        <button onclick="showTab('design')" id="tab-design" class="tab-btn border-transparent text-white/40 hover:text-white/70 hover:border-white/30 px-1 py-4 text-sm font-medium">Design & Navbar</button>
-        <button onclick="showTab('footer')" id="tab-footer" class="tab-btn border-transparent text-white/40 hover:text-white/70 hover:border-white/30 px-1 py-4 text-sm font-medium">Footer & Contacts</button>
-    </nav>
-    <div class="flex items-center gap-4">
-        <button onclick="submitActiveForm()" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2.5 rounded-xl font-black shadow-xl transition-all flex items-center gap-2 active:scale-95">
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4" /></svg>
-            SAVE ALL CHANGES
-        </button>
-    </div>
-</div>
+<div class="flex flex-col lg:flex-row gap-8 min-h-[calc(100vh-12rem)]">
+    <!-- Vertical Local Sidebar -->
+    <aside class="w-full lg:w-72 shrink-0 flex flex-col gap-4">
+        <div class="dashboard-card p-6 rounded-3xl border border-white/5 bg-white/[0.02] backdrop-blur-xl sticky top-8">
+            <div class="mb-6 pb-4 border-b border-white/5">
+                <h3 class="text-xs font-black text-tawa-gold uppercase tracking-[0.2em]">Page Sections</h3>
+                <p class="text-[10px] text-white/40 font-bold mt-1 uppercase">Configure About Us data</p>
+            </div>
+            
+            <nav class="flex flex-col gap-2" aria-label="Tabs">
+                <button onclick="showTab('content')" id="tab-content" class="tab-btn w-full flex items-center gap-3 px-4 py-3.5 rounded-2xl transition-all duration-300 text-sm font-black uppercase tracking-wider group text-tawa-gold bg-tawa-gold/10 border border-tawa-gold/20 shadow-[0_8px_20px_rgba(212,175,55,0.1)]">
+                    <span class="w-2 h-2 rounded-full bg-tawa-gold animate-pulse"></span>
+                    General Content
+                </button>
+                <button onclick="showTab('board')" id="tab-board" class="tab-btn w-full flex items-center gap-3 px-4 py-3.5 rounded-2xl transition-all duration-300 text-sm font-black uppercase tracking-wider group text-white/40 hover:text-white hover:bg-white/5 border border-transparent">
+                    <span class="w-2 h-2 rounded-full bg-white/10 group-hover:bg-tawa-gold/50 transition-all"></span>
+                    Board of Directors
+                </button>
+                <button onclick="showTab('management')" id="tab-management" class="tab-btn w-full flex items-center gap-3 px-4 py-3.5 rounded-2xl transition-all duration-300 text-sm font-black uppercase tracking-wider group text-white/40 hover:text-white hover:bg-white/5 border border-transparent">
+                    <span class="w-2 h-2 rounded-full bg-white/10 group-hover:bg-tawa-gold/50 transition-all"></span>
+                    Executive Management
+                </button>
+                <button onclick="showTab('design')" id="tab-design" class="tab-btn w-full flex items-center gap-3 px-4 py-3.5 rounded-2xl transition-all duration-300 text-sm font-black uppercase tracking-wider group text-white/40 hover:text-white hover:bg-white/5 border border-transparent">
+                    <span class="w-2 h-2 rounded-full bg-white/10 group-hover:bg-tawa-gold/50 transition-all"></span>
+                    Design & Navbar
+                </button>
+                <button onclick="showTab('footer')" id="tab-footer" class="tab-btn w-full flex items-center gap-3 px-4 py-3.5 rounded-2xl transition-all duration-300 text-sm font-black uppercase tracking-wider group text-white/40 hover:text-white hover:bg-white/5 border border-transparent">
+                    <span class="w-2 h-2 rounded-full bg-white/10 group-hover:bg-tawa-gold/50 transition-all"></span>
+                    Footer & Contacts
+                </button>
+            </nav>
+
+            <div class="mt-12 pt-6 border-t border-white/5">
+                <button onclick="submitActiveForm()" class="w-full bg-blue-600 hover:bg-blue-700 text-white p-4 rounded-2xl font-black shadow-xl transition-all flex items-center justify-center gap-3 active:scale-95 group">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 group-hover:translate-y-[-2px] transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4" /></svg>
+                    SAVE CHANGES
+                </button>
+                <p class="text-[9px] text-white/20 font-black uppercase tracking-[0.2em] text-center mt-4">Security Level: Administrative</p>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Tab Content Area -->
+    <div class="flex-1 flex flex-col gap-8 pb-24">
 
 <!-- General Content Tab -->
 <div id="content-tab" class="tab-pane">
