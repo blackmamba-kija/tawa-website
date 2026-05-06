@@ -76,7 +76,10 @@
                                 <option value="products" {{ $page->slug==='products' ? 'selected':'' }} class="bg-zinc-900">Tourism Products</option>
                                 <option value="hunting" {{ $page->slug==='hunting' ? 'selected':'' }} class="bg-zinc-900">Hunting Tourism</option>
                                 <option value="photographic" {{ $page->slug==='photographic' ? 'selected':'' }} class="bg-zinc-900">Photographic Tourism</option>
-                                <option value="{{ $page->slug }}" {{ !in_array($page->slug,['overview','activities','products','hunting','photographic'])?'selected':'' }} class="bg-zinc-900">Custom: {{ $page->slug }}</option>
+                                <option value="tariffs" {{ $page->slug==='tariffs' ? 'selected':'' }} class="bg-zinc-900">Visitor: Tariffs & Fees</option>
+                                <option value="park-rules" {{ $page->slug==='park-rules' ? 'selected':'' }} class="bg-zinc-900">Visitor: Park Rules</option>
+                                <option value="permits-visas" {{ $page->slug==='permits-visas' ? 'selected':'' }} class="bg-zinc-900">Visitor: Permits & Visas</option>
+                                <option value="{{ $page->slug }}" {{ !in_array($page->slug,['overview','activities','products','hunting','photographic', 'tariffs', 'park-rules', 'permits-visas'])?'selected':'' }} class="bg-zinc-900">Custom: {{ $page->slug }}</option>
                             </select>
                         </div>
                         <div>
