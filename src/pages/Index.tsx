@@ -59,7 +59,8 @@ const Index = () => {
         return <DestinationsSection key={key} destinations={homeData?.featured_destinations} />;
       case 'news':
         return <NewsSection key={key} news={homeData?.news} />;
-
+      case 'visitor_stats':
+        return <VisitorTracker key={key} />;
       case 'testimonials':
         return <TestimonialsSection key={key} />;
       case 'newsletter':
@@ -108,8 +109,6 @@ const Index = () => {
     <div className="min-h-screen bg-background text-foreground relative">
       <Navbar />
 
-      <VisitorTracker />
-
       {/* Dynamic Content or Static Fallback */}
       {pageData && pageData.content ? (
         pageData.content.map((section: any, idx: number) => renderSection(section, idx))
@@ -127,6 +126,7 @@ const Index = () => {
             image_3={homeData?.about?.image_3}
           />
           <StatsSection />
+          <VisitorTracker />
           <NewsSection news={homeData?.news} />
           <DestinationsSection destinations={homeData?.featured_destinations} />
           <TestimonialsSection />
