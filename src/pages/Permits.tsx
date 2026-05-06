@@ -172,5 +172,3 @@ const Permits = () => {
 };
 
 export default Permits;
-
-export default Permits;
