@@ -384,12 +384,17 @@
                     <img src="{{ $photo->image_path }}" class="w-full h-full object-cover group-hover:scale-110 transition-all duration-700">
                     <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-all flex flex-col items-center justify-center p-4 backdrop-blur-[2px]">
                         <p class="text-white text-[9px] font-black uppercase text-center mb-3 tracking-widest leading-tight truncate w-full">{{ $photo->title ?? 'Untitled' }}</p>
-                        <form action="{{ route('admin.media-centre.photos.destroy', $photo) }}" method="POST" onsubmit="return confirm('Delete this photo?')">
-                            @csrf @method('DELETE')
-                            <button type="submit" class="w-10 h-10 rounded-xl bg-red-500/10 text-red-400 border border-red-500/20 flex items-center justify-center hover:bg-red-500 hover:text-white transition-all shadow-xl">
-                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
+                        <div class="flex gap-2">
+                            <button onclick="openEditPhoto({{ json_encode($photo) }})" class="w-10 h-10 rounded-xl bg-white/10 text-white border border-white/20 flex items-center justify-center hover:bg-blue-500 transition-all">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" /></svg>
                             </button>
-                        </form>
+                            <form action="{{ route('admin.media-centre.photos.destroy', $photo) }}" method="POST" onsubmit="return confirm('Delete this photo?')">
+                                @csrf @method('DELETE')
+                                <button type="submit" class="w-10 h-10 rounded-xl bg-red-500/10 text-red-400 border border-red-500/20 flex items-center justify-center hover:bg-red-500 hover:text-white transition-all shadow-xl">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
+                                </button>
+                            </form>
+                        </div>
                     </div>
                     @if($photo->is_featured)
                     <div class="absolute top-3 right-3 p-1.5 bg-tawa-gold rounded-full shadow-xl border border-white/20 animate-pulse">
@@ -493,10 +498,13 @@
                         @else
                             <p class="text-[9px] text-tawa-gold/40 font-bold mb-5 uppercase tracking-tighter">Direct Server Ingestion</p>
                         @endif
-                        <form action="{{ route('admin.media-centre.videos.destroy', $video) }}" method="POST" onsubmit="return confirm('Remove this video resource?')">
-                            @csrf @method('DELETE')
-                            <button type="submit" class="w-full py-3 bg-red-500/10 text-red-400 text-[10px] font-black uppercase rounded-xl border border-red-500/20 hover:bg-red-500 hover:text-white transition-all shadow-xl">Delete Resource</button>
-                        </form>
+                        <div class="flex gap-2">
+                            <button onclick="openEditVideo({{ json_encode($video) }})" class="flex-1 py-3 bg-white/10 text-white text-[10px] font-black uppercase rounded-xl border border-white/10 hover:bg-white hover:text-tawa-green transition-all shadow-xl">Edit</button>
+                            <form action="{{ route('admin.media-centre.videos.destroy', $video) }}" method="POST" onsubmit="return confirm('Remove this video resource?')">
+                                @csrf @method('DELETE')
+                                <button type="submit" class="px-4 py-3 bg-red-500/10 text-red-400 text-[10px] font-black uppercase rounded-xl border border-red-500/20 hover:bg-red-500 hover:text-white transition-all shadow-xl">Delete</button>
+                            </form>
+                        </div>
                     </div>
                 </div>
             @endforeach
@@ -569,6 +577,9 @@
                          <a href="{{ $pub->file_path }}" target="_blank" class="w-10 h-10 rounded-xl bg-white/5 text-blue-400 border border-white/10 flex items-center justify-center hover:bg-blue-500 hover:text-white transition-all shadow-lg">
                             <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" /></svg>
                          </a>
+                         <button onclick="openEditPublication({{ json_encode($pub) }})" class="w-10 h-10 rounded-xl bg-white/5 text-white/60 border border-white/10 flex items-center justify-center hover:bg-white hover:text-tawa-green transition-all shadow-lg">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" /></svg>
+                         </button>
                          <form action="{{ route('admin.media-centre.publications.destroy', $pub) }}" method="POST" onsubmit="return confirm('Remove this publication from library?')">
                             @csrf @method('DELETE')
                             <button type="submit" class="w-10 h-10 rounded-xl bg-red-500/10 text-red-400 border border-red-500/20 flex items-center justify-center hover:bg-red-500 hover:text-white transition-all shadow-lg">
@@ -723,6 +734,151 @@
     </div>
 </div>
 
+    <!-- Edit Photo Modal -->
+    <div id="edit-photo-modal" class="fixed inset-0 z-[150] hidden">
+        <div class="absolute inset-0 bg-black/80 backdrop-blur-md"></div>
+        <div class="absolute inset-0 flex items-center justify-center p-4">
+            <div class="bg-[#121812] border border-white/10 rounded-[2.5rem] w-full max-w-lg overflow-hidden shadow-2xl">
+                <div class="p-8 border-b border-white/5 flex justify-between items-center bg-white/[0.02]">
+                    <div>
+                        <h3 class="text-xl font-black text-white uppercase tracking-tight">Modify Asset</h3>
+                        <p class="text-[10px] font-bold text-white/30 uppercase tracking-[0.2em] mt-1">Photo Gallery Resource</p>
+                    </div>
+                    <button onclick="closeModal('edit-photo-modal')" class="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white/40 hover:text-white transition-all">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12" /></svg>
+                    </button>
+                </div>
+                <form id="edit-photo-form" method="POST" enctype="multipart/form-data" class="p-8 space-y-6">
+                    @csrf @method('PUT')
+                    <div>
+                        <label class="block text-[10px] font-black text-white/40 uppercase tracking-[0.2em] mb-2 px-1">Resource Title</label>
+                        <input type="text" name="title" id="edit-photo-title" class="w-full bg-white/5 border border-white/10 rounded-2xl px-5 py-4 text-white font-bold outline-none focus:border-tawa-gold/50 focus:ring-4 focus:ring-tawa-gold/5 transition-all">
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-black text-white/40 uppercase tracking-[0.2em] mb-2 px-1">Operational Category</label>
+                        <select name="category" id="edit-photo-category" class="w-full bg-white/5 border border-white/10 rounded-2xl px-5 py-4 text-white font-bold outline-none focus:border-tawa-gold/50 transition-all appearance-none" style="background-color: #1A2A1B;">
+                            <option value="Conservation">Conservation</option>
+                            <option value="Community">Community</option>
+                            <option value="Tourism">Tourism</option>
+                            <option value="Operation">Operation</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-black text-white/40 uppercase tracking-[0.2em] mb-2 px-1">Replace Image (Optional)</label>
+                        <input type="file" name="image" class="w-full text-white/40 file:mr-4 file:py-2.5 file:px-6 file:rounded-xl file:border-0 file:text-[10px] file:font-black file:bg-tawa-gold file:text-tawa-green hover:file:bg-white hover:file:text-tawa-green cursor-pointer transition-all">
+                    </div>
+                    <label class="flex items-center gap-4 cursor-pointer group p-4 rounded-2xl bg-white/5 border border-white/5 hover:border-tawa-gold/20 transition-all">
+                        <input type="checkbox" name="is_featured" id="edit-photo-featured" value="1" class="w-6 h-6 rounded-lg border-white/10 bg-black text-tawa-gold focus:ring-tawa-gold/50">
+                        <div>
+                            <p class="text-sm font-black text-white group-hover:text-tawa-gold transition-colors">Surface in Home Gallery</p>
+                            <p class="text-[10px] font-bold text-white/30 uppercase tracking-wider">Visible on landing page featured grid</p>
+                        </div>
+                    </label>
+                    <button type="submit" class="w-full bg-tawa-gold text-tawa-green font-black py-5 rounded-2xl shadow-2xl shadow-tawa-gold/10 hover:shadow-tawa-gold/20 transition-all active:scale-[0.98] uppercase tracking-[0.2em] text-xs">Commit Updates</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Video Modal -->
+    <div id="edit-video-modal" class="fixed inset-0 z-[150] hidden">
+        <div class="absolute inset-0 bg-black/80 backdrop-blur-md"></div>
+        <div class="absolute inset-0 flex items-center justify-center p-4">
+            <div class="bg-[#121812] border border-white/10 rounded-[2.5rem] w-full max-w-lg overflow-hidden shadow-2xl">
+                <div class="p-8 border-b border-white/5 flex justify-between items-center bg-white/[0.02]">
+                    <div>
+                        <h3 class="text-xl font-black text-white uppercase tracking-tight">Stream Configuration</h3>
+                        <p class="text-[10px] font-bold text-white/30 uppercase tracking-[0.2em] mt-1">Video Resource Management</p>
+                    </div>
+                    <button onclick="closeModal('edit-video-modal')" class="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white/40 hover:text-white transition-all">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12" /></svg>
+                    </button>
+                </div>
+                <form id="edit-video-form" method="POST" enctype="multipart/form-data" class="p-8 space-y-6">
+                    @csrf @method('PUT')
+                    <div>
+                        <label class="block text-[10px] font-black text-white/40 uppercase tracking-[0.2em] mb-2 px-1">Video Title</label>
+                        <input type="text" name="title" id="edit-video-title" required class="w-full bg-white/5 border border-white/10 rounded-2xl px-5 py-4 text-white font-bold outline-none focus:border-tawa-gold/50 transition-all">
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-black text-white/40 uppercase tracking-[0.2em] mb-2 px-1">Resource Category</label>
+                        <select name="category" id="edit-video-category" class="w-full bg-white/5 border border-white/10 rounded-2xl px-5 py-4 text-white font-bold outline-none focus:border-tawa-gold/50 transition-all appearance-none" style="background-color: #1A2A1B;">
+                            <option value="Conservation">Conservation</option>
+                            <option value="Community">Community</option>
+                            <option value="Tourism">Tourism</option>
+                            <option value="Operation">Operation</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-black text-white/40 uppercase tracking-[0.2em] mb-2 px-1">YouTube URL</label>
+                        <input type="url" name="video_url" id="edit-video-url" placeholder="https://youtube.com/watch?v=..." class="w-full bg-white/5 border border-white/10 rounded-2xl px-5 py-4 text-white font-bold outline-none focus:border-tawa-gold/50 transition-all">
+                    </div>
+                    <div class="relative">
+                        <div class="flex items-center gap-4 my-4">
+                            <div class="h-px flex-1 bg-white/5"></div>
+                            <span class="text-[9px] font-black text-white/20 uppercase tracking-[0.3em]">Alternate Ingestion</span>
+                            <div class="h-px flex-1 bg-white/5"></div>
+                        </div>
+                        <input type="file" name="video_file" class="w-full text-white/40 file:mr-4 file:py-2.5 file:px-6 file:rounded-xl file:border-0 file:text-[10px] file:font-black file:bg-white/5 file:text-white hover:file:bg-white/10 cursor-pointer transition-all">
+                    </div>
+                    <button type="submit" class="w-full bg-tawa-gold text-tawa-green font-black py-5 rounded-2xl shadow-2xl hover:shadow-tawa-gold/20 transition-all active:scale-[0.98] uppercase tracking-[0.2em] text-xs">Update Resource</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Publication Modal -->
+    <div id="edit-publication-modal" class="fixed inset-0 z-[150] hidden">
+        <div class="absolute inset-0 bg-black/80 backdrop-blur-md"></div>
+        <div class="absolute inset-0 flex items-center justify-center p-4">
+            <div class="bg-[#121812] border border-white/10 rounded-[2.5rem] w-full max-w-2xl overflow-hidden shadow-2xl">
+                <div class="p-8 border-b border-white/5 flex justify-between items-center bg-white/[0.02]">
+                    <div>
+                        <h3 class="text-xl font-black text-white uppercase tracking-tight">Archive Management</h3>
+                        <p class="text-[10px] font-bold text-white/30 uppercase tracking-[0.2em] mt-1">Publication Resource Control</p>
+                    </div>
+                    <button onclick="closeModal('edit-publication-modal')" class="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white/40 hover:text-white transition-all">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12" /></svg>
+                    </button>
+                </div>
+                <form id="edit-publication-form" method="POST" enctype="multipart/form-data" class="p-8 space-y-6">
+                    @csrf @method('PUT')
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="md:col-span-2">
+                            <label class="block text-[10px] font-black text-white/40 uppercase tracking-[0.2em] mb-2 px-1">Publication Title</label>
+                            <input type="text" name="title" id="edit-pub-title" required class="w-full bg-white/5 border border-white/10 rounded-2xl px-5 py-4 text-white font-bold outline-none focus:border-tawa-gold/50 transition-all">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-black text-white/40 uppercase tracking-[0.2em] mb-2 px-1">Library Category</label>
+                            <select name="category" id="edit-pub-category" class="w-full bg-white/5 border border-white/10 rounded-2xl px-5 py-4 text-white font-bold outline-none focus:border-tawa-gold/50 transition-all appearance-none" style="background-color: #1A2A1B;">
+                                <option value="Newsletter">Newsletter</option>
+                                <option value="Brochures">Brochures</option>
+                                <option value="Research Publications">Research Publications</option>
+                                <option value="Statistical Reports">Statistical Reports</option>
+                                <option value="Financial Reports">Financial Reports</option>
+                                <option value="Other Publications">Other Publications</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-black text-white/40 uppercase tracking-[0.2em] mb-2 px-1">Fiscal/Calendar Year</label>
+                            <input type="text" name="year" id="edit-pub-year" class="w-full bg-white/5 border border-white/10 rounded-2xl px-5 py-4 text-white font-bold outline-none focus:border-tawa-gold/50 transition-all">
+                        </div>
+                        <div class="md:col-span-2">
+                            <label class="block text-[10px] font-black text-white/40 uppercase tracking-[0.2em] mb-2 px-1">Executive Summary</label>
+                            <textarea name="description" id="edit-pub-description" rows="4" class="w-full bg-white/5 border border-white/10 rounded-2xl px-5 py-4 text-white font-bold outline-none focus:border-tawa-gold/50 transition-all custom-scrollbar"></textarea>
+                        </div>
+                        <div class="md:col-span-2">
+                            <label class="block text-[10px] font-black text-white/40 uppercase tracking-[0.2em] mb-2 px-1">Replace Source Document (Optional)</label>
+                            <input type="file" name="file" class="w-full text-white/40 file:mr-4 file:py-2.5 file:px-6 file:rounded-xl file:border-0 file:text-[10px] file:font-black file:bg-white/5 file:text-white hover:file:bg-white/10 cursor-pointer transition-all">
+                        </div>
+                    </div>
+                    <button type="submit" class="w-full bg-tawa-gold text-tawa-green font-black py-5 rounded-2xl shadow-2xl hover:shadow-tawa-gold/20 transition-all active:scale-[0.98] uppercase tracking-[0.2em] text-xs">Update Library Resource</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
 <script>
 function showTab(tab) {
     document.querySelectorAll('.tab-pane').forEach(el => el.classList.add('hidden'));
@@ -760,6 +916,18 @@ function previewImage(input, targetId) {
 function closeModal(id) {
     document.getElementById(id).classList.add('hidden');
     document.body.style.overflow = '';
+}
+
+function openEditPublication(pub) {
+    const modal = document.getElementById('edit-publication-modal');
+    const form = document.getElementById('edit-publication-form');
+    form.action = `/admin/media-centre/publications/${pub.id}`;
+    document.getElementById('edit-pub-title').value = pub.title || '';
+    document.getElementById('edit-pub-category').value = pub.category || 'Newsletter';
+    document.getElementById('edit-pub-year').value = pub.year || '';
+    document.getElementById('edit-pub-description').value = pub.description || '';
+    modal.classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
 }
 
 function openEditNews(article) {

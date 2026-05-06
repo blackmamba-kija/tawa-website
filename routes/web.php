@@ -41,7 +41,7 @@ Route::middleware(['auth', 'verified'])->prefix('admin')->name('admin.')->group(
     });
 
     // Zones
-    Route::middleware('can_manage:manage_zone')->group(function () {
+    Route::middleware('can_manage:manage_zones')->group(function () {
         Route::resource('zones', \App\Http\Controllers\ZoneController::class)->except(['create', 'store', 'destroy', 'show']);
     });
 
@@ -60,8 +60,8 @@ Route::middleware(['auth', 'verified'])->prefix('admin')->name('admin.')->group(
         Route::resource('publications', PublicationController::class)->except(['show', 'edit', 'update']);
     });
 
-    // Home Sliders (Admin Only)
-    Route::middleware('admin')->group(function () {
+    // Home Sliders
+    Route::middleware('can_manage:manage_sliders')->group(function () {
         Route::resource('sliders', HomeSliderController::class)->only(['index', 'store', 'update', 'destroy']);
     });
 
@@ -69,19 +69,19 @@ Route::middleware(['auth', 'verified'])->prefix('admin')->name('admin.')->group(
     Route::middleware('can_manage:manage_about')->group(function () {
         Route::get('/about', [HomeAboutController::class, 'index'])->name('about.index');
         Route::put('/about', [HomeAboutController::class, 'update'])->name('about.update');
+    });
 
-        Route::prefix('about-page')->name('about-page.')->group(function () {
-            Route::get('/', [AboutPageController::class, 'index'])->name('index');
-            Route::put('/content', [AboutPageController::class, 'updateContent'])->name('update-content');
-            Route::post('/board', [AboutPageController::class, 'addBoardMember'])->name('add-board');
-            Route::put('/board/{member}', [AboutPageController::class, 'updateBoardMember'])->name('update-board');
-            Route::delete('/board/{member}', [AboutPageController::class, 'deleteBoardMember'])->name('delete-board');
-            Route::post('/management', [AboutPageController::class, 'addManagementMember'])->name('add-management');
-            Route::put('/management/{member}', [AboutPageController::class, 'updateManagementMember'])->name('update-management');
-            Route::delete('/management/{member}', [AboutPageController::class, 'deleteManagementMember'])->name('delete-management');
-            Route::put('/footer', [AboutPageController::class, 'updateFooter'])->name('update-footer');
-            Route::post('/navbar-settings/update', [AboutPageController::class, 'updateNavbarSettings'])->name('update-navbar');
-        });
+    Route::middleware('can_manage:manage_about_page')->prefix('about-page')->name('about-page.')->group(function () {
+        Route::get('/', [AboutPageController::class, 'index'])->name('index');
+        Route::put('/content', [AboutPageController::class, 'updateContent'])->name('update-content');
+        Route::post('/board', [AboutPageController::class, 'addBoardMember'])->name('add-board');
+        Route::put('/board/{member}', [AboutPageController::class, 'updateBoardMember'])->name('update-board');
+        Route::delete('/board/{member}', [AboutPageController::class, 'deleteBoardMember'])->name('delete-board');
+        Route::post('/management', [AboutPageController::class, 'addManagementMember'])->name('add-management');
+        Route::put('/management/{member}', [AboutPageController::class, 'updateManagementMember'])->name('update-management');
+        Route::delete('/management/{member}', [AboutPageController::class, 'deleteManagementMember'])->name('delete-management');
+        Route::put('/footer', [AboutPageController::class, 'updateFooter'])->name('update-footer');
+        Route::post('/navbar-settings/update', [AboutPageController::class, 'updateNavbarSettings'])->name('update-navbar');
     });
 
     // Media Centre (News, Announcements, etc.)
@@ -113,10 +113,13 @@ Route::middleware(['auth', 'verified'])->prefix('admin')->name('admin.')->group(
         // Gallery & Videos
         Route::middleware('can_manage:manage_media')->group(function() {
             Route::post('/photos', [\App\Http\Controllers\MediaCentreController::class, 'storePhoto'])->name('photos.store');
+            Route::put('/photos/{photo}', [\App\Http\Controllers\MediaCentreController::class, 'updatePhoto'])->name('photos.update');
             Route::delete('/photos/{photo}', [\App\Http\Controllers\MediaCentreController::class, 'deletePhoto'])->name('photos.destroy');
             Route::post('/videos', [\App\Http\Controllers\MediaCentreController::class, 'storeVideo'])->name('videos.store');
+            Route::put('/videos/{video}', [\App\Http\Controllers\MediaCentreController::class, 'updateVideo'])->name('videos.update');
             Route::delete('/videos/{video}', [\App\Http\Controllers\MediaCentreController::class, 'deleteVideo'])->name('videos.destroy');
             Route::post('/publications', [\App\Http\Controllers\MediaCentreController::class, 'storePublication'])->name('publications.store');
+            Route::put('/publications/{publication}', [\App\Http\Controllers\MediaCentreController::class, 'updatePublication'])->name('publications.update');
             Route::delete('/publications/{publication}', [\App\Http\Controllers\MediaCentreController::class, 'deletePublication'])->name('publications.destroy');
         });
 
@@ -127,21 +130,24 @@ Route::middleware(['auth', 'verified'])->prefix('admin')->name('admin.')->group(
             Route::delete('/testimonials/{id}', [\App\Http\Controllers\TestimonialController::class, 'destroy'])->name('testimonials.destroy');
         });
     });
-    
-    // User Control (Admin Only)
-    Route::middleware('admin')->group(function () {
+       // User Control
+    Route::middleware('can_manage:manage_users')->group(function () {
         Route::get('/users', [UserController::class, 'index'])->name('users.index');
         Route::post('/users', [UserController::class, 'store'])->name('users.store');
         Route::put('/users/{user}', [UserController::class, 'update'])->name('users.update');
         Route::patch('/users/{user}/toggle', [UserController::class, 'toggleStatus'])->name('users.toggle');
         Route::delete('/users/{user}', [UserController::class, 'destroy'])->name('users.destroy');
-        
-        // Moderation Console
+    });
+
+    // Moderation Console
+    Route::middleware('can_manage:manage_moderation')->group(function () {
         Route::get('/moderation', [\App\Http\Controllers\ModerationController::class, 'index'])->name('moderation.index');
         Route::post('/moderation/approve/{type}/{id}', [\App\Http\Controllers\ModerationController::class, 'approve'])->name('moderation.approve');
         Route::post('/moderation/reject/{type}/{id}', [\App\Http\Controllers\ModerationController::class, 'reject'])->name('moderation.reject');
-        
-        // Diagnostic Utilities
+    });
+
+    // Admin-only Diagnostic Utilities
+    Route::middleware('admin')->group(function () {
         Route::get('/storage-link', function () {
             try {
                 \Illuminate\Support\Facades\Artisan::call('storage:link');

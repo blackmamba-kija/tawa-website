@@ -216,6 +216,29 @@ class MediaCentreController extends Controller
         return back()->with('success', $msg);
     }
 
+    public function updatePhoto(Request $request, MediaPhoto $photo)
+    {
+        $request->validate([
+            'title' => 'nullable|string',
+            'category' => 'required|string',
+            'image' => 'nullable|image|max:2048'
+        ]);
+
+        if ($request->hasFile('image')) {
+            if ($photo->getRawOriginal('image_path')) {
+                Storage::disk('public')->delete($photo->getRawOriginal('image_path'));
+            }
+            $photo->image_path = $request->file('image')->store('gallery', 'public');
+        }
+
+        $photo->title = $request->title;
+        $photo->category = $request->category;
+        $photo->is_featured = $request->has('is_featured');
+        $photo->save();
+
+        return back()->with('success', 'Photo updated successfully!');
+    }
+
     public function deletePhoto(MediaPhoto $photo)
     {
         if ($photo->getRawOriginal('image_path')) {
@@ -270,6 +293,46 @@ class MediaCentreController extends Controller
         }
     }
 
+    public function updateVideo(Request $request, MediaVideo $video)
+    {
+        $request->validate([
+            'title' => 'required|string|max:255',
+            'video_url' => 'nullable|url|required_without:video_file',
+            'video_file' => 'nullable|file|mimes:mp4,mov,avi,wmv|max:102400|required_without:video_url',
+            'category' => 'required|string',
+            'thumbnail' => 'nullable|image|max:2048'
+        ]);
+
+        $video->title = $request->title;
+        $video->category = $request->category;
+        
+        if ($request->hasFile('video_file') && $request->file('video_file')->isValid()) {
+            if ($video->getRawOriginal('video_file_path')) {
+                Storage::disk('public')->delete($video->getRawOriginal('video_file_path'));
+            }
+            $video->video_file_path = $request->file('video_file')->store('videos', 'public');
+            $video->is_youtube = false;
+            $video->video_url = null;
+        } elseif ($request->video_url) {
+            if ($video->getRawOriginal('video_file_path')) {
+                Storage::disk('public')->delete($video->getRawOriginal('video_file_path'));
+                $video->video_file_path = null;
+            }
+            $video->video_url = $request->video_url;
+            $video->is_youtube = true;
+        }
+
+        if ($request->hasFile('thumbnail') && $request->file('thumbnail')->isValid()) {
+            if ($video->getRawOriginal('thumbnail')) {
+                Storage::disk('public')->delete($video->getRawOriginal('thumbnail'));
+            }
+            $video->thumbnail = $request->file('thumbnail')->store('thumbnails', 'public');
+        }
+
+        $video->save();
+        return back()->with('success', 'Video updated successfully!');
+    }
+
     public function deleteVideo(MediaVideo $video)
     {
         if ($video->getRawOriginal('thumbnail')) {
@@ -321,6 +384,37 @@ class MediaCentreController extends Controller
             : 'Publication added successfully!';
 
         return back()->with('success', $message);
+    }
+
+    public function updatePublication(Request $request, \App\Models\Publication $publication)
+    {
+        $request->validate([
+            'title' => 'required|string|max:255',
+            'file' => 'nullable|file|mimes:pdf,doc,docx|max:20480',
+            'category' => 'required|string',
+            'year' => 'nullable|string',
+            'destination_id' => 'nullable|exists:destinations,id'
+        ]);
+
+        if ($request->hasFile('file')) {
+            if ($publication->getRawOriginal('file_path')) {
+                Storage::disk('public')->delete($publication->getRawOriginal('file_path'));
+            }
+            $file = $request->file('file');
+            $publication->file_path = $file->store('publications', 'public');
+            $sizeBytes = $file->getSize();
+            $publication->file_size = round($sizeBytes / 1048576, 1) . ' MB';
+            $publication->type = strtoupper($file->getClientOriginalExtension());
+        }
+
+        $publication->title = $request->title;
+        $publication->description = $request->description;
+        $publication->category = $request->category;
+        $publication->year = $request->year ?? date('Y');
+        $publication->destination_id = $request->destination_id;
+        $publication->save();
+
+        return back()->with('success', 'Publication updated successfully!');
     }
 
     public function deletePublication(\App\Models\Publication $publication)
