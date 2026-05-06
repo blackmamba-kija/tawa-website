@@ -129,7 +129,7 @@ const Rules = () => {
                             <ShieldCheck className="w-4 h-4" /> Code of Conduct
                         </div>
                         <h1 className="text-4xl md:text-7xl font-black text-white uppercase tracking-tighter font-montserrat drop-shadow-2xl mb-4">
-                            {page?.title || "Park Rules"}
+                            {page?.title || "Rules & Regulations"}
                         </h1>
                         <p className="text-white/90 text-lg md:text-xl font-medium max-w-2xl">
                             {page?.meta_description || "Essential safety guidelines and conservation rules to master before entering any protected area."}

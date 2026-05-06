@@ -218,9 +218,9 @@ const menuItems = [
     isCTA: true,
     bgImage: "/images/destinations/general/tourism-min.jpeg",
     dropdownItems: [
-      { name: "Permits & Fees", href: "/permits" },
+      { name: "Permits & Visas", href: "/permits" },
       { name: "Rules & Regulations", href: "/rules" },
-      { name: "Conservation Tariffs", href: "/tariffs" },
+      { name: "Conservation Tariffs (Fees)", href: "/tariffs" },
     ],
   },
 

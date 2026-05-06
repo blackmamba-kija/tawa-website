@@ -11,6 +11,7 @@ import Footer from "@/components/Footer";
 import ScrollToTop from "@/components/ScrollToTop";
 
 import NewsMarquee from "@/components/NewsMarquee";
+import VisitorTracker from "@/components/VisitorTracker";
 import { useHomeData } from "@/hooks/useHomeData";
 import { useEffect, useState } from "react";
 import { api } from "@/api";
@@ -114,6 +115,7 @@ const Index = () => {
         <>
           <HeroSection sliders={sliders} />
           <NewsMarquee announcements={homeData?.announcements} />
+          <VisitorTracker />
           <ExclusiveSafarisSection destinations={exclusiveDestinations || homeData?.featured_destinations?.slice(0, 3)} />
           <AboutSection
             title={homeData?.about?.title}

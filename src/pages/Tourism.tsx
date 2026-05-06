@@ -17,8 +17,9 @@ const Tourism = () => {
                 const res = await api.getTourism();
                 const all = res.data;
                 const over = all.find((m: any) => m.slug === 'overview');
+                const visitorSlugs = ['tariffs', 'park-rules', 'permits-visas', 'overview-2'];
                 setOverview(over);
-                setModules(all.filter((m: any) => m.slug !== 'overview'));
+                setModules(all.filter((m: any) => m.slug !== 'overview' && !visitorSlugs.includes(m.slug)));
             } catch (err) {
                 console.error("Error fetching tourism:", err);
             } finally {
