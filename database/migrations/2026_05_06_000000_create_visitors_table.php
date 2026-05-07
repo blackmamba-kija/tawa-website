@@ -8,12 +8,12 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::create('visitors', function (Blueprint $规划) {
-            $规划->id();
-            $规划->string('ip_address', 45)->nullable();
-            $规划->text('user_agent')->nullable();
-            $规划->timestamp('visited_at')->useCurrent();
-            $规划->index('visited_at');
+        Schema::create('visitors', function (Blueprint $table) {
+            $table->id();
+            $table->string('ip_address', 45)->nullable();
+            $table->text('user_agent')->nullable();
+            $table->timestamp('visited_at')->useCurrent();
+            $table->index('visited_at');
         });
     }
 
