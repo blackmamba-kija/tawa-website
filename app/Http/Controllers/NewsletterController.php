@@ -40,7 +40,24 @@ class NewsletterController extends Controller
             abort(403);
         }
 
-        $subscribers = Subscriber::latest()->paginate(50);
+        try {
+            $subscribers = Subscriber::latest()->paginate(50);
+        } catch (\Illuminate\Database\QueryException $e) {
+            // Auto-repair if table is missing
+            if (str_contains($e->getMessage(), "Base table or view not found")) {
+                if (!\Illuminate\Support\Facades\Schema::hasTable('subscribers')) {
+                    \Illuminate\Support\Facades\Schema::create('subscribers', function (\Illuminate\Database\Schema\Blueprint $table) {
+                        $table->id();
+                        $table->string('email')->unique();
+                        $table->boolean('is_active')->default(true);
+                        $table->timestamps();
+                    });
+                    return redirect()->route('admin.subscribers.index')->with('success', 'Database table was missing and has been auto-repaired.');
+                }
+            }
+            throw $e;
+        }
+        
         return view('admin.subscribers.index', compact('subscribers'));
     }
 
