@@ -13,13 +13,13 @@ class VisitorStatsController extends Controller
     {
         try {
             $today = Visitor::whereDate('visited_at', Carbon::today())
-                ->count(DB::raw('DISTINCT ip_address'));
+                ->count();
 
             $week = Visitor::where('visited_at', '>=', Carbon::now()->copy()->startOfWeek())
-                ->count(DB::raw('DISTINCT ip_address'));
+                ->count();
 
             $month = Visitor::where('visited_at', '>=', Carbon::now()->copy()->startOfMonth())
-                ->count(DB::raw('DISTINCT ip_address'));
+                ->count();
         } catch (\Exception $e) {
             $today = $week = $month = 0;
         }
