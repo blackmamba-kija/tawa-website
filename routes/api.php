@@ -247,3 +247,6 @@ Route::get('/tourism', [\App\Http\Controllers\TourismPageController::class, 'get
 
 // Visitor Stats
 Route::get('/visitor-stats', [\App\Http\Controllers\VisitorStatsController::class, 'getStats']);
+
+// Newsletter Subscription
+Route::post('/subscribe', [\App\Http\Controllers\NewsletterController::class, 'subscribe']);

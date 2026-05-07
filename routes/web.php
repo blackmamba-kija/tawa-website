@@ -142,6 +142,10 @@ Route::middleware(['auth', 'verified'])->prefix('admin')->name('admin.')->group(
         Route::delete('/users/{user}', [UserController::class, 'destroy'])->name('users.destroy');
     });
 
+    // Newsletter Subscribers
+    Route::get('/subscribers', [\App\Http\Controllers\NewsletterController::class, 'index'])->name('subscribers.index');
+    Route::delete('/subscribers/{subscriber}', [\App\Http\Controllers\NewsletterController::class, 'destroy'])->name('subscribers.destroy');
+
     // Moderation Console
     Route::middleware('can_manage:manage_moderation')->group(function () {
         Route::get('/moderation', [\App\Http\Controllers\ModerationController::class, 'index'])->name('moderation.index');
@@ -283,6 +287,17 @@ Route::middleware(['auth', 'verified'])->prefix('admin')->name('admin.')->group(
                         $table->index('visited_at');
                     });
                     $report[] = "MANUAL: Created 'visitors' table.";
+                }
+
+                // Manually ensure subscribers table exists
+                if (!\Illuminate\Support\Facades\Schema::hasTable('subscribers')) {
+                    \Illuminate\Support\Facades\Schema::create('subscribers', function (\Illuminate\Database\Schema\Blueprint $table) {
+                        $table->id();
+                        $table->string('email')->unique();
+                        $table->boolean('is_active')->default(true);
+                        $table->timestamps();
+                    });
+                    $report[] = "MANUAL: Created 'subscribers' table.";
                 }
 
                 // Standard Migration (Attempt but don't fail)
