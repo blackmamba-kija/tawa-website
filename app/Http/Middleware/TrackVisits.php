@@ -18,11 +18,19 @@ class TrackVisits
         // Don't track if it's an admin request or a common bot
         if (!$request->is('admin*') && !$request->is('api/admin*')) {
             try {
-                Visitor::create([
-                    'ip_address' => $ip,
-                    'user_agent' => $request->userAgent(),
-                    'visited_at' => now(),
-                ]);
+                // To ensure "one refresh = one count", we prevent duplicate logs from the same IP
+                // within a short 5-second window (handling multiple simultaneous API calls on one page load)
+                $alreadyTracked = Visitor::where('ip_address', $ip)
+                    ->where('visited_at', '>=', now()->subSeconds(5))
+                    ->exists();
+
+                if (!$alreadyTracked) {
+                    Visitor::create([
+                        'ip_address' => $ip,
+                        'user_agent' => $request->userAgent(),
+                        'visited_at' => now(),
+                    ]);
+                }
             } catch (\Exception $e) {
                 // Table might not exist yet, skip tracking silently
             }
