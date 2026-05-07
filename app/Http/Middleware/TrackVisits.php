@@ -19,9 +19,9 @@ class TrackVisits
         if (!$request->is('admin*') && !$request->is('api/admin*')) {
             try {
                 // To ensure "one refresh = one count", we prevent duplicate logs from the same IP
-                // within a short 5-second window (handling multiple simultaneous API calls on one page load)
+                // within a 10-minute window (preventing multiple counts for refreshes/sub-requests)
                 $alreadyTracked = Visitor::where('ip_address', $ip)
-                    ->where('visited_at', '>=', now()->subSeconds(5))
+                    ->where('visited_at', '>=', now()->subMinutes(10))
                     ->exists();
 
                 if (!$alreadyTracked) {
