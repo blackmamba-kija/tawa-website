@@ -24,12 +24,16 @@ class DashboardController extends Controller
                 'users' => User::count(),
             ];
 
-            // Visitor Stats
-            $visitor_stats = [
-                'today' => Visitor::whereDate('visited_at', Carbon::today())->count(),
-                'week' => Visitor::where('visited_at', '>=', Carbon::now()->startOfWeek())->count(),
-                'month' => Visitor::where('visited_at', '>=', Carbon::now()->startOfMonth())->count(),
-            ];
+            // Visitor Stats (graceful fallback if visitors table doesn't exist yet)
+            try {
+                $visitor_stats = [
+                    'today' => Visitor::whereDate('visited_at', Carbon::today())->count(),
+                    'week' => Visitor::where('visited_at', '>=', Carbon::now()->startOfWeek())->count(),
+                    'month' => Visitor::where('visited_at', '>=', Carbon::now()->startOfMonth())->count(),
+                ];
+            } catch (\Exception $e) {
+                $visitor_stats = ['today' => 0, 'week' => 0, 'month' => 0];
+            }
             
             $recent_destinations = Destination::latest()->take(5)->get();
             $recent_publications = Publication::latest()->take(5)->get();
