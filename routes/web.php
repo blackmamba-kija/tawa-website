@@ -206,7 +206,7 @@ Route::middleware(['auth', 'verified'])->prefix('admin')->name('admin.')->group(
         })->name('fix-permissions');
         // Database Repair & Table Creation Utility
         // Diagnostic for visitors
-    Route::get('/admin/debug-visitors', function() {
+    Route::get('/debug-visitors', function() {
         try {
             return response()->json([
                 'total_rows' => \App\Models\Visitor::count(),
@@ -219,7 +219,7 @@ Route::middleware(['auth', 'verified'])->prefix('admin')->name('admin.')->group(
         }
     });
 
-    Route::get('/admin/fix-db', function () {
+    Route::get('/fix-db', function () {
             $report = [];
             try {
                 // Manually ensure navbar_settings table exists
