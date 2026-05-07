@@ -12,6 +12,8 @@ class NewsletterController extends Controller
      */
     public function subscribe(Request $request)
     {
+        \Illuminate\Support\Facades\Log::info('Newsletter subscription attempt', ['email' => $request->email]);
+
         $request->validate([
             'email' => 'required|email'
         ]);
@@ -24,6 +26,8 @@ class NewsletterController extends Controller
         if (!$subscriber->is_active) {
             $subscriber->update(['is_active' => true]);
         }
+
+        \Illuminate\Support\Facades\Log::info('Newsletter subscription successful', ['email' => $request->email]);
 
         return response()->json([
             'success' => true,

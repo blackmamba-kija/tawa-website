@@ -352,6 +352,7 @@ Route::middleware(['auth', 'verified'])->prefix('admin')->name('admin.')->group(
                 return response()->json([
                     'status' => 'Synchronization Complete',
                     'report' => $report,
+                    'subscriber_count' => \App\Models\Subscriber::count(),
                     'note' => 'Please refresh the Moderation Center now.'
                 ]);
 
