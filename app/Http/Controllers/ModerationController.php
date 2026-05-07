@@ -87,16 +87,17 @@ class ModerationController extends Controller
             $model->status = 'published';
             
             // Check if moderation columns exist before assigning
-            if (\Illuminate\Support\Facades\Schema::hasColumn($model->getTable(), 'moderated_by')) {
+            $table = $model->getTable();
+            if (\Illuminate\Support\Facades\Schema::hasColumn($table, 'moderated_by')) {
                 $model->moderated_by = auth()->id();
                 $model->moderated_at = now();
             }
             
-            // Handle specialized flags only for models that have them
-            if (isset($model->is_published)) {
+            // Handle specialized flags more robustly
+            if (\Illuminate\Support\Facades\Schema::hasColumn($table, 'is_published')) {
                 $model->is_published = true;
             } 
-            if (isset($model->is_active)) {
+            if (\Illuminate\Support\Facades\Schema::hasColumn($table, 'is_active')) {
                 $model->is_active = true;
             }
 
@@ -104,7 +105,7 @@ class ModerationController extends Controller
             return back()->with('success', 'Content approved and published successfully.');
         }
 
-        return back()->with('error', 'Item not found.');
+        return back()->with('error', 'Item not found (Type: ' . $type . ', ID: ' . $id . ').');
     }
 
     public function reject(Request $request, $type, $id)
@@ -116,15 +117,16 @@ class ModerationController extends Controller
         if ($model) {
             $model->status = 'rejected';
             
-            if (\Illuminate\Support\Facades\Schema::hasColumn($model->getTable(), 'moderated_by')) {
+            $table = $model->getTable();
+            if (\Illuminate\Support\Facades\Schema::hasColumn($table, 'moderated_by')) {
                 $model->moderated_by = auth()->id();
                 $model->moderated_at = now();
             }
             
-            if (isset($model->is_published)) {
+            if (\Illuminate\Support\Facades\Schema::hasColumn($table, 'is_published')) {
                 $model->is_published = false;
             } 
-            if (isset($model->is_active)) {
+            if (\Illuminate\Support\Facades\Schema::hasColumn($table, 'is_active')) {
                 $model->is_active = false;
             }
 
@@ -132,20 +134,36 @@ class ModerationController extends Controller
             return back()->with('success', 'Content rejected and returned to draft.');
         }
 
-        return back()->with('error', 'Item not found.');
+        return back()->with('error', 'Item not found (Type: ' . $type . ', ID: ' . $id . ').');
     }
 
     private function getModel($type, $id)
     {
         switch ($type) {
-            case 'news': return NewsEvent::find($id);
-            case 'announcement': return Announcement::find($id);
-            case 'publication': return Publication::find($id);
-            case 'destination': return Destination::find($id);
-            case 'media_photo': return MediaPhoto::find($id);
-            case 'media_video': return MediaVideo::find($id);
-            case 'gallery_item': return DestinationGallery::find($id);
-            case 'testimonial': return \App\Models\Testimonial::find($id);
+            case 'news':
+            case 'news_events': 
+                return NewsEvent::find($id);
+            case 'announcement':
+            case 'announcements': 
+                return Announcement::find($id);
+            case 'publication':
+            case 'publications': 
+                return Publication::find($id);
+            case 'destination':
+            case 'destinations': 
+                return Destination::find($id);
+            case 'media_photo':
+            case 'media_photos': 
+                return MediaPhoto::find($id);
+            case 'media_video':
+            case 'media_videos': 
+                return MediaVideo::find($id);
+            case 'gallery_item':
+            case 'destination_gallery': 
+                return DestinationGallery::find($id);
+            case 'testimonial':
+            case 'testimonials': 
+                return \App\Models\Testimonial::find($id);
             default: return null;
         }
     }
