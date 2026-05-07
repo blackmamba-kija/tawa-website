@@ -31,7 +31,7 @@ class NewsletterController extends Controller
 
         return response()->json([
             'success' => true,
-            'message' => 'Thank you for joining our community!'
+            'message' => 'THANK YOU FOR JOINING! (V2-ACTIVE)'
         ]);
     }
 
