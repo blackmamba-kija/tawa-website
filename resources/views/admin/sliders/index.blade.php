@@ -193,7 +193,7 @@
 <div id="edit-slider-modal" class="fixed inset-0 z-[100] hidden flex items-center justify-center bg-black/80 backdrop-blur-xl p-4">
     <div class="bg-[#121812] border border-white/10 rounded-[2.5rem] w-full max-w-4xl max-h-[90vh] overflow-y-auto custom-scrollbar shadow-2xl relative">
         <button onclick="closeModal('edit-slider-modal')" class="absolute top-8 right-8 text-white/40 hover:text-white transition-colors">
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l18 18" /></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
         </button>
         
         <div class="p-12">
@@ -268,7 +268,6 @@ function closeModal(id) {
 }
 
 function switchType(type) {
-...
     document.getElementById('typeInput').value = type;
     const imgField = document.getElementById('imageField');
     const vidField = document.getElementById('videoField');
