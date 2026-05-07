@@ -364,6 +364,19 @@ Route::middleware(['auth', 'verified'])->prefix('admin')->name('admin.')->group(
                 ], 500);
             }
         })->name('fix-db');
+
+        Route::get('/test-subscribe', function () {
+            try {
+                $email = 'test-' . time() . '@example.com';
+                $subscriber = \App\Models\Subscriber::create([
+                    'email' => $email,
+                    'is_active' => true
+                ]);
+                return "SUCCESS: Created test subscriber: " . $subscriber->email;
+            } catch (\Exception $e) {
+                return "FAILED: " . $e->getMessage();
+            }
+        })->name('test-subscribe');
     });
 });
 
