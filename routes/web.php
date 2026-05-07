@@ -341,6 +341,25 @@ Route::middleware(['auth', 'verified'])->prefix('admin')->name('admin.')->group(
                                 }
                             });
                             $report[] = "SUCCESS: Checked/Updated columns for table '$t'.";
+                            
+                            // ADD INDEXES FOR SPEED
+                            try {
+                                \Illuminate\Support\Facades\Schema::table($t, function (\Illuminate\Database\Schema\Blueprint $table) use ($t) {
+                                    $sm = \Illuminate\Support\Facades\Schema::getConnection()->getDoctrineSchemaManager();
+                                    $indexes = array_keys($sm->listTableIndexes($t));
+                                    
+                                    if (!in_array($t . '_status_index', $indexes)) {
+                                        $table->index(['status'], $t . '_status_index');
+                                    }
+                                    if (\Illuminate\Support\Facades\Schema::hasColumn($t, 'destination_id') && !in_array($t . '_dest_index', $indexes)) {
+                                        $table->index(['destination_id'], $t . '_dest_index');
+                                    }
+                                    if (\Illuminate\Support\Facades\Schema::hasColumn($t, 'is_active') && !in_array($t . '_active_index', $indexes)) {
+                                        $table->index(['is_active'], $t . '_active_index');
+                                    }
+                                });
+                            } catch (\Exception $indexE) {}
+
                         } catch (\Exception $subE) {
                             $report[] = "FAILED: Table '$t' error: " . $subE->getMessage();
                         }

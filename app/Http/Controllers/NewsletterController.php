@@ -31,7 +31,7 @@ class NewsletterController extends Controller
 
         return response()->json([
             'success' => true,
-            'message' => 'THANK YOU FOR JOINING! (V2-ACTIVE)'
+            'message' => 'Thank you for joining our community!'
         ])->header('Access-Control-Allow-Origin', '*')
           ->header('Access-Control-Allow-Methods', 'POST, GET, OPTIONS, PUT, DELETE')
           ->header('Access-Control-Allow-Headers', 'Content-Type, X-Auth-Token, Origin, Authorization');
