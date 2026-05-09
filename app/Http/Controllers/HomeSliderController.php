@@ -99,6 +99,8 @@ class HomeSliderController extends Controller
             'link_2_text'    => 'nullable|string',
             'destination_id' => 'nullable|exists:destinations,id',
             'youtube_url'    => 'nullable|url',
+            'image_path'     => 'nullable|image|max:10240',
+            'video_path'     => 'nullable|mimetypes:video/mp4,video/webm,video/quicktime,video/x-msvideo|max:204800',
         ]);
 
         if ($request->hasFile('image_path')) {

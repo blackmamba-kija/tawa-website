@@ -74,11 +74,9 @@ Route::get('/pages/{slug}', function ($slug) {
 
 
 Route::get('/home', function () {
-    $sliders = HomeSlider::with('destination')->where('is_active', true)->orderBy('sort_order')->get();
-    \Illuminate\Support\Facades\Log::info('Home API Sliders:', ['count' => $sliders->count(), 'data' => $sliders->toArray()]);
     return response()->json([
         'success' => true,
-        'sliders' => $sliders,
+        'sliders' => HomeSlider::with('destination')->where('is_active', true)->orderBy('sort_order')->get(),
         'about' => \App\Models\HomeAbout::first(),
         'management' => ManagementMember::orderBy('sort_order')->get(),
         'board' => BoardMember::orderBy('sort_order')->get(),
@@ -109,6 +107,7 @@ Route::get('/home', function () {
     ]);
 });
 
+
 Route::get('/destinations', function () {
     return response()->json(Destination::with('gallery')
         ->where('is_active', true)
@@ -118,13 +117,24 @@ Route::get('/destinations', function () {
 
 Route::get('/destinations/{slug}', function ($slug) {
     $query = Destination::with('gallery')->where('is_active', true);
+    
+    // Fuzzy matching for slug (e.g. wamimbiki matches wami-mbiki)
     if (is_numeric($slug)) {
         $dest = $query->find($slug);
     } else {
         $dest = $query->where('slug', $slug)->first();
+        if (!$dest) {
+            $dest = Destination::with('gallery')
+                ->where('is_active', true)
+                ->whereRaw("REPLACE(slug, '-', '') = ?", [str_replace('-', '', $slug)])
+                ->first();
+        }
     }
     
     if (!$dest) return response()->json(['message' => 'Destination not found'], 404);
+    
+    // Include linked sliders for this destination
+    $dest->sliders = HomeSlider::where('destination_id', $dest->id)->where('is_active', true)->orderBy('sort_order')->get();
     
     $news = \App\Models\NewsEvent::where('destination_id', $dest->id)->where('is_published', true)->where('status', 'published')->latest()->get();
     $announcements = \App\Models\Announcement::where('destination_id', $dest->id)->where('is_active', true)->where('status', 'published')->latest()->get();
