@@ -323,6 +323,10 @@ Route::middleware(['auth', 'verified'])->prefix('admin')->name('admin.')->group(
                                 if (!\Illuminate\Support\Facades\Schema::hasColumn($t, 'status')) {
                                     $table->string('status')->default('published');
                                 }
+                                // Description column for media_photos
+                                if ($t === 'media_photos' && !\Illuminate\Support\Facades\Schema::hasColumn($t, 'description')) {
+                                    $table->longText('description')->nullable();
+                                }
                                 // Created By column (id of user)
                                 if ($t !== 'destinations' && !\Illuminate\Support\Facades\Schema::hasColumn($t, 'created_by')) {
                                     $table->unsignedBigInteger('created_by')->nullable();

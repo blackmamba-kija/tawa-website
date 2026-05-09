@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 class MediaPhoto extends Model
 {
     protected $fillable = [
-        'image_path', 'title', 'caption', 'category', 'is_featured', 'sort_order', 'status', 'created_by', 'moderated_by', 'moderated_at'
+        'image_path', 'title', 'caption', 'description', 'category', 'is_featured', 'sort_order', 'status', 'created_by', 'moderated_by', 'moderated_at'
     ];
 
     protected $casts = [

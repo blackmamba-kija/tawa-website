@@ -194,6 +194,7 @@ class MediaCentreController extends Controller
         $request->validate([
             'image' => 'required|image|max:2048',
             'title' => 'nullable|string',
+            'description' => 'nullable|string',
             'category' => 'required|string'
         ]);
 
@@ -205,6 +206,7 @@ class MediaCentreController extends Controller
         MediaPhoto::create([
             'image_path' => $path,
             'title' => $request->title,
+            'description' => $request->description,
             'category' => $request->category,
             'status' => $status,
             'created_by' => $user->id,
@@ -220,6 +222,7 @@ class MediaCentreController extends Controller
     {
         $request->validate([
             'title' => 'nullable|string',
+            'description' => 'nullable|string',
             'category' => 'required|string',
             'image' => 'nullable|image|max:2048'
         ]);
@@ -232,6 +235,7 @@ class MediaCentreController extends Controller
         }
 
         $photo->title = $request->title;
+        $photo->description = $request->description;
         $photo->category = $request->category;
         $photo->is_featured = $request->has('is_featured');
         $photo->save();
@@ -254,6 +258,7 @@ class MediaCentreController extends Controller
         try {
             $request->validate([
                 'title' => 'required|string|max:255',
+                'description' => 'nullable|string',
                 'video_url' => 'nullable|url|required_without:video_file',
                 'video_file' => 'nullable|file|mimes:mp4,mov,avi,wmv|max:102400|required_without:video_url',
                 'category' => 'required|string',
@@ -262,6 +267,7 @@ class MediaCentreController extends Controller
 
             $video = new MediaVideo();
             $video->title = $request->title;
+            $video->description = $request->description;
             $video->category = $request->category;
             
             if ($request->hasFile('video_file') && $request->file('video_file')->isValid()) {
@@ -297,6 +303,7 @@ class MediaCentreController extends Controller
     {
         $request->validate([
             'title' => 'required|string|max:255',
+            'description' => 'nullable|string',
             'video_url' => 'nullable|url|required_without:video_file',
             'video_file' => 'nullable|file|mimes:mp4,mov,avi,wmv|max:102400|required_without:video_url',
             'category' => 'required|string',
@@ -304,6 +311,7 @@ class MediaCentreController extends Controller
         ]);
 
         $video->title = $request->title;
+        $video->description = $request->description;
         $video->category = $request->category;
         
         if ($request->hasFile('video_file') && $request->file('video_file')->isValid()) {
