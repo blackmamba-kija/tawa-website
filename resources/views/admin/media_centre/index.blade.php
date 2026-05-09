@@ -99,7 +99,7 @@
                     </div>
                         <div class="flex flex-col">
                             <label class="block text-[10px] font-black text-white/40 uppercase tracking-widest mb-1.5 px-1">Article Content</label>
-                            <textarea name="content" id="news-content-create" rows="12" required class="rich-editor flex-1 w-full bg-white/5 rounded-xl border-white/10 px-4 py-3 border text-white outline-none focus:ring-4 focus:ring-tawa-gold/10 transition-all custom-scrollbar"></textarea>
+                            <textarea name="content" id="news-content-create" rows="12" class="rich-editor flex-1 w-full bg-white/5 rounded-xl border-white/10 px-4 py-3 border text-white outline-none focus:ring-4 focus:ring-tawa-gold/10 transition-all custom-scrollbar"></textarea>
                         </div>
                 </div>
                 <div class="mt-8 flex justify-end">
@@ -186,7 +186,7 @@
                     </div>
                     <div class="flex flex-col">
                         <label class="block text-[10px] font-black text-white/40 uppercase tracking-widest mb-1.5 px-1">Event Details</label>
-                        <textarea name="content" id="upcoming-content-create" rows="12" required class="rich-editor flex-1 w-full bg-white/5 rounded-xl border-white/10 px-4 py-3 border text-white outline-none focus:ring-4 focus:ring-tawa-gold/10 transition-all custom-scrollbar"></textarea>
+                        <textarea name="content" id="upcoming-content-create" rows="12" class="rich-editor flex-1 w-full bg-white/5 rounded-xl border-white/10 px-4 py-3 border text-white outline-none focus:ring-4 focus:ring-tawa-gold/10 transition-all custom-scrollbar"></textarea>
                     </div>
                 </div>
                 <div class="mt-8 flex justify-end">
@@ -287,7 +287,7 @@
                     </div>
                     <div class="flex flex-col">
                         <label class="block text-[10px] font-black text-white/40 uppercase tracking-widest mb-1.5 px-1">Detailed Info</label>
-                        <textarea name="content" id="ann-content-create" rows="12" required class="rich-editor flex-1 w-full bg-white/5 rounded-xl border-white/10 px-4 py-3 border text-white outline-none focus:ring-4 focus:ring-tawa-gold/10 transition-all custom-scrollbar"></textarea>
+                        <textarea name="content" id="ann-content-create" rows="12" class="rich-editor flex-1 w-full bg-white/5 rounded-xl border-white/10 px-4 py-3 border text-white outline-none focus:ring-4 focus:ring-tawa-gold/10 transition-all custom-scrollbar"></textarea>
                     </div>
                 </div>
                 <div class="mt-8 flex justify-end">
@@ -661,7 +661,7 @@
                     </div>
                     <div class="flex flex-col">
                         <label class="block text-[10px] font-black text-white/40 uppercase tracking-widest mb-2 px-1">Article Body</label>
-                        <textarea name="content" id="edit-news-content" rows="12" required class="rich-editor flex-1 w-full bg-white/5 rounded-2xl border-white/10 px-6 py-4 border text-white font-medium outline-none focus:ring-4 focus:ring-tawa-gold/20 custom-scrollbar"></textarea>
+                        <textarea name="content" id="edit-news-content" rows="12" class="rich-editor flex-1 w-full bg-white/5 rounded-2xl border-white/10 px-6 py-4 border text-white font-medium outline-none focus:ring-4 focus:ring-tawa-gold/20 custom-scrollbar"></textarea>
                     </div>
                 </div>
                 <div class="mt-10 flex justify-end">
@@ -731,7 +731,7 @@
                     </div>
                     <div class="flex flex-col">
                         <label class="block text-[10px] font-black text-white/40 uppercase tracking-widest mb-2 px-1">Broadcast Transmission Details</label>
-                        <textarea name="content" id="edit-ann-content" rows="12" required class="rich-editor flex-1 w-full bg-white/5 rounded-2xl border-white/10 px-6 py-4 border text-white font-medium outline-none focus:ring-4 focus:ring-tawa-gold/20 custom-scrollbar"></textarea>
+                        <textarea name="content" id="edit-ann-content" rows="12" class="rich-editor flex-1 w-full bg-white/5 rounded-2xl border-white/10 px-6 py-4 border text-white font-medium outline-none focus:ring-4 focus:ring-tawa-gold/20 custom-scrollbar"></textarea>
                     </div>
                 </div>
                 <div class="mt-10 flex justify-end">
@@ -909,8 +909,8 @@ tinymce.init({
     promotion: false,
     branding: false,
     setup: function (editor) {
-        editor.on('change', function () {
-            tinymce.triggerSave();
+        editor.on('init change keyup', function () {
+            editor.save();
         });
     }
 });
