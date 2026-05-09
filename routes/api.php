@@ -74,9 +74,11 @@ Route::get('/pages/{slug}', function ($slug) {
 
 
 Route::get('/home', function () {
+    $sliders = HomeSlider::with('destination')->where('is_active', true)->orderBy('sort_order')->get();
+    \Illuminate\Support\Facades\Log::info('Home API Sliders:', ['count' => $sliders->count(), 'data' => $sliders->toArray()]);
     return response()->json([
         'success' => true,
-        'sliders' => HomeSlider::with('destination')->where('is_active', true)->orderBy('sort_order')->get(),
+        'sliders' => $sliders,
         'about' => \App\Models\HomeAbout::first(),
         'management' => ManagementMember::orderBy('sort_order')->get(),
         'board' => BoardMember::orderBy('sort_order')->get(),
