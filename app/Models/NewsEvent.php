@@ -31,15 +31,20 @@ class NewsEvent extends Model
     public function getImageAttribute($value)
     {
         if (!$value) return null;
-        $value = preg_replace('#^https?://[^/]+#', '', $value);
+        
+        // Clean path
+        $clean = preg_replace('/^\/?(storage\/|assets-media\/)+/', '', $value);
+        
+        // If it's a direct URL (e.g. unsplash), return it
+        if (str_starts_with($value, 'http')) return $value;
 
-        // Static frontend images shouldn't be proxied
-        if (str_starts_with(ltrim($value, '/'), 'images/')) {
-            return url(ltrim($value, '/'));
+        // Static frontend images
+        if (str_starts_with(ltrim($clean, '/'), 'images/')) {
+            return url(ltrim($clean, '/'));
         }
         
-        $value = preg_replace('/^\/?(storage\/|assets-media\/)+/', '', $value);
-        return url('assets-media/' . ltrim($value, '/'));
+        // Use direct storage URL for performance (bypasses PHP proxy)
+        return url('storage/' . ltrim($clean, '/'));
     }
 
     public function destination()

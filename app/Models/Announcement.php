@@ -29,9 +29,10 @@ class Announcement extends Model
         
         if (!$value) return null;
         
-        $value = preg_replace('#^https?://[^/]+#', '', $value);
-        $value = preg_replace('/^\/?(storage\/|assets-media\/)+/', '', $value);
-        return url('assets-media/' . ltrim($value, '/'));
+        $clean = preg_replace('/^\/?(storage\/|assets-media\/)+/', '', $value);
+        if (str_starts_with($value, 'http')) return $value;
+        
+        return url('storage/' . ltrim($clean, '/'));
     }
     public function destination()
     {
