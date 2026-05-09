@@ -360,12 +360,16 @@
                             <option value="Wildlife" class="bg-[#1A2A1B]">Wildlife</option>
                         </select>
                     </div>
-                    <div>
+                    <div class="md:col-span-3">
                         <label class="block text-[10px] font-black text-white/40 uppercase tracking-widest mb-1.5 px-1">Source Visual</label>
                         <input type="file" name="image" required onchange="previewImage(this, 'photo-preview')" class="w-full text-xs text-white/40 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-[10px] file:font-black file:bg-white/5 file:text-white hover:file:bg-white/10 cursor-pointer">
-                        <div id="photo-preview" class="mt-4 hidden aspect-square rounded-xl overflow-hidden border border-white/10 bg-white/5 shadow-2xl">
+                        <div id="photo-preview" class="mt-4 hidden aspect-square rounded-xl overflow-hidden border border-white/10 bg-white/5 shadow-2xl w-48 h-48">
                             <img src="" class="w-full h-full object-cover">
                         </div>
+                    </div>
+                    <div class="md:col-span-3">
+                        <label class="block text-[10px] font-black text-white/40 uppercase tracking-widest mb-1.5 px-1">Description (Optional)</label>
+                        <textarea name="description" id="photo-description-create" rows="4" class="rich-editor w-full bg-white/5 rounded-xl border-white/10 px-4 py-3 border text-white outline-none focus:ring-4 focus:ring-tawa-gold/10 transition-all custom-scrollbar"></textarea>
                     </div>
                 </div>
                 <div class="mt-8 flex justify-between items-center bg-white/5 p-6 rounded-2xl border border-white/5">
@@ -461,6 +465,10 @@
                         <div id="video-preview" class="mt-2 hidden aspect-video rounded-xl overflow-hidden border border-white/10 bg-white/5 h-24 shadow-2xl">
                             <img src="" class="w-full h-full object-cover">
                         </div>
+                    </div>
+                    <div class="md:col-span-2">
+                        <label class="block text-[10px] font-black text-white/40 uppercase tracking-widest mb-1.5 px-1">Description (Optional)</label>
+                        <textarea name="description" id="video-description-create" rows="4" class="rich-editor w-full bg-white/5 rounded-xl border-white/10 px-4 py-3 border text-white outline-none focus:ring-4 focus:ring-tawa-gold/10 transition-all custom-scrollbar"></textarea>
                     </div>
                 </div>
                 <div class="mt-8 flex justify-end">
@@ -767,6 +775,10 @@
                         <label class="block text-[10px] font-black text-white/40 uppercase tracking-[0.2em] mb-2 px-1">Replace Image (Optional)</label>
                         <input type="file" name="image" class="w-full text-white/40 file:mr-4 file:py-2.5 file:px-6 file:rounded-xl file:border-0 file:text-[10px] file:font-black file:bg-tawa-gold file:text-tawa-green hover:file:bg-white hover:file:text-tawa-green cursor-pointer transition-all">
                     </div>
+                    <div>
+                        <label class="block text-[10px] font-black text-white/40 uppercase tracking-[0.2em] mb-2 px-1">Description (Optional)</label>
+                        <textarea name="description" id="edit-photo-description" rows="4" class="rich-editor w-full bg-white/5 border border-white/10 rounded-2xl px-5 py-4 text-white font-bold outline-none focus:border-tawa-gold/50 transition-all custom-scrollbar"></textarea>
+                    </div>
                     <label class="flex items-center gap-4 cursor-pointer group p-4 rounded-2xl bg-white/5 border border-white/5 hover:border-tawa-gold/20 transition-all">
                         <input type="checkbox" name="is_featured" id="edit-photo-featured" value="1" class="w-6 h-6 rounded-lg border-white/10 bg-black text-tawa-gold focus:ring-tawa-gold/50">
                         <div>
@@ -820,6 +832,10 @@
                             <div class="h-px flex-1 bg-white/5"></div>
                         </div>
                         <input type="file" name="video_file" class="w-full text-white/40 file:mr-4 file:py-2.5 file:px-6 file:rounded-xl file:border-0 file:text-[10px] file:font-black file:bg-white/5 file:text-white hover:file:bg-white/10 cursor-pointer transition-all">
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-black text-white/40 uppercase tracking-[0.2em] mb-2 px-1">Description (Optional)</label>
+                        <textarea name="description" id="edit-video-description" rows="4" class="rich-editor w-full bg-white/5 border border-white/10 rounded-2xl px-5 py-4 text-white font-bold outline-none focus:border-tawa-gold/50 transition-all custom-scrollbar"></textarea>
                     </div>
                     <button type="submit" class="w-full bg-tawa-gold text-tawa-green font-black py-5 rounded-2xl shadow-2xl hover:shadow-tawa-gold/20 transition-all active:scale-[0.98] uppercase tracking-[0.2em] text-xs">Update Resource</button>
                 </form>
@@ -1016,6 +1032,44 @@ function openEditAnnouncement(item) {
         preview.classList.add('hidden');
     }
     
+    modal.classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
+}
+
+function openEditPhoto(photo) {
+    const modal = document.getElementById('edit-photo-modal');
+    const form = document.getElementById('edit-photo-form');
+    
+    form.action = `/admin/media-centre/photos/${photo.id}`;
+    document.getElementById('edit-photo-title').value = photo.title || '';
+    document.getElementById('edit-photo-category').value = photo.category || '';
+    document.getElementById('edit-photo-featured').checked = photo.is_featured;
+    
+    if (tinymce.get('edit-photo-description')) {
+        tinymce.get('edit-photo-description').setContent(photo.description || '');
+    } else {
+        document.getElementById('edit-photo-description').value = photo.description || '';
+    }
+
+    modal.classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
+}
+
+function openEditVideo(video) {
+    const modal = document.getElementById('edit-video-modal');
+    const form = document.getElementById('edit-video-form');
+    
+    form.action = `/admin/media-centre/videos/${video.id}`;
+    document.getElementById('edit-video-title').value = video.title || '';
+    document.getElementById('edit-video-category').value = video.category || '';
+    document.getElementById('edit-video-url').value = video.video_url || '';
+    
+    if (tinymce.get('edit-video-description')) {
+        tinymce.get('edit-video-description').setContent(video.description || '');
+    } else {
+        document.getElementById('edit-video-description').value = video.description || '';
+    }
+
     modal.classList.remove('hidden');
     document.body.style.overflow = 'hidden';
 }
