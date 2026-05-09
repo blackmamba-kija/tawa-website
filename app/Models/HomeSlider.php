@@ -24,14 +24,14 @@ class HomeSlider extends Model
     public function getImagePathAttribute($value)
     {
         if (!$value) return null;
-        $value = str_replace(['/storage/', 'storage/'], '', $value);
-        return '/assets-media/' . ltrim($value, '/');
+        $clean = ltrim(str_replace(['/storage/', 'storage/'], '', $value), '/');
+        return url('storage/' . $clean);
     }
 
     public function getVideoPathAttribute($value)
     {
         if (!$value) return null;
-        $value = str_replace(['/storage/', 'storage/'], '', $value);
-        return '/assets-media/' . ltrim($value, '/');
+        $clean = ltrim(str_replace(['/storage/', 'storage/'], '', $value), '/');
+        return url('storage/' . $clean);
     }
 }

@@ -74,6 +74,9 @@ Route::get('/pages/{slug}', function ($slug) {
 
 
 Route::get('/home', function () {
+    // Select only necessary fields for performance
+    $newsFields = ['id', 'title', 'slug', 'category', 'date', 'image', 'is_published', 'is_featured', 'destination_id', 'show_on_main', 'created_at'];
+    
     return response()->json([
         'success' => true,
         'sliders' => HomeSlider::with('destination')->where('is_active', true)->orderBy('sort_order')->get(),
@@ -95,7 +98,12 @@ Route::get('/home', function () {
                 $q->whereNull('destination_id')
                   ->orWhere('show_on_main', true);
             })
-            ->latest()->take(3)->get(),
+            ->latest()->take(3)->get()
+            ->map(function($item) {
+                $item->summary = Str::limit(strip_tags($item->content), 160);
+                unset($item->content);
+                return $item;
+            }),
         // Exclusive Safaris
         'featured_destinations' => Destination::where('is_active', true)
             ->where(function($q) {
@@ -193,13 +201,21 @@ Route::get('/news', function (Request $request) {
 });
 
 Route::get('/news/latest', function () {
-    return response()->json(NewsEvent::where('is_published', true)
+    $news = NewsEvent::where('is_published', true)
         ->where('status', 'published')
         ->where(function($q) {
             $q->whereNull('destination_id')
               ->orWhere('show_on_main', true);
         })
-        ->latest()->take(6)->get());
+        ->latest()->take(6)->get();
+
+    // Attach plain text summary for fast loading
+    foreach ($news as $item) {
+        $item->summary = Str::limit(strip_tags($item->content), 160);
+        unset($item->content); // Exclude heavy HTML
+    }
+    
+    return response()->json($news);
 });
 
 Route::get('/news/{slug}', function ($slug) {

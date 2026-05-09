@@ -223,27 +223,68 @@ require __DIR__.'/auth.php';
 
 // Fallback Storage & Public Asset Serving
 Route::get('/assets-media/{path}', function ($path) {
+    // 1. Quick cleanup
     $cleanPath = ltrim(preg_replace('/^\/?(storage\/|assets-media\/)+/', '', $path), '/');
-    $sub = ['destinations', 'tours', 'news', 'announcements', 'gallery', 'videos', 'thumbnails', 'navbar', 'footer', 'sliders', 'about', 'board', 'management', 'zones'];
+    
+    // 2. Check Cache first to avoid expensive file_exists checks
+    $cacheKey = 'asset_path_' . md5($cleanPath);
+    if ($cachedFile = \Illuminate\Support\Facades\Cache::get($cacheKey)) {
+        if (file_exists($cachedFile)) {
+            return response()->file($cachedFile, [
+                'Cache-Control' => 'public, max-age=31536000',
+                'X-Asset-Source' => 'cache'
+            ]);
+        }
+    }
+
+    // 3. Known subdirectories ordered by common usage
+    $sub = ['news', 'announcements', 'sliders', 'gallery', 'destinations', 'tours', 'thumbnails', 'videos', 'navbar', 'footer', 'about', 'board', 'management', 'zones'];
+    
+    // 4. Candidates in priority order
     $candidates = [
-        storage_path("app/public/" . $cleanPath),
         public_path("storage/" . $cleanPath),
+        storage_path("app/public/" . $cleanPath),
         public_path($cleanPath),
-        public_path("assets-media/" . $cleanPath),
     ];
+    
+    // 5. Subfolder fallback for bare hashed filenames (no / in path)
     if (!str_contains($cleanPath, '/')) {
         foreach ($sub as $s) {
             $candidates[] = storage_path("app/public/$s/$cleanPath");
             $candidates[] = public_path("storage/$s/$cleanPath");
         }
     }
+
+    // 6. Find the file
     $file = null;
     foreach ($candidates as $c) {
         if (file_exists($c) && !is_dir($c)) {
             $file = $c;
+            // Cache the result for 24 hours
+            \Illuminate\Support\Facades\Cache::put($cacheKey, $file, now()->addDay());
             break;
         }
     }
+
+    if (!$file) {
+        // Final fallback: basename match in all subdirs (slowest, but catches mismatched paths)
+        $basename = basename($cleanPath);
+        foreach ($sub as $s) {
+            $searchPath = storage_path("app/public/$s/$basename");
+            if (file_exists($searchPath)) {
+                $file = $searchPath;
+                \Illuminate\Support\Facades\Cache::put($cacheKey, $file, now()->addDay());
+                break;
+            }
+        }
+    }
+
     if (!$file) abort(404);
-    return response()->file($file, ['Cache-Control' => 'public, max-age=31536000', 'Access-Control-Allow-Origin' => '*']);
+
+    // 7. Serve the file
+    return response()->file($file, [
+        'Cache-Control' => 'public, max-age=31536000',
+        'Access-Control-Allow-Origin' => '*',
+        'X-Asset-Source' => 'disk'
+    ]);
 })->where('path', '.*');
