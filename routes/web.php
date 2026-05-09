@@ -312,7 +312,7 @@ Route::middleware(['auth', 'verified'])->prefix('admin')->name('admin.')->group(
                 $tables = [
                     'news_events', 'announcements', 'publications', 
                     'destinations', 'media_photos', 'media_videos', 
-                    'destination_gallery', 'testimonials'
+                    'destination_gallery', 'testimonials', 'home_sliders'
                 ];
 
                 foreach ($tables as $t) {
@@ -342,6 +342,19 @@ Route::middleware(['auth', 'verified'])->prefix('admin')->name('admin.')->group(
                                 // Show on Main column
                                 if (!\Illuminate\Support\Facades\Schema::hasColumn($t, 'show_on_main') && in_array($t, ['news_events', 'announcements', 'publications'])) {
                                     $table->boolean('show_on_main')->default(false);
+                                }
+
+                                // Slider Link Extensions
+                                if ($t === 'home_sliders') {
+                                    if (!\Illuminate\Support\Facades\Schema::hasColumn($t, 'link_text')) {
+                                        $table->string('link_text')->nullable();
+                                    }
+                                    if (!\Illuminate\Support\Facades\Schema::hasColumn($t, 'link_2')) {
+                                        $table->string('link_2')->nullable();
+                                    }
+                                    if (!\Illuminate\Support\Facades\Schema::hasColumn($t, 'link_2_text')) {
+                                        $table->string('link_2_text')->nullable();
+                                    }
                                 }
                             });
                             $report[] = "SUCCESS: Checked/Updated columns for table '$t'.";

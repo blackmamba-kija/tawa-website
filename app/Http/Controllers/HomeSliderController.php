@@ -32,6 +32,9 @@ class HomeSliderController extends Controller
                 'title'       => $request->title,
                 'subtitle'    => $request->subtitle,
                 'link'        => $request->link,
+                'link_text'   => $request->link_text,
+                'link_2'      => $request->link_2,
+                'link_2_text' => $request->link_2_text,
                 'destination_id' => $request->destination_id,
                 'sort_order'  => HomeSlider::count(),
             ]);
@@ -51,6 +54,9 @@ class HomeSliderController extends Controller
                 'title'      => $request->title,
                 'subtitle'   => $request->subtitle,
                 'link'       => $request->link,
+                'link_text'  => $request->link_text,
+                'link_2'     => $request->link_2,
+                'link_2_text'=> $request->link_2_text,
                 'destination_id' => $request->destination_id,
                 'sort_order' => HomeSlider::count(),
             ]);
@@ -71,6 +77,9 @@ class HomeSliderController extends Controller
                 'title'      => $request->title,
                 'subtitle'   => $request->subtitle,
                 'link'       => $request->link,
+                'link_text'  => $request->link_text,
+                'link_2'     => $request->link_2,
+                'link_2_text'=> $request->link_2_text,
                 'destination_id' => $request->destination_id,
                 'sort_order' => HomeSlider::count(),
             ]);
@@ -85,6 +94,9 @@ class HomeSliderController extends Controller
             'title'          => 'nullable|string|max:255',
             'subtitle'       => 'nullable|string|max:255',
             'link'           => 'nullable|string',
+            'link_text'      => 'nullable|string',
+            'link_2'         => 'nullable|string',
+            'link_2_text'    => 'nullable|string',
             'destination_id' => 'nullable|exists:destinations,id',
             'youtube_url'    => 'nullable|url',
         ]);

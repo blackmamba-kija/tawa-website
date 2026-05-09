@@ -70,6 +70,28 @@
                         </select>
                     </div>
 
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-[10px] font-black text-white/40 uppercase tracking-widest mb-3 px-1">Primary Button Text</label>
+                            <input type="text" name="link_text" class="w-full bg-white/5 rounded-2xl border-white/10 px-6 py-4 border text-white outline-none focus:ring-4 focus:ring-tawa-gold/10 transition-all font-bold placeholder-white/10" placeholder="e.g. Explore Now">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-black text-white/40 uppercase tracking-widest mb-3 px-1">Primary Button Link</label>
+                            <input type="text" name="link" class="w-full bg-white/5 rounded-2xl border-white/10 px-6 py-4 border text-white outline-none focus:ring-4 focus:ring-tawa-gold/10 transition-all font-bold placeholder-white/10" placeholder="e.g. /destinations">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-[10px] font-black text-white/40 uppercase tracking-widest mb-3 px-1">Secondary Button Text</label>
+                            <input type="text" name="link_2_text" class="w-full bg-white/5 rounded-2xl border-white/10 px-6 py-4 border text-white outline-none focus:ring-4 focus:ring-tawa-gold/10 transition-all font-bold placeholder-white/10" placeholder="e.g. Watch Video">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-black text-white/40 uppercase tracking-widest mb-3 px-1">Secondary Button Link</label>
+                            <input type="text" name="link_2" class="w-full bg-white/5 rounded-2xl border-white/10 px-6 py-4 border text-white outline-none focus:ring-4 focus:ring-tawa-gold/10 transition-all font-bold placeholder-white/10" placeholder="e.g. #video">
+                        </div>
+                    </div>
+
                     {{-- Local Asset Loaders --}}
                     <div id="imageField">
                         <label class="block text-[10px] font-black text-white/40 uppercase tracking-widest mb-3 px-1">Visual Ingestion (Photo)</label>
@@ -153,12 +175,17 @@
                         <p class="text-[9px] text-blue-400 font-bold mt-4 uppercase tracking-tighter truncate opacity-60">{{ basename($slider->video_path) }}</p>
                     @endif
 
-                    @if($slider->destination_id)
-                        <div class="mt-4 flex items-center gap-2">
-                             <div class="w-2 h-2 rounded-full bg-tawa-gold"></div>
-                             <span class="text-[10px] font-black text-tawa-gold uppercase tracking-widest">Linked to {{ $slider->destination->name }}</span>
                         </div>
                     @endif
+
+                    <div class="mt-4 flex flex-wrap gap-3">
+                        @if($slider->link)
+                            <span class="px-3 py-1 bg-white/10 rounded-lg text-[9px] font-bold text-white/60 uppercase tracking-widest border border-white/10">Link 1: {{ $slider->link_text ?? 'Action' }}</span>
+                        @endif
+                        @if($slider->link_2)
+                            <span class="px-3 py-1 bg-white/10 rounded-lg text-[9px] font-bold text-white/60 uppercase tracking-widest border border-white/10">Link 2: {{ $slider->link_2_text ?? 'Action' }}</span>
+                        @endif
+                    </div>
                 </div>
                 <div class="mt-10 flex items-center justify-between">
                     <div class="flex gap-2">
@@ -225,9 +252,30 @@
                             <label class="block text-[10px] font-black text-white/40 uppercase tracking-widest mb-1.5 px-1">YouTube URL</label>
                             <input type="url" name="youtube_url" id="edit-slider-youtube" class="w-full bg-white/5 rounded-2xl border-white/10 px-6 py-4 border text-white outline-none focus:ring-4 focus:ring-red-500/10 transition-all font-bold">
                         </div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-[10px] font-black text-white/40 uppercase tracking-widest mb-1.5 px-1">Link 1 Text</label>
+                                <input type="text" name="link_text" id="edit-slider-link-text" class="w-full bg-white/5 rounded-2xl border-white/10 px-6 py-4 border text-white outline-none focus:ring-4 focus:ring-tawa-gold/10 transition-all font-bold">
+                            </div>
+                            <div>
+                                <label class="block text-[10px] font-black text-white/40 uppercase tracking-widest mb-1.5 px-1">Link 1 URL</label>
+                                <input type="text" name="link" id="edit-slider-link" class="w-full bg-white/5 rounded-2xl border-white/10 px-6 py-4 border text-white outline-none focus:ring-4 focus:ring-tawa-gold/10 transition-all font-bold">
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-[10px] font-black text-white/40 uppercase tracking-widest mb-1.5 px-1">Link 2 Text</label>
+                                <input type="text" name="link_2_text" id="edit-slider-link-2-text" class="w-full bg-white/5 rounded-2xl border-white/10 px-6 py-4 border text-white outline-none focus:ring-4 focus:ring-tawa-gold/10 transition-all font-bold">
+                            </div>
+                            <div>
+                                <label class="block text-[10px] font-black text-white/40 uppercase tracking-widest mb-1.5 px-1">Link 2 URL</label>
+                                <input type="text" name="link_2" id="edit-slider-link-2" class="w-full bg-white/5 rounded-2xl border-white/10 px-6 py-4 border text-white outline-none focus:ring-4 focus:ring-tawa-gold/10 transition-all font-bold">
+                            </div>
+                        </div>
                         <div class="pt-4">
-                            <label class="block text-[10px] font-black text-white/40 uppercase tracking-widest mb-4">Replace Visual (Optional)</label>
+                            <label class="block text-[10px] font-black text-white/40 uppercase tracking-widest mb-4" id="edit-visual-label">Replace Visual (Optional)</label>
                             <input type="file" name="image_path" id="edit-image-input" class="w-full text-xs text-white/40 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-[10px] file:font-black file:bg-white/5 file:text-white" accept="image/*">
+                            <input type="file" name="video_path" id="edit-video-input-file" class="hidden w-full text-xs text-white/40 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-[10px] file:font-black file:bg-white/5 file:text-white" accept="video/*">
                         </div>
                     </div>
                 </div>
@@ -249,13 +297,33 @@ function openEditSlider(slider) {
     document.getElementById('edit-slider-subtitle').value = slider.subtitle || '';
     document.getElementById('edit-slider-destination').value = slider.destination_id || '';
     
+    document.getElementById('edit-slider-link').value = slider.link || '';
+    document.getElementById('edit-slider-link-text').value = slider.link_text || '';
+    document.getElementById('edit-slider-link-2').value = slider.link_2 || '';
+    document.getElementById('edit-slider-link-2-text').value = slider.link_2_text || '';
+    
     const ytCont = document.getElementById('edit-youtube-container');
     const ytInput = document.getElementById('edit-slider-youtube');
+    const imgInp = document.getElementById('edit-image-input');
+    const vidInp = document.getElementById('edit-video-input-file');
+    const visLab = document.getElementById('edit-visual-label');
+
     if (slider.type === 'youtube') {
         ytCont.classList.remove('hidden');
         ytInput.value = slider.youtube_url || '';
+        imgInp.classList.remove('hidden');
+        vidInp.classList.add('hidden');
+        visLab.textContent = 'Replace Poster Image (Optional)';
+    } else if (slider.type === 'video') {
+        ytCont.classList.add('hidden');
+        imgInp.classList.add('hidden');
+        vidInp.classList.remove('hidden');
+        visLab.textContent = 'Replace Video File (Optional)';
     } else {
         ytCont.classList.add('hidden');
+        imgInp.classList.remove('hidden');
+        vidInp.classList.add('hidden');
+        visLab.textContent = 'Replace Photo (Optional)';
     }
 
     modal.classList.remove('hidden');
