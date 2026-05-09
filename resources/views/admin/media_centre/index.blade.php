@@ -896,7 +896,7 @@
 </div>
 
 @push('scripts')
-<script src="https://cdn.tiny.cloud/1/no-api-key/tinymce/6/tinymce.min.js" referrerpolicy="origin"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/tinymce/6.8.2/tinymce.min.js" referrerpolicy="origin"></script>
 <script>
 tinymce.init({
     selector: '.rich-editor',
@@ -905,7 +905,6 @@ tinymce.init({
     skin: 'oxide-dark',
     content_css: 'dark',
     height: 400,
-    base_url: '/tinymce', // Fallback if needed
     promotion: false,
     branding: false,
     setup: function (editor) {
