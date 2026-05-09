@@ -174,10 +174,12 @@
                     @elseif($slider->type === 'video' && $slider->video_path)
                         <p class="text-[9px] text-blue-400 font-bold mt-4 uppercase tracking-tighter truncate opacity-60">{{ basename($slider->video_path) }}</p>
                     @endif
-
+                    @if($slider->destination_id)
+                        <div class="mt-4 flex items-center gap-2">
+                             <div class="w-2 h-2 rounded-full bg-tawa-gold"></div>
+                             <span class="text-[10px] font-black text-tawa-gold uppercase tracking-widest">Linked to {{ $slider->destination->name }}</span>
                         </div>
                     @endif
-
                     <div class="mt-4 flex flex-wrap gap-3">
                         @if($slider->link)
                             <span class="px-3 py-1 bg-white/10 rounded-lg text-[9px] font-bold text-white/60 uppercase tracking-widest border border-white/10">Link 1: {{ $slider->link_text ?? 'Action' }}</span>
