@@ -145,10 +145,9 @@
             <div class="p-6 grid grid-cols-1 md:grid-cols-4 gap-6">
                 @foreach($board as $member)
                     @php
+                        // The accessor returns a full URL (https://...) or null
                         $displayImage = $member->image_path;
-                        if ($displayImage && !str_starts_with($displayImage, 'http')) {
-                            $displayImage = (str_starts_with($displayImage, '/') ? '' : '/') . $displayImage;
-                        }
+                        // getRawOriginal gives us the raw stored path for the form submit
                     @endphp
                     <div class="border border-white/10 rounded-xl p-6 flex flex-col items-center transition-all hover:border-yellow-400/30" style="background:rgba(255,255,255,0.04)">
                         <div class="relative mb-4">
@@ -257,10 +256,8 @@
                         <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
                             @foreach($members as $member)
                                 @php
+                                    // The accessor returns a full URL (https://...) or null
                                     $displayMImage = $member->image_path;
-                                    if ($displayMImage && !str_starts_with($displayMImage, 'http')) {
-                                        $displayMImage = (str_starts_with($displayMImage, '/') ? '' : '/') . $displayMImage;
-                                    }
                                 @endphp
                                 <div class="border border-white/10 rounded-xl p-6 flex flex-col items-center transition-all hover:border-green-400/30" style="background:rgba(255,255,255,0.04)">
                                     <div class="relative mb-4">
@@ -344,10 +341,18 @@
 
             @foreach($categories as $label => $default)
                 @php
-                    $displayImg = $navbarSettings[$label] ?? $default;
-                    if ($displayImg && !str_starts_with($displayImg, 'http') && !str_starts_with($displayImg, '/images/')) {
-                        $displayImg = preg_replace('/^\\/?(storage\\/|assets-media\\/)+/', '', $displayImg);
-                        $displayImg = '/assets-media/' . ltrim($displayImg, '/');
+                    // Get the stored image: accessor returns /assets-media/... path
+                    $rawImg = $navbarSettings[$label] ?? null;
+                    if ($rawImg) {
+                        // Already has /assets-media/ prefix from model accessor - just ensure it's absolute
+                        if (str_starts_with($rawImg, '/assets-media/') || str_starts_with($rawImg, 'http')) {
+                            $displayImg = $rawImg;
+                        } else {
+                            $clean = preg_replace('/^\/?(storage\/|assets-media\/)+/', '', $rawImg);
+                            $displayImg = '/assets-media/' . ltrim($clean, '/');
+                        }
+                    } else {
+                        $displayImg = $default;
                     }
                 @endphp
                 <div class="p-6 rounded-2xl border border-white/10 hover:border-yellow-400/30 transition-all group" style="background:rgba(255,255,255,0.04)">

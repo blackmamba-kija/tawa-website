@@ -84,6 +84,8 @@ class AboutPageController extends Controller
         ]);
         
         if ($request->hasFile('org_structure_image')) {
+            $aboutDir = storage_path('app/public/about');
+            if (!file_exists($aboutDir)) mkdir($aboutDir, 0775, true);
             $path = $request->file('org_structure_image')->store('about', 'public');
             $data['org_structure_image'] = $path;
         }
@@ -108,6 +110,8 @@ class AboutPageController extends Controller
         ]);
         
         if ($request->hasFile('image')) {
+            $boardDir = storage_path('app/public/board');
+            if (!file_exists($boardDir)) mkdir($boardDir, 0775, true);
             $path = $request->file('image')->store('board', 'public');
             $data['image_path'] = $path;
         }
@@ -157,7 +161,17 @@ class AboutPageController extends Controller
     public function addManagementMember(Request $request)
     {
         $request->validate(['name' => 'required', 'role' => 'required', 'category' => 'required']);
-        $path = $request->hasFile('image') ? $request->file('image')->store('management', 'public') : null;
+        
+        $path = null;
+        if ($request->hasFile('image')) {
+            // Ensure the management directory exists
+            $managementDir = storage_path('app/public/management');
+            if (!file_exists($managementDir)) {
+                mkdir($managementDir, 0775, true);
+            }
+            $path = $request->file('image')->store('management', 'public');
+        }
+        
         $member = ManagementMember::create([
             'name' => $request->name,
             'role' => $request->role,
@@ -189,6 +203,11 @@ class AboutPageController extends Controller
         if ($request->hasFile('image')) {
             if ($member->getRawOriginal('image_path')) {
                 Storage::disk('public')->delete($member->getRawOriginal('image_path'));
+            }
+            // Ensure the management directory exists
+            $managementDir = storage_path('app/public/management');
+            if (!file_exists($managementDir)) {
+                mkdir($managementDir, 0775, true);
             }
             $path = $request->file('image')->store('management', 'public');
             $data['image_path'] = $path;
@@ -262,7 +281,19 @@ class AboutPageController extends Controller
 
             if ($request->hasFile('bg_image')) {
                 $file = $request->file('bg_image');
-                $fileName = time() . '_' . $file->getClientOriginalName();
+                
+                // Ensure the navbar storage directory exists before writing
+                $navbarDir = storage_path('app/public/navbar');
+                if (!file_exists($navbarDir)) {
+                    mkdir($navbarDir, 0775, true);
+                }
+                
+                // Delete old image if it exists
+                if ($setting->getRawOriginal('bg_image')) {
+                    Storage::disk('public')->delete($setting->getRawOriginal('bg_image'));
+                }
+                
+                $fileName = time() . '_' . preg_replace('/[^a-zA-Z0-9._-]/', '_', $file->getClientOriginalName());
                 $file->storeAs('public/navbar', $fileName);
                 $setting->bg_image = 'navbar/' . $fileName;
                 $setting->save();

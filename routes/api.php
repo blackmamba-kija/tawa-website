@@ -19,6 +19,15 @@ use App\Http\Controllers\Api\SearchController;
 
 Route::get('/search', [SearchController::class, 'search']);
 
+// Public Navbar Settings (must be before auth middleware group to avoid 401 for unauthenticated users)
+Route::get('/navbar-settings', function() {
+    try {
+        return response()->json(\App\Models\NavbarSetting::all()->pluck('bg_image', 'label'));
+    } catch (\Throwable $e) {
+        return response()->json([]);
+    }
+});
+
 Route::post('/login', [ApiAuthController::class, 'login']);
 
 Route::middleware('auth:sanctum')->group(function () {
@@ -44,24 +53,11 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('/publications', [\App\Http\Controllers\PublicationController::class, 'apiStore']);
     Route::delete('/publications/{id}', [\App\Http\Controllers\PublicationController::class, 'apiDestroy']);
 
-    // Navbar Settings
-    Route::get('/navbar-settings', function() {
-        try {
-            return response()->json(\App\Models\NavbarSetting::all()->pluck('bg_image', 'label'));
-        } catch (\Throwable $e) {
-            return response()->json([]);
-        }
-    });
+    // Navbar Settings (update only - GET is public above)
     Route::post('/navbar-settings/update', [\App\Http\Controllers\AboutPageController::class, 'updateNavbarSettings']);
 });
 
-Route::get('/navbar-settings', function() {
-    try {
-        return response()->json(\App\Models\NavbarSetting::all()->pluck('bg_image', 'label'));
-    } catch (\Throwable $e) {
-        return response()->json([]);
-    }
-});
+// (public /navbar-settings moved to top of file)
 
 // Dummy pages route to prevent frontend 404s
 Route::get('/pages/{slug}', function ($slug) {
