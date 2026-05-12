@@ -163,7 +163,7 @@ Route::middleware(['auth', 'verified'])->prefix('admin')->name('admin.')->group(
 
         Route::get('/fix-permissions', function () {
             try {
-                $dirs = ['news', 'destinations', 'tours', 'sliders', 'about', 'board', 'footer', 'assets-media'];
+                $dirs = ['news', 'destinations', 'tours', 'sliders', 'about', 'board', 'footer', 'management', 'navbar', 'gallery', 'zones', 'publications', 'announcements'];
                 foreach ($dirs as $d) {
                     $path = storage_path('app/public/' . $d);
                     if (!file_exists($path)) @mkdir($path, 0777, true);
