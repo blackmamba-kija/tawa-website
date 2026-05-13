@@ -282,19 +282,14 @@ class AboutPageController extends Controller
             if ($request->hasFile('bg_image')) {
                 $file = $request->file('bg_image');
                 
-                // Ensure the navbar storage directory exists before writing
-                $navbarDir = storage_path('app/public/navbar');
-                if (!file_exists($navbarDir)) {
-                    mkdir($navbarDir, 0775, true);
-                }
-                
                 // Delete old image if it exists
                 if ($setting->getRawOriginal('bg_image')) {
                     Storage::disk('public')->delete($setting->getRawOriginal('bg_image'));
                 }
                 
                 $fileName = time() . '_' . preg_replace('/[^a-zA-Z0-9._-]/', '_', $file->getClientOriginalName());
-                $file->storeAs('public/navbar', $fileName);
+                // Use 'public' disk explicitly to ensure it goes to storage/app/public/navbar
+                $file->storeAs('navbar', $fileName, 'public');
                 $setting->bg_image = 'navbar/' . $fileName;
                 $setting->save();
             }
