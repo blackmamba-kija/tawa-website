@@ -70,6 +70,7 @@ class MediaCentreController extends Controller
                 'title' => $item->newsEvent->title ?? 'News Image',
                 'category' => 'News',
                 'source_type' => 'news_gallery',
+                'is_featured' => false,
                 'created_at' => $item->created_at
             ];
         }))->sortByDesc('created_at');
