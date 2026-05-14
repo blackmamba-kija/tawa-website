@@ -117,20 +117,32 @@ class MediaCentreController extends Controller
         $data['show_on_main'] = $request->boolean('show_on_main');
 
         if ($request->hasFile('image')) {
-            $imageFiles = $request->file('image');
-            if (is_array($imageFiles)) {
-                // Take first as primary
-                $data['image'] = $imageFiles[0]->isValid() ? $imageFiles[0]->store('news', 'public') : null;
-                // Rest go to gallery
-                $extraImages = array_slice($imageFiles, 1);
-            } else {
-                $data['image'] = $imageFiles->isValid() ? $imageFiles->store('news', 'public') : null;
+            $rawFiles = $request->file('image');
+            $allFiles = [];
+            
+            // Flatten nested arrays if they exist (happens with multiple inputs + multiple attribute)
+            $iterator = new \RecursiveIteratorIterator(new \RecursiveArrayIterator(is_array($rawFiles) ? $rawFiles : [$rawFiles]));
+            foreach ($iterator as $file) {
+                if ($file instanceof \Illuminate\Http\UploadedFile) {
+                    $allFiles[] = $file;
+                }
+            }
+
+            if (count($allFiles) > 0) {
+                // First file is the primary featured image
+                $primary = $allFiles[0];
+                if ($primary->isValid()) {
+                    $data['image'] = $primary->store('news', 'public');
+                }
+                
+                // All other files go to gallery
+                $extraImages = array_slice($allFiles, 1);
             }
         }
 
         $news = NewsEvent::create($data);
 
-        // Handle Extra images from primary input
+        // Process Extra images
         if (isset($extraImages) && count($extraImages) > 0) {
             foreach ($extraImages as $file) {
                 if ($file->isValid()) {
@@ -176,18 +188,36 @@ class MediaCentreController extends Controller
         ]);
 
         if ($request->hasFile('image')) {
-            $files = is_array($request->file('image')) ? $request->file('image') : [$request->file('image')];
+            $rawFiles = $request->file('image');
+            $allFiles = [];
             
-            if ($news->getRawOriginal('image')) {
-                Storage::disk('public')->delete($news->getRawOriginal('image'));
+            // Flatten nested arrays if they exist
+            $iterator = new \RecursiveIteratorIterator(new \RecursiveArrayIterator(is_array($rawFiles) ? $rawFiles : [$rawFiles]));
+            foreach ($iterator as $file) {
+                if ($file instanceof \Illuminate\Http\UploadedFile) {
+                    $allFiles[] = $file;
+                }
             }
-            $data['image'] = $files[0]->store('news', 'public');
 
-            // Additional files go to gallery
-            $extraImages = array_slice($files, 1);
-            foreach ($extraImages as $file) {
-                $path = $file->store('news/gallery', 'public');
-                $news->gallery()->create(['image_path' => $path]);
+            if (count($allFiles) > 0) {
+                if ($news->getRawOriginal('image')) {
+                    Storage::disk('public')->delete($news->getRawOriginal('image'));
+                }
+                
+                // First file is the primary featured image
+                $primary = $allFiles[0];
+                if ($primary->isValid()) {
+                    $data['image'] = $primary->store('news', 'public');
+                }
+                
+                // All other files go to gallery
+                $extraImages = array_slice($allFiles, 1);
+                foreach ($extraImages as $file) {
+                    if ($file->isValid()) {
+                        $path = $file->store('news/gallery', 'public');
+                        $news->gallery()->create(['image_path' => $path]);
+                    }
+                }
             }
         }
 

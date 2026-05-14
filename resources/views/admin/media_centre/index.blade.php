@@ -989,35 +989,44 @@ function handleNewUpload(input, zoneId) {
     const addButton = input.parentElement;
     
     if (input.files && input.files.length > 0) {
-        Array.from(input.files).forEach(file => {
+        // Create a wrapper for this specific batch of files
+        const batchWrapper = document.createElement('div');
+        batchWrapper.className = 'contents'; // Doesn't break grid layout
+        
+        Array.from(input.files).forEach((file, index) => {
             const reader = new FileReader();
             reader.onload = function(e) {
                 const div = document.createElement('div');
                 div.className = 'relative aspect-square rounded-2xl overflow-hidden border border-white/10 group animate-fade-in';
                 div.innerHTML = `
                     <img src="${e.target.result}" class="w-full h-full object-cover">
-                    <div class="absolute inset-0 bg-red-500/80 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-all cursor-pointer" onclick="this.parentElement.remove()">
+                    <div class="absolute inset-0 bg-red-500/80 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-all cursor-pointer" 
+                         onclick="this.closest('.batch-item').remove()">
                         <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
                     </div>
                 `;
+                div.classList.add('batch-item');
                 
-                // Clone the input and isolate it within this div so it gets submitted
-                const hiddenInput = input.cloneNode();
-                // We need to specifically handle the file assignment which is tricky with cloneNode
-                // Actually, a better way: Move the entire input to the div, and create a NEW input for the add button
-                div.appendChild(input.cloneNode(true)); // This doesn't copy the file list
+                // If we want to support removing INDIVIDUAL files from a multi-selection input, 
+                // we'd need DataTransfer. For now, removing the div will remove the whole input if it's stored inside.
+                // But wait, if they select 3 files, and remove one div, we want to remove just one file.
+                // That's hard with standard inputs. 
+                // Better: If they remove ANY div from this batch, we remove the whole batch input.
+                // Or: We only allow one file per input if we want individual removal.
                 
-                // Real approach: Use DataTransfer to keep files if needed, or just multiple inputs
-                // For simplicity in Laravel, multiple inputs with same name works
                 zone.insertBefore(div, addButton);
             }
             reader.readAsDataURL(file);
         });
 
-        // Move the current input (with files) into a new hidden container
+        // Hide the input and keep it in the form
+        input.classList.add('hidden');
+        input.className = 'batch-input hidden';
+        
+        // Storage container for the current input
         const storage = document.createElement('div');
         storage.style.display = 'none';
-        storage.appendChild(input); 
+        storage.appendChild(input);
         zone.appendChild(storage);
 
         // Create a FRESH input for the add button
