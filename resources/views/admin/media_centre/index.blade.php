@@ -150,8 +150,15 @@
                             <h4 class="font-display font-black text-white mb-2 leading-tight group-hover:text-tawa-gold transition-colors">{{ $article->title }}</h4>
                             <p class="text-[11px] text-white/40 line-clamp-3 leading-relaxed">{{ \Illuminate\Support\Str::limit(strip_tags($article->content), 120) }}</p>
                         </div>
-                        <div class="mt-6 flex gap-2">
-                            <button onclick="openEditNews({{ json_encode($article) }})" class="px-3 py-2 bg-white/5 text-white/60 text-[9px] font-black uppercase rounded-lg hover:bg-white hover:text-tawa-green transition-all border border-white/10">Edit</button>
+                        <div class="mt-6 flex flex-wrap gap-2">
+                            <button onclick="openEditNews({{ json_encode($article->load('gallery')) }})" class="px-3 py-2 bg-white/5 text-white/60 text-[9px] font-black uppercase rounded-lg hover:bg-white hover:text-tawa-green transition-all border border-white/10 flex items-center gap-2">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" /></svg>
+                                Edit Content
+                            </button>
+                            <button onclick="openEditNews({{ json_encode($article->load('gallery')) }})" class="px-3 py-2 bg-tawa-gold/10 text-tawa-gold text-[9px] font-black uppercase rounded-lg hover:bg-tawa-gold hover:text-tawa-green transition-all border border-tawa-gold/20 flex items-center gap-2">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
+                                Media Vault ({{ count($article->gallery) }})
+                            </button>
                             <form action="{{ route('admin.media-centre.news.destroy', $article) }}" method="POST" onsubmit="return confirm('Delete this article?')">
                                 @csrf @method('DELETE')
                                 <button type="submit" class="px-3 py-2 bg-red-500/10 text-red-400 text-[9px] font-black uppercase rounded-lg hover:bg-red-500 hover:text-white transition-all border border-red-500/20">Delete</button>
@@ -243,11 +250,18 @@
                             <h4 class="font-display font-black text-white mb-2 leading-tight group-hover:text-tawa-gold transition-colors">{{ $article->title }}</h4>
                             <p class="text-[11px] text-white/40 line-clamp-3 leading-relaxed">{{ \Illuminate\Support\Str::limit(strip_tags($article->content), 120) }}</p>
                         </div>
-                        <div class="mt-6 flex gap-2">
-                            <button onclick="openEditNews({{ json_encode($article) }})" class="px-3 py-2 bg-white/5 text-white/60 text-[9px] font-black uppercase rounded-lg hover:bg-white hover:text-tawa-green transition-all border border-white/10">Edit</button>
+                        <div class="mt-6 flex flex-wrap gap-2">
+                            <button onclick="openEditNews({{ json_encode($article->load('gallery')) }})" class="px-3 py-2 bg-white/5 text-white/60 text-[9px] font-black uppercase rounded-lg hover:bg-white hover:text-tawa-green transition-all border border-white/10 flex items-center gap-2">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" /></svg>
+                                Edit Content
+                            </button>
+                            <button onclick="openEditNews({{ json_encode($article->load('gallery')) }})" class="px-3 py-2 bg-tawa-gold/10 text-tawa-gold text-[9px] font-black uppercase rounded-lg hover:bg-tawa-gold hover:text-tawa-green transition-all border border-tawa-gold/20 flex items-center gap-2">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
+                                Media Vault ({{ count($article->gallery) }})
+                            </button>
                             <form action="{{ route('admin.media-centre.news.destroy', $article) }}" method="POST" onsubmit="return confirm('Delete this event?')">
                                 @csrf @method('DELETE')
-                                <button type="submit" class="px-3 py-2 bg-red-500/10 text-red-400 text-[9px] font-black uppercase rounded-lg hover:bg-red-50 hover:text-white transition-all border border-red-500/20">Delete</button>
+                                <button type="submit" class="px-3 py-2 bg-red-500/10 text-red-400 text-[9px] font-black uppercase rounded-lg hover:bg-red-500 hover:text-white transition-all border border-red-500/20">Delete</button>
                             </form>
                         </div>
                     </div>
@@ -373,14 +387,14 @@
         <div class="bg-white/5 p-8 rounded-[2rem] shadow-2xl border border-white/5 mb-8 backdrop-blur-md">
             <h3 class="text-lg font-display font-black mb-6 flex items-center gap-3 text-white uppercase tracking-tight">
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-tawa-gold" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
-                Ingest New Photo to Gallery
+                Bulk Ingest Photos to Gallery
             </h3>
             <form action="{{ route('admin.media-centre.photos.store') }}" method="POST" enctype="multipart/form-data">
                 @csrf
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
                     <div>
-                        <label class="block text-[10px] font-black text-white/40 uppercase tracking-widest mb-1.5 px-1">Photo Title</label>
-                        <input type="text" name="title" class="w-full bg-white/5 rounded-xl border-white/10 px-4 py-3 border text-white outline-none focus:ring-4 focus:ring-tawa-gold/10 transition-all font-bold">
+                        <label class="block text-[10px] font-black text-white/40 uppercase tracking-widest mb-1.5 px-1">Batch Title Prefix (Optional)</label>
+                        <input type="text" name="title" placeholder="e.g. Serengeti Patrol" class="w-full bg-white/5 rounded-xl border-white/10 px-4 py-3 border text-white outline-none focus:ring-4 focus:ring-tawa-gold/10 transition-all font-bold">
                     </div>
                     <div>
                         <label class="block text-[10px] font-black text-white/40 uppercase tracking-widest mb-1.5 px-1">Gallery Category</label>
@@ -394,10 +408,10 @@
                         </select>
                     </div>
                     <div class="md:col-span-3">
-                        <label class="block text-[10px] font-black text-white/40 uppercase tracking-widest mb-1.5 px-1">Source Visual</label>
-                        <input type="file" name="image" required onchange="previewImage(this, 'photo-preview')" class="w-full text-xs text-white/40 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-[10px] file:font-black file:bg-white/5 file:text-white hover:file:bg-white/10 cursor-pointer">
-                        <div id="photo-preview" class="mt-4 hidden aspect-square rounded-xl overflow-hidden border border-white/10 bg-white/5 shadow-2xl w-48 h-48">
-                            <img src="" class="w-full h-full object-cover">
+                        <label class="block text-[10px] font-black text-white/40 uppercase tracking-widest mb-1.5 px-1">Source Visuals (Multiple allowed)</label>
+                        <input type="file" name="images[]" multiple required onchange="previewImage(this, 'photo-preview')" class="w-full text-xs text-white/40 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-[10px] file:font-black file:bg-white/5 file:text-white hover:file:bg-white/10 cursor-pointer">
+                        <div id="photo-preview" class="mt-4 hidden grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-3">
+                            <!-- Populated by JS -->
                         </div>
                     </div>
                     <div class="md:col-span-3">
