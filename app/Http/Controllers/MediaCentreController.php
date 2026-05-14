@@ -72,13 +72,32 @@ class MediaCentreController extends Controller
     // --- News ---
     public function storeNews(Request $request)
     {
+        // Self-healing: Check if news_gallery table exists
+        try {
+            if (!Schema::hasTable('news_gallery')) {
+                DB::statement("
+                    CREATE TABLE news_gallery (
+                        id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+                        news_event_id BIGINT UNSIGNED NOT NULL,
+                        image_path VARCHAR(255) NOT NULL,
+                        caption VARCHAR(255) NULL,
+                        sort_order INT DEFAULT 0,
+                        created_at TIMESTAMP NULL,
+                        updated_at TIMESTAMP NULL,
+                        FOREIGN KEY (news_event_id) REFERENCES news_events(id) ON DELETE CASCADE
+                    ) DEFAULT CHARACTER SET utf8mb4 COLLATE 'utf8mb4_unicode_ci'
+                ");
+            }
+        } catch (\Throwable $e) {}
+
         $data = $request->validate([
             'title' => 'required|string|max:255',
             'category' => 'required|string',
             'content' => 'required|string',
             'date' => 'required|date',
-            'image' => 'nullable|image|max:2048',
-            'gallery_images.*' => 'nullable|image|max:2048',
+            'image' => 'nullable', 
+            'image.*' => 'image|max:2048',
+            'gallery_images.*' => 'image|max:2048',
             'destination_id' => 'nullable|exists:destinations,id'
         ]);
 
@@ -98,32 +117,41 @@ class MediaCentreController extends Controller
         $data['show_on_main'] = $request->boolean('show_on_main');
 
         if ($request->hasFile('image')) {
-            $files = is_array($request->file('image')) ? $request->file('image') : [$request->file('image')];
-            // First file is the featured image
-            $data['image'] = $files[0]->store('news', 'public');
-            
-            // Any additional files in this input go to gallery
-            $extraImages = array_slice($files, 1);
+            $imageFiles = $request->file('image');
+            if (is_array($imageFiles)) {
+                // Take first as primary
+                $data['image'] = $imageFiles[0]->isValid() ? $imageFiles[0]->store('news', 'public') : null;
+                // Rest go to gallery
+                $extraImages = array_slice($imageFiles, 1);
+            } else {
+                $data['image'] = $imageFiles->isValid() ? $imageFiles->store('news', 'public') : null;
+            }
         }
 
         $news = NewsEvent::create($data);
 
         // Handle Extra images from primary input
-        if (isset($extraImages)) {
+        if (isset($extraImages) && count($extraImages) > 0) {
             foreach ($extraImages as $file) {
-                $path = $file->store('news/gallery', 'public');
-                $news->gallery()->create(['image_path' => $path]);
+                if ($file->isValid()) {
+                    $path = $file->store('news/gallery', 'public');
+                    $news->gallery()->create(['image_path' => $path]);
+                }
             }
         }
 
         // Handle Multiple Gallery Images from dedicated input
         if ($request->hasFile('gallery_images')) {
-            foreach ($request->file('gallery_images') as $file) {
-                $path = $file->store('news/gallery', 'public');
-                $news->gallery()->create([
-                    'image_path' => $path,
-                    'sort_order' => 0
-                ]);
+            $galleryFiles = $request->file('gallery_images');
+            $galleryFiles = is_array($galleryFiles) ? $galleryFiles : [$galleryFiles];
+            foreach ($galleryFiles as $file) {
+                if ($file->isValid()) {
+                    $path = $file->store('news/gallery', 'public');
+                    $news->gallery()->create([
+                        'image_path' => $path,
+                        'sort_order' => 0
+                    ]);
+                }
             }
         }
 
