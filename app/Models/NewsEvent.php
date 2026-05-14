@@ -61,4 +61,9 @@ class NewsEvent extends Model
     {
         return $this->belongsTo(User::class, 'created_by');
     }
+
+    public function gallery()
+    {
+        return $this->hasMany(NewsGallery::class, 'news_event_id');
+    }
 }
