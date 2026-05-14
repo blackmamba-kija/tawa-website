@@ -28,16 +28,6 @@ Route::get('/navbar-settings', function() {
     }
 });
 
-// Temporary migration helper - DELETE AFTER USE
-Route::get('/run-migration', function() {
-    try {
-        \Illuminate\Support\Facades\Artisan::call('migrate', ['--force' => true]);
-        return response()->json(['status' => 'success', 'output' => \Illuminate\Support\Facades\Artisan::output()]);
-    } catch (\Throwable $e) {
-        return response()->json(['status' => 'error', 'message' => $e->getMessage()]);
-    }
-});
-
 Route::post('/login', [ApiAuthController::class, 'login']);
 
 Route::middleware('auth:sanctum')->group(function () {
