@@ -37,8 +37,8 @@ class MediaCentreController extends Controller
         }
 
         return view('admin.media_centre.index', [
-            'upcomingEvents' => (clone $newsQuery)->where('category', 'Upcoming')->latest()->get(),
-            'latestEvents' => (clone $newsQuery)->where('category', '!=', 'Upcoming')->latest()->get(),
+            'upcomingEvents' => (clone $newsQuery)->where('category', 'Upcoming')->with('gallery')->latest()->get(),
+            'latestEvents' => (clone $newsQuery)->where('category', '!=', 'Upcoming')->with('gallery')->latest()->get(),
             'announcements' => $anniversaryQuery->latest()->get(),
             'photos' => MediaPhoto::orderBy('sort_order', 'desc')->get(),
             'videos' => MediaVideo::orderBy('sort_order', 'desc')->get(),
@@ -56,6 +56,7 @@ class MediaCentreController extends Controller
             'content' => 'required|string',
             'date' => 'required|date',
             'image' => 'nullable|image|max:2048',
+            'gallery_images.*' => 'nullable|image|max:2048',
             'destination_id' => 'nullable|exists:destinations,id'
         ]);
 
@@ -78,7 +79,19 @@ class MediaCentreController extends Controller
             $data['image'] = $request->file('image')->store('news', 'public');
         }
 
-        NewsEvent::create($data);
+        $news = NewsEvent::create($data);
+
+        // Handle Multiple Gallery Images
+        if ($request->hasFile('gallery_images')) {
+            foreach ($request->file('gallery_images') as $file) {
+                $path = $file->store('news/gallery', 'public');
+                $news->gallery()->create([
+                    'image_path' => $path,
+                    'sort_order' => 0
+                ]);
+            }
+        }
+
         $message = $data['status'] === 'pending' 
             ? 'News article submitted for admin approval.' 
             : 'News article published successfully!';
@@ -94,6 +107,7 @@ class MediaCentreController extends Controller
             'content' => 'required|string',
             'date' => 'required|date',
             'image' => 'nullable|image|max:2048',
+            'gallery_images.*' => 'nullable|image|max:2048',
             'destination_id' => 'nullable|exists:destinations,id'
         ]);
 
@@ -107,6 +121,31 @@ class MediaCentreController extends Controller
         $news->is_featured = $request->has('is_featured');
         $news->show_on_main = $request->boolean('show_on_main');
         $news->update($data);
+
+        // Handle Additional Gallery Images
+        if ($request->hasFile('gallery_images')) {
+            foreach ($request->file('gallery_images') as $file) {
+                $path = $file->store('news/gallery', 'public');
+                $news->gallery()->create([
+                    'image_path' => $path,
+                    'sort_order' => 0
+                ]);
+            }
+        }
+
+        // Handle Deletions of existing gallery images
+        if ($request->has('remove_gallery_images')) {
+            foreach ($request->remove_gallery_images as $id) {
+                $item = $news->gallery()->find($id);
+                if ($item) {
+                    if ($item->getRawOriginal('image_path')) {
+                        Storage::disk('public')->delete($item->getRawOriginal('image_path'));
+                    }
+                    $item->delete();
+                }
+            }
+        }
+
         return back()->with('success', 'News article updated!');
     }
 
@@ -115,6 +154,14 @@ class MediaCentreController extends Controller
         if ($news->getRawOriginal('image')) {
             Storage::disk('public')->delete($news->getRawOriginal('image'));
         }
+        
+        // Clean up gallery
+        foreach ($news->gallery as $item) {
+            if ($item->getRawOriginal('image_path')) {
+                Storage::disk('public')->delete($item->getRawOriginal('image_path'));
+            }
+        }
+        
         $news->delete();
         return back()->with('success', 'News article deleted.');
     }

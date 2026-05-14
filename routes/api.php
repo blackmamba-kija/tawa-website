@@ -215,10 +215,10 @@ Route::get('/news/latest', function () {
 });
 
 Route::get('/news/{slug}', function ($slug) {
-    $article = NewsEvent::where('slug', $slug)->where('status', 'published')->first();
+    $article = NewsEvent::with('gallery')->where('slug', $slug)->where('status', 'published')->first();
     
     if (!$article && is_numeric($slug)) {
-        $article = NewsEvent::where('id', $slug)->where('status', 'published')->find($slug);
+        $article = NewsEvent::with('gallery')->where('id', $slug)->where('status', 'published')->find($slug);
     }
     
     if (!$article) {

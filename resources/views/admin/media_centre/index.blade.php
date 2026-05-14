@@ -79,11 +79,17 @@
                                 @endforeach
                             </select>
                         </div>
-                        <div>
-                            <label class="block text-[10px] font-black text-white/40 uppercase tracking-widest mb-1.5 px-1">Featured Image</label>
-                            <input type="file" name="image" onchange="previewImage(this, 'latest-news-preview')" class="w-full text-xs text-white/40 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-[10px] file:font-black file:bg-white/5 file:text-white hover:file:bg-white/10 cursor-pointer">
-                            <div id="latest-news-preview" class="mt-4 hidden aspect-video rounded-xl overflow-hidden border border-white/10 bg-white/5">
-                                <img src="" class="w-full h-full object-cover">
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-[10px] font-black text-white/40 uppercase tracking-widest mb-1.5 px-1">Featured Image</label>
+                                <input type="file" name="image" onchange="previewImage(this, 'latest-news-preview')" class="w-full text-xs text-white/40 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-[10px] file:font-black file:bg-white/5 file:text-white hover:file:bg-white/10 cursor-pointer">
+                                <div id="latest-news-preview" class="mt-4 hidden aspect-video rounded-xl overflow-hidden border border-white/10 bg-white/5">
+                                    <img src="" class="w-full h-full object-cover">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-[10px] font-black text-white/40 uppercase tracking-widest mb-1.5 px-1">Gallery Images (Optional)</label>
+                                <input type="file" name="gallery_images[]" multiple class="w-full text-xs text-white/40 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-[10px] file:font-black file:bg-white/5 file:text-white hover:file:bg-white/10 cursor-pointer">
                             </div>
                         </div>
                         <div class="pt-4 flex flex-col gap-3">
@@ -176,11 +182,17 @@
                                 @endforeach
                             </select>
                         </div>
-                        <div>
-                            <label class="block text-[10px] font-black text-white/40 uppercase tracking-widest mb-1.5 px-1">Event Banner</label>
-                            <input type="file" name="image" onchange="previewImage(this, 'upcoming-news-preview')" class="w-full text-xs text-white/40 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-[10px] file:font-black file:bg-white/5 file:text-white hover:file:bg-white/10 cursor-pointer">
-                            <div id="upcoming-news-preview" class="mt-4 hidden aspect-video rounded-xl overflow-hidden border border-white/10 bg-white/5">
-                                <img src="" class="w-full h-full object-cover">
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-[10px] font-black text-white/40 uppercase tracking-widest mb-1.5 px-1">Event Banner</label>
+                                <input type="file" name="image" onchange="previewImage(this, 'upcoming-news-preview')" class="w-full text-xs text-white/40 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-[10px] file:font-black file:bg-white/5 file:text-white hover:file:bg-white/10 cursor-pointer">
+                                <div id="upcoming-news-preview" class="mt-4 hidden aspect-video rounded-xl overflow-hidden border border-white/10 bg-white/5">
+                                    <img src="" class="w-full h-full object-cover">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-[10px] font-black text-white/40 uppercase tracking-widest mb-1.5 px-1">Gallery Images (Optional)</label>
+                                <input type="file" name="gallery_images[]" multiple class="w-full text-xs text-white/40 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-[10px] file:font-black file:bg-white/5 file:text-white hover:file:bg-white/10 cursor-pointer">
                             </div>
                         </div>
                     </div>
@@ -645,11 +657,20 @@
                                 @endforeach
                             </select>
                         </div>
-                        <div>
-                            <label class="block text-[10px] font-black text-white/40 uppercase tracking-widest mb-2 px-1">Visual Resource</label>
-                            <input type="file" name="image" onchange="previewImage(this, 'edit-news-preview')" class="w-full text-xs text-white/40 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-[10px] file:font-black file:bg-white/5 file:text-white cursor-pointer">
-                            <div id="edit-news-preview" class="mt-4 aspect-video rounded-2xl overflow-hidden border border-white/10 bg-white/5">
-                                <img src="" class="w-full h-full object-cover">
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-[10px] font-black text-white/40 uppercase tracking-widest mb-2 px-1">Visual Resource (Featured)</label>
+                                <input type="file" name="image" onchange="previewImage(this, 'edit-news-preview')" class="w-full text-xs text-white/40 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-[10px] file:font-black file:bg-white/5 file:text-white cursor-pointer">
+                                <div id="edit-news-preview" class="mt-4 aspect-video rounded-2xl overflow-hidden border border-white/10 bg-white/5">
+                                    <img src="" class="w-full h-full object-cover">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-[10px] font-black text-white/40 uppercase tracking-widest mb-2 px-1">Gallery Resource (Additional Photos)</label>
+                                <input type="file" name="gallery_images[]" multiple class="w-full text-xs text-white/40 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-[10px] file:font-black file:bg-white/5 file:text-white hover:file:bg-white/10 cursor-pointer">
+                                <div id="edit-news-gallery" class="mt-4 grid grid-cols-3 gap-2">
+                                    <!-- Populated by JS -->
+                                </div>
                             </div>
                         </div>
                         <div class="pt-4">
@@ -997,6 +1018,33 @@ function openEditNews(article) {
         preview.classList.remove('hidden');
     } else {
         preview.classList.add('hidden');
+    }
+
+    // Handle Gallery
+    const galleryContainer = document.getElementById('edit-news-gallery');
+    galleryContainer.innerHTML = '';
+    if (article.gallery && article.gallery.length > 0) {
+        article.gallery.forEach(item => {
+            const div = document.createElement('div');
+            div.className = 'relative aspect-square rounded-lg overflow-hidden border border-white/10 group';
+            div.innerHTML = `
+                <img src="${item.image_path}" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-red-500/80 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity cursor-pointer" onclick="this.parentElement.remove()">
+                    <input type="hidden" name="remove_gallery_images[]" value="${item.id}" disabled>
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                    </svg>
+                </div>
+            `;
+            // When user clicks delete, we enable the hidden input
+            div.querySelector('div').addEventListener('click', () => {
+                const input = div.querySelector('input');
+                input.disabled = false;
+                div.style.display = 'none';
+                form.appendChild(input); // Move input to form to ensure it's sent
+            });
+            galleryContainer.appendChild(div);
+        });
     }
     
     modal.classList.remove('hidden');
