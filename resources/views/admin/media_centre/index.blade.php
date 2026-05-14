@@ -81,8 +81,8 @@
                         </div>
                         <div class="grid grid-cols-2 gap-4">
                             <div>
-                                <label class="block text-[10px] font-black text-white/40 uppercase tracking-widest mb-1.5 px-1">Featured Image</label>
-                                <input type="file" name="image" onchange="previewImage(this, 'latest-news-preview')" class="w-full text-xs text-white/40 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-[10px] file:font-black file:bg-white/5 file:text-white hover:file:bg-white/10 cursor-pointer">
+                                <label class="block text-[10px] font-black text-white/40 uppercase tracking-widest mb-1.5 px-1">Visual Media (Multiple allowed)</label>
+                                <input type="file" name="image[]" multiple onchange="previewImage(this, 'latest-news-preview')" class="w-full text-xs text-white/40 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-[10px] file:font-black file:bg-white/5 file:text-white hover:file:bg-white/10 cursor-pointer">
                                 <div id="latest-news-preview" class="mt-4 hidden aspect-video rounded-xl overflow-hidden border border-white/10 bg-white/5">
                                     <img src="" class="w-full h-full object-cover">
                                 </div>
@@ -184,8 +184,8 @@
                         </div>
                         <div class="grid grid-cols-2 gap-4">
                             <div>
-                                <label class="block text-[10px] font-black text-white/40 uppercase tracking-widest mb-1.5 px-1">Event Banner</label>
-                                <input type="file" name="image" onchange="previewImage(this, 'upcoming-news-preview')" class="w-full text-xs text-white/40 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-[10px] file:font-black file:bg-white/5 file:text-white hover:file:bg-white/10 cursor-pointer">
+                                <label class="block text-[10px] font-black text-white/40 uppercase tracking-widest mb-1.5 px-1">Event Media (Multiple allowed)</label>
+                                <input type="file" name="image[]" multiple onchange="previewImage(this, 'upcoming-news-preview')" class="w-full text-xs text-white/40 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-[10px] file:font-black file:bg-white/5 file:text-white hover:file:bg-white/10 cursor-pointer">
                                 <div id="upcoming-news-preview" class="mt-4 hidden aspect-video rounded-xl overflow-hidden border border-white/10 bg-white/5">
                                     <img src="" class="w-full h-full object-cover">
                                 </div>
@@ -659,8 +659,8 @@
                         </div>
                         <div class="grid grid-cols-2 gap-4">
                             <div>
-                                <label class="block text-[10px] font-black text-white/40 uppercase tracking-widest mb-2 px-1">Visual Resource (Featured)</label>
-                                <input type="file" name="image" onchange="previewImage(this, 'edit-news-preview')" class="w-full text-xs text-white/40 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-[10px] file:font-black file:bg-white/5 file:text-white cursor-pointer">
+                                <label class="block text-[10px] font-black text-white/40 uppercase tracking-widest mb-2 px-1">Visual Resource (Primary + Extra)</label>
+                                <input type="file" name="image[]" multiple onchange="previewImage(this, 'edit-news-preview')" class="w-full text-xs text-white/40 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-[10px] file:font-black file:bg-white/5 file:text-white cursor-pointer">
                                 <div id="edit-news-preview" class="mt-4 aspect-video rounded-2xl overflow-hidden border border-white/10 bg-white/5">
                                     <img src="" class="w-full h-full object-cover">
                                 </div>
