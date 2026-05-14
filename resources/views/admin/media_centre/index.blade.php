@@ -445,18 +445,31 @@
             @foreach($photos as $index => $photo)
                 <div class="animate-fade-up delay-{{ ($index % 5) + 1 }} relative aspect-square rounded-2xl overflow-hidden border border-white/5 group shadow-2xl backdrop-blur-md">
                     <img src="{{ $photo->image_path }}" class="w-full h-full object-cover group-hover:scale-110 transition-all duration-700">
+                    
+                    @if(isset($photo->source_type) && $photo->source_type == 'news_gallery')
+                        <div class="absolute top-2 left-2 z-10">
+                            <span class="px-2 py-0.5 bg-tawa-gold text-tawa-green text-[7px] font-black uppercase rounded shadow-lg border border-tawa-gold/50">News Asset</span>
+                        </div>
+                    @endif
                     <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-all flex flex-col items-center justify-center p-4 backdrop-blur-[2px]">
                         <p class="text-white text-[9px] font-black uppercase text-center mb-3 tracking-widest leading-tight truncate w-full">{{ $photo->title ?? 'Untitled' }}</p>
                         <div class="flex gap-2">
-                            <button onclick="openEditPhoto({{ json_encode($photo) }})" class="w-10 h-10 rounded-xl bg-white/10 text-white border border-white/20 flex items-center justify-center hover:bg-blue-500 transition-all">
-                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" /></svg>
-                            </button>
-                            <form action="{{ route('admin.media-centre.photos.destroy', $photo) }}" method="POST" onsubmit="return confirm('Delete this photo?')">
-                                @csrf @method('DELETE')
-                                <button type="submit" class="w-10 h-10 rounded-xl bg-red-500/10 text-red-400 border border-red-500/20 flex items-center justify-center hover:bg-red-500 hover:text-white transition-all shadow-xl">
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
+                            @if(!isset($photo->source_type) || $photo->source_type != 'news_gallery')
+                                <button onclick="openEditPhoto({{ json_encode($photo) }})" class="w-10 h-10 rounded-xl bg-white/10 text-white border border-white/20 flex items-center justify-center hover:bg-blue-500 transition-all">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002-2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" /></svg>
                                 </button>
-                            </form>
+                                <form action="{{ route('admin.media-centre.photos.destroy', $photo->id ?? 0) }}" method="POST" onsubmit="return confirm('Delete this photo?')">
+                                    @csrf @method('DELETE')
+                                    <button type="submit" class="w-10 h-10 rounded-xl bg-red-500/10 text-red-400 border border-red-500/20 flex items-center justify-center hover:bg-red-500 hover:text-white transition-all shadow-xl">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
+                                    </button>
+                                </form>
+                            @else
+                                <button onclick="window.open('{{ $photo->image_path }}', '_blank')" class="px-4 py-2 bg-tawa-gold/20 text-tawa-gold text-[9px] font-black uppercase rounded-lg hover:bg-tawa-gold hover:text-tawa-green transition-all border border-tawa-gold/20 flex items-center gap-2">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" /></svg>
+                                    Preview
+                                </button>
+                            @endif
                         </div>
                     </div>
                     @if($photo->is_featured)
