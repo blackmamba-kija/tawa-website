@@ -58,11 +58,27 @@ class MediaCentreController extends Controller
             $pubQuery = \App\Models\Publication::whereIn('destination_id', $assignedIds);
         }
 
+        // Fetch all media assets
+        $standardPhotos = MediaPhoto::orderBy('created_at', 'desc')->get();
+        $newsPhotos = \App\Models\NewsGallery::with('newsEvent')->orderBy('created_at', 'desc')->get();
+        
+        // Unify them into a single collection for the "Photos Tab"
+        $allPhotos = $standardPhotos->concat($newsPhotos->map(function($item) {
+            return (object)[
+                'id' => $item->id,
+                'image_path' => $item->image_path,
+                'title' => $item->newsEvent->title ?? 'News Image',
+                'category' => 'News',
+                'source_type' => 'news_gallery',
+                'created_at' => $item->created_at
+            ];
+        }))->sortByDesc('created_at');
+
         return view('admin.media_centre.index', [
             'upcomingEvents' => (clone $newsQuery)->where('category', 'Upcoming')->with('gallery')->latest()->get(),
             'latestEvents' => (clone $newsQuery)->where('category', '!=', 'Upcoming')->with('gallery')->latest()->get(),
             'announcements' => $anniversaryQuery->latest()->get(),
-            'photos' => MediaPhoto::orderBy('sort_order', 'desc')->get(),
+            'photos' => $allPhotos,
             'videos' => MediaVideo::orderBy('sort_order', 'desc')->get(),
             'publications' => $pubQuery->latest()->get(),
             'destinations' => $destinations
