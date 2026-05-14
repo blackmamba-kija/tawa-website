@@ -18,6 +18,27 @@
         elseif ($canPublications) $activeTab = 'publications';
     @endphp
 
+    @if(session('success'))
+        <div class="mb-6 p-4 bg-green-500/20 border border-green-500/50 rounded-2xl text-green-200 text-xs font-bold animate-fade-in flex items-center gap-3">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" /></svg>
+            {{ session('success') }}
+        </div>
+    @endif
+
+    @if($errors->any())
+        <div class="mb-6 p-4 bg-red-500/20 border border-red-500/50 rounded-2xl text-red-200 text-xs font-bold animate-fade-in">
+            <div class="flex items-center gap-3 mb-2">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd" /></svg>
+                Please correct the following errors:
+            </div>
+            <ul class="list-disc list-inside ml-8 space-y-1">
+                @foreach($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
+
     <div class="flex gap-4 border-b border-white/5 mb-8 flex-wrap">
         @if($canNews)
         <button onclick="showTab('latest')" id="tab-latest" class="tab-btn px-6 py-4 font-black uppercase text-[10px] tracking-[0.2em] {{ $activeTab == 'latest' ? 'border-b-2 border-tawa-gold text-tawa-gold' : 'border-transparent text-white/40' }} transition-all hover:text-white">Latest Events</button>
