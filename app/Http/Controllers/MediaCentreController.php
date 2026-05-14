@@ -9,11 +9,33 @@ use App\Models\MediaVideo;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
+use Illuminate\Support\Facades\Schema;
+use Illuminate\Support\Facades\DB;
 
 class MediaCentreController extends Controller
 {
     public function index()
     {
+        // Self-healing: Check if news_gallery table exists, create if not
+        try {
+            if (!Schema::hasTable('news_gallery')) {
+                DB::statement("
+                    CREATE TABLE news_gallery (
+                        id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+                        news_event_id BIGINT UNSIGNED NOT NULL,
+                        image_path VARCHAR(255) NOT NULL,
+                        caption VARCHAR(255) NULL,
+                        sort_order INT DEFAULT 0,
+                        created_at TIMESTAMP NULL,
+                        updated_at TIMESTAMP NULL,
+                        FOREIGN KEY (news_event_id) REFERENCES news_events(id) ON DELETE CASCADE
+                    ) DEFAULT CHARACTER SET utf8mb4 COLLATE 'utf8mb4_unicode_ci'
+                ");
+            }
+        } catch (\Throwable $e) {
+            \Illuminate\Support\Facades\Log::error('Migration Injection Failed: ' . $e->getMessage());
+        }
+
         $user = auth()->user();
         if (!$user->hasPermission('manage_news') && 
             !$user->hasPermission('manage_announcements') && 
