@@ -90,16 +90,20 @@ class MediaCentreController extends Controller
             }
         } catch (\Throwable $e) {}
 
+        $request->validate([
+            'image.*' => 'image|max:2048',
+            'gallery_images.*' => 'image|max:2048',
+        ]);
+
         $data = $request->validate([
             'title' => 'required|string|max:255',
             'category' => 'required|string',
             'content' => 'required|string',
             'date' => 'required|date',
-            'image' => 'nullable', 
-            'image.*' => 'image|max:2048',
-            'gallery_images.*' => 'image|max:2048',
             'destination_id' => 'nullable|exists:destinations,id'
         ]);
+
+        $data['image'] = null; // Default
 
         $data['slug'] = Str::slug($request->title) . '-' . time();
         $user = auth()->user();
@@ -176,14 +180,16 @@ class MediaCentreController extends Controller
 
     public function updateNews(Request $request, NewsEvent $news)
     {
+        $request->validate([
+            'image.*' => 'nullable|image|max:2048',
+            'gallery_images.*' => 'nullable|image|max:2048',
+        ]);
+
         $data = $request->validate([
             'title' => 'required|string|max:255',
             'category' => 'required|string',
             'content' => 'required|string',
             'date' => 'required|date',
-            'image' => 'nullable', // Changed to nullable to handle array or single
-            'image.*' => 'nullable|image|max:2048',
-            'gallery_images.*' => 'nullable|image|max:2048',
             'destination_id' => 'nullable|exists:destinations,id'
         ]);
 
