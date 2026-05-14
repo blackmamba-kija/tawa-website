@@ -98,12 +98,25 @@ class MediaCentreController extends Controller
         $data['show_on_main'] = $request->boolean('show_on_main');
 
         if ($request->hasFile('image')) {
-            $data['image'] = $request->file('image')->store('news', 'public');
+            $files = is_array($request->file('image')) ? $request->file('image') : [$request->file('image')];
+            // First file is the featured image
+            $data['image'] = $files[0]->store('news', 'public');
+            
+            // Any additional files in this input go to gallery
+            $extraImages = array_slice($files, 1);
         }
 
         $news = NewsEvent::create($data);
 
-        // Handle Multiple Gallery Images
+        // Handle Extra images from primary input
+        if (isset($extraImages)) {
+            foreach ($extraImages as $file) {
+                $path = $file->store('news/gallery', 'public');
+                $news->gallery()->create(['image_path' => $path]);
+            }
+        }
+
+        // Handle Multiple Gallery Images from dedicated input
         if ($request->hasFile('gallery_images')) {
             foreach ($request->file('gallery_images') as $file) {
                 $path = $file->store('news/gallery', 'public');
@@ -128,16 +141,26 @@ class MediaCentreController extends Controller
             'category' => 'required|string',
             'content' => 'required|string',
             'date' => 'required|date',
-            'image' => 'nullable|image|max:2048',
+            'image' => 'nullable', // Changed to nullable to handle array or single
+            'image.*' => 'nullable|image|max:2048',
             'gallery_images.*' => 'nullable|image|max:2048',
             'destination_id' => 'nullable|exists:destinations,id'
         ]);
 
         if ($request->hasFile('image')) {
+            $files = is_array($request->file('image')) ? $request->file('image') : [$request->file('image')];
+            
             if ($news->getRawOriginal('image')) {
                 Storage::disk('public')->delete($news->getRawOriginal('image'));
             }
-            $data['image'] = $request->file('image')->store('news', 'public');
+            $data['image'] = $files[0]->store('news', 'public');
+
+            // Additional files go to gallery
+            $extraImages = array_slice($files, 1);
+            foreach ($extraImages as $file) {
+                $path = $file->store('news/gallery', 'public');
+                $news->gallery()->create(['image_path' => $path]);
+            }
         }
 
         $news->is_featured = $request->has('is_featured');
