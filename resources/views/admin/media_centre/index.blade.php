@@ -100,18 +100,18 @@
                                 @endforeach
                             </select>
                         </div>
-                        <div class="grid grid-cols-2 gap-4">
-                            <div>
-                                <label class="block text-[10px] font-black text-white/40 uppercase tracking-widest mb-1.5 px-1">Visual Media (Multiple allowed)</label>
-                                <input type="file" name="image[]" multiple onchange="previewImage(this, 'latest-news-preview')" class="w-full text-xs text-white/40 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-[10px] file:font-black file:bg-white/5 file:text-white hover:file:bg-white/10 cursor-pointer">
-                                <div id="latest-news-preview" class="mt-4 hidden aspect-video rounded-xl overflow-hidden border border-white/10 bg-white/5">
-                                    <img src="" class="w-full h-full object-cover">
-                                </div>
+                        <div class="space-y-4">
+                            <label class="block text-[10px] font-black text-white/40 uppercase tracking-widest mb-1.5 px-1">Visual Media & Gallery (Add as many as you need)</label>
+                            
+                            <div id="news-upload-zone" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+                                <!-- Upload Button -->
+                                <label class="aspect-square rounded-2xl border-2 border-dashed border-white/10 hover:border-tawa-gold/50 bg-white/5 hover:bg-tawa-gold/5 flex flex-col items-center justify-center cursor-pointer transition-all group">
+                                    <input type="file" name="image[]" multiple onchange="handleNewUpload(this, 'news-upload-zone')" class="hidden">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-white/20 group-hover:text-tawa-gold transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" /></svg>
+                                    <span class="text-[9px] font-black text-white/20 group-hover:text-tawa-gold uppercase tracking-widest mt-2">Add Photo</span>
+                                </label>
                             </div>
-                            <div>
-                                <label class="block text-[10px] font-black text-white/40 uppercase tracking-widest mb-1.5 px-1">Gallery Images (Optional)</label>
-                                <input type="file" name="gallery_images[]" multiple class="w-full text-xs text-white/40 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-[10px] file:font-black file:bg-white/5 file:text-white hover:file:bg-white/10 cursor-pointer">
-                            </div>
+                            <p class="text-[9px] font-bold text-white/20 italic">The first photo will be used as the featured thumbnail.</p>
                         </div>
                         <div class="pt-4 flex flex-col gap-3">
                             <label class="flex items-center gap-3 cursor-pointer group">
@@ -210,18 +210,18 @@
                                 @endforeach
                             </select>
                         </div>
-                        <div class="grid grid-cols-2 gap-4">
-                            <div>
-                                <label class="block text-[10px] font-black text-white/40 uppercase tracking-widest mb-1.5 px-1">Event Media (Multiple allowed)</label>
-                                <input type="file" name="image[]" multiple onchange="previewImage(this, 'upcoming-news-preview')" class="w-full text-xs text-white/40 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-[10px] file:font-black file:bg-white/5 file:text-white hover:file:bg-white/10 cursor-pointer">
-                                <div id="upcoming-news-preview" class="mt-4 hidden aspect-video rounded-xl overflow-hidden border border-white/10 bg-white/5">
-                                    <img src="" class="w-full h-full object-cover">
-                                </div>
+                        <div class="space-y-4">
+                            <label class="block text-[10px] font-black text-white/40 uppercase tracking-widest mb-1.5 px-1">Event Media & Gallery (Add as many as you need)</label>
+                            
+                            <div id="upcoming-upload-zone" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+                                <!-- Upload Button -->
+                                <label class="aspect-square rounded-2xl border-2 border-dashed border-white/10 hover:border-tawa-gold/50 bg-white/5 hover:bg-tawa-gold/5 flex flex-col items-center justify-center cursor-pointer transition-all group">
+                                    <input type="file" name="image[]" multiple onchange="handleNewUpload(this, 'upcoming-upload-zone')" class="hidden">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-white/20 group-hover:text-tawa-gold transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" /></svg>
+                                    <span class="text-[9px] font-black text-white/20 group-hover:text-tawa-gold uppercase tracking-widest mt-2">Add Photo</span>
+                                </label>
                             </div>
-                            <div>
-                                <label class="block text-[10px] font-black text-white/40 uppercase tracking-widest mb-1.5 px-1">Gallery Images (Optional)</label>
-                                <input type="file" name="gallery_images[]" multiple class="w-full text-xs text-white/40 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-[10px] file:font-black file:bg-white/5 file:text-white hover:file:bg-white/10 cursor-pointer">
-                            </div>
+                            <p class="text-[9px] font-bold text-white/20 italic">The first photo will be used as the featured thumbnail.</p>
                         </div>
                     </div>
                     <div class="flex flex-col">
@@ -984,21 +984,72 @@ function showTab(tab) {
     activeBtn.classList.add('border-tawa-gold', 'text-tawa-gold');
 }
 
+function handleNewUpload(input, zoneId) {
+    const zone = document.getElementById(zoneId);
+    const addButton = input.parentElement;
+    
+    if (input.files && input.files.length > 0) {
+        Array.from(input.files).forEach(file => {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const div = document.createElement('div');
+                div.className = 'relative aspect-square rounded-2xl overflow-hidden border border-white/10 group animate-fade-in';
+                div.innerHTML = `
+                    <img src="${e.target.result}" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-red-500/80 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-all cursor-pointer" onclick="this.parentElement.remove()">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+                    </div>
+                `;
+                
+                // Clone the input and isolate it within this div so it gets submitted
+                const hiddenInput = input.cloneNode();
+                // We need to specifically handle the file assignment which is tricky with cloneNode
+                // Actually, a better way: Move the entire input to the div, and create a NEW input for the add button
+                div.appendChild(input.cloneNode(true)); // This doesn't copy the file list
+                
+                // Real approach: Use DataTransfer to keep files if needed, or just multiple inputs
+                // For simplicity in Laravel, multiple inputs with same name works
+                zone.insertBefore(div, addButton);
+            }
+            reader.readAsDataURL(file);
+        });
+
+        // Move the current input (with files) into a new hidden container
+        const storage = document.createElement('div');
+        storage.style.display = 'none';
+        storage.appendChild(input); 
+        zone.appendChild(storage);
+
+        // Create a FRESH input for the add button
+        const newInput = document.createElement('input');
+        newInput.type = 'file';
+        newInput.name = input.name;
+        newInput.multiple = true;
+        newInput.className = 'hidden';
+        newInput.onchange = function() { handleNewUpload(this, zoneId); };
+        addButton.appendChild(newInput);
+    }
+}
+
 function previewImage(input, targetId) {
     const preview = document.getElementById(targetId);
-    const img = preview.querySelector('img');
-    const file = input.files[0];
-    const reader = new FileReader();
-
-    reader.onloadend = function () {
-        img.src = reader.result;
+    preview.innerHTML = '';
+    
+    if (input.files && input.files.length > 0) {
         preview.classList.remove('hidden');
-    }
-
-    if (file) {
-        reader.readAsDataURL(file);
+        preview.className = 'mt-4 grid grid-cols-2 sm:grid-cols-3 gap-3';
+        
+        Array.from(input.files).forEach(file => {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const div = document.createElement('div');
+                div.className = 'aspect-video rounded-xl overflow-hidden border border-white/10 bg-white/5';
+                div.innerHTML = `<img src="${e.target.result}" class="w-full h-full object-cover">`;
+                preview.appendChild(div);
+            }
+            reader.readAsDataURL(file);
+        });
     } else {
-        img.src = "";
         preview.classList.add('hidden');
     }
 }
