@@ -139,7 +139,7 @@
             @foreach($latestEvents as $index => $article)
                 <div class="animate-fade-up delay-{{ ($index % 3) + 1 }} bg-white/5 rounded-2xl border border-white/5 shadow-2xl overflow-hidden flex flex-col md:flex-row backdrop-blur-md group">
                     <div class="w-full md:w-1/3 aspect-video md:aspect-auto overflow-hidden">
-                        <img src="{{ $article->image ?? 'https://via.placeholder.com/300x200' }}" class="w-full h-full object-cover group-hover:scale-110 transition-all duration-700">
+                        <img src="{{ $article->image ?? 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iODAwIiBoZWlnaHQ9IjYwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjMWExYTFhIi8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGZpbGw9IiMzMzMiIGZvbnQtc2l6ZT0iMjAiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkeT0iLjc1ZW0iPlRBV0EgTUVESUEgUE9SVEFMPC90ZXh0Pjwvc3ZnPg==' }}" class="w-full h-full object-cover group-hover:scale-110 transition-all duration-700">
                     </div>
                     <div class="p-6 flex-1 flex flex-col justify-between">
                         <div>
@@ -239,7 +239,7 @@
             @foreach($upcomingEvents as $article)
                 <div class="bg-white/5 rounded-2xl border border-white/5 shadow-2xl overflow-hidden flex flex-col md:flex-row backdrop-blur-md group">
                     <div class="w-full md:w-1/3 aspect-video md:aspect-auto overflow-hidden">
-                        <img src="{{ $article->image ?? 'https://via.placeholder.com/300x200' }}" class="w-full h-full object-cover group-hover:scale-110 transition-all duration-700">
+                        <img src="{{ $article->image ?? 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iODAwIiBoZWlnaHQ9IjYwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjMWExYTFhIi8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGZpbGw9IiMzMzMiIGZvbnQtc2l6ZT0iMjAiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkeT0iLjc1ZW0iPlRBV0EgTUVESUEgUE9SVEFMPC90ZXh0Pjwvc3ZnPg==' }}" class="w-full h-full object-cover group-hover:scale-110 transition-all duration-700">
                     </div>
                     <div class="p-6 flex-1 flex flex-col justify-between">
                         <div>
