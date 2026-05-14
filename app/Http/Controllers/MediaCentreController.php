@@ -312,29 +312,37 @@ class MediaCentreController extends Controller
     public function storePhoto(Request $request)
     {
         $request->validate([
-            'image' => 'required|image|max:2048',
-            'title' => 'nullable|string',
-            'description' => 'nullable|string',
-            'category' => 'required|string'
+            'title' => 'nullable|string|max:255',
+            'category' => 'required|string',
+            'images.*' => 'required|image|max:2048',
+            'images' => 'required|array'
         ]);
 
-        $path = $request->file('image')->store('gallery', 'public');
-
+        $uploadedCount = 0;
         $user = auth()->user();
         $status = $user->role === 'admin' ? 'published' : 'pending';
 
-        MediaPhoto::create([
-            'image_path' => $path,
-            'title' => $request->title,
-            'description' => $request->description,
-            'category' => $request->category,
-            'status' => $status,
-            'created_by' => $user->id,
-            'is_featured' => $request->has('is_featured'),
-            'sort_order' => MediaPhoto::max('sort_order') + 1
-        ]);
+        if ($request->hasFile('images')) {
+            foreach ($request->file('images') as $file) {
+                if ($file->isValid()) {
+                    $path = $file->store('gallery', 'public');
+                    
+                    MediaPhoto::create([
+                        'title' => $request->title ? $request->title . ' ' . ($uploadedCount + 1) : null,
+                        'category' => $request->category,
+                        'image_path' => $path,
+                        'description' => $request->description,
+                        'is_featured' => $request->boolean('is_featured'),
+                        'status' => $status,
+                        'created_by' => $user->id,
+                        'sort_order' => MediaPhoto::max('sort_order') + 1
+                    ]);
+                    $uploadedCount++;
+                }
+            }
+        }
 
-        $msg = $status === 'pending' ? 'Photo submitted for admin approval.' : 'Photo added to gallery!';
+        $msg = $status === 'pending' ? 'Photos submitted for admin approval.' : "$uploadedCount photos added to gallery!";
         return back()->with('success', $msg);
     }
 
