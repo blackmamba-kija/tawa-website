@@ -43,8 +43,8 @@ class NewsEvent extends Model
             return url(ltrim($clean, '/'));
         }
         
-        // Use direct storage URL for performance (bypasses PHP proxy)
-        return url('storage/' . ltrim($clean, '/'));
+        // Use the robust assets-media proxy for maximum compatibility
+        return url('assets-media/' . ltrim($clean, '/'));
     }
 
     public function destination()

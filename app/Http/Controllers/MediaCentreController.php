@@ -121,16 +121,20 @@ class MediaCentreController extends Controller
         $data['show_on_main'] = $request->boolean('show_on_main');
 
         if ($request->hasFile('image')) {
-            $rawFiles = $request->file('image');
+            $files = $request->file('image');
             $allFiles = [];
             
-            // Flatten nested arrays if they exist (happens with multiple inputs + multiple attribute)
-            $iterator = new \RecursiveIteratorIterator(new \RecursiveArrayIterator(is_array($rawFiles) ? $rawFiles : [$rawFiles]));
-            foreach ($iterator as $file) {
-                if ($file instanceof \Illuminate\Http\UploadedFile) {
-                    $allFiles[] = $file;
+            // Explicit flattening of any array structure
+            $flatten = function($items) use (&$allFiles, &$flatten) {
+                foreach ($items as $item) {
+                    if (is_array($item)) {
+                        $flatten($item);
+                    } elseif ($item instanceof \Illuminate\Http\UploadedFile) {
+                        $allFiles[] = $item;
+                    }
                 }
-            }
+            };
+            $flatten(is_array($files) ? $files : [$files]);
 
             if (count($allFiles) > 0) {
                 // First file is the primary featured image
@@ -194,16 +198,20 @@ class MediaCentreController extends Controller
         ]);
 
         if ($request->hasFile('image')) {
-            $rawFiles = $request->file('image');
+            $files = $request->file('image');
             $allFiles = [];
             
-            // Flatten nested arrays if they exist
-            $iterator = new \RecursiveIteratorIterator(new \RecursiveArrayIterator(is_array($rawFiles) ? $rawFiles : [$rawFiles]));
-            foreach ($iterator as $file) {
-                if ($file instanceof \Illuminate\Http\UploadedFile) {
-                    $allFiles[] = $file;
+            // Explicit flattening of any array structure
+            $flatten = function($items) use (&$allFiles, &$flatten) {
+                foreach ($items as $item) {
+                    if (is_array($item)) {
+                        $flatten($item);
+                    } elseif ($item instanceof \Illuminate\Http\UploadedFile) {
+                        $allFiles[] = $item;
+                    }
                 }
-            }
+            };
+            $flatten(is_array($files) ? $files : [$files]);
 
             if (count($allFiles) > 0) {
                 if ($news->getRawOriginal('image')) {

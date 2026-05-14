@@ -22,8 +22,8 @@ class NewsGallery extends Model
         // If it's a direct URL (e.g. unsplash), return it
         if (str_starts_with($value, 'http')) return $value;
 
-        // Use direct storage URL for performance (bypasses PHP proxy)
-        return url('storage/' . ltrim($clean, '/'));
+        // Use the robust assets-media proxy for maximum compatibility
+        return url('assets-media/' . ltrim($clean, '/'));
     }
 
     public function newsEvent()
