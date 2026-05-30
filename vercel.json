@@ -2,27 +2,27 @@
   "rewrites": [
     {
       "source": "/api/(.*)",
-      "destination": "/api/[...catchall]"
+      "destination": "/backend/api/[...catchall]"
     },
     {
       "source": "/sanctum/(.*)",
-      "destination": "/api/[...catchall]"
+      "destination": "/backend/api/[...catchall]"
     },
     {
       "source": "/storage/(.*)",
-      "destination": "/api/[...catchall]"
+      "destination": "/backend/api/[...catchall]"
     },
     {
       "source": "/assets-media/(.*)",
-      "destination": "/api/[...catchall]"
+      "destination": "/backend/api/[...catchall]"
     },
     {
       "source": "/images/(.*)",
-      "destination": "/api/[...catchall]"
+      "destination": "/backend/api/[...catchall]"
     },
     {
       "source": "/(.*)",
-      "destination": "/index.html"
+      "destination": "/frontend/index.html"
     }
   ]
 }
