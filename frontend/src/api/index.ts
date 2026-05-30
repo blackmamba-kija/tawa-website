@@ -32,6 +32,22 @@ apiClient.interceptors.request.use(
     }
 );
 
+// Add a response interceptor to catch HTML-instead-of-JSON errors globally
+apiClient.interceptors.response.use(
+    (response) => {
+        // If we expect JSON but get HTML, it's usually a routing/deployment error
+        if (typeof response.data === 'string' && response.data.trim().startsWith('<!DOCTYPE')) {
+            console.error('[API Error] Received HTML instead of JSON. This often means the API route was not found and redirected to index.html.');
+            console.info('[API Details] URL:', response.config.url);
+            return Promise.reject(new Error('API returned HTML instead of JSON. Please check server routing configuration.'));
+        }
+        return response;
+    },
+    (error) => {
+        return Promise.reject(error);
+    }
+);
+
 export const api = {
     // Auth
     login: (email: string, password: string) => 
