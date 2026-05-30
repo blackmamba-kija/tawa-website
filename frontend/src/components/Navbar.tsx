@@ -149,8 +149,6 @@ const menuItems = [
       { name: "Tourism Overview", href: "/tourism" },
       { name: "Tourism Activities", href: "/tourism/activities" },
       { name: "Tourism Products", href: "/tourism/products" },
-      { name: "Hunting Tourism", href: "/tourism/hunting" },
-      { name: "Photographic Tourism", href: "/tourism/photographic" },
     ],
   },
   {
@@ -759,7 +757,7 @@ const Navbar = ({ customMenuItems }: NavbarProps) => {
                                                     <div
                                                       className={`transition-transform duration-200 ${openSubMenu === dropItem.name ? "translate-x-1" : ""}`}
                                                     >
-                                                      <ChevronDown className="w-3.5 h-3.5 -rotate-90 text-current opacity-70" />
+                                                      <ChevronDown className={`w-3.5 h-3.5 text-current opacity-70 transition-transform ${idx >= currentMenuItems.length - 4 ? "rotate-90" : "-rotate-90"}`} />
                                                     </div>
                                                   </div>
 
@@ -769,7 +767,7 @@ const Navbar = ({ customMenuItems }: NavbarProps) => {
                                                         <motion.div
                                                           initial={{
                                                             opacity: 0,
-                                                            x: -8,
+                                                            x: idx >= currentMenuItems.length - 4 ? 8 : -8,
                                                             filter:
                                                               "blur(4px)",
                                                           }}
@@ -781,7 +779,7 @@ const Navbar = ({ customMenuItems }: NavbarProps) => {
                                                           }}
                                                           exit={{
                                                             opacity: 0,
-                                                            x: -4,
+                                                            x: idx >= currentMenuItems.length - 4 ? 4 : -4,
                                                             filter:
                                                               "blur(2px)",
                                                           }}
@@ -791,7 +789,7 @@ const Navbar = ({ customMenuItems }: NavbarProps) => {
                                                             stiffness: 400,
                                                             mass: 0.4,
                                                           }}
-                                                          className="absolute top-0 w-72 z-[100] left-[calc(100%+2rem)] pl-2"
+                                                          className={`absolute top-0 w-72 z-[100] ${idx >= currentMenuItems.length - 4 ? "right-[calc(100%+1.5rem)] pr-2" : "left-[calc(100%+1.5rem)] pl-2"}`}
                                                           onMouseEnter={
                                                             keepSubOpen
                                                           }
@@ -836,7 +834,7 @@ const Navbar = ({ customMenuItems }: NavbarProps) => {
                                                                               sub.name
                                                                             }
                                                                           </div>
-                                                                          <ChevronDown className="w-3.5 h-3.5 -rotate-90 opacity-70" />
+                                                                          <ChevronDown className={`w-3.5 h-3.5 opacity-70 transition-transform ${idx >= currentMenuItems.length - 4 ? "rotate-90" : "-rotate-90"}`} />
                                                                         </Link>
 
                                                                         <AnimatePresence>
@@ -845,7 +843,7 @@ const Navbar = ({ customMenuItems }: NavbarProps) => {
                                                                               <motion.div
                                                                                 initial={{
                                                                                   opacity: 0,
-                                                                                  x: -8,
+                                                                                  x: idx >= currentMenuItems.length - 4 ? 8 : -8,
                                                                                   filter:
                                                                                     "blur(4px)",
                                                                                 }}
@@ -857,7 +855,7 @@ const Navbar = ({ customMenuItems }: NavbarProps) => {
                                                                                 }}
                                                                                 exit={{
                                                                                   opacity: 0,
-                                                                                  x: -4,
+                                                                                  x: idx >= currentMenuItems.length - 4 ? 4 : -4,
                                                                                   filter:
                                                                                     "blur(2px)",
                                                                                 }}
@@ -867,7 +865,7 @@ const Navbar = ({ customMenuItems }: NavbarProps) => {
                                                                                   stiffness: 400,
                                                                                   mass: 0.4,
                                                                                 }}
-                                                                                className="absolute top-0 w-72 z-[110] left-full pl-2"
+                                                                                className={`absolute top-0 w-72 z-[110] ${idx >= currentMenuItems.length - 4 ? "right-[calc(100%+1rem)] pr-2" : "left-full pl-2"}`}
                                                                                 onMouseEnter={
                                                                                   keepNestedOpen
                                                                                 }

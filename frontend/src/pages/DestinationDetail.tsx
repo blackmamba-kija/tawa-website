@@ -336,7 +336,7 @@ const DestinationDetail = () => {
                                     src={img}
                                     alt={`${destination.name} slide ${index + 1}`}
                                     priority={index === 0}
-                                    className="w-full h-full object-cover transition-transform duration-[10000ms] ease-linear scale-100"
+                                    className="w-full h-full object-cover transition-transform [transition-duration:10000ms] ease-linear scale-100"
                                     containerClassName="w-full h-full"
                                 />
                                 <div className="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-black/10" />

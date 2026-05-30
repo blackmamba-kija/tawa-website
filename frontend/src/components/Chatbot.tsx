@@ -7,9 +7,9 @@ import { GoogleGenerativeAI } from '@google/generative-ai';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 
-// Initialize AI Engines (Local Knowledge Only as per user request)
-const GEMINI_API_KEY = ""; // Disabled as per user request
-const genAI = null;
+// Initialize AI Engines
+const GEMINI_API_KEY = import.meta.env.VITE_GEMINI_API_KEY || "";
+const genAI = GEMINI_API_KEY ? new GoogleGenerativeAI(GEMINI_API_KEY) : null;
 
 interface Message {
     role: 'user' | 'assistant';
@@ -23,7 +23,7 @@ const Chatbot: React.FC = () => {
     const [messages, setMessages] = useState<Message[]>([
         {
             role: 'assistant',
-            content: "Jambo! I am your official **TAWA Support Assistant**. I can help you with our Game Reserves, Conservation efforts, Tourism bookings, and Investment opportunities. How can I assist you today?"
+            content: "Jambo! I am your official **TAWA AI Assistant**. I've been trained on our game reserves, conservation programs, and tourism services. **Ask me anything** about Tanzanian wildlife or your next adventure!"
         }
     ]);
     const [isTyping, setIsTyping] = useState(false);
@@ -100,32 +100,57 @@ const Chatbot: React.FC = () => {
             };
         }
 
-        // 5. Conservation
+        // 5. AI GENERATED RESPONSE FALLBACK (Gemini integration)
+        if (genAI && (q.length > 10 || q.includes('ask') || q.includes('ai') || q.includes('intelligence'))) {
+            try {
+                setThinkingStep("Consulting Gemini AI...");
+                const model = genAI.getGenerativeModel({ model: "gemini-1.5-flash" });
+                
+                // Construct context from knowledge base
+                const context = `
+                You are the official TAWA (Tanzania Wildlife Management Authority) Assistant.
+                Institution Info: ${info.history}
+                Mission: ${info.mission}
+                Zonal Offices: ${info.zonal_offices.map(z => z.name).join(', ')}
+                Major Reserves: Selous, Rungwa, Moyowosi, etc.
+                
+                Base your answers on conservation, wildlife, and TAWA's mandate. 
+                If you don't know, refer them to info@tawa.go.tz.
+                Keep responses professional and helpful.
+                `;
+
+                const result = await model.generateContent(`${context}\n\nUser Question: ${query}`);
+                const response = await result.response;
+                const text = response.text();
+                
+                return { role: 'assistant', content: text, isExternal: true };
+            } catch (error) {
+                console.error("Gemini Error:", error);
+                // Continue to local knowledge if AI fails
+            }
+        }
+
+        // 6. Conservation
         if (q.includes('conservation') || q.includes('protect') || q.includes('poach') || q.includes('wildlife health')) {
             const programs = info.conservation.programs.map(p => `\n- ${p}`).join('');
             return { role: 'assistant', content: `**Conservation Focus:** ${info.conservation.focus}\n\n**Our Major Programs:**${programs}` };
         }
 
-        // 6. Tourism & Booking
+        // 7. Tourism & Booking
         if (q.includes('tourism') || q.includes('visit') || q.includes('tour') || q.includes('book') || q.includes('activity')) {
             const services = info.services.map(s => `\n- **${s.name}**: ${s.detail}`).join('');
             return { role: 'assistant', content: `**Tourism Highlights:** ${info.tourism.highlights}\n\n**Our Services:**${services}\n\n**How to Book:** ${info.tourism.booking}` };
         }
 
-        // 7. Investment
+        // 8. Investment
         if (q.includes('invest') || q.includes('business') || q.includes('opportunity') || q.includes('tent') || q.includes('joint venture')) {
             const opps = info.investments.opportunities.map(o => `\n- ${o}`).join('');
             return { role: 'assistant', content: `**Investment Opportunities:**${opps}\n\n**Process:** ${info.investments.process}` };
         }
 
-        // 8. E-Services & Permits
+        // 9. E-Services & Permits
         if (q.includes('e-service') || q.includes('online') || q.includes('portal') || q.includes('permit') || q.includes('license')) {
             return { role: 'assistant', content: `**Official TAWA/MNRT Portal:** [${info.e_services.portal}](${info.e_services.portal})\n\n**Usage:** ${info.e_services.usage}` };
-        }
-
-        // 9. Publications, Media & Reports
-        if (q.includes('publication') || q.includes('download') || q.includes('report') || q.includes('media') || q.includes('journal') || q.includes('news')) {
-            return { role: 'assistant', content: `**Official Publications:** ${info.publications.types}\n\n**Access:** ${info.publications.location}\n\nFor the latest news, check our **Media Centre** on the website.` };
         }
 
         // 10. Stats
@@ -136,22 +161,16 @@ const Chatbot: React.FC = () => {
             };
         }
 
-        // 11. Zonal Offices
-        if (q.includes('zone') || q.includes('office') || q.includes('branch')) {
-            const zones = info.zonal_offices.map(z => `\n- **${z.name}**: Located in ${z.location}`).join('');
-            return { role: 'assistant', content: `TAWA operates through the following Zonal Offices across Tanzania:${zones}` };
-        }
-
-        // 12. Search based on Keywords in the knowledge base (Final check before fallback)
-        const faqMatched = info.faqs.find(f => q.includes(f.question.toLowerCase()) || (q.includes('fee') && f.question.includes('fee')));
+        // 11. FAQ Match
+        const faqMatched = info.faqs.find(f => q.includes(f.question.toLowerCase()));
         if (faqMatched) {
             return { role: 'assistant', content: `**Q: ${faqMatched.question}**\n\n**A:** ${faqMatched.answer}` };
         }
 
-        // Final Requested Default Fallback
+        // Final Fallback
         return { 
             role: 'assistant', 
-            content: "I'm not entirely sure about that specific detail. Based on my records, for official guidance on this matter, pleaes contact our Conservation Commissioner's office in Morogoro:\n\n📞 **Phone:** +255 23 293 4204\n📧 **Email:** cc@tawa.go.tz\n\nYou can also explore our Game Reserves, Services, or Zonal Offices." 
+            content: "I'm not entirely sure about that specific detail. Based on my records, for official guidance, please contact our Conservation Commissioner's office in Morogoro:\n\n📞 **Phone:** +255 23 293 4204\n📧 **Email:** cc@tawa.go.tz" 
         };
     };
 
@@ -172,7 +191,7 @@ const Chatbot: React.FC = () => {
 
     const QuickActions = () => (
         <div className="flex flex-wrap gap-2 mt-4">
-            {['Reserve Info', 'Conservation', 'Tourism', 'Investments', 'Contact', 'E-Services'].map((action) => (
+            {['Ask Gemini AI', 'Reserve Info', 'Conservation', 'Tourism', 'Investments', 'Contact'].map((action) => (
                 <button
                     key={action}
                     onClick={() => handleSend(action)}
@@ -320,8 +339,8 @@ const Chatbot: React.FC = () => {
                         )}
                     </AnimatePresence>
                 </motion.button>
-                <div className="bg-[#4a7231] text-white text-[10px] font-black uppercase tracking-widest px-3 py-1 rounded-full shadow-lg">
-                    Assistant
+                <div className="bg-[#4a7231] text-white text-[10px] font-black uppercase tracking-widest px-4 py-1.5 rounded-full shadow-lg">
+                    Ask Me
                 </div>
             </div>
         </div>
