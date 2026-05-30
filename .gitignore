@@ -7,27 +7,27 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
-# Dependencies
-node_modules
-/vendor
-/public/storage
-/public/hot
-/storage/*.key
-/storage/pail
-/auth.json
-.phpunit.result.cache
-/.phpunit.cache
+# Dependencies (Recursive)
+node_modules/
+vendor/
+dist/
+.env
+.env.*
+!.env.example
 
-# Build outputs
-dist
-dist-ssr
-dist.zip
+# Laravel specific (Relative to wherever Laravel is)
+public/storage
+public/hot
+storage/*.key
+storage/pail
+auth.json
+.phpunit.result.cache
+.phpunit.cache
 
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
-.idea
-/.idea
+.idea/
 .DS_Store
 *.suo
 *.ntvs*
@@ -36,20 +36,11 @@ dist.zip
 *.sw?
 Thumbs.db
 
-# Environments
-.env
-.env.backup
-.env.production
-.env.local
-.env.development.local
-.env.test.local
-.env.production.local
-*.local
-
 # Other
 Homestead.json
 Homestead.yaml
 .phpactor.json
-/.fleet
-/.nova
-/.zed
+.fleet/
+.nova/
+.zed/
+dist.zip
