@@ -1,0 +1,18 @@
+{
+    "$schema": "https://www.schemastore.org/package.json",
+    "private": true,
+    "type": "module",
+    "workspaces": [
+        "frontend",
+        "backend"
+    ],
+    "scripts": {
+        "dev": "concurrently \"npm run dev -w frontend\" \"php backend/artisan serve\"",
+        "build": "npm run build -w frontend",
+        "backend:dev": "php backend/artisan serve",
+        "frontend:dev": "npm run dev -w frontend"
+    },
+    "devDependencies": {
+        "concurrently": "^9.0.1"
+    }
+}
