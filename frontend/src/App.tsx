@@ -46,6 +46,7 @@ const Contact = lazy(() => import("./pages/Contact"));
 
 import ScrollToTopWrapper from "./components/ScrollToTopWrapper";
 import Chatbot from "./components/Chatbot";
+import InstallPwaPrompt from "./components/InstallPwaPrompt";
 
 const queryClient = new QueryClient();
 
@@ -85,9 +86,11 @@ const AppContent = () => {
             <Route path="/cms/publications" element={<ManagePublications />} />
 
             {/* Media Centre Pages */}
+            <Route path="/media-centre/news-events/:id" element={<NewsDetail />} />
+            <Route path="/media-centre/news-events/*" element={<NewsDetail />} />
             <Route path="/media-centre/news-events" element={<NewsEvents />} />
-            <Route path="/media-centre/announcements" element={<Announcements />} />
             <Route path="/media-centre/announcements/:id" element={<AnnouncementDetail />} />
+            <Route path="/media-centre/announcements" element={<Announcements />} />
             <Route path="/media-centre/photos" element={<PhotoGallery />} />
             <Route path="/media-centre/videos" element={<VideoGallery />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
@@ -98,6 +101,7 @@ const AppContent = () => {
       </ScrollToTopWrapper>
       {!isAdminPage && (
         <>
+          <InstallPwaPrompt />
           <Chatbot />
         </>
       )}

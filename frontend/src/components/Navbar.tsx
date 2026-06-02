@@ -219,6 +219,7 @@ const menuItems = [
       { name: "Permits & Visas", href: "/permits" },
       { name: "Rules & Regulations", href: "/rules" },
       { name: "Conservation Tariffs (Fees)", href: "/tariffs" },
+      { name: "Visit Fee Calculator", href: "/plan-visit#calculator" },
     ],
   },
 
@@ -478,7 +479,7 @@ const Navbar = ({ customMenuItems }: NavbarProps) => {
             <a href="https://www.instagram.com/tawa_tanzania" target="_blank" rel="noopener noreferrer" className="text-[#E4405F] hover:opacity-80 transition-opacity" title="Instagram">
               <Instagram className="w-3.5 h-3.5" />
             </a>
-            <a href="https://www.youtube.com/@TAWATANZANIA" target="_blank" rel="noopener noreferrer" className="text-[#FF0000] hover:opacity-80 transition-opacity" title="YouTube">
+            <a href="https://www.youtube.com/@tawatanzania3492" target="_blank" rel="noopener noreferrer" className="text-[#FF0000] hover:opacity-80 transition-opacity" title="YouTube">
               <Youtube className="w-3.5 h-3.5" />
             </a>
             <span className="w-px h-3 bg-border" />
@@ -1427,7 +1428,7 @@ const Navbar = ({ customMenuItems }: NavbarProps) => {
                           {searchResults.news.map((n: any) => (
                             <Link
                               key={n.id}
-                              to={`/media-centre/news-events/${n.slug || n.id}`}
+                              to={`/news/${n.slug || n.id}`}
                               onClick={() => {
                                 setIsSearchOpen(false);
                                 setSearchQuery("");

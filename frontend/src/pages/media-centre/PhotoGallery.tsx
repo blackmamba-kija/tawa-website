@@ -6,6 +6,7 @@ import Navbar from "../../components/Navbar";
 import Footer from "../../components/Footer";
 import OptimizedImage from "../../components/OptimizedImage";
 import api from "../../api";
+import { getMediaUrl } from "../../utils/media";
 
 const PhotoGallery = () => {
     const [photoGalleryData, setPhotoGalleryData] = useState<any[]>([]);
@@ -25,7 +26,7 @@ const PhotoGallery = () => {
                     category: p.category || "Wildlife",
                     title: p.title || "TAWA Gallery",
                     description: p.title || "Conservation in action",
-                    image: p.image_path,
+                    image: getMediaUrl(p.image_path),
                     size: p.is_featured ? "large" : "standard",
                     location: "Tanzania",
                 }));
@@ -263,10 +264,12 @@ const PhotoGallery = () => {
                             onClick={(e) => e.stopPropagation()}
                         >
                             <div className="relative w-full h-full flex items-center justify-center">
-                                <img
+                                <OptimizedImage
                                     src={displayedItems[selectedItem].image}
                                     alt={displayedItems[selectedItem].title}
+                                    priority={true}
                                     className="max-w-full max-h-[75vh] object-contain rounded-lg shadow-2xl"
+                                    containerClassName="max-w-full max-h-[75vh]"
                                 />
                             </div>
 

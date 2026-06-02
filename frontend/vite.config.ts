@@ -99,7 +99,7 @@ export default defineConfig(({ mode }) => ({
           },
           {
             urlPattern: /.*\.(?:png|jpg|jpeg|svg|gif|webp|mp4|webm|woff2)$/i,
-            handler: 'NetworkFirst',
+            handler: 'CacheFirst',
             options: {
               cacheName: 'media-cache',
               expiration: {
@@ -113,7 +113,7 @@ export default defineConfig(({ mode }) => ({
           },
           {
             urlPattern: /.*\/storage\/.*/i,
-            handler: 'NetworkFirst',
+            handler: 'CacheFirst',
             options: {
               cacheName: 'storage-cache',
               expiration: {
@@ -127,7 +127,7 @@ export default defineConfig(({ mode }) => ({
           },
           {
             urlPattern: /.*\/assets-media\/.*/i,
-            handler: 'NetworkFirst',
+            handler: 'CacheFirst',
             options: {
               cacheName: 'assets-media-cache',
               expiration: {

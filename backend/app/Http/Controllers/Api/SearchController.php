@@ -24,23 +24,31 @@ class SearchController extends Controller
             ]);
         }
 
-        $destinations = Destination::where('name', 'LIKE', "%{$query}%")
-            ->orWhere('description', 'LIKE', "%{$query}%")
+        $destinations = Destination::where(function($q) use ($query) {
+                $q->where('name', 'LIKE', "%{$query}%")
+                  ->orWhere('description', 'LIKE', "%{$query}%");
+            })
             ->where('is_active', true)
             ->get();
 
-        $news = NewsEvent::where('title', 'LIKE', "%{$query}%")
-            ->orWhere('content', 'LIKE', "%{$query}%")
+        $news = NewsEvent::where(function($q) use ($query) {
+                $q->where('title', 'LIKE', "%{$query}%")
+                  ->orWhere('content', 'LIKE', "%{$query}%");
+            })
             ->where('is_published', true)
             ->get();
 
-        $publications = Publication::where('title', 'LIKE', "%{$query}%")
-            ->orWhere('description', 'LIKE', "%{$query}%")
+        $publications = Publication::where(function($q) use ($query) {
+                $q->where('title', 'LIKE', "%{$query}%")
+                  ->orWhere('description', 'LIKE', "%{$query}%");
+            })
             ->where('is_active', true)
             ->get();
             
-        $zones = Zone::where('name', 'LIKE', "%{$query}%")
-            ->orWhere('full_location', 'LIKE', "%{$query}%")
+        $zones = Zone::where(function($q) use ($query) {
+                $q->where('name', 'LIKE', "%{$query}%")
+                  ->orWhere('full_location', 'LIKE', "%{$query}%");
+            })
             ->get();
 
         return response()->json([
