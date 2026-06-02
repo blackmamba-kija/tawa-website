@@ -1,7 +1,8 @@
 import { useParams, Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { ArrowLeft, Calendar, User, Share2, Download, AlertCircle, Info, CheckCircle2, ArrowRight, Megaphone } from "lucide-react";
-import { announcementsData } from "../../data/announcements";
+import { ArrowLeft, Calendar, User, Share2, Download, AlertCircle, Info, CheckCircle2, ArrowRight, Megaphone, Loader2 } from "lucide-react";
+import { useState, useEffect } from "react";
+import api, { getFileUrl as resolveImage } from "../../api";
 import Navbar from "../../components/Navbar";
 import Footer from "../../components/Footer";
 import OptimizedImage from "../../components/OptimizedImage";
@@ -13,13 +14,70 @@ const priorityConfig = {
 };
 
 const AnnouncementDetail = () => {
-    const { id } = useParams();
-    const announcement = announcementsData.find(item => item.id === id);
+    const { id } = useParams<{ id: string }>();
+    const [announcement, setAnnouncement] = useState<any>(null);
+    const [relatedAnnouncements, setRelatedAnnouncements] = useState<any[]>([]);
+    const [loading, setLoading] = useState(true);
 
-    // Find related announcements (same category, excluding current)
-    const relatedAnnouncements = announcement
-        ? announcementsData.filter(a => a.id !== id).slice(0, 3)
-        : [];
+    useEffect(() => {
+        const fetchData = async () => {
+            if (!id) return;
+            try {
+                // If ID starts with ann- (from our mapping in list page), strip it
+                const actualId = id.startsWith('ann-') ? id.replace('ann-', '') : id;
+                const res = await api.getAnnouncementDetail(actualId);
+                const a = res.data;
+                
+                const mapped = {
+                    id: a.id,
+                    category: a.type || "General",
+                    title: a.title,
+                    content: a.content,
+                    date: new Date(a.created_at).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }),
+                    author: a.author || "TAWA Admin",
+                    image: resolveImage(a.image_path || a.image),
+                    priority: a.type === "Urgent" ? "high" : (a.type === "Important" ? "medium" : "low"),
+                    isNew: new Date(a.created_at) > new Date(Date.now() - 7 * 24 * 60 * 60 * 1000)
+                };
+                
+                setAnnouncement(mapped);
+
+                // Fetch other announcements for "Related" section
+                const allRes = await api.getAnnouncements();
+                const related = allRes.data
+                    .filter((item: any) => item.id.toString() !== actualId.toString())
+                    .slice(0, 3)
+                    .map((item: any) => ({
+                        id: item.id,
+                        title: item.title,
+                        date: new Date(item.created_at).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }),
+                        image: resolveImage(item.image_path || item.image),
+                        priority: item.type === "Urgent" ? "high" : (item.type === "Important" ? "medium" : "low"),
+                    }));
+                setRelatedAnnouncements(related);
+                
+            } catch (error) {
+                console.error("Error fetching announcement detail", error);
+            } finally {
+                setLoading(false);
+            }
+        };
+
+        fetchData();
+    }, [id]);
+
+    if (loading) {
+        return (
+            <div className="min-h-screen bg-background flex flex-col pt-32 md:pt-[180px]">
+                <Navbar />
+                <div className="flex-grow flex flex-col items-center justify-center p-8">
+                    <Loader2 className="w-12 h-12 text-primary animate-spin mb-4" />
+                    <p className="uppercase font-black tracking-widest text-muted-foreground">Loading Announcement...</p>
+                </div>
+                <Footer />
+            </div>
+        );
+    }
 
     if (!announcement) {
         return (
@@ -40,7 +98,7 @@ const AnnouncementDetail = () => {
         );
     }
 
-    const pConfig = priorityConfig[announcement.priority];
+    const pConfig = priorityConfig[announcement.priority as keyof typeof priorityConfig] || priorityConfig.low;
     const PriorityIcon = pConfig.icon;
 
     return (
@@ -178,7 +236,7 @@ const AnnouncementDetail = () => {
                         </div>
                         <div className="grid md:grid-cols-3 gap-6">
                             {relatedAnnouncements.map((related, index) => {
-                                const rConfig = priorityConfig[related.priority];
+                                const rConfig = priorityConfig[related.priority as keyof typeof priorityConfig] || priorityConfig.low;
                                 const RIcon = rConfig.icon;
                                 return (
                                     <Link

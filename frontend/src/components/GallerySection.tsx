@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { useState } from "react";
 import { X } from "lucide-react";
+import OptimizedImage from "./OptimizedImage";
 
 import { destinations } from "../data/destinations";
 
@@ -72,11 +73,11 @@ const GallerySection = ({ title, images }: GallerySectionProps) => {
               className="break-inside-avoid group cursor-pointer relative rounded-2xl overflow-hidden"
               onClick={() => setLightbox(i)}
             >
-              <img
+              <OptimizedImage
                 src={getImageUrl(img.src)}
                 alt={img.alt}
                 className="w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                loading="lazy"
+                containerClassName="w-full h-full"
               />
               <div className="absolute inset-0 bg-foreground/0 group-hover:bg-foreground/20 transition-colors duration-300 flex items-center justify-center">
                 <span className="opacity-0 group-hover:opacity-100 transition-opacity text-primary-foreground font-display font-semibold text-lg">

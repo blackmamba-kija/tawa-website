@@ -86,6 +86,7 @@ export const api = {
 
     // Announcements
     getAnnouncements: (): Promise<AxiosResponse<any[]>> => apiClient.get('announcements'),
+    getAnnouncementDetail: (id: string | number): Promise<AxiosResponse<any>> => apiClient.get(`announcements/${id}`),
 
     // Media
     getFeaturedMedia: (): Promise<AxiosResponse<any[]>> => apiClient.get('media/featured'),

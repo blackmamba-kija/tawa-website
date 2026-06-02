@@ -22,19 +22,24 @@ const OptimizedImage: React.FC<OptimizedImageProps> = ({
     const [isLoaded, setIsLoaded] = useState(priority);
     const [currentSrc, setCurrentSrc] = useState<string | undefined>(src as string | undefined);
     const [errorCount, setErrorCount] = useState(0);
+    const imgRef = React.useRef<HTMLImageElement>(null);
 
-    // Keep src in sync if parent changes it (e.g., after API fetch)
+    // Keep src in sync and check if already loaded (for cached images)
     React.useEffect(() => {
-        setCurrentSrc(src as string | undefined);
-        setIsLoaded(false);
-        setErrorCount(0);
-    }, [src]);
+        if (src !== currentSrc) {
+            setCurrentSrc(src as string | undefined);
+            const isActuallyLoaded = imgRef.current?.complete && imgRef.current?.naturalHeight !== 0;
+            setIsLoaded(priority || isActuallyLoaded || false);
+            setErrorCount(0);
+        }
+    }, [src, priority]);
 
     const handleError = useCallback((e: React.SyntheticEvent<HTMLImageElement>) => {
         // Stage 1: Try cache-busting if it's not already dynamic
         if (errorCount === 0 && currentSrc && !currentSrc.includes('cb=')) {
             const separator = currentSrc.includes('?') ? '&' : '?';
-            setCurrentSrc(`${currentSrc}${separator}cb=${Date.now()}`);
+            const newSrc = `${currentSrc}${separator}cb=${Date.now()}`;
+            setCurrentSrc(newSrc);
             setErrorCount(1);
             return;
         }
@@ -71,6 +76,7 @@ const OptimizedImage: React.FC<OptimizedImageProps> = ({
             </AnimatePresence>
 
             <motion.img
+                ref={imgRef}
                 src={currentSrc}
                 alt={alt}
                 initial={priority ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 1.05 }}

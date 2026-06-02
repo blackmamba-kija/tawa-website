@@ -10,6 +10,7 @@ import { OrgChartModal } from "../components/OrgChart";
 import { useLocation } from "react-router-dom";
 import ZonesSection from "../components/ZonesSection";
 import { api, getFileUrl } from "../api";
+import { getMediaUrl } from "../utils/media";
 
 const AboutTawa = () => {
     const [isOrgModalOpen, setIsOrgModalOpen] = useState(false);
@@ -164,11 +165,12 @@ const AboutTawa = () => {
                                     viewport={{ once: true }}
                                     className="rounded-[48px] overflow-hidden shadow-2xl border-4 border-white/10 aspect-[21/9] sm:aspect-video md:aspect-[21/9]"
                                 >
-                                    <img
-                                        src="/images/about/tawa_parade.jpg"
-                                        alt="TAWA Field Parade"
-                                        className="w-full h-full object-cover"
-                                    />
+                                <OptimizedImage
+                                    src="/images/about/tawa_parade.jpg"
+                                    alt="TAWA Field Parade"
+                                    className="w-full h-full object-cover"
+                                    containerClassName="w-full h-full"
+                                />
                                 </motion.div>
                             </div>
                         </div>
@@ -316,11 +318,11 @@ const AboutTawa = () => {
                                             className="w-full max-w-md bg-card rounded-[40px] p-8 md:p-12 shadow-2xl border-t-8 border-safari-green text-center group relative pt-20"
                                         >
                                             <div className="absolute -top-16 left-1/2 -translate-x-1/2 w-32 h-32 rounded-full border-4 border-white shadow-xl overflow-hidden bg-slate-200 flex items-center justify-center transition-transform group-hover:scale-105 duration-500">
-                                                <img
-                                                    src={getFileUrl(chair.image_path) || "/images/member/semfuko.jfif"}
+                                                <OptimizedImage
+                                                    src={getMediaUrl(chair.image_path) || "/images/member/semfuko.jfif"}
                                                     alt={chair.name}
                                                     className="w-full h-full object-cover"
-                                                    onError={handleImageError}
+                                                    containerClassName="w-full h-full"
                                                 />
                                             </div>
 
@@ -361,7 +363,12 @@ const AboutTawa = () => {
                                     return otherMembers.map((member: any, id: number) => (
                                         <motion.div key={id} whileHover={{ y: -5 }} className="bg-card p-8 rounded-[32px] border border-white/10 shadow-sm hover:shadow-xl transition-all flex flex-col items-center text-center group">
                                             <div className="w-20 h-20 bg-slate-100 rounded-full flex items-center justify-center mb-6 group-hover:scale-105 transition-all duration-500 overflow-hidden relative">
-                                                <img src={getFileUrl(member.image_path) || "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?q=80&w=256&auto=format&fit=crop"} alt={member.name} className="w-full h-full object-cover" onError={handleImageError} />
+                                                <OptimizedImage 
+                                                    src={getMediaUrl(member.image_path) || "/images/member/fallback_member.png"} 
+                                                    alt={member.name} 
+                                                    className="w-full h-full object-cover" 
+                                                    containerClassName="w-full h-full"
+                                                />
                                                 <div className="absolute inset-0 border-2 border-white/50 rounded-full" />
                                             </div>
                                             <div>
@@ -404,11 +411,11 @@ const AboutTawa = () => {
                                             className="bg-slate-900 pr-10 pl-4 py-2 rounded-full border border-white/10 flex items-center gap-8 shadow-2xl group"
                                         >
                                             <div className="w-12 h-12 bg-slate-200 rounded-full flex items-center justify-center overflow-hidden border-2 border-white/20">
-                                                <img
-                                                    src={getFileUrl(secretary.image_path) || "/images/member/kabange.jpg"}
+                                                <OptimizedImage
+                                                    src={getMediaUrl(secretary.image_path) || "/images/member/kabange.jpg"}
                                                     alt={secretary.name}
                                                     className="w-full h-full object-cover"
-                                                    onError={handleImageError}
+                                                    containerClassName="w-full h-full"
                                                 />
                                             </div>
                                             <div className="flex flex-col">
@@ -463,11 +470,11 @@ const AboutTawa = () => {
                                         className="w-full max-w-xl bg-card rounded-[40px] p-10 md:p-14 shadow-2xl border-t-8 border-safari-green text-center group relative pt-24"
                                     >
                                         <div className="absolute -top-16 left-1/2 -translate-x-1/2 w-40 h-40 rounded-full border-4 border-white shadow-2xl overflow-hidden bg-slate-200 flex items-center justify-center transition-transform group-hover:scale-105 duration-500">
-                                            <img
-                                                src={getFileUrl(commissioner.image_path) || "/images/member/kabange.jpg"}
+                                            <OptimizedImage
+                                                src={getMediaUrl(commissioner.image_path) || "/images/member/kabange.jpg"}
                                                 alt={commissioner.name}
                                                 className="w-full h-full object-cover"
-                                                onError={handleImageError}
+                                                containerClassName="w-full h-full"
                                             />
                                         </div>
                                         <h3 className="text-3xl font-black text-slate-900 uppercase font-montserrat mb-2 leading-tight">{commissioner.name}</h3>
@@ -502,7 +509,12 @@ const AboutTawa = () => {
                                 return deputies.map((deputy: any, id: number) => (
                                     <motion.div key={id} whileHover={{ y: -5 }} className="bg-card p-10 rounded-[40px] border border-white/10 shadow-lg hover:shadow-2xl transition-all flex flex-col items-center text-center group">
                                         <div className="w-24 h-24 bg-card rounded-full flex items-center justify-center mb-8 group-hover:scale-105 transition-all duration-500 overflow-hidden relative border-2 border-white/10 shadow-md">
-                                            <img src={getFileUrl(deputy.image_path) || "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=256&auto=format&fit=crop"} alt={deputy.name} className="w-full h-full object-cover" onError={handleImageError} />
+                                            <OptimizedImage 
+                                                src={getMediaUrl(deputy.image_path) || "/images/member/fallback_member.png"} 
+                                                alt={deputy.name} 
+                                                className="w-full h-full object-cover" 
+                                                containerClassName="w-full h-full"
+                                            />
                                         </div>
                                         <h4 className="font-black text-slate-800 text-lg leading-tight mb-3 uppercase font-montserrat">{deputy.name}</h4>
                                         <p className="text-xs font-black uppercase tracking-widest text-safari-green leading-relaxed">{deputy.role}</p>

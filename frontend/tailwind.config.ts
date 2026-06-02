@@ -23,6 +23,9 @@ export default {
         space: ['"Space Grotesk"', 'sans-serif'],
         montserrat: ['"Montserrat"', 'sans-serif'],
       },
+      screens: {
+        xs: '480px',
+      },
       colors: {
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",

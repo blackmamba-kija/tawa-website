@@ -1,11 +1,28 @@
-import { ArrowRight, FileText, Banknote, ShieldCheck } from "lucide-react";
+import { useEffect } from "react";
+import { ArrowRight, FileText, Banknote, ShieldCheck, Calculator } from "lucide-react";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import OptimizedImage from "../components/OptimizedImage";
 import { motion } from "framer-motion";
+import FeeCalculator from "../components/FeeCalculator";
 
 const PlanVisit = () => {
+    const { hash } = useLocation();
+
+    // Smooth-scroll to #calculator when navigated from navbar link
+    useEffect(() => {
+        if (hash === "#calculator") {
+            const el = document.getElementById("calculator");
+            if (el) {
+                // slight delay to let the page mount fully
+                setTimeout(() => {
+                    el.scrollIntoView({ behavior: "smooth", block: "start" });
+                }, 300);
+            }
+        }
+    }, [hash]);
+
     return (
         <div className="min-h-screen bg-background flex flex-col pt-32 md:pt-[180px] lg:pt-[220px]">
             <Navbar />
@@ -17,68 +34,120 @@ const PlanVisit = () => {
                     alt="Plan Your Visit"
                     className="w-full h-full object-cover"
                     containerClassName="w-full h-full"
+                    priority
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-background via-black/40 to-black/20" />
-                <div className="absolute inset-0 flex flex-col justify-end p-8 max-w-7xl mx-auto pb-16">
+                <div className="absolute inset-0 flex flex-col justify-end p-6 sm:p-8 max-w-7xl mx-auto pb-12 sm:pb-16">
                     <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
                         <span className="bg-safari-green text-white px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-widest w-fit mb-4 block shadow-lg">
                             Visitor Handbook
                         </span>
-                        <h1 className="text-5xl md:text-7xl font-black text-white uppercase tracking-tighter font-montserrat drop-shadow-2xl mb-4">
+                        <h1 className="text-4xl sm:text-5xl md:text-7xl font-black text-white uppercase tracking-tighter font-montserrat drop-shadow-2xl mb-4">
                             Plan Your Travel
                         </h1>
-                        <p className="text-white/90 text-lg md:text-xl font-medium max-w-2xl">
-                            Everything you need to know about tariffs, park rules, and travel logistics before visiting TAWA managed destinations.
+                        <p className="text-white/90 text-base sm:text-lg md:text-xl font-medium max-w-2xl">
+                            Everything you need — tariffs, park rules, permits, and an interactive fee estimator.
                         </p>
+                        {/* Quick-jump to calculator */}
+                        <a
+                            href="#calculator"
+                            onClick={e => {
+                                e.preventDefault();
+                                document.getElementById("calculator")?.scrollIntoView({ behavior: "smooth", block: "start" });
+                            }}
+                            className="mt-6 inline-flex items-center gap-2 px-6 py-3 rounded-full bg-safari-gold text-white font-black text-xs uppercase tracking-widest shadow-lg hover:brightness-110 transition-all"
+                        >
+                            <Calculator className="w-4 h-4" /> Estimate Fees
+                        </a>
                     </motion.div>
                 </div>
             </div>
 
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 w-full">
-                
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 w-full">
+
                 {/* Information Grid */}
-                <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-20">
-                    <div className="bg-card border border-border rounded-3xl p-8 shadow-sm hover:shadow-xl transition-all group">
-                        <div className="w-14 h-14 bg-safari-green/10 rounded-2xl flex items-center justify-center text-safari-green mb-6 group-hover:scale-110 transition-transform">
-                            <Banknote className="w-7 h-7" />
-                        </div>
-                        <h3 className="text-xl font-black uppercase tracking-tight mb-3">Tariffs & Fees</h3>
-                        <p className="text-muted-foreground text-sm mb-6 leading-relaxed">
-                            Complete breakdown of conservation fees, camping fees, vehicle entry, and activity costs for residents and non-residents.
-                        </p>
-                        <Link to="/tariffs" className="text-safari-green font-bold text-sm uppercase tracking-widest flex items-center gap-2 hover:gap-3 transition-all cursor-pointer">
-                            View Rates <ArrowRight className="w-4 h-4" />
-                        </Link>
-                    </div>
-
-                    <div className="bg-card border border-border rounded-3xl p-8 shadow-sm hover:shadow-xl transition-all group">
-                        <div className="w-14 h-14 bg-safari-gold/10 rounded-2xl flex items-center justify-center text-safari-gold mb-6 group-hover:scale-110 transition-transform">
-                            <ShieldCheck className="w-7 h-7" />
-                        </div>
-                        <h3 className="text-xl font-black uppercase tracking-tight mb-3">Park Rules</h3>
-                        <p className="text-muted-foreground text-sm mb-6 leading-relaxed">
-                            Essential safety guidelines and conservation rules to master before entering any protected area.
-                        </p>
-                        <Link to="/rules" className="text-safari-green font-bold text-sm uppercase tracking-widest flex items-center gap-2 hover:gap-3 transition-all cursor-pointer">
-                            Read Guidelines <ArrowRight className="w-4 h-4" />
-                        </Link>
-                    </div>
-
-                    <div className="bg-card border border-border rounded-3xl p-8 shadow-sm hover:shadow-xl transition-all group">
-                        <div className="w-14 h-14 bg-blue-500/10 rounded-2xl flex items-center justify-center text-blue-500 mb-6 group-hover:scale-110 transition-transform">
-                            <FileText className="w-7 h-7" />
-                        </div>
-                        <h3 className="text-xl font-black uppercase tracking-tight mb-3">Permits & Visas</h3>
-                        <p className="text-muted-foreground text-sm mb-6 leading-relaxed">
-                            Check requirements for hunting permits, filming permits, and general tourism entry documentation.
-                        </p>
-                        <Link to="/permits" className="text-safari-green font-bold text-sm uppercase tracking-widest flex items-center gap-2 hover:gap-3 transition-all cursor-pointer">
-                            View Requirements <ArrowRight className="w-4 h-4" />
-                        </Link>
-                    </div>
+                <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 mb-16 sm:mb-20">
+                    {[
+                        {
+                            Icon: Banknote,
+                            color: "bg-safari-green/10 text-safari-green",
+                            title: "Tariffs & Fees",
+                            desc: "Complete breakdown of conservation fees, camping, vehicle entry, and activity costs.",
+                            link: "/tariffs",
+                            cta: "View Rates",
+                            delay: 0,
+                        },
+                        {
+                            Icon: ShieldCheck,
+                            color: "bg-safari-gold/10 text-safari-gold",
+                            title: "Park Rules",
+                            desc: "Essential safety guidelines and conservation rules before entering any protected area.",
+                            link: "/rules",
+                            cta: "Read Guidelines",
+                            delay: 0.08,
+                        },
+                        {
+                            Icon: FileText,
+                            color: "bg-blue-500/10 text-blue-500",
+                            title: "Permits & Visas",
+                            desc: "Hunting permits, filming permits, and general tourism entry documentation requirements.",
+                            link: "/permits",
+                            cta: "View Requirements",
+                            delay: 0.16,
+                        },
+                        {
+                            Icon: Calculator,
+                            color: "bg-purple-500/10 text-purple-500",
+                            title: "Fee Calculator",
+                            desc: "Get an instant estimate for your trip cost — select activities, group size, and duration.",
+                            link: "#calculator",
+                            cta: "Calculate Now",
+                            delay: 0.24,
+                            isAnchor: true,
+                        },
+                    ].map(({ Icon, color, title, desc, link, cta, delay, isAnchor }) => (
+                        <motion.div
+                            key={title}
+                            initial={{ opacity: 0, y: 30 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            viewport={{ once: true }}
+                            transition={{ delay }}
+                            className="bg-card border border-border rounded-3xl p-7 sm:p-8 shadow-sm hover:shadow-xl transition-all group flex flex-col"
+                        >
+                            <div className={`w-12 h-12 sm:w-14 sm:h-14 ${color} rounded-2xl flex items-center justify-center mb-5 sm:mb-6 group-hover:scale-110 transition-transform`}>
+                                <Icon className="w-6 h-6 sm:w-7 sm:h-7" />
+                            </div>
+                            <h3 className="text-lg sm:text-xl font-black uppercase tracking-tight mb-2 sm:mb-3">{title}</h3>
+                            <p className="text-muted-foreground text-sm mb-5 sm:mb-6 leading-relaxed flex-grow">{desc}</p>
+                            {isAnchor ? (
+                                <a
+                                    href={link}
+                                    onClick={e => {
+                                        e.preventDefault();
+                                        document.getElementById("calculator")?.scrollIntoView({ behavior: "smooth", block: "start" });
+                                    }}
+                                    className="text-safari-green font-bold text-sm uppercase tracking-widest flex items-center gap-2 hover:gap-3 transition-all"
+                                >
+                                    {cta} <ArrowRight className="w-4 h-4" />
+                                </a>
+                            ) : (
+                                <Link
+                                    to={link}
+                                    className="text-safari-green font-bold text-sm uppercase tracking-widest flex items-center gap-2 hover:gap-3 transition-all"
+                                >
+                                    {cta} <ArrowRight className="w-4 h-4" />
+                                </Link>
+                            )}
+                        </motion.div>
+                    ))}
                 </div>
 
-                {/* Remove inline sections since they are now separate pages, keeping just the cards on the main hub */}
+                <div className="h-px w-full bg-gradient-to-r from-transparent via-border to-transparent mb-12 sm:mb-16" />
+
+                {/* Fee Calculator — anchored for navbar hash link */}
+                <div id="calculator" className="scroll-mt-[220px]">
+                    <FeeCalculator />
+                </div>
 
             </div>
             <Footer />

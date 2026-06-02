@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { Leaf, Shield, MapPin } from "lucide-react";
 import { api, getFileUrl } from "../api";
@@ -272,10 +273,10 @@ const AboutSection = ({ title, content, image_1, image_1_slider, image_2, image_
                   <span className="inline-block px-2.5 py-1 bg-[#c39944]/20 text-[#c39944] text-[8px] font-black uppercase tracking-[0.3em] rounded-md mb-2">Latest Update</span>
                   <h4 className="font-outfit font-black text-base leading-tight">News &amp; Events</h4>
                 </div>
-                <a href="/media-centre/news-events" className="shrink-0 flex items-center gap-1.5 text-[8px] font-black text-[#c39944] uppercase tracking-widest bg-white/5 px-3 py-2 rounded-xl border border-white/5 hover:bg-[#c39944] hover:text-black transition-all">
+                <Link to="/media-centre/news-events" className="shrink-0 flex items-center gap-1.5 text-[8px] font-black text-[#c39944] uppercase tracking-widest bg-white/5 px-3 py-2 rounded-xl border border-white/5 hover:bg-[#c39944] hover:text-black transition-all">
                   All News
                   <svg className="w-2.5 h-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
-                </a>
+                </Link>
               </div>
 
               {/* News Items */}
@@ -284,9 +285,9 @@ const AboutSection = ({ title, content, image_1, image_1_slider, image_2, image_
                   { id: 1, title: 'TAWA Conservation Report 2024', slug: '', image: null, created_at: new Date().toISOString() },
                   { id: 2, title: 'Anti-Poaching Operations Update', slug: '', image: null, created_at: new Date().toISOString() },
                 ]).map((news: any, i: number) => (
-                  <a
+                  <Link
                     key={news.id || i}
-                    href={news.slug ? `/media-centre/news-events/${news.slug}` : '/media-centre/news-events'}
+                    to={news.slug ? `/news/${news.slug}` : '/media-centre/news-events'}
                     className="group/item flex gap-3 p-3 rounded-2xl hover:bg-white/5 transition-all duration-300 border border-transparent hover:border-white/10"
                   >
                     {/* Thumbnail */}
@@ -309,7 +310,7 @@ const AboutSection = ({ title, content, image_1, image_1_slider, image_2, image_
                         <svg className="w-2.5 h-2.5 group-hover/item:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
                       </div>
                     </div>
-                  </a>
+                  </Link>
                 ))}
               </div>
             </div>

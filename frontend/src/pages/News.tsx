@@ -6,6 +6,7 @@ import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import OptimizedImage from "../components/OptimizedImage";
 import api from "../api";
+import { getMediaUrl } from "../utils/media";
 
 const News = () => {
     const [news, setNews] = useState<any[]>([]);
@@ -48,10 +49,7 @@ const News = () => {
     }, []);
 
     const resolveImage = (img?: string) => {
-        if (!img) return "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?q=80&w=800";
-        if (img.startsWith('http')) return img;
-        if (img.startsWith('/')) return img;
-        return `/storage/${img}`;
+        return getMediaUrl(img);
     };
 
     const formatDate = (dateString: string) => {
@@ -133,11 +131,8 @@ const News = () => {
                                         }
                                     </h2>
                                 </Link>
-                                <p className="text-lg text-foreground/80 leading-relaxed mb-6 line-clamp-3">
-                                    {featured.category === 'Announcement' && (featured.title.toLowerCase().includes('important update') || featured.title.toLowerCase().includes('announcement'))
-                                        ? (featured.content ? featured.content.replace(/<[^>]*>?/gm, '').substring(100, 300) + '...' : '')
-                                        : (featured.content ? featured.content.replace(/<[^>]*>?/gm, '').substring(0, 200) + '...' : '')
-                                    }
+                                 <p className="text-lg text-foreground/80 leading-relaxed mb-6 line-clamp-3">
+                                    {featured.summary || (featured.content ? featured.content.replace(/<[^>]*>?/gm, '').substring(0, 200) + '...' : '')}
                                 </p>
                                 <Link to={`/news/${featured.slug || featured.id}`} className="inline-flex items-center gap-2 text-primary font-bold uppercase tracking-widest text-sm group-hover:gap-3 transition-all">
                                     Read Full Story <ArrowRight className="w-4 h-4" />
@@ -182,10 +177,7 @@ const News = () => {
                                             </h4>
                                         </Link>
                                         <p className="text-foreground/70 text-sm line-clamp-3 mb-4 flex-grow">
-                                            {item.category === 'Announcement' && (item.title.toLowerCase().includes('important update') || item.title.toLowerCase().includes('announcement'))
-                                                ? (item.content ? item.content.replace(/<[^>]*>?/gm, '').substring(80, 200) + '...' : '')
-                                                : (item.content ? item.content.replace(/<[^>]*>?/gm, '').substring(0, 120) + '...' : '')
-                                            }
+                                            {item.summary || (item.content ? item.content.replace(/<[^>]*>?/gm, '').substring(0, 120) + '...' : '')}
                                         </p>
                                         <Link to={`/news/${item.slug || item.id}`} className="text-primary font-bold text-sm flex items-center gap-1 group-hover:gap-2 transition-all">
                                             Read More <ArrowRight className="w-4 h-4" />

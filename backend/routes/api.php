@@ -70,53 +70,56 @@ Route::get('/pages/{slug}', function ($slug) {
 
 
 Route::get('/home', function () {
-    // Select only necessary fields for performance
-    $newsFields = ['id', 'title', 'slug', 'category', 'date', 'image', 'is_published', 'is_featured', 'destination_id', 'show_on_main', 'created_at'];
-    
-    return response()->json([
-        'success' => true,
-        'sliders' => HomeSlider::with('destination')->where('is_active', true)->orderBy('sort_order')->get(),
-        'about' => \App\Models\HomeAbout::first(),
-        'management' => ManagementMember::orderBy('sort_order')->get(),
-        'board' => BoardMember::orderBy('sort_order')->get(),
-        'publications' => Publication::where('is_active', true)->latest()->take(3)->get(),
-        'media' => MediaPhoto::where('status', 'published')->latest()->take(6)->get(),
-        'announcements' => Announcement::where('is_active', true)
-            ->where('status', 'published')
-            ->where(function($q) {
-                $q->whereNull('destination_id')
-                  ->orWhere('show_on_main', true);
-            })
-            ->latest()->take(10)->get(), 
-        'news' => NewsEvent::where('is_published', true)
-            ->where('status', 'published')
-            ->where(function($q) {
-                $q->whereNull('destination_id')
-                  ->orWhere('show_on_main', true);
-            })
-            ->latest()->take(3)->get()
-            ->map(function($item) {
-                $item->summary = Str::limit(strip_tags($item->content), 160);
-                unset($item->content);
-                return $item;
-            }),
-        // Exclusive Safaris
-        'featured_destinations' => Destination::where('is_active', true)
-            ->where(function($q) {
-                $q->where('is_featured', true)
-                  ->orWhere('tours', 'like', '%"is_exclusive":true%')
-                  ->orWhere('tours', 'like', '%"is_exclusive":1%');
-            })
-            ->take(12)->get(),
-    ]);
+    return \Illuminate\Support\Facades\Cache::remember('home_api_data', 3600, function() {
+        // Select only necessary fields for performance
+        
+        return response()->json([
+            'success' => true,
+            'sliders' => HomeSlider::with('destination')->where('is_active', true)->orderBy('sort_order')->get(),
+            'about' => \App\Models\HomeAbout::first(),
+            'management' => ManagementMember::orderBy('sort_order')->get(),
+            'board' => BoardMember::orderBy('sort_order')->get(),
+            'publications' => Publication::where('is_active', true)->where('status', 'published')->latest()->take(3)->get(),
+            'media' => MediaPhoto::where('status', 'published')->latest()->take(6)->get(),
+            'announcements' => Announcement::where('is_active', true)
+                ->where('status', 'published')
+                ->where(function($q) {
+                    $q->whereNull('destination_id')
+                      ->orWhere('show_on_main', true);
+                })
+                ->latest()->take(10)->get(), 
+            'news' => NewsEvent::where('is_published', true)
+                ->where('status', 'published')
+                ->where(function($q) {
+                    $q->whereNull('destination_id')
+                      ->orWhere('show_on_main', true);
+                })
+                ->latest()->take(3)->get()
+                ->map(function($item) {
+                    $item->summary = \Illuminate\Support\Str::limit(strip_tags($item->content), 160);
+                    unset($item->content);
+                    return $item;
+                }),
+            // Exclusive Safaris
+            'featured_destinations' => Destination::where('is_active', true)
+                ->where(function($q) {
+                    $q->where('is_featured', true)
+                      ->orWhere('tours', 'like', '%"is_exclusive":true%')
+                      ->orWhere('tours', 'like', '%"is_exclusive":1%');
+                })
+                ->take(12)->get(),
+        ]);
+    })->getContent();
 });
 
 
 Route::get('/destinations', function () {
-    return response()->json(Destination::with('gallery')
-        ->where('is_active', true)
-        ->orderBy('sort_order')
-        ->get());
+    return \Illuminate\Support\Facades\Cache::remember('all_destinations_list', 3600, function() {
+        return response()->json(Destination::with('gallery')
+            ->where('is_active', true)
+            ->orderBy('sort_order')
+            ->get());
+    })->getContent();
 });
 
 Route::get('/destinations/{slug}', function ($slug) {
@@ -166,95 +169,122 @@ Route::get('/zones/{slug}', function ($slug) {
 
 Route::get('/publications', function (Request $request) {
     $cat = $request->query('category');
-    $query = Publication::where('is_active', true)->where('status', 'published');
+    $cacheKey = 'publications_list_' . ($cat ?? 'all');
     
-    $query->where(function($q) {
-        $q->whereNull('destination_id')
-          ->orWhere('show_on_main', true);
-    });
-
-    if ($cat && $cat !== 'All Publications') {
-        $query->where('category', $cat);
-    }
-    
-    return response()->json($query->orderBy('id', 'desc')->get());
-});
-
-Route::get('/news', function (Request $request) {
-    $destId = $request->query('destination_id');
-    $query = NewsEvent::where('is_published', true)->where('status', 'published');
-    
-    if ($destId) {
-        $query->where('destination_id', $destId);
-    } else {
+    return \Illuminate\Support\Facades\Cache::remember($cacheKey, 3600, function() use ($cat) {
+        $query = Publication::where('is_active', true)->where('status', 'published');
+        
         $query->where(function($q) {
             $q->whereNull('destination_id')
               ->orWhere('show_on_main', true);
         });
-    }
+
+        if ($cat && $cat !== 'All Publications') {
+            $query->where('category', $cat);
+        }
+        
+        return response()->json($query->orderBy('id', 'desc')->get());
+    })->getContent();
+});
+
+Route::get('/news', function (Request $request) {
+    $destId = $request->query('destination_id');
+    $cacheKey = 'news_list_' . ($destId ?? 'main');
     
-    return response()->json($query->latest()->get());
+    return \Illuminate\Support\Facades\Cache::remember($cacheKey, 1800, function() use ($destId) {
+        $query = NewsEvent::where('is_published', true)->where('status', 'published');
+        
+        if ($destId) {
+            $query->where('destination_id', $destId);
+        } else {
+            $query->where(function($q) {
+                $q->whereNull('destination_id')
+                ->orWhere('show_on_main', true);
+            });
+        }
+        
+        return response()->json($query->latest()->get()->map(function($item) {
+            $item->summary = \Illuminate\Support\Str::limit(strip_tags($item->content), 200);
+            unset($item->content);
+            return $item;
+        }));
+    })->getContent();
 });
 
 Route::get('/news/latest', function () {
-    $news = NewsEvent::where('is_published', true)
-        ->where('status', 'published')
-        ->where(function($q) {
-            $q->whereNull('destination_id')
-              ->orWhere('show_on_main', true);
-        })
-        ->latest()->take(6)->get();
+    return \Illuminate\Support\Facades\Cache::remember('news_latest_compact', 1800, function() {
+        $news = NewsEvent::where('is_published', true)
+            ->where('status', 'published')
+            ->where(function($q) {
+                $q->whereNull('destination_id')
+                  ->orWhere('show_on_main', true);
+            })
+            ->latest()->take(6)->get();
 
-    // Attach plain text summary for fast loading
-    foreach ($news as $item) {
-        $item->summary = Str::limit(strip_tags($item->content), 160);
-        unset($item->content); // Exclude heavy HTML
-    }
-    
-    return response()->json($news);
+        // Attach plain text summary for fast loading
+        foreach ($news as $item) {
+            $item->summary = \Illuminate\Support\Str::limit(strip_tags($item->content), 160);
+            unset($item->content); // Exclude heavy HTML
+        }
+        
+        return response()->json($news);
+    })->getContent();
 });
 
 Route::get('/news/{slug}', function ($slug) {
-    $article = NewsEvent::with('gallery')->where('slug', $slug)->where('status', 'published')->first();
+    // Single article view SHOULD return full content, but we still cache it
+    $cacheKey = "article_detail_{$slug}";
     
-    if (!$article && is_numeric($slug)) {
-        $article = NewsEvent::with('gallery')->where('id', $slug)->where('status', 'published')->find($slug);
-    }
-    
-    if (!$article) {
-        $id = str_replace('ann-', '', $slug);
-        if (is_numeric($id)) {
-            $article = Announcement::where('id', $id)->where('status', 'published')->first();
-            if ($article) {
-                $article->category = $article->type ?? 'General';
-                $article->image = $article->image_path;
+    return \Illuminate\Support\Facades\Cache::remember($cacheKey, 3600, function() use ($slug) {
+        $article = NewsEvent::with('gallery')->where('slug', $slug)->where('status', 'published')->first();
+        
+        if (!$article && is_numeric($slug)) {
+            $article = NewsEvent::with('gallery')->where('id', $slug)->where('status', 'published')->first();
+        }
+        
+        if (!$article) {
+            $id = str_replace('ann-', '', $slug);
+            if (is_numeric($id)) {
+                $article = Announcement::where('id', $id)->where('status', 'published')->first();
+                if ($article) {
+                    $article->category = $article->type ?? 'General';
+                    $article->image = $article->image_path;
+                }
             }
         }
-    }
-    
-    return $article ? response()->json($article) : abort(404);
+        
+        return $article ? response()->json($article) : abort(404);
+    })->getContent();
 });
 
 Route::get('/announcements', function () {
-    return response()->json(Announcement::where('is_active', true)
-        ->where('status', 'published')
-        ->where(function($q) {
-            $q->whereNull('destination_id')
-              ->orWhere('show_on_main', true);
-        })
-        ->latest()->get());
+    return \Illuminate\Support\Facades\Cache::remember('announcements_all', 1800, function() {
+        return response()->json(Announcement::where('is_active', true)
+            ->where('status', 'published')
+            ->where(function($q) {
+                $q->whereNull('destination_id')
+                  ->orWhere('show_on_main', true);
+            })
+            ->latest()->get());
+    })->getContent();
 });
 
 Route::get('/media/featured', function () {
-    return response()->json(MediaPhoto::where('is_featured', true)->latest()->take(6)->get());
+    return \Illuminate\Support\Facades\Cache::remember('media_featured', 3600, function() {
+        return response()->json(MediaPhoto::where('is_featured', true)->latest()->take(6)->get());
+    })->getContent();
 });
 
 Route::get('/media/gallery', function () {
-    return response()->json(MediaPhoto::orderBy('sort_order')->get());
+    return \Illuminate\Support\Facades\Cache::remember('media_gallery_all', 3600, function() {
+        return response()->json(MediaPhoto::orderBy('sort_order')->get());
+    })->getContent();
 });
 
 Route::get('/media/videos', function () {
-    return response()->json(MediaVideo::orderBy('sort_order')->get());
+    return \Illuminate\Support\Facades\Cache::remember('media_videos_all', 3600, function() {
+        return response()->json(MediaVideo::orderBy('sort_order')->get());
+    })->getContent();
 });
 
 

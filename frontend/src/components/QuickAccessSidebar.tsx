@@ -27,7 +27,7 @@ const socialLinks = [
     { icon: Facebook, href: "https://www.facebook.com/tawa.tanzania", label: "Facebook", color: "text-[#1877F2]", bgColor: "bg-[#1877F2]/10", hoverBg: "hover:bg-[#1877F2]/20" },
     { icon: Twitter, href: "https://twitter.com/tawa_tanzania", label: "Twitter", color: "text-[#1DA1F2]", bgColor: "bg-[#1DA1F2]/10", hoverBg: "hover:bg-[#1DA1F2]/20" },
     { icon: Instagram, href: "https://www.instagram.com/tawa_tanzania", label: "Instagram", color: "text-[#E4405F]", bgColor: "bg-[#E4405F]/10", hoverBg: "hover:bg-[#E4405F]/20" },
-    { icon: Youtube, href: "https://www.youtube.com/@TAWATANZANIA", label: "YouTube", color: "text-[#FF0000]", bgColor: "bg-[#FF0000]/10", hoverBg: "hover:bg-[#FF0000]/20" },
+    { icon: Youtube, href: "https://www.youtube.com/@tawatanzania3492", label: "YouTube", color: "text-[#FF0000]", bgColor: "bg-[#FF0000]/10", hoverBg: "hover:bg-[#FF0000]/20" },
 ];
 
 const contactLinks = [

@@ -67,7 +67,7 @@ if (!self.define) {
     });
   };
 }
-define(['./workbox-6fc00345'], (function (workbox) { 'use strict';
+define(['./workbox-137dedbd'], (function (workbox) { 'use strict';
 
   self.skipWaiting();
   workbox.clientsClaim();
@@ -79,7 +79,7 @@ define(['./workbox-6fc00345'], (function (workbox) { 'use strict';
    */
   workbox.precacheAndRoute([{
     "url": "index.html",
-    "revision": "0.mhsc4fhe0us"
+    "revision": "0.ft53efkj0os"
   }], {});
   workbox.cleanupOutdatedCaches();
   workbox.registerRoute(new workbox.NavigationRoute(workbox.createHandlerBoundToURL("index.html"), {
@@ -94,7 +94,7 @@ define(['./workbox-6fc00345'], (function (workbox) { 'use strict';
       statuses: [0, 200]
     })]
   }), 'GET');
-  workbox.registerRoute(/.*\.(?:png|jpg|jpeg|svg|gif|webp|mp4|webm|woff2)$/i, new workbox.NetworkFirst({
+  workbox.registerRoute(/.*\.(?:png|jpg|jpeg|svg|gif|webp|mp4|webm|woff2)$/i, new workbox.CacheFirst({
     "cacheName": "media-cache",
     plugins: [new workbox.ExpirationPlugin({
       maxEntries: 200,
@@ -103,7 +103,7 @@ define(['./workbox-6fc00345'], (function (workbox) { 'use strict';
       statuses: [0, 200]
     })]
   }), 'GET');
-  workbox.registerRoute(/.*\/storage\/.*/i, new workbox.NetworkFirst({
+  workbox.registerRoute(/.*\/storage\/.*/i, new workbox.CacheFirst({
     "cacheName": "storage-cache",
     plugins: [new workbox.ExpirationPlugin({
       maxEntries: 200,
@@ -112,7 +112,7 @@ define(['./workbox-6fc00345'], (function (workbox) { 'use strict';
       statuses: [0, 200]
     })]
   }), 'GET');
-  workbox.registerRoute(/.*\/assets-media\/.*/i, new workbox.NetworkFirst({
+  workbox.registerRoute(/.*\/assets-media\/.*/i, new workbox.CacheFirst({
     "cacheName": "assets-media-cache",
     plugins: [new workbox.ExpirationPlugin({
       maxEntries: 200,

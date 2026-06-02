@@ -71,7 +71,7 @@ const Footer = () => {
                 { Icon: Facebook, href: footerData?.facebook || "https://www.facebook.com/tawa.tanzania", color: "bg-[#1877F2]", hover: "hover:shadow-[#1877F2]/40" },
                 { Icon: Twitter, href: footerData?.twitter || "https://twitter.com/tawa_tanzania", color: "bg-[#1DA1F2]", hover: "hover:shadow-[#1DA1F2]/40" },
                 { Icon: Instagram, href: footerData?.instagram || "https://www.instagram.com/tawa_tanzania", color: "bg-gradient-to-tr from-[#f9ce34] via-[#ee2a7b] to-[#6228d7]", hover: "hover:shadow-[#ee2a7b]/40" },
-                { Icon: Youtube, href: footerData?.youtube || "https://www.youtube.com/@TAWATANZANIA", color: "bg-[#FF0000]", hover: "hover:shadow-[#FF0000]/40" }
+                { Icon: Youtube, href: footerData?.youtube || "https://www.youtube.com/@tawatanzania3492", color: "bg-[#FF0000]", hover: "hover:shadow-[#FF0000]/40" }
               ].map(({ Icon, href, color, hover }, i) => (
                 <a
                   key={i}

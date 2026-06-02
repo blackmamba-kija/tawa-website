@@ -128,6 +128,7 @@ const NewsDetail = () => {
                     <OptimizedImage
                         src={resolveImage(article.image || article.image_path)}
                         alt={article.title}
+                        priority={true}
                         className="w-full h-full object-cover"
                         containerClassName="w-full h-full"
                     />
@@ -141,6 +142,37 @@ const NewsDetail = () => {
                     className="prose prose-lg dark:prose-invert max-w-none prose-headings:font-montserrat prose-headings:font-black prose-headings:uppercase prose-p:text-foreground/90 prose-p:leading-relaxed prose-strong:text-safari-gold"
                     dangerouslySetInnerHTML={{ __html: article.content }}
                 />
+
+                {/* News Gallery */}
+                {article.gallery && article.gallery.length > 0 && (
+                    <div className="mt-16 space-y-8">
+                        <div className="flex items-center gap-4">
+                            <h3 className="text-2xl font-black font-montserrat uppercase tracking-tight text-foreground">Event Gallery</h3>
+                            <div className="h-px flex-1 bg-border/50" />
+                        </div>
+                        <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+                            {article.gallery.map((item: any, i: number) => (
+                                <motion.div
+                                    key={i}
+                                    initial={{ opacity: 0, scale: 0.9 }}
+                                    whileInView={{ opacity: 1, scale: 1 }}
+                                    viewport={{ once: true }}
+                                    transition={{ delay: i * 0.1 }}
+                                    className={`relative rounded-2xl overflow-hidden shadow-md cursor-pointer hover:shadow-xl transition-all aspect-square ${
+                                        i === 0 ? "col-span-2 row-span-2 aspect-auto h-full" : ""
+                                    }`}
+                                >
+                                    <OptimizedImage
+                                        src={resolveImage(item.image_path)}
+                                        alt={`Gallery image ${i + 1}`}
+                                        className="w-full h-full object-cover"
+                                        containerClassName="w-full h-full"
+                                    />
+                                </motion.div>
+                            ))}
+                        </div>
+                    </div>
+                )}
 
                 {/* Call to Action or Related News (Optional) */}
                 <motion.div 
