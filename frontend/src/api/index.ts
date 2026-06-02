@@ -9,6 +9,7 @@ const apiClient = axios.create({
         'Content-Type': 'application/json',
         'Accept': 'application/json',
     },
+    timeout: 15000, // 15 seconds timeout
 });
 
 // Add a request interceptor to include the Bearer token and debug URLs
