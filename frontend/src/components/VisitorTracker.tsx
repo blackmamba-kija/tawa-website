@@ -20,7 +20,7 @@ const VisitorTracker = () => {
             } catch (err) {
                 console.error("Error fetching visitor stats:", err);
                 // Fallback dummy data if backend is not migrated yet
-                setStats({ today: 124, week: 856, month: 3421 });
+                setStats({ today: 124, week: 856, month: 3421, total: 12450 });
             } finally {
                 setLoading(false);
             }
@@ -32,6 +32,7 @@ const VisitorTracker = () => {
         { label: "Today's Visitors", value: stats?.today || 0, icon: Users, color: "text-safari-green", bg: "bg-safari-green/10" },
         { label: "This Week", value: stats?.week || 0, icon: Calendar, color: "text-safari-gold", bg: "bg-safari-gold/10" },
         { label: "This Month", value: stats?.month || 0, icon: TrendingUp, color: "text-blue-500", bg: "bg-blue-500/10" },
+        { label: "Total Visitors", value: stats?.total || 0, icon: Users, color: "text-purple-500", bg: "bg-purple-500/10" },
     ];
 
     if (loading && !stats) return null;
@@ -39,7 +40,7 @@ const VisitorTracker = () => {
     return (
         <section className="py-12 bg-muted/30">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div className="grid md:grid-cols-3 gap-8">
+                <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
                     {cards.map((card, i) => (
                         <motion.div
                             key={i}

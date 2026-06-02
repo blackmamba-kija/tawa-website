@@ -30,9 +30,10 @@ class DashboardController extends Controller
                     'today' => Visitor::whereDate('visited_at', Carbon::today())->count(),
                     'week' => Visitor::where('visited_at', '>=', Carbon::now()->startOfWeek())->count(),
                     'month' => Visitor::where('visited_at', '>=', Carbon::now()->startOfMonth())->count(),
+                    'total' => Visitor::count(),
                 ];
             } catch (\Exception $e) {
-                $visitor_stats = ['today' => 0, 'week' => 0, 'month' => 0];
+                $visitor_stats = ['today' => 0, 'week' => 0, 'month' => 0, 'total' => 0];
             }
             
             $recent_destinations = Destination::latest()->take(5)->get();

@@ -107,7 +107,7 @@ Route::get('/home', function () {
                       ->orWhere('tours', 'like', '%"is_exclusive":true%')
                       ->orWhere('tours', 'like', '%"is_exclusive":1%');
                 })
-                ->take(12)->get(),
+                ->get(),
         ]);
     })->getContent();
 });

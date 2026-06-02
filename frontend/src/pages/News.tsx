@@ -69,7 +69,23 @@ const News = () => {
     };
 
     const featured = news[0];
-    const latestUpdates = news.filter(item => item.category !== 'Upcoming').slice(0, 6);
+    
+    // Group news by year and month (excluding featured if you want, but better to group all or all non-featured)
+    const itemsToGroup = news.slice(1).filter(item => item.category !== 'Upcoming');
+    const groupedNews = itemsToGroup.reduce((acc: any, item) => {
+        const date = new Date(item.date || item.created_at);
+        const year = date.getFullYear();
+        const monthIndex = date.getMonth();
+        const monthName = date.toLocaleString('default', { month: 'long' });
+        
+        if (!acc[year]) acc[year] = {};
+        if (!acc[year][monthIndex]) acc[year][monthIndex] = { name: monthName, items: [] };
+        acc[year][monthIndex].items.push(item);
+        return acc;
+    }, {});
+
+    const sortedYears = Object.keys(groupedNews).sort((a, b) => Number(b) - Number(a));
+
     const upcomingEvents = news.filter(item => item.category === 'Upcoming').slice(0, 3);
 
     if (loading) return <div className="min-h-screen bg-background pt-40 text-center uppercase font-black tracking-widest">Loading Updates...</div>;
@@ -121,7 +137,7 @@ const News = () => {
                                 <div className="flex items-center gap-3 text-sm font-semibold text-primary mb-4">
                                     <span className="flex items-center gap-1"><Newspaper className="w-4 h-4" /> {featured.category}</span>
                                     <span className="text-muted-foreground">•</span>
-                                    <span className="text-muted-foreground">{formatDate(featured.date)}</span>
+                                    <span className="text-muted-foreground">{formatDate(featured.date || featured.created_at)}</span>
                                 </div>
                                 <Link to={`/news/${featured.slug || featured.id}`}>
                                     <h2 className="text-3xl font-black text-foreground mb-4 font-montserrat leading-tight group-hover:text-primary transition-colors uppercase tracking-tight">
@@ -141,57 +157,76 @@ const News = () => {
                         </motion.div>
                     )}
 
-                    {/* Recent News Grid */}
+                    {/* Grouped News Section */}
                     <div id="latest">
-                        <div className="flex items-center justify-between mb-8 border-b border-border/50 pb-4">
-                            <h3 className="text-2xl font-black text-foreground font-montserrat uppercase">Latest Updates</h3>
-                        </div>
-                        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-                            {latestUpdates.map((item, i) => (
-                                <motion.div
-                                    key={item.id}
-                                    initial={{ opacity: 0, y: 20 }}
-                                    animate={{ opacity: 1, y: 0 }}
-                                    transition={{ duration: 0.5, delay: 0.1 * i }}
-                                    className="group bg-card rounded-2xl shadow-lg border border-border/50 overflow-hidden hover:shadow-xl transition-all cursor-pointer flex flex-col"
-                                >
-                                    <Link to={`/news/${item.slug || item.id}`} className="h-48 relative overflow-hidden block">
-                                        <OptimizedImage
-                                            src={resolveImage(item.image)}
-                                            alt={item.title}
-                                            className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-                                            containerClassName="w-full h-full"
-                                        />
-                                        <div className="absolute top-3 left-3">
-                                            <span className="px-3 py-1 bg-card/90 backdrop-blur-sm text-primary text-xs font-bold uppercase tracking-wider rounded-lg">{item.category}</span>
-                                        </div>
-                                    </Link>
-                                    <div className="p-6 flex flex-col flex-grow">
-                                        <span className="text-xs font-semibold text-muted-foreground mb-3 uppercase tracking-wider">{formatDate(item.date)}</span>
-                                        <Link to={`/news/${item.slug || item.id}`}>
-                                            <h4 className="text-xl font-bold font-montserrat mb-3 group-hover:text-primary transition-colors leading-snug text-foreground uppercase tracking-tight">
-                                                {item.category === 'Announcement' && (item.title.toLowerCase().includes('important update') || item.title.toLowerCase().includes('announcement'))
-                                                    ? (item.content ? item.content.replace(/<[^>]*>?/gm, '').substring(0, 80) + '...' : item.title)
-                                                    : item.title
-                                                }
-                                            </h4>
-                                        </Link>
-                                        <p className="text-foreground/70 text-sm line-clamp-3 mb-4 flex-grow">
-                                            {item.summary || (item.content ? item.content.replace(/<[^>]*>?/gm, '').substring(0, 120) + '...' : '')}
-                                        </p>
-                                        <Link to={`/news/${item.slug || item.id}`} className="text-primary font-bold text-sm flex items-center gap-1 group-hover:gap-2 transition-all">
-                                            Read More <ArrowRight className="w-4 h-4" />
-                                        </Link>
+                        {sortedYears.length > 0 ? (
+                            sortedYears.map(year => (
+                                <div key={year} className="mb-16">
+                                    <div className="flex items-center gap-4 mb-10">
+                                        <h3 className="text-4xl font-black text-foreground font-montserrat uppercase tracking-tight">{year}</h3>
+                                        <div className="h-1 bg-primary/20 flex-grow rounded-full"></div>
                                     </div>
-                                </motion.div>
-                            ))}
-                        </div>
-
-                        <div className="mt-12 text-center pb-8">
-                            <button className="px-8 py-3 bg-primary text-primary-foreground font-bold rounded-xl shadow-lg hover:bg-primary/90 transition-all hover:scale-105 active:scale-95 uppercase tracking-widest text-sm">
-                                View Full Archive
-                            </button>
-                        </div>
+                                    
+                                    {Object.keys(groupedNews[year]).sort((a, b) => Number(b) - Number(a)).map(monthIndex => {
+                                        const month = groupedNews[year][monthIndex];
+                                        return (
+                                            <div key={monthIndex} className="mb-12 last:mb-0">
+                                                <h4 className="text-sm font-black text-primary/70 mb-6 uppercase tracking-[0.3em] flex items-center gap-3">
+                                                    <span className="w-8 h-[2px] bg-primary/30"></span>
+                                                    {month.name}
+                                                </h4>
+                                                
+                                                <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                                                    {month.items.map((item: any, i: number) => (
+                                                        <motion.div
+                                                            key={item.id}
+                                                            initial={{ opacity: 0, y: 20 }}
+                                                            whileInView={{ opacity: 1, y: 0 }}
+                                                            viewport={{ once: true }}
+                                                            transition={{ duration: 0.4, delay: 0.1 * i }}
+                                                            className="group bg-card rounded-2xl shadow-lg border border-border/50 overflow-hidden hover:shadow-xl transition-all cursor-pointer flex flex-col"
+                                                        >
+                                                            <Link to={`/news/${item.slug || item.id}`} className="h-48 relative overflow-hidden block">
+                                                                <OptimizedImage
+                                                                    src={resolveImage(item.image)}
+                                                                    alt={item.title}
+                                                                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                                                                    containerClassName="w-full h-full"
+                                                                />
+                                                                <div className="absolute top-3 left-3">
+                                                                    <span className="px-3 py-1 bg-card/90 backdrop-blur-sm text-primary text-xs font-bold uppercase tracking-wider rounded-lg">{item.category}</span>
+                                                                </div>
+                                                            </Link>
+                                                            <div className="p-6 flex flex-col flex-grow">
+                                                                <span className="text-xs font-semibold text-muted-foreground mb-3 uppercase tracking-wider">{formatDate(item.date || item.created_at)}</span>
+                                                                <Link to={`/news/${item.slug || item.id}`}>
+                                                                    <h4 className="text-xl font-bold font-montserrat mb-3 group-hover:text-primary transition-colors leading-snug text-foreground uppercase tracking-tight">
+                                                                        {item.category === 'Announcement' && (item.title.toLowerCase().includes('important update') || item.title.toLowerCase().includes('announcement'))
+                                                                            ? (item.content ? item.content.replace(/<[^>]*>?/gm, '').substring(0, 80) + '...' : item.title)
+                                                                            : item.title
+                                                                        }
+                                                                    </h4>
+                                                                </Link>
+                                                                <p className="text-foreground/70 text-sm line-clamp-3 mb-4 flex-grow">
+                                                                    {item.summary || (item.content ? item.content.replace(/<[^>]*>?/gm, '').substring(0, 120) + '...' : '')}
+                                                                </p>
+                                                                <Link to={`/news/${item.slug || item.id}`} className="text-primary font-bold text-sm flex items-center gap-1 group-hover:gap-2 transition-all">
+                                                                    Read More <ArrowRight className="w-4 h-4" />
+                                                                </Link>
+                                                            </div>
+                                                        </motion.div>
+                                                    ))}
+                                                </div>
+                                            </div>
+                                        );
+                                    })}
+                                </div>
+                            ))
+                        ) : (
+                            <div className="text-center py-20 bg-muted/10 rounded-3xl border-2 border-dashed border-border/50">
+                                <p className="text-muted-foreground font-bold uppercase tracking-widest">No additional news articles available</p>
+                            </div>
+                        )}
                     </div>
 
                     <div className="grid lg:grid-cols-2 gap-12 mt-4">
@@ -202,7 +237,7 @@ const News = () => {
                             </div>
                             <div className="space-y-4">
                                 {upcomingEvents.length > 0 ? upcomingEvents.map((item) => {
-                                    const dateInfo = formatShortDate(item.date);
+                                    const dateInfo = formatShortDate(item.date || item.created_at);
                                     return (
                                         <Link 
                                             key={item.id}

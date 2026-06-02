@@ -36,7 +36,7 @@ const ExclusiveSafarisSection = ({ destinations = [] }: ExclusiveSafarisSectionP
         </motion.div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {destinations.slice(0, 6).map((dest, i) => (
+          {destinations.map((dest, i) => (
             <motion.div
               key={dest.id}
               initial={{ opacity: 0, y: 10 }}
