@@ -20,14 +20,17 @@ class VisitorStatsController extends Controller
 
             $month = Visitor::where('visited_at', '>=', Carbon::now()->copy()->startOfMonth())
                 ->count();
+
+            $total = Visitor::count();
         } catch (\Exception $e) {
-            $today = $week = $month = 0;
+            $today = $week = $month = $total = 0;
         }
 
         return response()->json([
             'today'  => $today,
             'week'   => $week,
             'month'  => $month,
+            'total'  => $total,
         ]);
     }
 }

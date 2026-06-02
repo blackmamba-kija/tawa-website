@@ -87,7 +87,7 @@ const Index = () => {
       const isAlreadyLinked = sliders.some(s => s.destination?.id === dest.id);
       if (!isAlreadyLinked && dest.image) {
         sliders.push({
-          id: `dest-${dest.id}`,
+          id: 1000 + dest.id,
           type: 'image',
           image_path: dest.image,
           title: dest.name,
@@ -96,14 +96,14 @@ const Index = () => {
             id: dest.id,
             name: dest.name
           }
-        });
+        } as any);
       }
     });
   }
 
   const exclusiveDestinations = homeData?.featured_destinations?.filter((d: any) =>
     (d.tours && d.tours.some((t: any) => t.is_exclusive === true || t.is_exclusive === 1)) || d.is_featured
-  ).slice(0, 6); // Increase to show more variety on homepage
+  ); // Show all variety on homepage
 
   return (
     <div className="min-h-screen bg-background text-foreground relative">
@@ -116,7 +116,7 @@ const Index = () => {
         <>
           <HeroSection sliders={sliders} />
           <NewsMarquee announcements={homeData?.announcements} />
-          <ExclusiveSafarisSection destinations={exclusiveDestinations || homeData?.featured_destinations?.slice(0, 3)} />
+          <ExclusiveSafarisSection destinations={exclusiveDestinations || homeData?.featured_destinations} />
           <AboutSection
             title={homeData?.about?.title}
             content={homeData?.about?.content}
