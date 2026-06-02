@@ -143,8 +143,7 @@ export const getFileUrl = (path: string | null | undefined) => {
         return normalizedPath.replace('/assets-media/', '/');
     }
     
-    // In production we use relative paths so they are handled by Vercel rewrites or Vite proxy
-    // This avoids "Unsafe attempt to load URL" and CORS issues.
+    // In production we use relative paths (proxied by the web server) to avoid CORS issues.
     let baseUrl = (import.meta.env.VITE_API_MEDIA_URL || '').trim().replace(/\/$/, '');
     
     // Aggressively clean the base URL
