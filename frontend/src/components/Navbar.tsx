@@ -461,11 +461,11 @@ const Navbar = ({ customMenuItems }: NavbarProps) => {
       initial={{ y: -100 }}
       animate={{ y: 0 }}
       transition={{ duration: 0.6, ease: "easeOut" }}
-      className={`fixed top-0 left-0 right-0 z-[1000] transition-all duration-500`}
+      className={`fixed top-0 left-0 right-0 z-[1000] transition-all duration-300`}
     >
       {/* Utility / Links Bar */}
       <div
-        className={`bg-card text-muted-foreground text-[10px] lg:text-xs font-bold uppercase tracking-widest hidden md:block py-1 border-b border-border transition-all duration-500`}
+        className={`bg-card text-muted-foreground text-[10px] lg:text-xs font-bold uppercase tracking-widest hidden md:block transition-all duration-300 border-b border-border ${isScrolled ? "py-0.5" : "py-1"}`}
       >
         <div className="px-4 sm:px-6 lg:px-8 flex justify-between items-center gap-6">
           {/* Social Media + Contact - Far Left */}
@@ -509,9 +509,9 @@ const Navbar = ({ customMenuItems }: NavbarProps) => {
 
       {/* Top Header Bar */}
       <div
-        className={`bg-[#F5F5F5] text-[#5F7F2E] py-2 border-b border-[#E5E5E5] transition-all duration-500 hidden md:block relative overflow-hidden ${isScrolled
-          ? "opacity-0 h-0 overflow-hidden py-0"
-          : "opacity-100 h-auto"
+        className={`bg-[#F5F5F5] text-[#5F7F2E] border-b border-[#E5E5E5] transition-all duration-300 hidden md:block relative overflow-hidden ${isScrolled
+          ? "opacity-0 h-0 py-0 border-none pointer-events-none"
+          : "opacity-100 h-auto py-2"
           }`}
       >
         <div className="absolute inset-0 bg-gradient-to-tr from-card/0 via-card/30 to-card/0 pointer-events-none shine-anim opacity-50" />
@@ -531,13 +531,13 @@ const Navbar = ({ customMenuItems }: NavbarProps) => {
           </Link>
 
           <div className="flex-1 text-center font-montserrat flex flex-col gap-0.5 items-center">
-            <h1 className="text-[10px] lg:text-[11px] font-bold tracking-[0.3em] lg:tracking-[0.4em] text-[#B8860B] uppercase">
+            <span className="text-[10px] lg:text-[11px] font-bold tracking-[0.3em] lg:tracking-[0.4em] text-[#B8860B] uppercase">
               The United Republic of Tanzania
-            </h1>
+            </span>
             <div className="h-[1px] w-20 bg-[#5F7F2E]/20" />
-            <h2 className="text-sm lg:text-lg font-black tracking-tight text-[#5F7F2E] uppercase leading-tight">
+            <strong className="text-sm lg:text-lg font-black tracking-tight text-[#5F7F2E] uppercase leading-tight">
               Tanzania Wildlife Management Authority
-            </h2>
+            </strong>
           </div>
 
           <Link
@@ -1234,7 +1234,7 @@ const Navbar = ({ customMenuItems }: NavbarProps) => {
                               <div className="text-[10px] font-black uppercase tracking-[0.2em] text-safari-green/60 px-4">Featured Destinations</div>
                             </div>
                           )}
-                          
+
                           {item.useDestinations
                             ? destinations.slice(0, 8).map((dest) => (
                               <Link
@@ -1272,7 +1272,7 @@ const Navbar = ({ customMenuItems }: NavbarProps) => {
                                     <ChevronDown className="w-3.5 h-3.5 ml-auto opacity-30 -rotate-90" />
                                   </Link>
                                 )}
-                                
+
                                 {dropItem.subItems && (
                                   <div className="ml-4 border-l-2 border-slate-200 pl-4 py-2 space-y-3">
                                     {dropItem.subItems.slice(0, 8).map((sub, sIdx) => (

@@ -1,20 +1,21 @@
 import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
-import AboutSection from "@/components/AboutSection";
-import DestinationsSection from "@/components/DestinationsSection";
-import ExclusiveSafarisSection from "@/components/ExclusiveSafarisSection";
-import StatsSection from "@/components/StatsSection";
-import NewsSection from "@/components/NewsSection";
-import TestimonialsSection from "@/components/TestimonialsSection";
-import NewsletterSection from "@/components/NewsletterSection";
 import Footer from "@/components/Footer";
 import ScrollToTop from "@/components/ScrollToTop";
-
 import NewsMarquee from "@/components/NewsMarquee";
-import VisitorTracker from "@/components/VisitorTracker";
 import { useHomeData } from "@/hooks/useHomeData";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useMemo, Suspense, lazy } from "react";
 import { api } from "@/api";
+
+// Lazy load components that are below the fold
+const AboutSection = lazy(() => import("@/components/AboutSection"));
+const DestinationsSection = lazy(() => import("@/components/DestinationsSection"));
+const ExclusiveSafarisSection = lazy(() => import("@/components/ExclusiveSafarisSection"));
+const StatsSection = lazy(() => import("@/components/StatsSection"));
+const NewsSection = lazy(() => import("@/components/NewsSection"));
+const TestimonialsSection = lazy(() => import("@/components/TestimonialsSection"));
+const NewsletterSection = lazy(() => import("@/components/NewsletterSection"));
+const VisitorTracker = lazy(() => import("@/components/VisitorTracker"));
 
 const Index = () => {
   const { data: homeData, loading, error } = useHomeData();
@@ -30,6 +31,33 @@ const Index = () => {
       });
   }, []);
 
+  // Memoize slider data to prevent unnecessary re-calculations
+  const sliders = useMemo(() => {
+    const baseSliders = [...(homeData?.sliders ?? [])];
+    if (homeData?.featured_destinations) {
+      homeData.featured_destinations.forEach((dest: any) => {
+        const isAlreadyLinked = baseSliders.some(s => s.destination?.id === dest.id);
+        if (!isAlreadyLinked && dest.image) {
+          baseSliders.push({
+            id: 1000 + dest.id,
+            type: 'image',
+            image_path: dest.image,
+            title: dest.name,
+            subtitle: dest.description || dest.highlight,
+            destination: { id: dest.id, name: dest.name }
+          } as any);
+        }
+      });
+    }
+    return baseSliders;
+  }, [homeData?.sliders, homeData?.featured_destinations]);
+
+  const exclusiveDestinations = useMemo(() => {
+     return homeData?.featured_destinations?.filter((d: any) =>
+      (d.tours && d.tours.some((t: any) => t.is_exclusive === true || t.is_exclusive === 1)) || d.is_featured
+    );
+  }, [homeData?.featured_destinations]);
+
   if (loading && !homeData) {
     return (
       <div className="min-h-screen bg-background flex items-center justify-center">
@@ -41,75 +69,49 @@ const Index = () => {
     );
   }
 
-  const renderSection = (section: any, index: number) => {
-    const key = `section-${index}`;
-    switch (section.type) {
-      case 'hero':
-        return (
-          <div key={key}>
-            <HeroSection {...section.data} />
-            <NewsMarquee announcements={homeData?.announcements} />
-          </div>
-        );
-      case 'about':
-        return <AboutSection key={key} {...section.data} />;
-      case 'stats':
-        return <StatsSection key={key} {...section.data} />;
-      case 'destinations':
-        return <DestinationsSection key={key} destinations={homeData?.featured_destinations} />;
-      case 'news':
-        return <NewsSection key={key} news={homeData?.news} />;
-      case 'visitor_stats':
-        return <VisitorTracker key={key} />;
-      case 'testimonials':
-        return <TestimonialsSection key={key} />;
-      case 'newsletter':
-        return <NewsletterSection key={key} />;
-      case 'rich_text':
-        return (
-          <section key={key} className="section-padding bg-background">
-            <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 prose dark:prose-invert prose-lg" dangerouslySetInnerHTML={{ __html: section.data.content }} />
-          </section>
-        );
-      case 'management':
-        return null; // Management section removed from homepage
-      default:
-        return null;
-    }
-  };
-
-  const sliders = [...(homeData?.sliders ?? [])];
-
-  // Surface Featured Destinations on the Hero Carousel if they have an image
-  if (homeData?.featured_destinations) {
-    homeData.featured_destinations.forEach((dest: any) => {
-      // Avoid duplication if already linked manually
-      const isAlreadyLinked = sliders.some(s => s.destination?.id === dest.id);
-      if (!isAlreadyLinked && dest.image) {
-        sliders.push({
-          id: 1000 + dest.id,
-          type: 'image',
-          image_path: dest.image,
-          title: dest.name,
-          subtitle: dest.description || dest.highlight,
-          destination: {
-            id: dest.id,
-            name: dest.name
-          }
-        } as any);
-      }
-    });
-  }
-
-  const exclusiveDestinations = homeData?.featured_destinations?.filter((d: any) =>
-    (d.tours && d.tours.some((t: any) => t.is_exclusive === true || t.is_exclusive === 1)) || d.is_featured
-  ); // Show all variety on homepage
+    const renderSection = (section: any, index: number) => {
+        const key = `section-${index}`;
+        switch (section.type) {
+          case 'hero':
+            return (
+              <div key={key}>
+                <HeroSection {...section.data} />
+                <NewsMarquee announcements={homeData?.announcements} />
+              </div>
+            );
+          case 'about':
+            return <AboutSection key={key} {...section.data} />;
+          case 'stats':
+            return <StatsSection key={key} {...section.data} />;
+          case 'destinations':
+            return <DestinationsSection key={key} destinations={homeData?.featured_destinations} />;
+          case 'news':
+            return <NewsSection key={key} news={homeData?.news} />;
+          case 'visitor_stats':
+            return <VisitorTracker key={key} />;
+          case 'testimonials':
+            return <TestimonialsSection key={key} />;
+          case 'newsletter':
+            return <NewsletterSection key={key} />;
+          case 'rich_text':
+            return (
+              <section key={key} className="section-padding bg-background">
+                <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 prose dark:prose-invert prose-lg" dangerouslySetInnerHTML={{ __html: section.data.content }} />
+              </section>
+            );
+          case 'management':
+            return null;
+          default:
+            return null;
+        }
+      };
 
   return (
     <div className="min-h-screen bg-background text-foreground relative">
       <Navbar />
 
       {/* Dynamic Content or Static Fallback */}
+      <Suspense fallback={<div className="h-20 flex items-center justify-center"><div className="w-6 h-6 border-2 border-primary border-t-transparent rounded-full animate-spin"></div></div>}>
       {pageData && pageData.content ? (
         pageData.content.map((section: any, idx: number) => renderSection(section, idx))
       ) : (
@@ -133,6 +135,7 @@ const Index = () => {
           <NewsletterSection />
         </>
       )}
+      </Suspense>
 
       {/* Connection Failure / Offline Mode feedback */}
       {(error || !navigator.onLine) && (
