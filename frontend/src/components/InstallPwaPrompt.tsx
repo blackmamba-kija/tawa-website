@@ -72,59 +72,79 @@ const InstallPwaPrompt = () => {
     return (
         <AnimatePresence>
             <motion.div
-                initial={{ opacity: 0, y: 50, scale: 0.9 }}
+                initial={{ opacity: 0, y: 40, scale: 0.95 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={{ opacity: 0, y: 20, scale: 0.9 }}
-                className="fixed bottom-6 left-6 right-6 md:left-auto md:right-8 md:w-[400px] z-[9999]"
+                exit={{ opacity: 0, y: 30, scale: 0.95 }}
+                transition={{ type: "spring", damping: 25, stiffness: 350 }}
+                className="fixed bottom-6 left-6 right-6 md:left-auto md:right-8 md:w-[410px] z-[9999]"
             >
-                <div className="bg-background/95 backdrop-blur-xl border border-safari-gold/30 rounded-[2.5rem] p-6 shadow-[0_20px_50px_rgba(0,0,0,0.3)] ring-1 ring-white/10 overflow-hidden relative group">
-                    {/* Background decoration */}
-                    <div className="absolute -top-24 -right-24 w-48 h-48 bg-safari-green/20 rounded-full blur-3xl opacity-50 group-hover:bg-safari-gold/20 transition-colors duration-500" />
-                    
+                <div className="bg-gradient-to-br from-[#172E15]/98 via-[#0E1F0D]/98 to-[#071007]/96 backdrop-blur-xl border border-white/10 dark:border-white/5 rounded-[2rem] p-6 shadow-[0_32px_128px_rgba(0,0,0,0.6)] overflow-hidden relative group">
+                    {/* Background decorations - dynamic shifting glow */}
+                    <div className="absolute -top-24 -right-24 w-48 h-48 bg-safari-gold/10 rounded-full blur-3xl opacity-60 group-hover:bg-safari-green/20 transition-all duration-700" />
+                    <div className="absolute -bottom-24 -left-24 w-48 h-48 bg-safari-green/10 rounded-full blur-3xl opacity-60 group-hover:bg-safari-gold/20 transition-all duration-700" />
+
                     <button 
                         onClick={handleDismiss}
-                        className="absolute top-4 right-4 p-2 hover:bg-white/5 rounded-full text-muted-foreground transition-colors"
+                        className="absolute top-4 right-4 p-2 text-white/40 hover:text-white/80 hover:bg-white/5 rounded-full transition-all duration-300 active:scale-90"
+                        aria-label="Dismiss prompt"
                     >
                         <X className="w-4 h-4" />
                     </button>
 
                     <div className="flex gap-5 relative z-10">
-                        <div className="w-16 h-16 shrink-0 rounded-2xl bg-gradient-to-br from-safari-green to-primary flex items-center justify-center shadow-lg transform group-hover:scale-105 transition-transform duration-500">
-                            <Smartphone className="w-8 h-8 text-white" />
-                        </div>
+                        {/* App Icon Container with dynamic animation */}
+                        <motion.div 
+                            whileHover={{ rotate: [0, -6, 6, -3, 3, 0] }}
+                            transition={{ duration: 0.5 }}
+                            className="w-16 h-16 shrink-0 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center shadow-inner overflow-hidden p-2.5 transform transition-transform duration-500"
+                        >
+                            <img src="/tawa_logo_transparent.png" alt="TAWA Logo" className="w-full h-full object-contain filter drop-shadow-md" />
+                        </motion.div>
                         
-                        <div className="flex-1 pt-1">
-                            <div className="flex items-center gap-2 mb-1">
-                                <span className="text-[10px] font-black uppercase tracking-[0.2em] text-safari-gold">Safari Explorer App</span>
-                                <div className="h-px flex-1 bg-safari-gold/20" />
+                        <div className="flex-1 pt-0.5">
+                            <div className="flex items-center gap-2 mb-1.5">
+                                <span className="text-[10px] font-black uppercase tracking-[0.25em] text-safari-gold">TAWA OFFICIAL APP</span>
+                                <div className="h-[1px] flex-1 bg-white/10" />
                             </div>
-                            <h4 className="text-lg font-black text-foreground uppercase tracking-tight leading-none mb-2">
-                                Install Official App
+                            <h4 className="text-lg font-extrabold text-white tracking-tight leading-snug mb-2">
+                                TAWA & TOURISM EXPLORE
                             </h4>
-                            <p className="text-xs text-muted-foreground font-medium leading-relaxed mb-4">
-                                Experience Tanzania's wilderness offline with fast access and real-time alerts.
+                            <p className="text-[11.5px] text-white/70 font-medium leading-relaxed mb-4">
+                                Experience Tanzania's premier game reserves, destination maps, and alerts directly on your device. Works offline.
                             </p>
 
                             <div className="flex gap-3">
-                                <button
+                                <motion.button
+                                    whileHover={{ scale: 1.05 }}
+                                    whileTap={{ scale: 0.95 }}
                                     onClick={handleInstall}
-                                    className="px-6 py-2.5 bg-safari-green text-white text-[10px] font-black uppercase tracking-widest rounded-full hover:bg-safari-green/90 transition-all shadow-lg shadow-safari-green/20 flex items-center gap-2"
+                                    className="px-5 py-2.5 gold-gradient text-black text-[10px] font-black uppercase tracking-widest rounded-xl shadow-lg shadow-safari-gold/10 flex items-center gap-2 cursor-pointer hover:brightness-115 transition-all"
                                 >
-                                    <Download className="w-3 h-3" /> Install Now
-                                </button>
-                                <button
+                                    <Download className="w-3.5 h-3.5 stroke-[3px]" /> Install App
+                                </motion.button>
+                                <motion.button
+                                    whileHover={{ scale: 1.05 }}
+                                    whileTap={{ scale: 0.95 }}
                                     onClick={handleDismiss}
-                                    className="px-4 py-2.5 border border-border bg-transparent text-muted-foreground text-[10px] font-black uppercase tracking-widest rounded-full hover:bg-muted/30 transition-all"
+                                    className="px-4 py-2.5 border border-white/10 bg-white/5 text-white/80 text-[10px] font-black uppercase tracking-widest rounded-xl hover:bg-white/10 transition-all cursor-pointer"
                                 >
                                     Maybe Later
-                                </button>
+                                </motion.button>
                             </div>
                         </div>
                     </div>
 
-                    <div className="mt-4 flex items-center gap-2 text-[9px] text-muted-foreground font-bold uppercase tracking-wider px-1">
-                        <CheckCircle2 className="w-3 h-3 text-safari-gold" />
-                        No App Store Needed • 2.4MB Light Version
+                    {/* Bottom Features Line */}
+                    <div className="mt-4 pt-4 border-t border-white/5 flex items-center justify-between text-[9px] text-white/50 font-bold uppercase tracking-wider">
+                        <div className="flex items-center gap-1.5">
+                            <CheckCircle2 className="w-3.5 h-3.5 text-safari-gold" />
+                            <span>No App Store Required</span>
+                        </div>
+                        <span className="text-white/20">•</span>
+                        <div className="flex items-center gap-1.5">
+                            <Smartphone className="w-3.5 h-3.5 text-safari-gold" />
+                            <span>2.4MB Light Version</span>
+                        </div>
                     </div>
                 </div>
             </motion.div>
