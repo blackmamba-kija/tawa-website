@@ -7,6 +7,13 @@ import { GoogleGenerativeAI } from '@google/generative-ai';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 
+declare global {
+    interface Window {
+        Tawk_API?: any;
+        Tawk_LoadStart?: Date;
+    }
+}
+
 // Initialize AI Engines
 const GEMINI_API_KEY = import.meta.env.VITE_GEMINI_API_KEY || "";
 const genAI = GEMINI_API_KEY ? new GoogleGenerativeAI(GEMINI_API_KEY) : null;
@@ -79,6 +86,17 @@ const Chatbot: React.FC = () => {
         // 1. Basic Greetings & Identity
         if (q.includes('hello') || q.includes('hi ') || q === 'hi' || q.includes('jambo') || q.includes('who are you')) {
             return { role: 'assistant', content: "Jambo! I am your official **TAWA Support Assistant**. I am here to provide accurate information about our game reserves, conservation programs, tourism services, and institutional background. How can I help you today?" };
+        }
+
+        // Live Chat / Tawk.to trigger
+        if (q.includes('live agent') || q.includes('human') || q.includes('tawk') || q.includes('live chat') || q.includes('support agent')) {
+            if (window.Tawk_API && typeof window.Tawk_API.maximize === 'function') {
+                window.Tawk_API.maximize();
+            }
+            return {
+                role: 'assistant',
+                content: "Connecting you with **TAWA Live Support (Tawk.to)**... You can now chat directly with a live customer service representative."
+            };
         }
 
         // 2. Mission, Vision, History (About Us / Home)
@@ -257,10 +275,10 @@ const Chatbot: React.FC = () => {
 
     const QuickActions = () => (
         <div className="flex flex-wrap gap-2 mt-4">
-            {['Ask Gemini AI', 'Reserve Info', 'Conservation', 'Tourism', 'Investments', 'Contact'].map((action) => (
+            {['Ask Gemini AI', 'Live Support', 'Reserve Info', 'Conservation', 'Tourism', 'Investments', 'Contact'].map((action) => (
                 <button
                     key={action}
-                    onClick={() => handleSend(action)}
+                    onClick={() => handleSend(action === 'Live Support' ? 'Live Agent' : action)}
                     className="text-[10px] uppercase font-bold tracking-widest px-3 py-1.5 rounded-full border border-primary/20 bg-muted hover:bg-primary-foreground hover:text-primary hover:border-primary transition-all text-muted-foreground"
                 >
                     {action}

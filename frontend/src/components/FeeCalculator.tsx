@@ -181,14 +181,14 @@ function AreaSearchBox({
                                     <p className="px-4 py-1.5 text-[9px] font-black uppercase tracking-widest text-muted-foreground/60 sticky top-0 bg-card z-10">
                                         {cat}
                                     </p>
-                                    {items.map(d => (
+                                    {items.map((d, dIdx) => (
                                         <button
                                             key={d.id}
                                             type="button"
                                             onClick={() => { onSelect(d); setOpen(false); setQuery(''); }}
                                             className={`w-full flex items-center gap-3 px-4 py-2.5 text-left hover:bg-muted transition-colors ${selected.id === d.id ? 'bg-safari-green/5' : ''}`}
                                         >
-                                            <div className="w-2 h-2 rounded-full bg-safari-green/40 shrink-0" />
+                                            <span className="text-[10px] font-bold text-safari-green shrink-0 min-w-[16px]">{dIdx + 1}.</span>
                                             <div className="flex-1 min-w-0">
                                                 <p className={`text-xs font-bold truncate ${selected.id === d.id ? 'text-safari-green' : 'text-foreground'}`}>
                                                     {d.name}
