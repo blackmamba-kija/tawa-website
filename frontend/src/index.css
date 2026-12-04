@@ -450,11 +450,11 @@ body {
     border-bottom-left-radius: 1.5rem !important;
   }
   .nav-dropdown-image-col h4 {
-    font-size: 0.95rem !important;
+    font-size: 1.1rem !important;
     letter-spacing: 0.05em !important;
   }
   .nav-dropdown-image-col p {
-    font-size: 9px !important;
+    font-size: 11px !important;
     margin-top: 0.25rem !important;
   }
 
@@ -464,12 +464,12 @@ body {
     padding-bottom: 0.5rem !important;
   }
   .nav-dropdown-header h3 {
-    font-size: 10px !important;
+    font-size: 13px !important;
     letter-spacing: 0.15em !important;
     font-weight: 800 !important;
   }
   .nav-dropdown-header span {
-    font-size: 9px !important;
+    font-size: 11px !important;
     font-weight: 700 !important;
   }
 
@@ -478,10 +478,9 @@ body {
     gap: 0.5rem !important;
   }
 
-  /* Redesign links to be smaller, cleaner, and smart (11px, bold but crisp) */
+  /* Redesign links to be cleaner, and smart (bold but crisp) */
   .nav-dropdown-item-link {
     padding: 0.35rem 0.625rem !important; /* Tighter padding for list items */
-    font-size: 11px !important; /* Professional smaller font size */
     font-weight: 700 !important; /* Crisp font weight */
     border-radius: 0.5rem !important; /* Clean rounded edges */
   }
@@ -494,7 +493,7 @@ body {
   .nav-dropdown-view-all-btn {
     padding-top: 0.35rem !important;
     padding-bottom: 0.35rem !important;
-    font-size: 9px !important;
+    font-size: 11px !important;
     letter-spacing: 0.125em !important;
   }
 
@@ -511,7 +510,6 @@ body {
 
   /* Tighten popup submenus list links spacing */
   .custom-scrollbar a {
-    font-size: 11px !important;
     padding: 0.35rem 0.625rem !important;
     font-weight: 700 !important;
   }
@@ -557,11 +555,11 @@ body {
     letter-spacing: 0.25em !important;
   }
 
-  /* Make main navbar container compact */
+  /* Make main navbar container compact (target direct main nav links only) */
   .nav-main-bar-content {
     height: 2.5rem !important; /* Reduces from h-12 (48px) to 40px */
   }
-  .nav-main-bar-content a {
+  .nav-main-bar-content > div > div > a {
     font-size: 10px !important;
     padding-top: 0.125rem !important;
     padding-bottom: 0.125rem !important;

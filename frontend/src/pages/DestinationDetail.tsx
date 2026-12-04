@@ -287,7 +287,7 @@ const DestinationDetail = () => {
             <div className="fixed top-8 left-1/2 -translate-x-1/2 z-50 w-[95%] max-w-6xl">
                 <div className="bg-[#1b321a] border border-white/10 rounded-full p-2 flex items-center justify-between shadow-2xl px-6 py-3">
                     <Link to="/" className="flex items-center gap-3">
-                        <img src="/logo.png" alt="TAWA" className="w-10 h-10 object-contain brightness-0 invert" />
+                        <img loading="lazy" decoding="async" src="/logo.png" alt="TAWA" className="w-10 h-10 object-contain brightness-0 invert" />
                         <div className="hidden sm:block text-left">
                             <h1 className="text-white text-[10px] font-black uppercase tracking-tighter leading-none">{destination.name}</h1>
                             <p className="text-white/40 text-[7px] font-bold uppercase tracking-widest">{destination.category}</p>
@@ -767,7 +767,7 @@ const DestinationDetail = () => {
                         </button>
                         
                         <div className="h-[400px] relative">
-                            <img src={selectedTour.image || destination.image} className="w-full h-full object-cover" alt={selectedTour.name} />
+                            <img loading="lazy" decoding="async" src={selectedTour.image || destination.image} className="w-full h-full object-cover" alt={selectedTour.name} />
                             <div className="absolute inset-0 bg-gradient-to-t from-card via-card/20 to-transparent" />
                             <div className="absolute bottom-10 left-12">
                                 {selectedTour.is_exclusive && (

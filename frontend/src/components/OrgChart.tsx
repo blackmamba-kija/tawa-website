@@ -81,7 +81,7 @@ export const OrgChartModal = ({
                         <div className="flex-grow overflow-auto bg-[#f1f5f9] custom-scrollbar">
                             {viewType === 'image' && imageUrl ? (
                                 <div className="p-8 flex items-center justify-center min-h-[400px]">
-                                    <img 
+                                    <img loading="lazy" decoding="async" 
                                         src={imageUrl} 
                                         alt="TAWA Official Organization Chart" 
                                         className="max-w-full h-auto rounded-xl shadow-lg border bg-white"

@@ -10,14 +10,14 @@ declare global {
 }
 
 const languages = [
-    { code: 'en', name: 'English', flag: '🇬🇧' },
-    { code: 'sw', name: 'Kiswahili', flag: '🇹🇿' },
-    { code: 'zh-CN', name: '中文 (Chinese)', flag: '🇨🇳' },
-    { code: 'ar', name: 'العربية (Arabic)', flag: '🇸🇦' },
-    { code: 'de', name: 'Deutsch', flag: '🇩🇪' },
-    { code: 'fr', name: 'Français', flag: '🇫🇷' },
-    { code: 'es', name: 'Español', flag: '🇪🇸' },
-    { code: 'pt', name: 'Português', flag: '🇧🇷' }
+    { code: 'en', name: 'English', flag: '🇬🇧', countryCode: 'gb' },
+    { code: 'sw', name: 'Kiswahili', flag: '🇹🇿', countryCode: 'tz' },
+    { code: 'zh-CN', name: '中文 (Chinese)', flag: '🇨🇳', countryCode: 'cn' },
+    { code: 'ar', name: 'العربية (Arabic)', flag: '🇸🇦', countryCode: 'sa' },
+    { code: 'de', name: 'Deutsch', flag: '🇩🇪', countryCode: 'de' },
+    { code: 'fr', name: 'Français', flag: '🇫🇷', countryCode: 'fr' },
+    { code: 'es', name: 'Español', flag: '🇪🇸', countryCode: 'es' },
+    { code: 'pt', name: 'Português', flag: '🇧🇷', countryCode: 'br' }
 ];
 
 const LanguageChanger = ({ isScrolled, variant = 'dark' }: { isScrolled?: boolean; variant?: 'dark' | 'light' }) => {
@@ -89,20 +89,24 @@ const LanguageChanger = ({ isScrolled, variant = 'dark' }: { isScrolled?: boolea
     };
 
     return (
-        <div className="relative">
+        <div className="relative inline-block z-[9999]">
             {/* Hidden element for Google Translate to attach to */}
             <div id="google_translate_element" className="hidden"></div>
 
             {/* Custom Dropdown Trigger */}
             <button
                 onClick={() => setIsOpen(!isOpen)}
-                className={`flex items-center gap-2 px-3 py-1.5 rounded-lg font-montserrat text-sm font-semibold transition-all duration-300 ${
+                className={`flex items-center gap-2 px-2.5 py-1 rounded-lg font-montserrat text-xs font-semibold transition-all duration-300 ${
                     variant === 'light' 
                         ? 'text-muted-foreground hover:text-safari-green hover:bg-safari-green/5' 
                         : 'text-white hover:bg-white/10'
                 }`}
             >
-                <Globe className="w-4 h-4 shrink-0" />
+                <img 
+                    src={`https://flagcdn.com/w40/${currentLang.countryCode}.png`} 
+                    alt={`${currentLang.name} flag`}
+                    className="w-4 h-3 object-cover rounded-[2px] shadow-sm border border-black/10 shrink-0"
+                />
                 <span className="hidden sm:inline-block">{currentLang.name}</span>
                 <span className="sm:hidden text-[10px] font-black uppercase">{currentLang.code.substring(0, 2)}</span>
                 <ChevronDown className={`w-3 h-3 shrink-0 transition-transform ${isOpen ? "rotate-180" : ""}`} />
@@ -112,29 +116,36 @@ const LanguageChanger = ({ isScrolled, variant = 'dark' }: { isScrolled?: boolea
             <AnimatePresence>
                 {isOpen && (
                     <motion.div
-                        initial={{ opacity: 0, y: 10 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: 10 }}
-                        className={`absolute top-full right-0 mt-2 w-48 rounded-xl shadow-lg border overflow-hidden z-50 backdrop-blur-md ${
+                        initial={{ opacity: 0, y: 8, scale: 0.95 }}
+                        animate={{ opacity: 1, y: 0, scale: 1 }}
+                        exit={{ opacity: 0, y: 8, scale: 0.95 }}
+                        transition={{ duration: 0.2 }}
+                        className={`absolute top-full right-0 mt-2 w-48 sm:w-52 rounded-2xl shadow-[0_20px_50px_rgba(0,0,0,0.3)] border overflow-hidden z-[99999] backdrop-blur-2xl ${
                         variant === 'light'
-                            ? 'bg-card border-border shadow-xl'
-                            : 'bg-[#4a7231] border-white/10'
+                            ? 'bg-card/95 border-border shadow-2xl text-foreground'
+                            : 'bg-[#1b321a]/95 border-white/20 shadow-2xl text-white'
                     }`}
                     >
-                        {languages.map((lang) => (
-                            <button
-                                key={lang.code}
-                                onClick={() => changeLanguage(lang.code)}
-                                className={`w-full text-left px-4 py-3 flex items-center gap-3 transition-colors ${
-                                    variant === 'light'
-                                        ? 'text-foreground hover:bg-safari-green/10 hover:text-safari-green'
-                                        : 'text-white hover:bg-white/10'
-                                } ${currentLang.code === lang.code ? (variant === 'light' ? 'bg-safari-green/5 font-bold text-safari-green' : 'bg-white/5 font-bold') : ''}`}
-                            >
-                                <span className="text-lg">{lang.flag}</span>
-                                <span className="text-sm font-medium">{lang.name}</span>
-                            </button>
-                        ))}
+                        <div className="max-h-64 overflow-y-auto py-1">
+                            {languages.map((lang) => (
+                                <button
+                                    key={lang.code}
+                                    onClick={() => changeLanguage(lang.code)}
+                                    className={`w-full text-left px-4 py-2.5 flex items-center gap-3 transition-colors text-xs font-semibold ${
+                                        variant === 'light'
+                                            ? 'hover:bg-safari-green/10 hover:text-safari-green'
+                                            : 'hover:bg-white/10 text-white'
+                                    } ${currentLang.code === lang.code ? (variant === 'light' ? 'bg-safari-green/10 font-bold text-safari-green' : 'bg-white/15 font-bold') : ''}`}
+                                >
+                                    <img 
+                                        src={`https://flagcdn.com/w40/${lang.countryCode}.png`} 
+                                        alt={`${lang.name} flag`}
+                                        className="w-5 h-3.5 object-cover rounded-[2px] shadow-sm border border-black/10 shrink-0"
+                                    />
+                                    <span className="truncate">{lang.name}</span>
+                                </button>
+                            ))}
+                        </div>
                     </motion.div>
                 )}
             </AnimatePresence>

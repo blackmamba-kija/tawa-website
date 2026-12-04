@@ -1,0 +1,80 @@
+[
+  {
+    "input": "habari",
+    "expectedIntent": "GREETING",
+    "expectedEntities": [],
+    "expectedSupported": true
+  },
+  {
+    "input": "habri",
+    "expectedIntent": "GREETING",
+    "expectedEntities": [],
+    "expectedSupported": true
+  },
+  {
+    "input": "wewe ni nani",
+    "expectedIntent": "IDENTITY",
+    "expectedEntities": [],
+    "expectedSupported": true
+  },
+  {
+    "input": "asante",
+    "expectedIntent": "THANKS",
+    "expectedEntities": [],
+    "expectedSupported": true
+  },
+  {
+    "input": "kwaheri",
+    "expectedIntent": "GOODBYE",
+    "expectedEntities": [],
+    "expectedSupported": true
+  },
+  {
+    "input": "kwahero",
+    "expectedIntent": "GOODBYE",
+    "expectedEntities": [],
+    "expectedSupported": true
+  },
+  {
+    "input": "hapana",
+    "expectedIntent": "DECLINE",
+    "expectedEntities": [],
+    "expectedSupported": true
+  },
+  {
+    "input": "hapana asante",
+    "expectedIntent": "DECLINE",
+    "expectedEntities": [],
+    "expectedSupported": true
+  },
+  {
+    "input": "no thanks",
+    "expectedIntent": "DECLINE",
+    "expectedEntities": [],
+    "expectedSupported": true
+  },
+  {
+    "input": "hellow",
+    "expectedIntent": "GREETING",
+    "expectedEntities": [],
+    "expectedSupported": true
+  },
+  {
+    "input": "habar",
+    "expectedIntent": "GREETING",
+    "expectedEntities": [],
+    "expectedSupported": true
+  },
+  {
+    "input": "unaitwa nani",
+    "expectedIntent": "IDENTITY",
+    "expectedEntities": [],
+    "expectedSupported": true
+  },
+  {
+    "input": "wewe nani",
+    "expectedIntent": "IDENTITY",
+    "expectedEntities": [],
+    "expectedSupported": true
+  }
+]

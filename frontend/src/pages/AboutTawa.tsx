@@ -351,7 +351,7 @@ const AboutTawa = () => {
                                         ].map((member, id) => (
                                             <motion.div key={id} whileHover={{ y: -5 }} className="bg-card p-8 rounded-[32px] border border-white/10 shadow-sm hover:shadow-xl transition-all flex flex-col items-center text-center group opacity-80">
                                                 <div className="w-20 h-20 bg-slate-100 rounded-full flex items-center justify-center mb-6 group-hover:scale-105 transition-all duration-500 overflow-hidden relative grayscale">
-                                                    <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?q=80&w=256&auto=format&fit=crop" alt={member.name} className="w-full h-full object-cover" />
+                                                    <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?q=80&w=256&auto=format&fit=crop" alt={member.name} className="w-full h-full object-cover" />
                                                 </div>
                                                 <div>
                                                     <h4 className="font-bold text-slate-800 text-base leading-snug mb-1">{member.name}</h4>
@@ -499,7 +499,7 @@ const AboutTawa = () => {
                                     ].map((deputy, id) => (
                                         <motion.div key={id} whileHover={{ y: -5 }} className="bg-card p-10 rounded-[40px] border border-white/10 shadow-lg hover:shadow-2xl transition-all flex flex-col items-center text-center group">
                                             <div className="w-24 h-24 bg-card rounded-full flex items-center justify-center mb-8 group-hover:scale-105 transition-all duration-500 overflow-hidden relative border-2 border-white/10 shadow-md">
-                                                <img src={deputy.image} alt={deputy.name} className="w-full h-full object-cover" onError={handleImageError} />
+                                                <img loading="lazy" decoding="async" src={deputy.image} alt={deputy.name} className="w-full h-full object-cover" onError={handleImageError} />
                                             </div>
                                             <h4 className="font-black text-slate-800 text-lg leading-tight mb-3 uppercase font-montserrat">{deputy.name}</h4>
                                             <p className="text-xs font-black uppercase tracking-widest text-safari-green leading-relaxed">{deputy.role}</p>
@@ -535,7 +535,7 @@ const AboutTawa = () => {
                                             <>
                                                 <motion.div whileHover={{ y: -5 }} className="bg-card p-6 rounded-[32px] border border-white/10 shadow-sm hover:shadow-xl transition-all flex items-center gap-6 group">
                                                     <div className="w-16 h-16 bg-slate-50 rounded-full flex items-center justify-center overflow-hidden relative border-2 border-slate-100 shrink-0 group-hover:scale-105 transition-all duration-500">
-                                                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=256&auto=format&fit=crop" alt="ACC Protection" className="w-full h-full object-cover relative z-10" onError={handleImageError} />
+                                                        <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=256&auto=format&fit=crop" alt="ACC Protection" className="w-full h-full object-cover relative z-10" onError={handleImageError} />
                                                     </div>
                                                     <div className="text-left">
                                                         <h4 className="font-black text-slate-800 text-base leading-tight mb-1 uppercase font-montserrat">Abdallah Kassim</h4>
@@ -544,7 +544,7 @@ const AboutTawa = () => {
                                                 </motion.div>
                                                 <motion.div whileHover={{ y: -5 }} className="bg-card p-6 rounded-[32px] border border-white/10 shadow-sm hover:shadow-xl transition-all flex items-center gap-6 group">
                                                     <div className="w-16 h-16 bg-slate-50 rounded-full flex items-center justify-center overflow-hidden relative border-2 border-slate-100 shrink-0 group-hover:scale-105 transition-all duration-500">
-                                                        <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=256&auto=format&fit=crop" alt="ACC Tourism" className="w-full h-full object-cover relative z-10" onError={handleImageError} />
+                                                        <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=256&auto=format&fit=crop" alt="ACC Tourism" className="w-full h-full object-cover relative z-10" onError={handleImageError} />
                                                     </div>
                                                     <div className="text-left">
                                                         <h4 className="font-black text-slate-800 text-base leading-tight mb-1 uppercase font-montserrat">Grace Msuya</h4>
@@ -557,7 +557,7 @@ const AboutTawa = () => {
                                     return assistants.map((acc: any, id: number) => (
                                         <motion.div key={id} whileHover={{ y: -5 }} className="bg-card p-6 rounded-[32px] border border-white/10 shadow-sm hover:shadow-xl transition-all flex items-center gap-6 group">
                                             <div className="w-16 h-16 bg-slate-50 rounded-full flex items-center justify-center overflow-hidden relative border-2 border-slate-100 shrink-0 group-hover:scale-105 transition-all duration-500">
-                                                <img src={getFileUrl(acc.image_path) || "https://images.unsplash.com/photo-1544005313-94ddf0286df2"} alt={acc.name} className="w-full h-full object-cover relative z-10" onError={handleImageError} />
+                                                <img loading="lazy" decoding="async" src={getFileUrl(acc.image_path) || "https://images.unsplash.com/photo-1544005313-94ddf0286df2"} alt={acc.name} className="w-full h-full object-cover relative z-10" onError={handleImageError} />
                                             </div>
                                             <div className="text-left">
                                                 <h4 className="font-black text-slate-800 text-base leading-tight mb-1 uppercase font-montserrat">{acc.name}</h4>
@@ -580,7 +580,7 @@ const AboutTawa = () => {
                                             {directors.map((dir: any, id: number) => (
                                                 <motion.div key={id} whileHover={{ y: -5 }} className="bg-card p-6 rounded-3xl border border-white/10 shadow-sm hover:shadow-lg transition-all flex flex-col items-center text-center group">
                                                     <div className="w-14 h-14 bg-slate-50 rounded-full flex items-center justify-center overflow-hidden mb-4 border border-slate-100 group-hover:scale-105 transition-all">
-                                                        <img src={getFileUrl(dir.image_path) || "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e"} alt={dir.name} className="w-full h-full object-cover" onError={handleImageError} />
+                                                        <img loading="lazy" decoding="async" src={getFileUrl(dir.image_path) || "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e"} alt={dir.name} className="w-full h-full object-cover" onError={handleImageError} />
                                                     </div>
                                                     <h4 className="font-bold text-slate-800 text-sm leading-tight mb-1 uppercase font-montserrat">{dir.name}</h4>
                                                     <p className="text-[9px] font-black uppercase tracking-widest text-slate-500">{dir.role}</p>
@@ -609,7 +609,7 @@ const AboutTawa = () => {
                                     className="relative rounded-[40px] overflow-hidden border border-primary/10 shadow-2xl bg-white p-4 md:p-8 mb-12 group cursor-pointer"
                                     onClick={() => setIsOrgModalOpen(true)}
                                 >
-                                    <img 
+                                    <img loading="lazy" decoding="async" 
                                         src={getFileUrl(aboutData.content.org_structure_image)}
                                         alt="TAWA Organizational Chart" 
                                         className="w-full h-auto rounded-2xl group-hover:scale-[1.01] transition-transform duration-700"

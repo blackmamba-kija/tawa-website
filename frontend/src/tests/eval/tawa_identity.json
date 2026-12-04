@@ -1,0 +1,44 @@
+[
+  {
+    "input": "tawa ni nini",
+    "expectedIntent": "ABOUT_TAWA",
+    "expectedEntities": ["TAWA"],
+    "expectedSupported": true
+  },
+  {
+    "input": "Tawa ni kitu gani",
+    "expectedIntent": "ABOUT_TAWA",
+    "expectedEntities": ["TAWA"],
+    "expectedSupported": true
+  },
+  {
+    "input": "TAWA ni taasisi gani",
+    "expectedIntent": "ABOUT_TAWA",
+    "expectedEntities": ["TAWA"],
+    "expectedSupported": true
+  },
+  {
+    "input": "TAWA inafanya nini",
+    "expectedIntent": "ABOUT_TAWA",
+    "expectedEntities": ["TAWA"],
+    "expectedSupported": true
+  },
+  {
+    "input": "maana ya TAWA ni nini",
+    "expectedIntent": "ABOUT_TAWA",
+    "expectedEntities": ["TAWA"],
+    "expectedSupported": true
+  },
+  {
+    "input": "what is TAWA",
+    "expectedIntent": "ABOUT_TAWA",
+    "expectedEntities": ["TAWA"],
+    "expectedSupported": true
+  },
+  {
+    "input": "what does TAWA do",
+    "expectedIntent": "ABOUT_TAWA",
+    "expectedEntities": ["TAWA"],
+    "expectedSupported": true
+  }
+]

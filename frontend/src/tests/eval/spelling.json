@@ -1,0 +1,32 @@
+[
+  {
+    "input": "habari",
+    "expectedIntent": "GREETING",
+    "expectedEntities": [],
+    "expectedSupported": true
+  },
+  {
+    "input": "habri",
+    "expectedIntent": "GREETING",
+    "expectedEntities": [],
+    "expectedSupported": true
+  },
+  {
+    "input": "pandee",
+    "expectedIntent": "DETAIL_RESERVE",
+    "expectedEntities": ["Pande Game Reserve"],
+    "expectedSupported": true
+  },
+  {
+    "input": "seloos",
+    "expectedIntent": "DETAIL_RESERVE",
+    "expectedEntities": ["Selous Game Reserve"],
+    "expectedSupported": true
+  },
+  {
+    "input": "nafikaj",
+    "expectedIntent": "DIRECTIONS",
+    "expectedEntities": [],
+    "expectedSupported": true
+  }
+]

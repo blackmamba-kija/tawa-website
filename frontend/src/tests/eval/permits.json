@@ -1,0 +1,14 @@
+[
+  {
+    "input": "Jinsi ya kupata kibali cha utalii",
+    "expectedIntent": "PERMITS",
+    "expectedEntities": [],
+    "expectedSupported": true
+  },
+  {
+    "input": "leseni ya uwindaji",
+    "expectedIntent": "PERMITS",
+    "expectedEntities": [],
+    "expectedSupported": true
+  }
+]

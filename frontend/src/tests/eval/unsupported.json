@@ -1,0 +1,14 @@
+[
+  {
+    "input": "Kuna helikopta ngapi katika Pande Game Reserve?",
+    "expectedIntent": "GENERAL",
+    "expectedEntities": ["Pande Game Reserve"],
+    "expectedSupported": false
+  },
+  {
+    "input": "Bei ya chumba cha hotel cha VIP katika Pande Game Reserve ni kiasi gani?",
+    "expectedIntent": "GENERAL",
+    "expectedEntities": ["Pande Game Reserve"],
+    "expectedSupported": false
+  }
+]

@@ -1,0 +1,14 @@
+[
+  {
+    "input": "Fursa za uwekezaji katika hifadhi",
+    "expectedIntent": "INVESTMENTS",
+    "expectedEntities": [],
+    "expectedSupported": true
+  },
+  {
+    "input": "uwekezaji wa hoteli na lodge",
+    "expectedIntent": "INVESTMENTS",
+    "expectedEntities": [],
+    "expectedSupported": true
+  }
+]

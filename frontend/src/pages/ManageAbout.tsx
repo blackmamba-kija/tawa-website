@@ -255,7 +255,7 @@ const ManageAbout = () => {
                                     <div key={member.id} className="bg-[#F8FAF5] p-5 rounded-2xl border border-[#4B772E]/5 group relative transition-all hover:bg-white hover:shadow-lg">
                                         <div className="w-full aspect-square bg-[#1A2A1B]/5 rounded-xl mb-4 overflow-hidden">
                                             {member.image_path ? (
-                                                <img src={member.image_path} alt={member.name} className="w-full h-full object-cover" />
+                                                <img loading="lazy" decoding="async" src={member.image_path} alt={member.name} className="w-full h-full object-cover" />
                                             ) : (
                                                 <div className="w-full h-full flex items-center justify-center text-[#4B772E]/20"><Users className="w-12 h-12" /></div>
                                             )}
@@ -294,7 +294,7 @@ const ManageAbout = () => {
                                     <div key={member.id} className="bg-[#F8FAF5] p-5 rounded-2xl border border-[#4B772E]/5 group relative transition-all hover:bg-white hover:shadow-lg">
                                         <div className="w-full aspect-video bg-[#1A2A1B]/5 rounded-xl mb-4 overflow-hidden">
                                             {member.image_path ? (
-                                                <img src={member.image_path} alt={member.name} className="w-full h-full object-cover" />
+                                                <img loading="lazy" decoding="async" src={member.image_path} alt={member.name} className="w-full h-full object-cover" />
                                             ) : (
                                                 <div className="w-full h-full flex items-center justify-center text-[#4B772E]/20"><Users className="w-8 h-8" /></div>
                                             )}
@@ -321,7 +321,7 @@ const ManageAbout = () => {
                             <div className="mx-auto w-full max-w-2xl bg-[#F8FAF5] border-2 border-dashed border-[#4B772E]/20 rounded-3xl p-10 flex flex-col items-center justify-center transition-all hover:bg-white hover:border-[#4B772E]/40 group">
                                 {content.org_structure_image ? (
                                     <div className="w-full space-y-6">
-                                        <img src={content.org_structure_image} alt="Org Structure" className="w-full rounded-2xl shadow-xl" />
+                                        <img loading="lazy" decoding="async" src={content.org_structure_image} alt="Org Structure" className="w-full rounded-2xl shadow-xl" />
                                         <p className="text-sm font-bold text-[#4B772E]">Current Organizational Chart</p>
                                     </div>
                                 ) : (
