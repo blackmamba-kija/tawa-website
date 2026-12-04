@@ -42,6 +42,7 @@ const PhotoGallery = lazy(() => import("./pages/media-centre/PhotoGallery"));
 const VideoGallery = lazy(() => import("./pages/media-centre/VideoGallery"));
 const AnnouncementDetail = lazy(() => import("./pages/media-centre/AnnouncementDetail"));
 const Contact = lazy(() => import("./pages/Contact"));
+const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
 
 
 import ScrollToTopWrapper from "./components/ScrollToTopWrapper";
@@ -95,6 +96,8 @@ const AppContent = () => {
             <Route path="/media-centre/videos" element={<VideoGallery />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="/contact" element={<Contact />} />
+            <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+            <Route path="/privacy" element={<PrivacyPolicy />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </Suspense>

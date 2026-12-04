@@ -30,7 +30,7 @@ Route::get('/navbar-settings', function() {
     }
 });
 
-Route::post('/login', [ApiAuthController::class, 'login']);
+Route::post('/login', [ApiAuthController::class, 'login'])->middleware('throttle:6,1');
 
 Route::middleware('auth:sanctum')->group(function () {
     Route::get('/user', [ApiAuthController::class, 'user']);
@@ -44,12 +44,14 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('/about-page/management/add', [\App\Http\Controllers\AboutPageController::class, 'addManagementMember']);
     Route::delete('/about-page/management/{member}', [\App\Http\Controllers\AboutPageController::class, 'deleteManagementMember']);
 
-    // User Management
-    Route::get('/users', [UserController::class, 'apiIndex']);
-    Route::post('/users', [UserController::class, 'apiStore']);
-    Route::put('/users/{user}', [UserController::class, 'apiUpdate']);
-    Route::patch('/users/{user}/toggle', [UserController::class, 'apiToggleStatus']);
-    Route::delete('/users/{user}', [UserController::class, 'apiDestroy']);
+    // User Management (Strictly protected by can_manage:manage_users)
+    Route::middleware('can_manage:manage_users')->group(function () {
+        Route::get('/users', [UserController::class, 'apiIndex']);
+        Route::post('/users', [UserController::class, 'apiStore']);
+        Route::put('/users/{user}', [UserController::class, 'apiUpdate']);
+        Route::patch('/users/{user}/toggle', [UserController::class, 'apiToggleStatus']);
+        Route::delete('/users/{user}', [UserController::class, 'apiDestroy']);
+    });
 
     // Publication Management
     Route::post('/publications', [\App\Http\Controllers\PublicationController::class, 'apiStore']);
@@ -290,9 +292,9 @@ Route::get('/media/videos', function () {
 });
 
 
-// Testimonials
+// Testimonials (Throttled against bot flooding)
 Route::get('/testimonials', [\App\Http\Controllers\TestimonialController::class, 'index']);
-Route::post('/testimonials', [\App\Http\Controllers\TestimonialController::class, 'store']);
+Route::post('/testimonials', [\App\Http\Controllers\TestimonialController::class, 'store'])->middleware('throttle:10,1');
 
 // Public About Page Data
 Route::get('/about-page', [\App\Http\Controllers\AboutPageController::class, 'getApiData']);
@@ -300,9 +302,18 @@ Route::get('/about-page', [\App\Http\Controllers\AboutPageController::class, 'ge
 // Investments & Tourism
 Route::get('/investments', [\App\Http\Controllers\InvestmentPageController::class, 'getApiData']);
 Route::get('/tourism', [\App\Http\Controllers\TourismPageController::class, 'getApiData']);
+Route::get('/calculator-rates', [\App\Http\Controllers\TourismPageController::class, 'getCalculatorRates']);
 
 // Visitor Stats
 Route::get('/visitor-stats', [\App\Http\Controllers\VisitorStatsController::class, 'getStats']);
 
-// Newsletter Subscription
-Route::post('/subscribe', [\App\Http\Controllers\NewsletterController::class, 'subscribe']);
+// Newsletter Subscription (Throttled against email bombing)
+Route::post('/subscribe', [\App\Http\Controllers\NewsletterController::class, 'subscribe'])->middleware('throttle:10,1');
+
+// API Fallback: Clean JSON 404 response for unknown API endpoints
+Route::fallback(function () {
+    return response()->json([
+        'success' => false,
+        'message' => 'API endpoint not found.'
+    ], 404);
+});

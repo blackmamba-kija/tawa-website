@@ -1,14 +1,32 @@
 import { motion, AnimatePresence } from "framer-motion";
-import { Star, Quote, Plus, X, Send, CheckCircle2 } from "lucide-react";
+import { Star, Quote, Plus, X, Send, CheckCircle2, Lock } from "lucide-react";
 import { useEffect, useState } from "react";
 import { api } from "../api";
+import CaptchaWidget from "./CaptchaWidget";
+
+interface TestimonialItem {
+  id: number;
+  name: string;
+  country?: string | null;
+  content: string;
+  rating: number;
+  created_at?: string;
+  status?: string;
+}
 
 const TestimonialsSection = () => {
-  const [testimonials, setTestimonials] = useState<any[]>([]);
+  const [testimonials, setTestimonials] = useState<TestimonialItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [formLoading, setFormLoading] = useState(false);
   const [success, setSuccess] = useState(false);
+
+  // Bot verification CAPTCHA state
+  const [captchaVerified, setCaptchaVerified] = useState(false);
+  const [captchaToken, setCaptchaToken] = useState<string | undefined>(undefined);
+  const [captchaError, setCaptchaError] = useState(false);
+  const [captchaResetTrigger, setCaptchaResetTrigger] = useState(0);
+  const [honeypot, setHoneypot] = useState("");
   
   const [formData, setFormData] = useState({
     name: "",
@@ -32,16 +50,47 @@ const TestimonialsSection = () => {
     }
   };
 
+  const handleCloseModal = () => {
+    if (formLoading) return;
+    setIsModalOpen(false);
+    setCaptchaError(false);
+    setCaptchaVerified(false);
+    setCaptchaToken(undefined);
+    setCaptchaResetTrigger((prev) => prev + 1);
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    e.stopPropagation();
+
+    // Reject automated spam bots filling the hidden honeypot field
+    if (honeypot) {
+      console.warn("Spam attempt rejected.");
+      return;
+    }
+
+    // Verify user is not a robot before submitting
+    if (!captchaVerified) {
+      setCaptchaError(true);
+      return;
+    }
+
     setFormLoading(true);
+    setCaptchaError(false);
     try {
-      await api.submitTestimonial(formData);
+      await api.submitTestimonial({
+        ...formData,
+        captcha_token: captchaToken,
+        website_trap: honeypot,
+      });
       setSuccess(true);
       setTimeout(() => {
         setIsModalOpen(false);
         setSuccess(false);
         setFormData({ name: "", country: "", content: "", rating: 5 });
+        setCaptchaVerified(false);
+        setCaptchaToken(undefined);
+        setCaptchaResetTrigger((prev) => prev + 1);
       }, 3000);
     } catch (err) {
       alert("Error submitting testimonial. Please try again.");
@@ -154,48 +203,65 @@ const TestimonialsSection = () => {
       {/* Modal Form */}
       <AnimatePresence>
         {isModalOpen && (
-          <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6">
+          <div className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-5 md:p-6 overflow-y-auto">
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              onClick={() => !formLoading && setIsModalOpen(false)}
-              className="absolute inset-0 bg-black/80 backdrop-blur-md"
+              onClick={handleCloseModal}
+              className="fixed inset-0 bg-black/80 backdrop-blur-md"
             />
             
             <motion.div
-              initial={{ opacity: 0, scale: 0.9, y: 20 }}
+              initial={{ opacity: 0, scale: 0.93, y: 15 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.9, y: 20 }}
-              className="w-full max-w-xl bg-card rounded-[3rem] border border-white/10 p-8 sm:p-12 relative z-10 shadow-2xl overflow-hidden"
+              exit={{ opacity: 0, scale: 0.93, y: 15 }}
+              className="w-full max-w-lg md:max-w-xl bg-card rounded-[2rem] sm:rounded-[2.5rem] border border-white/10 p-5 sm:p-7 md:p-8 relative z-10 shadow-2xl my-auto max-h-[92vh] flex flex-col overflow-hidden"
             >
-              <div className="absolute top-0 right-0 w-32 h-32 bg-safari-gold/10 blur-[60px]" />
+              <div className="absolute top-0 right-0 w-32 h-32 bg-safari-gold/10 blur-[60px] pointer-events-none" />
               
               <button 
-                onClick={() => setIsModalOpen(false)}
-                className="absolute top-8 right-8 text-muted-foreground hover:text-foreground transition-colors"
+                type="button"
+                onClick={handleCloseModal}
+                className="absolute top-5 right-5 sm:top-6 sm:right-6 w-8 h-8 rounded-full bg-white/5 hover:bg-white/15 flex items-center justify-center text-muted-foreground hover:text-foreground transition-colors z-20"
                 disabled={formLoading}
               >
-                <X className="w-6 h-6" />
+                <X className="w-4 h-4 sm:w-5 sm:h-5" />
               </button>
 
               {success ? (
-                <div className="text-center py-12 flex flex-col items-center">
-                  <div className="w-24 h-24 bg-emerald-500/20 rounded-full flex items-center justify-center mb-6 animate-bounce">
-                    <CheckCircle2 className="w-12 h-12 text-emerald-500" />
+                <div className="text-center py-10 flex flex-col items-center">
+                  <div className="w-20 h-20 bg-emerald-500/20 rounded-full flex items-center justify-center mb-5 animate-bounce">
+                    <CheckCircle2 className="w-10 h-10 text-emerald-500" />
                   </div>
-                  <h3 className="text-3xl font-black text-foreground uppercase tracking-tight mb-2">Message Received</h3>
-                  <p className="text-muted-foreground font-medium">Thank you for sharing your journey. Our team will review and publish your feedback shortly.</p>
+                  <h3 className="text-2xl sm:text-3xl font-black text-foreground uppercase tracking-tight mb-2">Message Received</h3>
+                  <p className="text-muted-foreground font-medium text-xs sm:text-sm max-w-md">Thank you for sharing your journey. Our team will review and publish your feedback shortly.</p>
                 </div>
               ) : (
-                <form onSubmit={handleSubmit} className="space-y-8">
-                  <div>
-                    <h3 className="text-3xl font-black text-foreground uppercase tracking-tight mb-2">Give <span className="text-safari-gold">Feedback</span></h3>
-                    <p className="text-muted-foreground text-sm font-medium uppercase tracking-widest">Global Travel Journal</p>
+                <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-4.5 overflow-y-auto pr-1 -mr-1">
+                  {/* Invisible Honeypot field for bot protection */}
+                  <input
+                    type="text"
+                    name="website_trap"
+                    value={honeypot}
+                    onChange={(e) => setHoneypot(e.target.value)}
+                    tabIndex={-1}
+                    autoComplete="off"
+                    aria-hidden="true"
+                    className="hidden opacity-0 pointer-events-none absolute -left-[9999px]"
+                  />
+
+                  <div className="pr-8">
+                    <h3 className="text-2xl sm:text-3xl font-black text-foreground uppercase tracking-tight leading-tight">
+                      Give <span className="text-safari-gold">Feedback</span>
+                    </h3>
+                    <p className="text-muted-foreground text-xs font-semibold uppercase tracking-wider mt-0.5">
+                      Global Travel Journal
+                    </p>
                   </div>
 
-                  <div className="grid sm:grid-cols-2 gap-6">
-                    <div className="space-y-2">
+                  <div className="grid sm:grid-cols-2 gap-3.5 sm:gap-4">
+                    <div className="space-y-1.5">
                       <label className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground ml-1">Your Name</label>
                       <input
                         required
@@ -203,57 +269,88 @@ const TestimonialsSection = () => {
                         value={formData.name}
                         onChange={(e) => setFormData({...formData, name: e.target.value})}
                         placeholder="e.g. John Smith"
-                        className="w-full px-6 py-4 rounded-2xl bg-white/5 border border-white/10 text-foreground placeholder:text-muted-foreground focus:border-safari-gold focus:ring-0 transition-all font-medium"
+                        className="w-full px-4 py-2.5 sm:py-3 rounded-xl bg-white/5 border border-white/10 text-foreground placeholder:text-muted-foreground/60 focus:border-safari-gold focus:ring-0 transition-all font-medium text-xs sm:text-sm"
                       />
                     </div>
-                    <div className="space-y-2">
+                    <div className="space-y-1.5">
                       <label className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground ml-1">Your Country</label>
                       <input
                         type="text"
                         value={formData.country}
                         onChange={(e) => setFormData({...formData, country: e.target.value})}
                         placeholder="e.g. Germany"
-                        className="w-full px-6 py-4 rounded-2xl bg-white/5 border border-white/10 text-foreground placeholder:text-muted-foreground focus:border-safari-gold focus:ring-0 transition-all font-medium"
+                        className="w-full px-4 py-2.5 sm:py-3 rounded-xl bg-white/5 border border-white/10 text-foreground placeholder:text-muted-foreground/60 focus:border-safari-gold focus:ring-0 transition-all font-medium text-xs sm:text-sm"
                       />
                     </div>
                   </div>
 
-                  <div className="space-y-2">
+                  <div className="space-y-1.5">
                     <label className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground ml-1">Your Rating</label>
-                    <div className="flex gap-3 px-6 py-4 rounded-2xl bg-white/5 border border-white/10">
+                    <div className="flex gap-2.5 px-4 py-2 sm:py-2.5 rounded-xl bg-white/5 border border-white/10 items-center">
                       {[1, 2, 3, 4, 5].map((star) => (
                         <button
                           key={star}
                           type="button"
                           onClick={() => setFormData({...formData, rating: star})}
-                          className="focus:outline-none transition-transform hover:scale-125"
+                          className="focus:outline-none transition-transform hover:scale-125 p-0.5"
                         >
-                          <Star className={`w-6 h-6 ${star <= formData.rating ? 'fill-safari-gold text-safari-gold' : 'text-white/10'}`} />
+                          <Star className={`w-5 h-5 ${star <= formData.rating ? 'fill-safari-gold text-safari-gold' : 'text-white/15'}`} />
                         </button>
                       ))}
+                      <span className="text-[11px] font-bold text-safari-gold ml-2">
+                        {formData.rating} / 5 Stars
+                      </span>
                     </div>
                   </div>
 
-                  <div className="space-y-2">
+                  <div className="space-y-1.5">
                     <label className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground ml-1">Your Experience</label>
                     <textarea
                       required
-                      rows={5}
+                      rows={3}
                       value={formData.content}
                       onChange={(e) => setFormData({...formData, content: e.target.value})}
                       placeholder="Tell the world about your safari..."
-                      className="w-full px-6 py-4 rounded-2xl bg-white/5 border border-white/10 text-foreground placeholder:text-muted-foreground focus:border-safari-gold focus:ring-0 transition-all font-medium resize-none"
+                      className="w-full px-4 py-2.5 sm:py-3 rounded-xl bg-white/5 border border-white/10 text-foreground placeholder:text-muted-foreground/60 focus:border-safari-gold focus:ring-0 transition-all font-medium resize-none text-xs sm:text-sm min-h-[75px]"
+                    />
+                  </div>
+
+                  {/* CAPTCHA Robot Verification */}
+                  <div className="space-y-1.5 pt-0.5">
+                    <label className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground ml-1 flex items-center justify-between">
+                      <span>Human Verification</span>
+                      <span className="text-[9px] text-safari-gold font-bold">Required</span>
+                    </label>
+                    <CaptchaWidget
+                      onVerify={(verified, token) => {
+                        setCaptchaVerified(verified);
+                        setCaptchaToken(token);
+                        if (verified) setCaptchaError(false);
+                      }}
+                      hasError={captchaError}
+                      resetTrigger={captchaResetTrigger}
                     />
                   </div>
 
                   <button
                     type="submit"
                     disabled={formLoading}
-                    className="w-full py-5 bg-safari-gold text-white font-black uppercase tracking-widest text-xs rounded-2xl flex items-center justify-center gap-3 hover:bg-black transition-all shadow-xl disabled:opacity-50"
+                    className={`w-full py-4 sm:py-4.5 font-black uppercase tracking-widest text-xs rounded-xl sm:rounded-2xl flex items-center justify-center gap-2.5 transition-all shadow-xl ${
+                      !captchaVerified
+                        ? "bg-safari-gold/75 text-white/90 hover:bg-safari-gold"
+                        : "bg-safari-gold text-white hover:bg-black"
+                    } disabled:opacity-50`}
                   >
-                    {formLoading ? 'Submitting...' : (
+                    {formLoading ? (
+                      "Submitting..."
+                    ) : !captchaVerified ? (
                       <>
-                        <Send className="w-5 h-5" />
+                        <Lock className="w-4 h-4 text-white/80" />
+                        Verify Robot Check to Submit
+                      </>
+                    ) : (
+                      <>
+                        <Send className="w-4 h-4 sm:w-5 sm:h-5" />
                         Send for Approval
                       </>
                     )}

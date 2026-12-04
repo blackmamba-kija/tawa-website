@@ -109,6 +109,10 @@ class UserController extends Controller
 
     public function apiStore(Request $request)
     {
+        if (!auth()->user()->isAdmin() && !auth()->user()->hasPermission('manage_users')) {
+            return response()->json(['success' => false, 'message' => 'Unauthorized action.'], 403);
+        }
+
         $validated = $request->validate([
             'name'        => 'required|string|max:255',
             'email'       => 'required|email|unique:users,email',
@@ -117,6 +121,10 @@ class UserController extends Controller
             'permissions' => 'nullable|array',
             'zone_slug'   => 'nullable|string|max:255',
         ]);
+
+        if ($validated['role'] === 'admin' && !auth()->user()->isAdmin()) {
+            return response()->json(['success' => false, 'message' => 'Only system administrators can create admin accounts.'], 403);
+        }
 
         $user = User::create([
             'name'        => $validated['name'],
@@ -137,6 +145,10 @@ class UserController extends Controller
 
     public function apiUpdate(Request $request, User $user)
     {
+        if (!auth()->user()->isAdmin() && !auth()->user()->hasPermission('manage_users')) {
+            return response()->json(['success' => false, 'message' => 'Unauthorized action.'], 403);
+        }
+
         $validated = $request->validate([
             'name'        => 'required|string|max:255',
             'email'       => ['required', 'email', Rule::unique('users')->ignore($user->id)],
@@ -144,6 +156,10 @@ class UserController extends Controller
             'permissions' => 'nullable|array',
             'zone_slug'   => 'nullable|string|max:255',
         ]);
+
+        if ($validated['role'] === 'admin' && !auth()->user()->isAdmin()) {
+            return response()->json(['success' => false, 'message' => 'Only system administrators can assign admin privileges.'], 403);
+        }
 
         $user->update([
             'name'        => $validated['name'],
@@ -167,6 +183,10 @@ class UserController extends Controller
 
     public function apiToggleStatus(User $user)
     {
+        if (!auth()->user()->isAdmin() && !auth()->user()->hasPermission('manage_users')) {
+            return response()->json(['success' => false, 'message' => 'Unauthorized action.'], 403);
+        }
+
         if ($user->id === auth()->id()) {
             return response()->json(['success' => false, 'message' => 'You cannot deactivate your own account.'], 403);
         }
@@ -183,6 +203,10 @@ class UserController extends Controller
 
     public function apiDestroy(User $user)
     {
+        if (!auth()->user()->isAdmin() && !auth()->user()->hasPermission('manage_users')) {
+            return response()->json(['success' => false, 'message' => 'Unauthorized action.'], 403);
+        }
+
         if ($user->id === auth()->id()) {
             return response()->json(['success' => false, 'message' => 'You cannot delete your own account.'], 403);
         }

@@ -1,0 +1,332 @@
+<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+<head>
+<meta charset="utf-8">
+<title>TAWA Web Portal - Executive Summary for Hosting & Infrastructure</title>
+<!--[if gte mso 9]>
+<xml>
+  <w:WordDocument>
+    <w:View>Print</w:View>
+    <w:Zoom>100</w:Zoom>
+    <w:DoNotOptimizeForBrowser/>
+  </w:WordDocument>
+</xml>
+<![endif]-->
+<style>
+  @page Section1 {
+    size: 210mm 297mm; /* A4 */
+    margin: 20mm 20mm 20mm 20mm;
+    mso-header-margin: 30pt;
+    mso-footer-margin: 30pt;
+    mso-paper-source: 0;
+  }
+  div.Section1 {
+    page: Section1;
+  }
+  body {
+    font-family: 'Segoe UI', Arial, Helvetica, sans-serif;
+    font-size: 10.5pt;
+    line-height: 1.5;
+    color: #2D3748;
+    background-color: #FFFFFF;
+  }
+  .header-card {
+    background: #1A365D;
+    color: #FFFFFF;
+    padding: 16px 20px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+  }
+  .org-title {
+    font-size: 11pt;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    color: #90CDF4;
+    font-weight: 700;
+  }
+  .doc-title {
+    font-size: 18pt;
+    font-weight: 700;
+    margin: 6px 0 10px 0;
+    color: #FFFFFF;
+  }
+  .doc-subtitle {
+    font-size: 11pt;
+    color: #E2E8F0;
+  }
+  .meta-grid {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid #2B6CB0;
+    font-size: 9.5pt;
+    color: #CBD5E0;
+  }
+  h2 {
+    font-size: 13pt;
+    font-weight: 700;
+    color: #1A365D;
+    border-bottom: 2px solid #2B6CB0;
+    padding-bottom: 5px;
+    margin-top: 20px;
+    margin-bottom: 10px;
+  }
+  p {
+    margin: 0 0 8px 0;
+  }
+  .highlight-card {
+    background-color: #F7FAFC;
+    border-left: 4px solid #3182CE;
+    padding: 10px 14px;
+    margin: 12px 0;
+    border-radius: 4px;
+    font-size: 10pt;
+  }
+  .success-card {
+    background-color: #F0FFF4;
+    border-left: 4px solid #38A169;
+    padding: 10px 14px;
+    margin: 12px 0;
+    border-radius: 4px;
+    font-size: 10pt;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 10px 0 16px 0;
+    font-size: 9.5pt;
+  }
+  th {
+    background-color: #2B6CB0;
+    color: #FFFFFF;
+    font-weight: 600;
+    padding: 8px 10px;
+    text-align: left;
+    border: 1px solid #2B6CB0;
+  }
+  td {
+    padding: 7px 10px;
+    border: 1px solid #CBD5E0;
+    vertical-align: middle;
+  }
+  tr:nth-child(even) td {
+    background-color: #F8FAFC;
+  }
+  .badge-rec {
+    background-color: #C6F6D5;
+    color: #22543D;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 8.5pt;
+  }
+  .badge-alt {
+    background-color: #E2E8F0;
+    color: #4A5568;
+    font-weight: 600;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 8.5pt;
+  }
+  ul {
+    margin: 4px 0 10px 20px;
+    padding: 0;
+  }
+  li {
+    margin-bottom: 4px;
+  }
+  .approval-box {
+    margin-top: 26px;
+    border: 2px dashed #CBD5E0;
+    border-radius: 6px;
+    padding: 14px 18px;
+    background-color: #FAFAFA;
+  }
+  .sign-table {
+    width: 100%;
+    border: none;
+    margin-top: 10px;
+  }
+  .sign-table td {
+    border: none;
+    padding: 8px 10px;
+    background: transparent !important;
+  }
+  .footer {
+    margin-top: 24px;
+    font-size: 8.5pt;
+    color: #718096;
+    text-align: center;
+    border-top: 1px solid #E2E8F0;
+    padding-top: 8px;
+  }
+</style>
+</head>
+<body>
+<div class="Section1">
+
+  <!-- Executive Header -->
+  <div class="header-card">
+    <div class="org-title">Tanzania Wildlife Management Authority (TAWA)</div>
+    <div class="doc-title">EXECUTIVE SUMMARY: SERVER & HOSTING PROCUREMENT</div>
+    <div class="doc-subtitle">Official Web Portal & CMS Backend Infrastructure Approval Request</div>
+    <div class="meta-grid">
+      <strong>Prepared By:</strong> Frontend & Digital Systems Development Team &nbsp;|&nbsp; 
+      <strong>Target Audience:</strong> ICT Supervisor / Head of IT / Management &nbsp;|&nbsp; 
+      <strong>Date:</strong> October 2026
+    </div>
+  </div>
+
+  <!-- 1. Purpose -->
+  <h2>1. Purpose of this Document</h2>
+  <p>
+    This summary provides management with a clear, non-technical overview of the server infrastructure required to host and launch the official <strong>Tanzania Wildlife Management Authority (TAWA) Web Portal</strong>. It details the exact hardware requirements, cost-efficient hosting options, and technical benefits to enable prompt decision-making and resource allocation.
+  </p>
+
+  <!-- 2. Cost Advantage Highlight -->
+  <div class="success-card">
+    <strong style="color: #22543D;">Key Cost & Efficiency Advantage:</strong><br>
+    The new portal frontend is engineered with <strong>React 18 & Vite</strong>, which compiles into high-speed static assets. 
+    <strong>No expensive Node.js runtime server is required in production.</strong> 
+    This significantly lowers monthly operational costs, reduces server memory consumption, and provides robust security against server-level vulnerabilities.
+  </div>
+
+  <!-- 3. Recommended Hosting Options -->
+  <h2>2. Hosting Options & Resource Sizing</h2>
+  <p>
+    We have analyzed two deployment paths based on infrastructure flexibility and budget:
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 28%;">Specification</th>
+        <th style="width: 36%;">OPTION 1: All-in-One Server <span class="badge-rec">RECOMMENDED</span><br><small style="font-weight: normal; color: #E2E8F0;">(Frontend + Laravel CMS + MySQL)</small></th>
+        <th style="width: 36%;">OPTION 2: Standalone Frontend<br><small style="font-weight: normal; color: #E2E8F0;">(Frontend Only)</small></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Recommended For</strong></td>
+        <td>Single Cloud VPS / Virtual Machine hosting both the website and management CMS. Best value & simplest maintenance.</td>
+        <td>When the CMS Backend API is hosted on a separate external server/data center.</td>
+      </tr>
+      <tr>
+        <td><strong>vCPU (Processor)</strong></td>
+        <td><strong>4 vCPUs</strong> (Intel Xeon / AMD EPYC)</td>
+        <td><strong>2 vCPUs</strong></td>
+      </tr>
+      <tr>
+        <td><strong>RAM (Memory)</strong></td>
+        <td><strong>8 GB RAM</strong></td>
+        <td><strong>2 GB RAM</strong></td>
+      </tr>
+      <tr>
+        <td><strong>Storage (SSD)</strong></td>
+        <td><strong>80 GB – 120 GB NVMe SSD</strong></td>
+        <td><strong>40 GB SSD</strong></td>
+      </tr>
+      <tr>
+        <td><strong>Monthly Bandwidth</strong></td>
+        <td>2 TB – 5 TB</td>
+        <td>1 TB – 2 TB</td>
+      </tr>
+      <tr>
+        <td><strong>Operating System</strong></td>
+        <td>Ubuntu 24.04 LTS (x64)</td>
+        <td>Ubuntu 24.04 LTS (x64)</td>
+      </tr>
+      <tr>
+        <td><strong>Web Server</strong></td>
+        <td>Nginx 1.22+</td>
+        <td>Nginx 1.22+ (or Apache 2.4+)</td>
+      </tr>
+      <tr>
+        <td><strong>Est. User Capacity</strong></td>
+        <td><strong>15,000+ concurrent visitors/day</strong></td>
+        <td><strong>25,000+ concurrent visitors/day</strong></td>
+      </tr>
+      <tr>
+        <td><strong>Est. Hosting Cost</strong></td>
+        <td>Approx. <strong>$25 – $45 / month</strong> (or existing On-Premise VM)</td>
+        <td>Approx. <strong>$10 – $15 / month</strong></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- 4. Mandatory Requirements -->
+  <h2>3. Mandatory Infrastructure Pre-requisites</h2>
+  <ul>
+    <li>
+      <strong>Domain Name & DNS Records:</strong> Points the official domain (e.g. <span style="background-color: #EDF2F7; padding: 1px 5px; border-radius: 3px; font-weight: 600;">tawa.go.tz</span>) to the server's public IP address.
+    </li>
+    <li>
+      <strong>SSL/TLS Certificate (HTTPS):</strong> <strong>Strictly Mandatory.</strong> The web portal includes Progressive Web App (PWA) offline capabilities and automated hotline calling (<span style="font-weight: 600; color: #2B6CB0;">0800 750 440</span>). Modern browsers block these features if the site is not secured with HTTPS. Let's Encrypt provides this at zero cost.
+    </li>
+    <li>
+      <strong>Firewall Configuration:</strong>
+      Only ports <strong>80 (HTTP)</strong> and <strong>443 (HTTPS)</strong> need to be accessible to the public. Administrative ports (SSH Port 22) must be restricted to internal IT staff.
+    </li>
+  </ul>
+
+  <!-- 5. Key Highlights of the Delivered Portal -->
+  <h2>4. Production Readiness Highlights</h2>
+  <div class="highlight-card">
+    <table style="margin: 0; border: none;">
+      <tr style="background: transparent;">
+        <td style="border: none; padding: 4px 6px; width: 33%;"><strong>&#10004; Emergency Hotline:</strong><br>Integrated toll-free <strong>0800 750 440</strong> across all pages and AI search.</td>
+        <td style="border: none; padding: 4px 6px; width: 33%;"><strong>&#10004; Zonal Directory:</strong><br>Complete interactive contacts for all 7 wildlife conservation zones.</td>
+        <td style="border: none; padding: 4px 6px; width: 33%;"><strong>&#10004; Mobile & PWA:</strong><br>Fast load times, smartphone home-screen installation, and offline cache.</td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- 6. Recommendation for Supervisor -->
+  <h2>5. Recommendation & Next Steps</h2>
+  <p>
+    We respectfully recommend approving <strong>Option 1 (4 vCPUs, 8 GB RAM, 80 GB SSD)</strong> on an Ubuntu 24.04 LTS server. This will comfortably power both the high-performance public portal and the Laravel CMS backend with room for traffic growth during tourism seasons and public announcements.
+  </p>
+  <p><strong>Immediate Next Steps upon approval:</strong></p>
+  <ol style="margin: 4px 0 14px 20px;">
+    <li>Provision the Virtual Machine or Cloud VPS with the recommended specifications.</li>
+    <li>Assign public IP and point <span style="font-weight: 600;">tawa.go.tz</span> DNS A-records.</li>
+    <li>Deploy the compiled frontend bundle and configure Nginx SSL certificate.</li>
+  </ol>
+
+  <!-- Approval & Sign-Off Section -->
+  <div class="approval-box">
+    <div style="font-weight: 700; font-size: 11pt; color: #1A365D; text-transform: uppercase;">
+      Management Review & Approval Block
+    </div>
+    <table class="sign-table">
+      <tr>
+        <td style="width: 50%;">
+          <strong>Prepared By:</strong><br><br>
+          Signature: ___________________________<br>
+          Lead Developer / System Engineer<br>
+          Date: ____ / ____ / 2026
+        </td>
+        <td style="width: 50%;">
+          <strong>Approved By:</strong><br><br>
+          Signature: ___________________________<br>
+          ICT Supervisor / Head of IT Directorate<br>
+          Date: ____ / ____ / 2026
+        </td>
+      </tr>
+      <tr>
+        <td colspan="2" style="padding-top: 14px;">
+          <strong>Supervisor Decision:</strong> &nbsp;&nbsp; 
+          [ &nbsp; ] <strong>Option 1 Approved (Co-Located 8GB/4vCPU)</strong> &nbsp;&nbsp;&nbsp;&nbsp;
+          [ &nbsp; ] <strong>Option 2 Approved (Standalone 2GB/2vCPU)</strong> &nbsp;&nbsp;&nbsp;&nbsp;
+          [ &nbsp; ] <strong>Needs Revision</strong>
+        </td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    Tanzania Wildlife Management Authority (TAWA) &bull; ICT & Technical Infrastructure Directorate &bull; Official Management Brief
+  </div>
+
+</div>
+</body>
+</html>

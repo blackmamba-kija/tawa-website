@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { ArrowRight, FileText, Banknote, ShieldCheck, Calculator } from "lucide-react";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
@@ -6,22 +6,86 @@ import { Link, useLocation } from "react-router-dom";
 import OptimizedImage from "../components/OptimizedImage";
 import { motion } from "framer-motion";
 import FeeCalculator from "../components/FeeCalculator";
+import { api, resolveImage } from "../api";
 
 const PlanVisit = () => {
     const { hash } = useLocation();
+    const [tourismPages, setTourismPages] = useState<any[]>([]);
+
+    useEffect(() => {
+        const fetchTourism = async () => {
+            try {
+                const res = await api.getTourism();
+                setTourismPages(res.data || []);
+            } catch (err) {
+                console.error("Error fetching tourism pages for plan visit:", err);
+            }
+        };
+        fetchTourism();
+    }, []);
 
     // Smooth-scroll to #calculator when navigated from navbar link
     useEffect(() => {
         if (hash === "#calculator") {
             const el = document.getElementById("calculator");
             if (el) {
-                // slight delay to let the page mount fully
                 setTimeout(() => {
                     el.scrollIntoView({ behavior: "smooth", block: "start" });
                 }, 300);
             }
         }
     }, [hash]);
+
+    // Resolved CMS pages
+    const planPage = tourismPages.find(p => p.slug === 'plan-visit');
+    const tariffsPage = tourismPages.find(p => p.slug === 'tariffs');
+    const rulesPage = tourismPages.find(p => p.slug === 'park-rules');
+    const permitsPage = tourismPages.find(p => p.slug === 'permits-visas');
+    const calcPage = tourismPages.find(p => p.slug === 'fee-calculator');
+
+    const heroImage = planPage?.image ? resolveImage(planPage.image) : "/images/destinations/general/tourism-min.jpeg";
+    const heroTitle = planPage?.title || "Plan Your Travel";
+    const heroSubtitle = planPage?.meta_description || "Everything you need — tariffs, park rules, permits, and an interactive fee estimator.";
+
+    const cards = [
+        {
+            Icon: Banknote,
+            color: "bg-safari-green/10 text-safari-green",
+            title: tariffsPage?.title || "Tariffs & Fees",
+            desc: tariffsPage?.meta_description || "Complete breakdown of conservation fees, camping, vehicle entry, and activity costs.",
+            link: "/tariffs",
+            cta: "View Rates",
+            delay: 0,
+        },
+        {
+            Icon: ShieldCheck,
+            color: "bg-safari-gold/10 text-safari-gold",
+            title: rulesPage?.title || "Park Rules",
+            desc: rulesPage?.meta_description || "Essential safety guidelines and conservation rules before entering any protected area.",
+            link: "/rules",
+            cta: "Read Guidelines",
+            delay: 0.08,
+        },
+        {
+            Icon: FileText,
+            color: "bg-blue-500/10 text-blue-500",
+            title: permitsPage?.title || "Permits & Visas",
+            desc: permitsPage?.meta_description || "Hunting permits, filming permits, and general tourism entry documentation requirements.",
+            link: "/permits",
+            cta: "View Requirements",
+            delay: 0.16,
+        },
+        {
+            Icon: Calculator,
+            color: "bg-purple-500/10 text-purple-500",
+            title: calcPage?.title || "Fee Calculator",
+            desc: calcPage?.meta_description || "Get an instant estimate for your trip cost — select activities, group size, and duration.",
+            link: "#calculator",
+            cta: "Calculate Now",
+            delay: 0.24,
+            isAnchor: true,
+        },
+    ];
 
     return (
         <div className="min-h-screen bg-background flex flex-col pt-32 md:pt-[180px] lg:pt-[220px]">
@@ -30,8 +94,8 @@ const PlanVisit = () => {
             {/* Hero Header */}
             <div className="relative h-[50vh] w-full overflow-hidden">
                 <OptimizedImage
-                    src="/images/destinations/general/tourism-min.jpeg"
-                    alt="Plan Your Visit"
+                    src={heroImage}
+                    alt={heroTitle}
                     className="w-full h-full object-cover"
                     containerClassName="w-full h-full"
                     priority
@@ -43,10 +107,10 @@ const PlanVisit = () => {
                             Visitor Handbook
                         </span>
                         <h1 className="text-4xl sm:text-5xl md:text-7xl font-black text-white uppercase tracking-tighter font-montserrat drop-shadow-2xl mb-4">
-                            Plan Your Travel
+                            {heroTitle}
                         </h1>
                         <p className="text-white/90 text-base sm:text-lg md:text-xl font-medium max-w-2xl">
-                            Everything you need — tariffs, park rules, permits, and an interactive fee estimator.
+                            {heroSubtitle}
                         </p>
                         {/* Quick-jump to calculator */}
                         <a
@@ -67,45 +131,7 @@ const PlanVisit = () => {
 
                 {/* Information Grid */}
                 <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 mb-16 sm:mb-20">
-                    {[
-                        {
-                            Icon: Banknote,
-                            color: "bg-safari-green/10 text-safari-green",
-                            title: "Tariffs & Fees",
-                            desc: "Complete breakdown of conservation fees, camping, vehicle entry, and activity costs.",
-                            link: "/tariffs",
-                            cta: "View Rates",
-                            delay: 0,
-                        },
-                        {
-                            Icon: ShieldCheck,
-                            color: "bg-safari-gold/10 text-safari-gold",
-                            title: "Park Rules",
-                            desc: "Essential safety guidelines and conservation rules before entering any protected area.",
-                            link: "/rules",
-                            cta: "Read Guidelines",
-                            delay: 0.08,
-                        },
-                        {
-                            Icon: FileText,
-                            color: "bg-blue-500/10 text-blue-500",
-                            title: "Permits & Visas",
-                            desc: "Hunting permits, filming permits, and general tourism entry documentation requirements.",
-                            link: "/permits",
-                            cta: "View Requirements",
-                            delay: 0.16,
-                        },
-                        {
-                            Icon: Calculator,
-                            color: "bg-purple-500/10 text-purple-500",
-                            title: "Fee Calculator",
-                            desc: "Get an instant estimate for your trip cost — select activities, group size, and duration.",
-                            link: "#calculator",
-                            cta: "Calculate Now",
-                            delay: 0.24,
-                            isAnchor: true,
-                        },
-                    ].map(({ Icon, color, title, desc, link, cta, delay, isAnchor }) => (
+                    {cards.map(({ Icon, color, title, desc, link, cta, delay, isAnchor }) => (
                         <motion.div
                             key={title}
                             initial={{ opacity: 0, y: 30 }}
