@@ -11,21 +11,21 @@ use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
-    return redirect()->route('login');
+    return redirect(config('app.frontend_url', env('FRONTEND_URL', 'http://localhost:8080')));
 });
 
-// Magic login for Single Sign On from frontend React app
+// Magic login for Single Sign On from frontend React app (Rate limited)
 Route::get('/magic-login', function (\Illuminate\Http\Request $request) {
     $tokenString = $request->query('token');
-    if (!$tokenString) return redirect()->route('login');
+    if (!$tokenString) return redirect(config('app.frontend_url', env('FRONTEND_URL', 'http://localhost:8080')));
     
     $token = \Laravel\Sanctum\PersonalAccessToken::findToken($tokenString);
-    if (!$token || !$token->tokenable) return redirect()->route('login');
+    if (!$token || !$token->tokenable) return redirect(config('app.frontend_url', env('FRONTEND_URL', 'http://localhost:8080')));
     
     \Illuminate\Support\Facades\Auth::guard('web')->login($token->tokenable);
     
     return redirect()->route('admin.dashboard');
-});
+})->middleware('throttle:10,1');
 
 Route::middleware(['auth', 'verified'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/', function() {
@@ -50,10 +50,11 @@ Route::middleware(['auth', 'verified'])->prefix('admin')->name('admin.')->group(
         Route::resource('investments', \App\Http\Controllers\InvestmentPageController::class);
     });
 
-    // Tourism
+    // Tourism & Plan to Visit (Visitor Hub)
     Route::middleware('can_manage:manage_tourism')->group(function () {
         Route::resource('tourism', \App\Http\Controllers\TourismPageController::class);
         Route::resource('visitor-hub', \App\Http\Controllers\VisitorHubController::class);
+        Route::get('plan-visit', [\App\Http\Controllers\VisitorHubController::class, 'index'])->name('plan-visit.index');
     });
 
     // Publications
@@ -221,30 +222,41 @@ Route::middleware('auth')->group(function () {
 
 require __DIR__.'/auth.php';
 
-// Fallback Storage & Public Asset Serving
+// Fallback Storage & Public Asset Serving (Protected against Path Traversal)
 Route::get('/assets-media/{path}', function ($path) {
-    // 1. Quick cleanup
+    // 1. Strict Path Traversal & Null Byte Protection
+    if (str_contains($path, '..') || str_contains($path, "\0") || str_contains($path, '\\')) {
+        abort(404);
+    }
+
     $cleanPath = ltrim(preg_replace('/^\/?(storage\/|assets-media\/)+/', '', $path), '/');
+    if (empty($cleanPath) || str_contains($cleanPath, '..')) {
+        abort(404);
+    }
     
     // 2. Check Cache first to avoid expensive file_exists checks
     $cacheKey = 'asset_path_' . md5($cleanPath);
     if ($cachedFile = \Illuminate\Support\Facades\Cache::get($cacheKey)) {
         if (file_exists($cachedFile)) {
-            return response()->file($cachedFile, [
-                'Cache-Control' => 'public, max-age=31536000',
-                'X-Asset-Source' => 'cache'
-            ]);
+            $realCached = realpath($cachedFile);
+            $validStorage = realpath(storage_path('app/public'));
+            $validPublic = realpath(public_path('storage'));
+            if ($realCached && (($validStorage && str_starts_with($realCached, $validStorage)) || ($validPublic && str_starts_with($realCached, $validPublic)))) {
+                return response()->file($realCached, [
+                    'Cache-Control' => 'public, max-age=31536000',
+                    'X-Asset-Source' => 'cache'
+                ]);
+            }
         }
     }
 
     // 3. Known subdirectories ordered by common usage
     $sub = ['news', 'announcements', 'sliders', 'gallery', 'destinations', 'tours', 'thumbnails', 'videos', 'navbar', 'footer', 'about', 'board', 'management', 'zones'];
     
-    // 4. Candidates in priority order
+    // 4. Candidates in priority order (Strictly within public/storage directories)
     $candidates = [
         public_path("storage/" . $cleanPath),
         storage_path("app/public/" . $cleanPath),
-        public_path($cleanPath),
     ];
     
     // 5. Subfolder fallback for bare hashed filenames (no / in path)
@@ -260,20 +272,17 @@ Route::get('/assets-media/{path}', function ($path) {
     foreach ($candidates as $c) {
         if (file_exists($c) && !is_dir($c)) {
             $file = $c;
-            // Cache the result for 24 hours
-            \Illuminate\Support\Facades\Cache::put($cacheKey, $file, now()->addDay());
             break;
         }
     }
 
     if (!$file) {
-        // Final fallback: basename match in all subdirs (slowest, but catches mismatched paths)
+        // Final fallback: basename match in all subdirs
         $basename = basename($cleanPath);
         foreach ($sub as $s) {
             $searchPath = storage_path("app/public/$s/$basename");
-            if (file_exists($searchPath)) {
+            if (file_exists($searchPath) && !is_dir($searchPath)) {
                 $file = $searchPath;
-                \Illuminate\Support\Facades\Cache::put($cacheKey, $file, now()->addDay());
                 break;
             }
         }
@@ -281,10 +290,31 @@ Route::get('/assets-media/{path}', function ($path) {
 
     if (!$file) abort(404);
 
-    // 7. Serve the file
-    return response()->file($file, [
+    // 7. Strictly verify realpath is inside authorized storage directories
+    $realFile = realpath($file);
+    $validStorage = realpath(storage_path('app/public'));
+    $validPublic = realpath(public_path('storage'));
+    $isAllowed = $realFile && (
+        ($validStorage && str_starts_with($realFile, $validStorage)) ||
+        ($validPublic && str_starts_with($realFile, $validPublic))
+    );
+
+    if (!$isAllowed) {
+        abort(404);
+    }
+
+    \Illuminate\Support\Facades\Cache::put($cacheKey, $realFile, now()->addDay());
+
+    // 8. Serve the file safely
+    return response()->file($realFile, [
         'Cache-Control' => 'public, max-age=31536000',
         'Access-Control-Allow-Origin' => '*',
         'X-Asset-Source' => 'disk'
     ]);
 })->where('path', '.*');
+
+// Fallback Route: Any unavailable path redirects back to the main frontend site
+Route::fallback(function () {
+    $frontendUrl = config('app.frontend_url', env('FRONTEND_URL', 'http://localhost:8080'));
+    return redirect($frontendUrl);
+});

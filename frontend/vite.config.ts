@@ -77,8 +77,7 @@ export default defineConfig(({ mode }) => ({
         ]
       },
       devOptions: {
-        enabled: true,
-        type: 'module',
+        enabled: false,
       },
       workbox: {
         // Essential assets only for precaching to avoid saturating weak connections

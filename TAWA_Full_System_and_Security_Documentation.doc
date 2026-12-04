@@ -1,0 +1,609 @@
+<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+<head>
+<meta charset="utf-8">
+<title>TAWA Web Portal & CMS - Full System Architecture & Security Documentation</title>
+<!--[if gte mso 9]>
+<xml>
+  <w:WordDocument>
+    <w:View>Print</w:View>
+    <w:Zoom>100</w:Zoom>
+    <w:DoNotOptimizeForBrowser/>
+  </w:WordDocument>
+</xml>
+<![endif]-->
+<style>
+  @page Section1 {
+    size: 210mm 297mm; /* A4 */
+    margin: 20mm 20mm 20mm 20mm;
+    mso-header-margin: 30pt;
+    mso-footer-margin: 30pt;
+    mso-paper-source: 0;
+  }
+  div.Section1 {
+    page: Section1;
+  }
+  body {
+    font-family: 'Segoe UI', Arial, Helvetica, sans-serif;
+    font-size: 10pt;
+    line-height: 1.5;
+    color: #2D3748;
+    background-color: #FFFFFF;
+  }
+  .header-card {
+    background: #1A365D;
+    color: #FFFFFF;
+    padding: 22px 26px;
+    border-radius: 6px;
+    margin-bottom: 24px;
+    border-left: 6px solid #D69E2E;
+  }
+  .org-title {
+    font-size: 11pt;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: #90CDF4;
+    font-weight: 700;
+  }
+  .doc-title {
+    font-size: 20pt;
+    font-weight: 700;
+    margin: 8px 0 10px 0;
+    color: #FFFFFF;
+  }
+  .doc-subtitle {
+    font-size: 11.5pt;
+    color: #E2E8F0;
+  }
+  .meta-grid {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid #2B6CB0;
+    font-size: 9.5pt;
+    display: table;
+    width: 100%;
+  }
+  .meta-col {
+    display: table-cell;
+    width: 25%;
+    color: #CBD5E0;
+  }
+  .meta-col strong {
+    color: #FFFFFF;
+  }
+  h1 {
+    color: #1A365D;
+    font-size: 14pt;
+    border-bottom: 2px solid #2B6CB0;
+    padding-bottom: 5px;
+    margin-top: 26px;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    page-break-after: avoid;
+  }
+  h2 {
+    color: #2C5282;
+    font-size: 12pt;
+    margin-top: 18px;
+    margin-bottom: 8px;
+    page-break-after: avoid;
+  }
+  h3 {
+    color: #2D3748;
+    font-size: 10.5pt;
+    margin-top: 12px;
+    margin-bottom: 6px;
+    font-weight: 700;
+  }
+  p {
+    margin: 0 0 10px 0;
+    text-align: justify;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0 18px 0;
+    font-size: 9.5pt;
+  }
+  th {
+    background-color: #2B6CB0;
+    color: #FFFFFF;
+    text-align: left;
+    padding: 7px 10px;
+    font-weight: 600;
+    border: 1px solid #2B6CB0;
+  }
+  td {
+    padding: 6px 10px;
+    border: 1px solid #CBD5E0;
+    vertical-align: top;
+  }
+  tr:nth-child(even) td {
+    background-color: #F7FAFC;
+  }
+  .callout-box {
+    background: #EBF8FF;
+    border-left: 4px solid #3182CE;
+    padding: 12px 16px;
+    margin: 14px 0;
+    border-radius: 0 4px 4px 0;
+  }
+  .callout-sec {
+    background: #F0FFF4;
+    border-left: 4px solid #38A169;
+    padding: 12px 16px;
+    margin: 14px 0;
+    border-radius: 0 4px 4px 0;
+  }
+  .callout-warn {
+    background: #FFFAF0;
+    border-left: 4px solid #DD6B20;
+    padding: 12px 16px;
+    margin: 14px 0;
+    border-radius: 0 4px 4px 0;
+  }
+  .badge {
+    display: inline-block;
+    padding: 2px 7px;
+    border-radius: 3px;
+    font-size: 8.5pt;
+    font-weight: 600;
+  }
+  .badge-green { background: #C6F6D5; color: #22543D; }
+  .badge-blue { background: #BEE3F8; color: #2A4365; }
+  .badge-gold { background: #FEFCBF; color: #744210; }
+  .badge-red { background: #FED7D7; color: #742A2A; }
+  .code-block {
+    background: #1A202C;
+    color: #EDF2F7;
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 8.5pt;
+    padding: 10px 14px;
+    border-radius: 4px;
+    margin: 10px 0;
+    white-space: pre-wrap;
+    line-height: 1.4;
+  }
+  ul, ol {
+    margin: 0 0 12px 20px;
+    padding: 0;
+  }
+  li {
+    margin-bottom: 4px;
+  }
+  .footer-note {
+    margin-top: 30px;
+    padding-top: 12px;
+    border-top: 1px solid #E2E8F0;
+    font-size: 8.5pt;
+    color: #718096;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+<div class="Section1">
+
+  <!-- OFFICIAL HEADER CARD -->
+  <div class="header-card">
+    <div class="org-title">Tanzania Wildlife Management Authority (TAWA)</div>
+    <div class="doc-title">System Architecture, Operations & Comprehensive Security Specification</div>
+    <div class="doc-subtitle">Official Technical Documentation for the Decoupled National Web Portal & Content Management System</div>
+    <div class="meta-grid">
+      <div class="meta-col"><strong>Document Ref:</strong> TAWA-SYS-SEC-2026-V1</div>
+      <div class="meta-col"><strong>Classification:</strong> Official / Production</div>
+      <div class="meta-col"><strong>Emergency Hotline:</strong> 0800 750 440</div>
+      <div class="meta-col"><strong>Revision:</strong> v2.4 (Security Hardened)</div>
+    </div>
+  </div>
+
+  <!-- SECTION 1 -->
+  <h1>1. Executive Summary & Organizational Mandate</h1>
+  <p>The <strong>Tanzania Wildlife Management Authority (TAWA)</strong> is an autonomous public conservation institution established pursuant to the Wildlife Conservation Act (Cap. 283). TAWA operates under the Ministry of Natural Resources and Tourism, tasked with safeguarding biodiversity across Tanzania's Game Reserves, Wetlands, Game Controlled Areas, and Open Areas, while fostering world-class photographic and hunting tourism.</p>
+  
+  <p>To support this national mandate, the TAWA Web Portal and Content Management System (CMS) was engineered to deliver two complementary capabilities:</p>
+  <ol>
+    <li><strong>Public Tourism & Citizen Gateway:</strong> A lightning-fast, reactive portal connecting international and domestic travelers, researchers, and commercial concessionaires to reserve catalogs, fee structures, regulatory rules, online permits, and emergency assistance (including the 24/7 toll-free hotline <strong>0800 750 440</strong>).</li>
+    <li><strong>Decoupled Enterprise CMS Hub:</strong> A secure administrative console allowing headquarters administrators, regional zonal officers, and reserve focal points to curate conservation stories, administer official gazettes, approve visitor feedback, track visitor telemetry, and manage role-governed users.</li>
+  </ol>
+
+  <div class="callout-sec">
+    <strong>Security Milestone (October 2026):</strong> Following an extensive security audit and system hardening initiative, this release incorporates full defense-in-depth protections covering path traversal shielding, global 404 concealment, input sanitization against SQL injection and XSS, granular permission checks, and automated HTTP security headers.
+  </div>
+
+  <!-- SECTION 2 -->
+  <h1>2. Architectural Topology & Technology Stack</h1>
+  <p>The system utilizes a <strong>decoupled (headless) architecture</strong>. The public-facing frontend and administrative API run in independent, specialized execution environments:</p>
+
+  <table>
+    <tr>
+      <th style="width: 20%;">Architectural Layer</th>
+      <th style="width: 25%;">Component / Framework</th>
+      <th style="width: 20%;">Version / Standard</th>
+      <th style="width: 35%;">Functional Responsibility</th>
+    </tr>
+    <tr>
+      <td><strong>Frontend Layer</strong></td>
+      <td>React + TypeScript (SPA)</td>
+      <td>React 18 / Vite 5</td>
+      <td>Reactive client-side application, instant routing, GPU-accelerated micro-interactions.</td>
+    </tr>
+    <tr>
+      <td><strong>Styling & Motion</strong></td>
+      <td>Tailwind CSS & Framer Motion</td>
+      <td>Tailwind 3.x / Motion 11</td>
+      <td>Fluid responsive design system adhering to Tanzanian wildlife aesthetic tokens.</td>
+    </tr>
+    <tr>
+      <td><strong>Application API</strong></td>
+      <td>Laravel Framework</td>
+      <td>Laravel 12 (PHP 8.2+)</td>
+      <td>RESTful API, business logic, Sanctum token auth, rate limiting, and CMS backoffice.</td>
+    </tr>
+    <tr>
+      <td><strong>Data Persistence</strong></td>
+      <td>MySQL Relational DB</td>
+      <td>MySQL 8.0+ / MariaDB 10.11+</td>
+      <td>Transactional relational database with InnoDB engine, foreign keys, and utf8mb4.</td>
+    </tr>
+    <tr>
+      <td><strong>Web / Proxy Server</strong></td>
+      <td>Nginx Web Server</td>
+      <td>Nginx 1.24+</td>
+      <td>SSL termination, Gzip/Brotli compression, SPA routing, and FastCGI proxying.</td>
+    </tr>
+    <tr>
+      <td><strong>Caching Engine</strong></td>
+      <td>Redis / Laravel Cache</td>
+      <td>Redis 7 / Memory SSD</td>
+      <td>High-speed query caching (1800s - 3600s TTL) for high-traffic public endpoints.</td>
+    </tr>
+  </table>
+
+  <!-- SECTION 3 -->
+  <h1>3. Frontend Application Architecture</h1>
+  <p>The client application is organized into modular components and pages under <code>frontend/src</code>:</p>
+  
+  <table>
+    <tr>
+      <th style="width: 25%;">Portal Route</th>
+      <th style="width: 25%;">Primary Component</th>
+      <th style="width: 50%;">User Workflow & Content</th>
+    </tr>
+    <tr>
+      <td><code>/</code></td>
+      <td><code>Index.tsx</code></td>
+      <td>Master landing page: Hero video slider, key conservation metrics, featured destinations, latest news, visitor counters.</td>
+    </tr>
+    <tr>
+      <td><code>/about</code></td>
+      <td><code>AboutTawa.tsx</code></td>
+      <td>Institutional mandate, historical profile, Board of Directors, Executive Management, organization structure.</td>
+    </tr>
+    <tr>
+      <td><code>/destinations</code></td>
+      <td><code>Destinations.tsx</code></td>
+      <td>Interactive directory of all Game Reserves, Wetlands, and Sanctuaries with zonal filtering.</td>
+    </tr>
+    <tr>
+      <td><code>/destinations/:slug</code></td>
+      <td><code>DestinationDetail.tsx</code></td>
+      <td>Reserve deep dive: Attractions, activities, exclusive safaris, dynamic photo gallery, and tariffs.</td>
+    </tr>
+    <tr>
+      <td><code>/zones/:slug</code></td>
+      <td><code>ZonePage.tsx</code></td>
+      <td>Six conservation zones (Northern, Southern, Lake, Western, Central, Eastern) and zonal HQ contacts.</td>
+    </tr>
+    <tr>
+      <td><code>/tourism</code></td>
+      <td><code>Tourism.tsx</code></td>
+      <td>Photographic tourism, hunting safari guidelines, walking safaris, and game viewing regulations.</td>
+    </tr>
+    <tr>
+      <td><code>/investments</code></td>
+      <td><code>Investments.tsx</code></td>
+      <td>Investment opportunities: Concessions, eco-lodges, tented camps, public-private partnerships.</td>
+    </tr>
+    <tr>
+      <td><code>/media-centre/*</code></td>
+      <td><code>NewsEvents</code>, <code>Announcements</code></td>
+      <td>Press releases, field updates, tender notices, gazettes, photo galleries, and video documentaries.</td>
+    </tr>
+    <tr>
+      <td><code>/publications</code></td>
+      <td><code>Publications.tsx</code></td>
+      <td>Official downloadable documents: Strategic plans, wildlife census reports, legal acts, and research papers.</td>
+    </tr>
+    <tr>
+      <td><code>/contact</code></td>
+      <td><code>Contact.tsx</code></td>
+      <td>Interactive contact center, headquarters geolocation, zonal office numbers, and emergency hotline.</td>
+    </tr>
+    <tr>
+      <td><code>/privacy-policy</code></td>
+      <td><code>PrivacyPolicy.tsx</code></td>
+      <td>Personal Data Protection Act (PDPA 2022) compliant disclosure notice.</td>
+    </tr>
+    <tr>
+      <td><code>/admin-login</code></td>
+      <td><code>Login.tsx</code></td>
+      <td>Multi-factor styled authentication interface with high-contrast CAPTCHA and anti-bot traps.</td>
+    </tr>
+  </table>
+
+  <!-- SECTION 4 -->
+  <h1>4. Backend Data Model & Database Entities</h1>
+  <p>The backend encapsulates 23 Eloquent models defined in <code>backend/app/Models</code>. Key relational structures include:</p>
+  <ul>
+    <li><strong><code>User</code>:</strong> System operators with roles (<code>admin</code>, <code>staff</code>, <code>focal_point</code>), zone assignments, and JSON permission arrays.</li>
+    <li><strong><code>Destination</code>:</strong> Primary reserve records, featuring name, slug, region, zone relationship, activities, attractions, and cover images.</li>
+    <li><strong><code>DestinationGallery</code>:</strong> One-to-Many relationship providing high-resolution image galleries for each reserve.</li>
+    <li><strong><code>Zone</code>:</strong> Six ecological administrative zones of Tanzania with geographic headquarters coordinates.</li>
+    <li><strong><code>NewsEvent</code> & <code>Announcement</code>:</strong> Formal press releases and official government circulars with scheduling and destination tagging.</li>
+    <li><strong><code>Publication</code>:</strong> PDF documents categorized by type (Strategic Plan, Research, Tenders, Acts) and year.</li>
+    <li><strong><code>MediaPhoto</code> & <code>MediaVideo</code>:</strong> Curated multimedia items displayed across galleries.</li>
+    <li><strong><code>Testimonial</code>:</strong> Public feedback records submitted via the portal, requiring administrative moderation prior to display.</li>
+    <li><strong><code>Subscriber</code>:</strong> Newsletter email registries with RFC-compliant validation.</li>
+    <li><strong><code>Visitor</code>:</strong> Anonymized portal telemetry used to calculate visitor engagement counters.</li>
+  </ul>
+
+  <!-- SECTION 5 -->
+  <h1>5. Role-Based Access Control (RBAC) Specification</h1>
+  <p>The administrative console enforces a strict 3-tier Role-Based Access Control model:</p>
+
+  <table>
+    <tr>
+      <th style="width: 20%;">Role Identity</th>
+      <th style="width: 25%;">Scope of Access</th>
+      <th style="width: 55%;">Operational Permissions</th>
+    </tr>
+    <tr>
+      <td><span class="badge badge-red">admin</span></td>
+      <td>Global Authority</td>
+      <td>Unrestricted privileges: User provisioning, role assignment, system settings, database repairs, and diagnostic utilities.</td>
+    </tr>
+    <tr>
+      <td><span class="badge badge-blue">staff</span></td>
+      <td>Headquarters Module Level</td>
+      <td>Granted specific module tokens in the <code>permissions</code> array (e.g., <code>manage_news</code>, <code>manage_publications</code>, <code>manage_media</code>).</td>
+    </tr>
+    <tr>
+      <td><span class="badge badge-gold">focal_point</span></td>
+      <td>Zonal / Reserve Scoped</td>
+      <td>Strictly restricted to editing destination content for reserves assigned via the <code>destination_user</code> pivot relation.</td>
+    </tr>
+  </table>
+
+  <!-- SECTION 6 -->
+  <h1>6. Complete Security Hardening & Vulnerability Mitigations</h1>
+  <p>The system was audited and hardened against the entire spectrum of modern cyber threats. Below is the detailed inventory of implemented defenses:</p>
+
+  <h2>6.1 Information Leakage & 404 Route Concealment</h2>
+  <ul>
+    <li><strong>Identified Risk:</strong> Entering unmapped URLs on the backend domain (e.g., <code>cms.kija.co.tz/random-url</code>) previously displayed default Laravel exception screens revealing PHP versions, directory paths, and framework signatures.</li>
+    <li><strong>Hardening Applied:</strong>
+      <ul>
+        <li>Configured a global <code>NotFoundHttpException</code> handler in <code>bootstrap/app.php</code>.</li>
+        <li>All unmapped web traffic is automatically redirected via HTTP 302 to the public portal: <code>https://tawa.go.tz</code>.</li>
+        <li>Unmapped API traffic (under <code>/api/*</code>) returns a standardized, sanitized JSON response: <code>{"success": false, "message": "API endpoint not found."}</code> with HTTP 404.</li>
+        <li>Implemented <code>Route::fallback()</code> across both <code>routes/web.php</code> and <code>routes/api.php</code> as an impermeable safety net.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h2>6.2 Path Traversal & Arbitrary File Read Shielding</h2>
+  <ul>
+    <li><strong>Identified Risk:</strong> Dynamic media fallback routes (such as <code>/assets-media/{path}</code>) could be exploited with directory traversal sequences (<code>/assets-media/../../.env</code>) to exfiltrate database credentials and server secrets.</li>
+    <li><strong>Hardening Applied in <code>routes/web.php</code>:</strong>
+      <ul>
+        <li>Incoming paths containing <code>..</code>, <code>\</code>, or null bytes (<code>\0</code>) are rejected immediately with <code>abort(404)</code>.</li>
+        <li>Resolved file paths are verified using PHP's native <code>realpath()</code>.</li>
+        <li>The canonical path is strictly asserted to reside within <code>storage/app/public</code> or <code>public/storage</code> before serving. Any attempt to traverse outside these sandboxed directories is immediately blocked.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h2>6.3 SQL Injection (SQLi) & ReDoS Prevention</h2>
+  <ul>
+    <li><strong>Identified Risk:</strong> Unbounded user input in search queries querying database columns with open <code>LIKE %...%</code> operations can trigger slow query DoS attacks or leak sensitive metadata.</li>
+    <li><strong>Hardening Applied in <code>SearchController.php</code>:</strong>
+      <ul>
+        <li>All queries strictly utilize Eloquent ORM parameterized PDO prepared statements, eliminating SQL syntax injection.</li>
+        <li>Search queries are stripped of HTML tags and clamped to a maximum length of <strong>100 characters</strong>.</li>
+        <li>Wildcard <code>SELECT *</code> queries were replaced with explicit column whitelisting (e.g., <code>select('id', 'name', 'slug', 'region', 'cover_image')</code>), guaranteeing that heavy HTML content and internal database columns are never exposed in search results.</li>
+        <li>Enforced strict result limits (<code>take(10)</code>) per entity type.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h2>6.4 Cross-Site Scripting (XSS) Prevention</h2>
+  <ul>
+    <li><strong>Identified Risk:</strong> User submissions in feedback and newsletter forms could inject malicious JavaScript, executing in administrator sessions.</li>
+    <li><strong>Hardening Applied:</strong>
+      <ul>
+        <li>In <code>TestimonialController.php</code>, all incoming fields (<code>name</code>, <code>country</code>, <code>content</code>) are sanitized using <code>strip_tags()</code> before database storage. Content length is capped at 2,000 characters.</li>
+        <li>In <code>NewsletterController.php</code>, email addresses are strictly validated via <code>rfc,dns</code> rules and sanitized via <code>strtolower(strip_tags(trim($email)))</code>.</li>
+        <li>Frontend React components utilize contextual JSX escaping by default.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h2>6.5 Privilege Escalation Defense</h2>
+  <ul>
+    <li><strong>Identified Risk:</strong> Authenticated non-admin staff could attempt to elevate their privileges by sending crafted API requests with <code>role: admin</code>.</li>
+    <li><strong>Hardening Applied in <code>UserController.php</code>:</strong>
+      <ul>
+        <li>All user provisioning and modification endpoints enforce <code>can_manage:manage_users</code> middleware.</li>
+        <li>Account creation or modification with the <code>admin</code> role strictly requires that the authenticated user passes the <code>auth()->user()->isAdmin()</code> check. Non-admins receive an immediate HTTP 403 Forbidden.</li>
+        <li>Self-deletion protection prevents administrators from accidentally or maliciously locking themselves out.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h2>6.6 Global HTTP Security Headers Suite</h2>
+  <p>A custom enterprise middleware (<code>SecurityHeaders.php</code>) was implemented and registered globally in <code>bootstrap/app.php</code>:</p>
+
+  <table>
+    <tr>
+      <th style="width: 30%;">HTTP Header</th>
+      <th style="width: 35%;">Configured Value</th>
+      <th style="width: 35%;">Protective Capability</th>
+    </tr>
+    <tr>
+      <td><code>X-Frame-Options</code></td>
+      <td><code>SAMEORIGIN</code></td>
+      <td>Prevents clickjacking by preventing the portal from being embedded in malicious iframes.</td>
+    </tr>
+    <tr>
+      <td><code>X-Content-Type-Options</code></td>
+      <td><code>nosniff</code></td>
+      <td>Blocks MIME-type confusion attacks by forcing browsers to respect declared content types.</td>
+    </tr>
+    <tr>
+      <td><code>X-XSS-Protection</code></td>
+      <td><code>1; mode=block</code></td>
+      <td>Activates legacy browser reflective XSS filtering.</td>
+    </tr>
+    <tr>
+      <td><code>Referrer-Policy</code></td>
+      <td><code>strict-origin-when-cross-origin</code></td>
+      <td>Prevents sensitive URL parameters from leaking to external websites.</td>
+    </tr>
+    <tr>
+      <td><code>Permissions-Policy</code></td>
+      <td><code>camera=(), microphone=(), geolocation=()</code></td>
+      <td>Revokes browser permissions to sensitive hardware sensors and APIs.</td>
+    </tr>
+    <tr>
+      <td><code>Strict-Transport-Security</code></td>
+      <td><code>max-age=31536000; includeSubDomains; preload</code></td>
+      <td>Enforces HTTPS communication for one full year, preventing protocol downgrade attacks.</td>
+    </tr>
+    <tr>
+      <td><code>Content-Security-Policy</code></td>
+      <td>Configured for TAWA assets and Google Fonts</td>
+      <td>Restricts script, stylesheet, and font execution strictly to authorized domains.</td>
+    </tr>
+    <tr>
+      <td>Header Stripping</td>
+      <td>Removes <code>X-Powered-By</code> and <code>Server</code></td>
+      <td>Conceals technology stack fingerprinting from automated scanners.</td>
+    </tr>
+  </table>
+
+  <h2>6.7 Rate Limiting & Anti-Bot Protections</h2>
+  <ul>
+    <li><strong>Authentication Throttle:</strong> <code>POST /api/login</code> is limited to <strong>6 requests per minute</strong> per IP address.</li>
+    <li><strong>Form Throttling:</strong> <code>/api/testimonials</code> and <code>/api/subscribe</code> are limited to <strong>10 requests per minute</strong>.</li>
+    <li><strong>Single Sign-On (SSO):</strong> <code>/magic-login</code> is limited to <strong>10 requests per minute</strong>.</li>
+    <li><strong>Honeypots:</strong> Form inputs inspect hidden trap fields (<code>website_trap</code>, <code>bot_trap</code>); populated fields trigger an immediate HTTP 422 spam rejection.</li>
+    <li><strong>Custom CAPTCHA:</strong> High-contrast verification widget with zero third-party tracking, ensuring privacy and accessibility compliance.</li>
+  </ul>
+
+  <!-- SECTION 7 -->
+  <h1>7. Hosting Specifications & Infrastructure Guide</h1>
+  
+  <table>
+    <tr>
+      <th style="width: 25%;">Hardware / Resource</th>
+      <th style="width: 35%;">Minimum VPS Specification</th>
+      <th style="width: 40%;">Recommended Production Tier</th>
+    </tr>
+    <tr>
+      <td><strong>Virtual CPU (vCPU)</strong></td>
+      <td>2 vCPU (2.4 GHz)</td>
+      <td><strong>4 vCPU</strong> (3.0 GHz+ Intel Xeon / AMD EPYC)</td>
+    </tr>
+    <tr>
+      <td><strong>System RAM</strong></td>
+      <td>4 GB DDR4</td>
+      <td><strong>8 GB DDR4 ECC RAM</strong></td>
+    </tr>
+    <tr>
+      <td><strong>Storage (Disk)</strong></td>
+      <td>50 GB SSD</td>
+      <td><strong>100 GB NVMe SSD</strong> (Enterprise Grade)</td>
+    </tr>
+    <tr>
+      <td><strong>Bandwidth</strong></td>
+      <td>100 Mbps Port</td>
+      <td><strong>1 Gbps Port</strong>, Unmetered Traffic</td>
+    </tr>
+    <tr>
+      <td><strong>Operating System</strong></td>
+      <td>Ubuntu Server 22.04 LTS</td>
+      <td><strong>Ubuntu Server 24.04 LTS (64-bit)</strong></td>
+    </tr>
+  </table>
+
+  <!-- SECTION 8 -->
+  <h1>8. Production Deployment & Operational Commands</h1>
+  <p>The following standardized commands must be executed during production deployment:</p>
+
+  <h3>Step 1: Frontend Production Compilation & Deployment</h3>
+  <div class="code-block">cd /path/to/tawa_new/frontend
+npm ci
+npm run build
+rsync -avz --delete dist/ /var/www/tawa-frontend/html/</div>
+
+  <h3>Step 2: Backend Deployment & Optimization</h3>
+  <div class="code-block">cd /var/www/tawa-backend
+composer install --no-dev --optimize-autoloader
+php artisan migrate --force
+php artisan storage:link
+php artisan config:cache
+php artisan route:cache
+php artisan view:cache
+
+# Set secure Linux file permissions
+chown -R www-data:www-data /var/www/tawa-backend
+find /var/www/tawa-backend -type d -exec chmod 755 {} \;
+find /var/www/tawa-backend -type f -exec chmod 644 {} \;
+chmod -R 775 /var/www/tawa-backend/storage /var/www/tawa-backend/bootstrap/cache</div>
+
+  <h3>Step 3: Verification Checklist</h3>
+  <ul>
+    <li>Confirm <code>APP_DEBUG=false</code> in <code>/var/www/tawa-backend/.env</code>.</li>
+    <li>Confirm <code>FRONTEND_URL=https://tawa.go.tz</code> in <code>.env</code>.</li>
+    <li>Verify that navigating to an invalid URL on the backend redirects to the frontend portal.</li>
+    <li>Confirm SSL certificates are renewed automatically via Let's Encrypt Certbot.</li>
+  </ul>
+
+  <!-- SECTION 9 -->
+  <h1>9. Maintenance, Backup & Support Contacts</h1>
+  
+  <table>
+    <tr>
+      <th style="width: 30%;">Operational Area</th>
+      <th style="width: 35%;">Procedure / Cadence</th>
+      <th style="width: 35%;">Responsible Party</th>
+    </tr>
+    <tr>
+      <td><strong>Database Backups</strong></td>
+      <td>Daily automated mysqldump cron with 30-day retention to off-site storage.</td>
+      <td>System DevOps Engineer</td>
+    </tr>
+    <tr>
+      <td><strong>Security Patches</strong></td>
+      <td>Monthly OS and Composer security audit (<code>composer audit</code>).</td>
+      <td>Technical Lead</td>
+    </tr>
+    <tr>
+      <td><strong>SSL Certificates</strong></td>
+      <td>Auto-renewed every 60 days via Let's Encrypt Certbot.</td>
+      <td>Automated Nginx Hook</td>
+    </tr>
+    <tr>
+      <td><strong>Emergency Desk</strong></td>
+      <td><strong>0800 750 440</strong> (Toll Free Hotline) / <code>info@tawa.go.tz</code></td>
+      <td>TAWA Conservation Operations</td>
+    </tr>
+  </table>
+
+  <div class="footer-note">
+    Tanzania Wildlife Management Authority (TAWA) &bull; Official Web Portal & CMS &bull; System Specification & Security Manual &bull; Confidential &copy; 2026
+  </div>
+
+</div>
+</body>
+</html>

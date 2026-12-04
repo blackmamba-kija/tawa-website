@@ -210,11 +210,17 @@
                 </svg>
                 <span class="font-semibold text-sm">Tourism</span>
             </a>
-            <a href="{{ route('admin.visitor-hub.index') }}" class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 group {{ request()->routeIs('admin.visitor-hub.*') ? 'nav-item-active' : 'text-white/60 hover:text-white hover:bg-white/5' }}">
-                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 {{ request()->routeIs('admin.visitor-hub.*') ? 'text-tawa-gold' : 'text-white/30 group-hover:text-tawa-gold' }}" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+            <a href="{{ route('admin.visitor-hub.index') }}" class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 group {{ request()->routeIs('admin.visitor-hub.*') || request()->routeIs('admin.plan-visit.*') ? 'nav-item-active' : 'text-white/60 hover:text-white hover:bg-white/5' }}">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 {{ request()->routeIs('admin.visitor-hub.*') || request()->routeIs('admin.plan-visit.*') ? 'text-tawa-gold' : 'text-white/30 group-hover:text-tawa-gold' }}" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
                 </svg>
-                <span class="font-semibold text-sm">Visitor Hub</span>
+                <div class="flex-1">
+                    <div class="flex items-center justify-between">
+                        <span class="font-semibold text-sm">Plan to Visit</span>
+                        <span class="text-[8px] font-black uppercase tracking-wider px-1.5 py-0.5 rounded bg-tawa-gold/20 text-tawa-gold">Tariffs</span>
+                    </div>
+                    <p class="text-[9px] text-white/30 font-medium tracking-wide">Tariffs, Rules & Permits</p>
+                </div>
             </a>
             @endif
             

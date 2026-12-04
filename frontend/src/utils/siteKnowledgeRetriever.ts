@@ -739,9 +739,9 @@ Tofauti Kati ya TAWA, TANAPA, na Ngorongoro (NCAA):
         id: 'sys-contact',
         title: 'Mawasiliano ya TAWA',
         category: 'Mawasiliano',
-        content: `Makao Makuu: ${info.contact.headquarters}. Anwani: ${info.contact.address}. Simu: ${info.contact.phone}. Barua pepe: ${info.contact.email}. Tovuti: ${info.contact.website}.`,
+        content: `Makao Makuu: ${info.contact.headquarters}. Anwani: ${info.contact.address}. Simu: ${info.contact.phone}. Nambari ya Dharura bila Malipo (Toll-Free): 0800 750 440. Barua pepe: ${info.contact.email}. Tovuti: ${info.contact.website}.`,
         url: '/contact',
-        keywords: ['contact', 'mawasiliano', 'simu', 'phone', 'email', 'barua pepe', 'anwani', 'makao makuu', 'morogoro']
+        keywords: ['contact', 'mawasiliano', 'simu', 'phone', 'toll free', '0800750440', 'dharura', 'email', 'barua pepe', 'anwani', 'makao makuu', 'morogoro']
     });
 
     // 9. Tariffs

@@ -1,0 +1,520 @@
+<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+<head>
+<meta charset="utf-8">
+<title>TAWA - Frontend & Server Hosting Requirements</title>
+<!--[if gte mso 9]>
+<xml>
+  <w:WordDocument>
+    <w:View>Print</w:View>
+    <w:Zoom>100</w:Zoom>
+    <w:DoNotOptimizeForBrowser/>
+  </w:WordDocument>
+</xml>
+<![endif]-->
+<style>
+  @page Section1 {
+    size: 210mm 297mm; /* A4 */
+    margin: 25mm 20mm 25mm 20mm;
+    mso-header-margin: 35.4pt;
+    mso-footer-margin: 35.4pt;
+    mso-paper-source: 0;
+  }
+  div.Section1 {
+    page: Section1;
+  }
+  body {
+    font-family: 'Segoe UI', Arial, Helvetica, sans-serif;
+    font-size: 11pt;
+    line-height: 1.6;
+    color: #2D3748;
+    background-color: #FFFFFF;
+  }
+  h1 {
+    font-size: 22pt;
+    font-weight: 700;
+    color: #1A365D;
+    border-bottom: 3px solid #2B6CB0;
+    padding-bottom: 8px;
+    margin-top: 0;
+    margin-bottom: 16px;
+  }
+  h2 {
+    font-size: 15pt;
+    font-weight: 600;
+    color: #2C5282;
+    border-bottom: 1px solid #E2E8F0;
+    padding-bottom: 6px;
+    margin-top: 24px;
+    margin-bottom: 12px;
+    page-break-after: avoid;
+  }
+  h3 {
+    font-size: 12pt;
+    font-weight: 600;
+    color: #2D3748;
+    margin-top: 16px;
+    margin-bottom: 8px;
+  }
+  p {
+    margin: 0 0 10px 0;
+  }
+  .header-box {
+    background-color: #F7FAFC;
+    border-left: 5px solid #2B6CB0;
+    padding: 14px 18px;
+    margin-bottom: 24px;
+    border-radius: 4px;
+  }
+  .header-meta {
+    font-size: 9.5pt;
+    color: #718096;
+    margin: 4px 0;
+  }
+  .callout-info {
+    background-color: #EBF8FF;
+    border: 1px solid #BEE3F8;
+    border-left: 4px solid #3182CE;
+    padding: 12px 16px;
+    margin: 14px 0;
+    border-radius: 4px;
+    font-size: 10.5pt;
+  }
+  .callout-success {
+    background-color: #F0FFF4;
+    border: 1px solid #C6F6D5;
+    border-left: 4px solid #38A169;
+    padding: 12px 16px;
+    margin: 14px 0;
+    border-radius: 4px;
+    font-size: 10.5pt;
+  }
+  .callout-warning {
+    background-color: #FFFAF0;
+    border: 1px solid #FEEBC8;
+    border-left: 4px solid #DD6B20;
+    padding: 12px 16px;
+    margin: 14px 0;
+    border-radius: 4px;
+    font-size: 10.5pt;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0 20px 0;
+    font-size: 10pt;
+  }
+  th {
+    background-color: #2B6CB0;
+    color: #FFFFFF;
+    font-weight: 600;
+    text-align: left;
+    padding: 10px 12px;
+    border: 1px solid #2B6CB0;
+  }
+  td {
+    padding: 9px 12px;
+    border: 1px solid #CBD5E0;
+    vertical-align: top;
+  }
+  tr:nth-child(even) td {
+    background-color: #F7FAFC;
+  }
+  code, pre {
+    font-family: 'Consolas', 'Courier New', Courier, monospace;
+    font-size: 9.5pt;
+  }
+  pre {
+    background-color: #1A202C;
+    color: #EDF2F7;
+    padding: 12px 16px;
+    border-radius: 6px;
+    overflow-x: auto;
+    line-height: 1.45;
+    margin: 10px 0 16px 0;
+    white-space: pre-wrap;
+    word-break: break-all;
+  }
+  .inline-code {
+    background-color: #EDF2F7;
+    color: #805AD5;
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-weight: 600;
+  }
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 8.5pt;
+    font-weight: 600;
+  }
+  .badge-recommended {
+    background-color: #C6F6D5;
+    color: #22543D;
+  }
+  .badge-minimum {
+    background-color: #FEEBC8;
+    color: #7B341E;
+  }
+  .badge-enterprise {
+    background-color: #EBF8FF;
+    color: #2B6CB0;
+  }
+  ul, ol {
+    margin: 6px 0 14px 24px;
+    padding: 0;
+  }
+  li {
+    margin-bottom: 5px;
+  }
+  .footer {
+    margin-top: 35px;
+    padding-top: 12px;
+    border-top: 1px solid #E2E8F0;
+    font-size: 9pt;
+    color: #A0AEC0;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+<div class="Section1">
+
+  <!-- Document Header -->
+  <div class="header-box">
+    <div style="font-size: 13pt; font-weight: 700; color: #2B6CB0; text-transform: uppercase; letter-spacing: 0.5px;">Tanzania Wildlife Management Authority (TAWA)</div>
+    <div style="font-size: 17pt; font-weight: 700; color: #1A365D; margin: 4px 0 8px 0;">Official Web Portal: Server Hosting & Infrastructure Requirements</div>
+    <div class="header-meta"><strong>Document Type:</strong> Technical Architecture & Deployment Specification</div>
+    <div class="header-meta"><strong>Target System:</strong> TAWA Frontend SPA (React 18 + Vite + TailwindCSS + PWA) & Laravel 12 Backend API</div>
+    <div class="header-meta"><strong>Date of Preparation:</strong> October 2026 &nbsp;|&nbsp; <strong>Status:</strong> Approved Technical Specification</div>
+  </div>
+
+  <!-- Executive Summary -->
+  <h2>1. Executive Summary & Architecture Overview</h2>
+  <p>
+    The Tanzania Wildlife Management Authority (TAWA) web portal frontend is developed as a modern <strong>Single Page Application (SPA)</strong> powered by <strong>React 18, Vite, TypeScript, and TailwindCSS</strong>, incorporating Progressive Web App (PWA) offline capabilities and high-performance client-side routing.
+  </p>
+
+  <div class="callout-info">
+    <strong>Key Architectural Advantage:</strong><br>
+    The production build of the frontend compiles strictly into <strong>pure static assets</strong> (HTML, CSS, JavaScript, WebP images, and SVG icons) stored in the <span class="inline-code">dist/</span> directory. Consequently, <strong>no Node.js server runtime is required to run the frontend in production</strong>. It can be served at ultra-high speed with minimal memory footprint by standard web servers such as <strong>Nginx</strong>, <strong>Apache</strong>, or modern cloud platforms.
+  </div>
+
+  <!-- Hosting Options Table -->
+  <h2>2. Recommended Hardware Sizing & Specifications</h2>
+  <p>
+    Depending on the deployment strategy (hosting the frontend on an isolated server/CDN versus hosting it on the same server alongside the Laravel CMS Backend API), the following hardware specifications are required:
+  </p>
+
+  <h3>Option A: Standalone Frontend Server (Static Web Server / VPS)</h3>
+  <p>Used when the frontend is hosted on its own dedicated VPS, cloud droplet, or dedicated container.</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 25%;">Resource</th>
+        <th style="width: 25%;">Minimum Tier <span class="badge badge-minimum">Budget</span></th>
+        <th style="width: 25%;">Recommended Tier <span class="badge badge-recommended">Optimal</span></th>
+        <th style="width: 25%;">Enterprise Tier <span class="badge badge-enterprise">High Load</span></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>CPU / vCPU</strong></td>
+        <td>1 Core (2.0+ GHz)</td>
+        <td><strong>2 vCPUs</strong></td>
+        <td>4 vCPUs</td>
+      </tr>
+      <tr>
+        <td><strong>RAM (Memory)</strong></td>
+        <td>1 GB RAM</td>
+        <td><strong>2 GB RAM</strong></td>
+        <td>4 GB RAM</td>
+      </tr>
+      <tr>
+        <td><strong>Storage (Disk)</strong></td>
+        <td>20 GB SSD</td>
+        <td><strong>40 GB NVMe SSD</strong></td>
+        <td>80 GB NVMe SSD</td>
+      </tr>
+      <tr>
+        <td><strong>Network Bandwidth</strong></td>
+        <td>1 TB / month</td>
+        <td><strong>2 TB - 3 TB / month</strong></td>
+        <td>Unmetered / 10 Gbps</td>
+      </tr>
+      <tr>
+        <td><strong>Estimated Concurrency</strong></td>
+        <td>Up to 1,500 active users</td>
+        <td><strong>Up to 10,000 active users</strong></td>
+        <td>50,000+ active users</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>Option B: Co-Located Server (Frontend + Laravel 12 Backend + MySQL Database)</h3>
+  <p>Used when hosting both the React Frontend and the TAWA Laravel CMS API (<span class="inline-code">https://cms.kija.co.tz</span>) on the same Virtual Private Server (VPS) or Dedicated Server.</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 25%;">Resource</th>
+        <th style="width: 25%;">Minimum Tier</th>
+        <th style="width: 25%;">Recommended Tier <span class="badge badge-recommended">Production Ready</span></th>
+        <th style="width: 25%;">High Availability</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>CPU / vCPU</strong></td>
+        <td>2 vCPUs</td>
+        <td><strong>4 vCPUs (Intel Xeon / AMD EPYC)</strong></td>
+        <td>8 vCPUs</td>
+      </tr>
+      <tr>
+        <td><strong>RAM (Memory)</strong></td>
+        <td>4 GB RAM (with 2GB swap)</td>
+        <td><strong>8 GB RAM</strong></td>
+        <td>16 GB RAM</td>
+      </tr>
+      <tr>
+        <td><strong>Storage (Disk)</strong></td>
+        <td>50 GB NVMe SSD</td>
+        <td><strong>80 - 120 GB NVMe SSD</strong></td>
+        <td>250 GB NVMe (RAID 1)</td>
+      </tr>
+      <tr>
+        <td><strong>Operating System</strong></td>
+        <td>Ubuntu 22.04 LTS / 24.04 LTS</td>
+        <td><strong>Ubuntu 24.04 LTS / Rocky Linux 9</strong></td>
+        <td>Ubuntu 24.04 LTS Server</td>
+      </tr>
+      <tr>
+        <td><strong>Database Engine</strong></td>
+        <td>MySQL 8.0 / MariaDB 10.6</td>
+        <td><strong>MySQL 8.0+ with query buffer</strong></td>
+        <td>Dedicated Managed DB cluster</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Software Requirements -->
+  <h2>3. Software Stack & Environment Requirements</h2>
+  <ul>
+    <li><strong>Operating System:</strong> Linux Ubuntu 22.04 LTS or Ubuntu 24.04 LTS (x64) is strongly recommended for stability, security updates, and performance.</li>
+    <li><strong>Web Server:</strong> <strong>Nginx 1.22+</strong> (Highly Recommended for event-driven asynchronous static file delivery and HTTP/2 multiplexing) or <strong>Apache 2.4+</strong> with <span class="inline-code">mod_rewrite</span> enabled.</li>
+    <li><strong>Security Certificate (SSL/TLS):</strong> TLS 1.2 or TLS 1.3 is <strong>strictly mandatory</strong>. The PWA (Service Workers, offline caching, and web app install prompts) and modern browser features will not execute on unencrypted HTTP. Free automated certificates via <strong>Let's Encrypt (Certbot)</strong> are supported.</li>
+    <li><strong>Gzip / Brotli Compression:</strong> Required on the web server to compress static JavaScript bundles, CSS stylesheets, and JSON data, reducing page transfer size by over 70%.</li>
+    <li><strong>Node.js (Build Phase Only):</strong> Node.js v18.x or v20.x LTS is only needed on the developer/CI-CD machine to run <span class="inline-code">npm run build</span>. It does <em>not</em> need to run as a continuous daemon process on the live web server.</li>
+  </ul>
+
+  <!-- Web Server Configurations -->
+  <h2>4. Production Web Server Configuration Guide</h2>
+
+  <div class="callout-warning">
+    <strong>Critical Routing Requirement (SPA Fallback):</strong><br>
+    Because the TAWA website is a Single Page Application with client-side React routes (e.g. <span class="inline-code">/contact</span>, <span class="inline-code">/about</span>, <span class="inline-code">/zones</span>), the web server <strong>must rewrite all non-file incoming requests back to <span class="inline-code">/index.html</span></strong>. Without this rewrite, direct navigation or page refreshes on sub-routes will result in a 404 Not Found error.
+  </div>
+
+  <h3>Option 1: Recommended Nginx Configuration (<span class="inline-code">/etc/nginx/sites-available/tawa.conf</span>)</h3>
+  <pre>server {
+    listen 80;
+    listen [::]:80;
+    server_name tawa.go.tz www.tawa.go.tz;
+    return 301 https://$host$request_uri;
+}
+
+server {
+    listen 443 ssl http2;
+    listen [::]:443 ssl http2;
+    server_name tawa.go.tz www.tawa.go.tz;
+
+    # Root directory pointing to the compiled Vite build folder
+    root /var/www/tawa-frontend/dist;
+    index index.html;
+
+    # SSL Certificate Configuration (Let's Encrypt Certbot)
+    ssl_certificate /etc/letsencrypt/live/tawa.go.tz/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/tawa.go.tz/privkey.pem;
+    ssl_protocols TLSv1.2 TLSv1.3;
+    ssl_ciphers HIGH:!aNULL:!MD5;
+
+    # Gzip Compression Optimization
+    gzip on;
+    gzip_vary on;
+    gzip_min_length 1024;
+    gzip_proxied expired no-cache no-store private auth;
+    gzip_types text/plain text/css text/xml text/javascript 
+               application/x-javascript application/xml application/javascript 
+               application/json image/svg+xml;
+
+    # Essential SPA Fallback Rule: Directs all URLs to index.html
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+
+    # Static Assets Caching (Aggressive caching for hashed assets)
+    location ~* \.(?:css|js|woff2?|eot|ttf|otf|ico|png|jpg|jpeg|webp|svg|gif)$ {
+        expires 1y;
+        add_header Cache-Control "public, max-age=31536000, immutable";
+        access_log off;
+    }
+
+    # Disable Caching for index.html (Ensures immediate updates when deploying)
+    location = /index.html {
+        add_header Cache-Control "no-cache, no-store, must-revalidate";
+        add_header Pragma "no-cache";
+        add_header Expires "0";
+    }
+
+    # Security Headers
+    add_header X-Frame-Options "SAMEORIGIN" always;
+    add_header X-Content-Type-Options "nosniff" always;
+    add_header X-XSS-Protection "1; mode=block" always;
+    add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+}</pre>
+
+  <h3>Option 2: Apache Configuration (<span class="inline-code">.htaccess</span> in the build root)</h3>
+  <p>If utilizing an Apache web server (such as standard cPanel hosting), place this <span class="inline-code">.htaccess</span> file inside the deployment folder:</p>
+  <pre>&lt;IfModule mod_rewrite.c&gt;
+  RewriteEngine On
+  RewriteBase /
+
+  # Handle SPA Routing: Send requests that are not actual files or folders to index.html
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^ index.html [L]
+&lt;/IfModule&gt;
+
+# Enable Gzip Compression
+&lt;IfModule mod_deflate.c&gt;
+  AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css text/javascript application/javascript application/json image/svg+xml
+&lt;/IfModule&gt;
+
+# Caching Policy
+&lt;IfModule mod_expires.c&gt;
+  ExpiresActive On
+  ExpiresByType text/html "access plus 0 seconds"
+  ExpiresByType image/webp "access plus 1 year"
+  ExpiresByType image/svg+xml "access plus 1 year"
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+&lt;/IfModule&gt;</pre>
+
+  <!-- Network & Firewall Settings -->
+  <h2>5. Network, Firewall & Security Requirements</h2>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 15%;">Port</th>
+        <th style="width: 15%;">Protocol</th>
+        <th style="width: 30%;">Service</th>
+        <th style="width: 40%;">Firewall Action & Purpose</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>80</strong></td>
+        <td>TCP</td>
+        <td>HTTP</td>
+        <td><strong>ALLOW INBOUND:</strong> Used for ACME SSL challenge verification and automatic redirection to HTTPS.</td>
+      </tr>
+      <tr>
+        <td><strong>443</strong></td>
+        <td>TCP</td>
+        <td>HTTPS (SSL/TLS)</td>
+        <td><strong>ALLOW INBOUND:</strong> Primary encrypted web traffic for all portal visitors and PWA clients.</td>
+      </tr>
+      <tr>
+        <td><strong>22</strong></td>
+        <td>TCP</td>
+        <td>SSH (SFTP)</td>
+        <td><strong>RESTRICTED / ALLOW INBOUND:</strong> Secure administration and automated deployment. Should be limited to authorized IP addresses.</td>
+      </tr>
+      <tr>
+        <td><strong>3306</strong></td>
+        <td>TCP</td>
+        <td>MySQL</td>
+        <td><strong>BLOCK FROM PUBLIC:</strong> Must only listen on <span class="inline-code">127.0.0.1</span> (localhost) or internal private VPC. Never expose to public internet.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Step-by-Step Deployment Procedure -->
+  <h2>6. Step-by-Step Deployment Workflow</h2>
+  <ol>
+    <li>
+      <strong>Compile the Production Artifacts:</strong><br>
+      On the development or CI/CD machine, execute:
+      <pre>cd frontend
+npm install
+npm run build</pre>
+      This outputs the optimized, minified bundle directly into the <span class="inline-code">dist/</span> folder.
+    </li>
+    <li>
+      <strong>Upload the Artifacts to Server:</strong><br>
+      Copy the contents of the local <span class="inline-code">frontend/dist/</span> folder into the web root directory of the server (e.g. <span class="inline-code">/var/www/tawa-frontend/dist/</span> or <span class="inline-code">public_html/</span>) via SFTP, SCP, or Git CI/CD:
+      <pre>rsync -avz --delete frontend/dist/ user@your-server-ip:/var/www/tawa-frontend/dist/</pre>
+    </li>
+    <li>
+      <strong>Set Correct File Permissions:</strong>
+      <pre>sudo chown -R www-data:www-data /var/www/tawa-frontend/dist
+sudo chmod -R 755 /var/www/tawa-frontend/dist</pre>
+    </li>
+    <li>
+      <strong>Verify Domain & Install SSL Certificate:</strong>
+      <pre>sudo certbot --nginx -d tawa.go.tz -d www.tawa.go.tz</pre>
+    </li>
+    <li>
+      <strong>Verify Hotline and Regional Metadata:</strong><br>
+      Ensure the emergency hotline <strong>0800 750 440</strong> and API connections (<span class="inline-code">https://cms.kija.co.tz/api/</span>) operate seamlessly over secure HTTPS.
+    </li>
+  </ol>
+
+  <!-- Summary Checklist -->
+  <h2>7. Pre-Go-Live Verification Checklist</h2>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 40%;">Check Item</th>
+        <th style="width: 25%;">Target Value</th>
+        <th style="width: 35%;">Status / Method</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>SSL/TLS Encryption</td>
+        <td>A+ Grade (Let's Encrypt / DigiCert)</td>
+        <td>Verified via Qualys SSL Labs</td>
+      </tr>
+      <tr>
+        <td>SPA Deep Route Refresh</td>
+        <td>HTTP 200 (Not 404) on <span class="inline-code">/contact</span></td>
+        <td>Test direct browser URL reload</td>
+      </tr>
+      <tr>
+        <td>Static Asset Compression</td>
+        <td>Gzip or Brotli active</td>
+        <td>Verified via DevTools Network tab</td>
+      </tr>
+      <tr>
+        <td>Emergency Hotline Dialing</td>
+        <td><span class="inline-code">0800 750 440</span></td>
+        <td>One-touch dial verified on mobile</td>
+      </tr>
+      <tr>
+        <td>PWA Offline / Manifest</td>
+        <td>Valid manifest & icons</td>
+        <td>Verified via Chrome Lighthouse audit</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Document Footer -->
+  <div class="footer">
+    Tanzania Wildlife Management Authority (TAWA) &bull; ICT & Technical Infrastructure Directorate &bull; Confidential &bull; Generated for Official Deployment
+  </div>
+
+</div>
+</body>
+</html>

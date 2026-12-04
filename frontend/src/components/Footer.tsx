@@ -19,6 +19,7 @@ const Footer = () => {
     { label: "Destinations", href: "/destinations" },
     { label: "News & Events", href: "/news" },
     { label: "Gallery", href: "/gallery" },
+    { label: "Privacy Policy", href: "/privacy-policy" },
     { label: "Contact Us", href: "/#contact" },
   ];
 
@@ -94,21 +95,30 @@ const Footer = () => {
             </h4>
             <ul className="space-y-4">
               {(footerData?.quick_links && footerData.quick_links.length > 0) ? (
-                footerData.quick_links.map((link: any, idx: number) => (
-                  <li key={idx}>
-                    <a href={link.url} className="text-white hover:text-[#EAB308] hover:translate-x-2 transition-all flex items-center gap-3 font-semibold group">
+                [
+                  ...footerData.quick_links.map((link: any, idx: number) => (
+                    <li key={idx}>
+                      <a href={link.url} className="text-white hover:text-[#EAB308] hover:translate-x-2 transition-all flex items-center gap-3 font-semibold group">
+                        <ChevronRight className="w-3 h-3 text-[#EAB308] group-hover:drop-shadow-[0_0_8px_rgba(234,179,8,0.6)]" />
+                        {link.label}
+                      </a>
+                    </li>
+                  )),
+                  // Always include Privacy Policy regardless of API data
+                  <li key="privacy-policy">
+                    <Link to="/privacy-policy" className="text-white hover:text-[#EAB308] hover:translate-x-2 transition-all flex items-center gap-3 font-semibold group">
                       <ChevronRight className="w-3 h-3 text-[#EAB308] group-hover:drop-shadow-[0_0_8px_rgba(234,179,8,0.6)]" />
-                      {link.label}
-                    </a>
-                  </li>
-                ))
+                      Privacy Policy
+                    </Link>
+                  </li>,
+                ]
               ) : (
-                ['About TAWA', 'Destinations', 'Gallery', 'Publications', 'News'].map((item) => (
-                  <li key={item}>
-                    <a href="#" className="text-white hover:text-[#EAB308] hover:translate-x-2 transition-all flex items-center gap-3 font-semibold group">
+                quickLinks.map((item) => (
+                  <li key={item.label}>
+                    <Link to={item.href} className="text-white hover:text-[#EAB308] hover:translate-x-2 transition-all flex items-center gap-3 font-semibold group">
                       <ChevronRight className="w-3 h-3 text-[#EAB308] group-hover:drop-shadow-[0_0_8px_rgba(234,179,8,0.6)]" />
-                      {item}
-                    </a>
+                      {item.label}
+                    </Link>
                   </li>
                 ))
               )}
@@ -180,11 +190,17 @@ const Footer = () => {
       </div>
 
       {/* Bottom bar */}
-      <div className="border-t border-white/5 bg-[#051104]/80 font-inter">
+      <div className="border-t border-white/5 bg-[#051104]/80 font-inter relative z-10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col sm:flex-row justify-between items-center gap-8 text-[13px] text-gray-100 font-bold uppercase tracking-widest">
           <p className="drop-shadow-md tracking-normal lowercase first-letter:uppercase italic font-medium">© {new Date().getFullYear()} Tanzania Wildlife Management Authority. All rights reserved.</p>
-          <div className="flex gap-10">
-            <a href="#" className="hover:text-[#EAB308] transition-all">Privacy Policy</a>
+          <div className="flex gap-10 relative z-10 pointer-events-auto">
+            <Link
+              to="/privacy-policy"
+              className="hover:text-[#EAB308] transition-all cursor-pointer underline-offset-4 hover:underline relative z-10"
+              style={{ pointerEvents: 'auto' }}
+            >
+              Privacy Policy
+            </Link>
             <a href="#" className="hover:text-[#EAB308] transition-all">Terms of Use</a>
           </div>
         </div>

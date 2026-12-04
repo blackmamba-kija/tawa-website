@@ -6,6 +6,7 @@ import {
     BadgeDollarSign, Search, MapPin, X, ChevronDown
 } from 'lucide-react';
 import { destinations } from '../data/destinations';
+import { api } from '../api';
 
 /* ─── Types ─────────────────────────────────────────────── */
 interface CalculationResult {
@@ -251,6 +252,25 @@ export default function FeeCalculator() {
     const [result,         setResult]         = useState<CalculationResult | null>(null);
     const [calculating,    setCalculating]    = useState(false);
 
+    // Dynamic rates loaded from backend CMS
+    const [dynamicRates, setDynamicRates] = useState(RATES);
+    const [dynamicVehicleRates, setDynamicVehicleRates] = useState(VEHICLE_RATES);
+    const [dynamicUsdRate, setDynamicUsdRate] = useState(USD_TO_TZS);
+
+    useEffect(() => {
+        api.getCalculatorRates()
+            .then(res => {
+                if (res.data) {
+                    if (res.data.rates) setDynamicRates(res.data.rates);
+                    if (res.data.vehicle_rates) setDynamicVehicleRates(res.data.vehicle_rates);
+                    if (res.data.usd_to_tzs) setDynamicUsdRate(Number(res.data.usd_to_tzs));
+                }
+            })
+            .catch(err => {
+                console.warn("Using default fee calculator rates:", err);
+            });
+    }, []);
+
     const isCitizen = nationality === 'citizen';
 
     const resetResult = () => setResult(null);
@@ -272,7 +292,9 @@ export default function FeeCalculator() {
             // ① Humanity Fees
             for (const actId of activities) {
                 const meta = ACTIVITY_META.find(a => a.id === actId)!;
-                const baseRate = RATES[actId][nationality][ageGroup];
+                const actRates = dynamicRates[actId] ?? RATES[actId];
+                const natRates = actRates?.[nationality] ?? RATES[actId][nationality];
+                const baseRate = natRates?.[ageGroup] ?? RATES[actId][nationality][ageGroup];
                 const rate = baseRate * multiplier;
                 const qty = meta.perDay ? guests * duration : guests;
                 const amt = rate * qty;
@@ -288,7 +310,8 @@ export default function FeeCalculator() {
             // ② Vehicle Fees
             if (vehicleType !== 'none') {
                 const isForeignReg = nationality !== 'citizen';
-                const baseRate = VEHICLE_RATES[vehicleType][isForeignReg ? 'foreign' : 'local'];
+                const vRates = dynamicVehicleRates[vehicleType] ?? VEHICLE_RATES[vehicleType];
+                const baseRate = vRates?.[isForeignReg ? 'foreign' : 'local'] ?? VEHICLE_RATES[vehicleType][isForeignReg ? 'foreign' : 'local'];
                 const currency = isForeignReg ? 'USD' : 'TZS';
                 
                 breakdown.push({ 
@@ -303,9 +326,9 @@ export default function FeeCalculator() {
 
             // ③ Currency Conversion (for convenience)
             if (isCitizen) {
-                usd = tzs / USD_TO_TZS;
+                usd = tzs / (dynamicUsdRate || USD_TO_TZS);
             } else {
-                tzs = usd * USD_TO_TZS;
+                tzs = usd * (dynamicUsdRate || USD_TO_TZS);
             }
 
             setResult({ totalUSD: usd, totalTZS: tzs, breakdown, hasVehicle: vehicleType !== 'none' });

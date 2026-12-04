@@ -125,6 +125,7 @@ export const api = {
     // Investments & Tourism
     getInvestments: (): Promise<AxiosResponse<any[]>> => apiClient.get('investments'),
     getTourism: (): Promise<AxiosResponse<any[]>> => apiClient.get('tourism'),
+    getCalculatorRates: (): Promise<AxiosResponse<any>> => apiClient.get('calculator-rates'),
 };
 export const getFileUrl = (path: string | null | undefined) => {
     // Detailed debug logging for API troubleshooting

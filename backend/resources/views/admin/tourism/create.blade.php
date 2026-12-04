@@ -73,6 +73,8 @@
                                 <option value="tariffs" {{ $preSlug==='tariffs'?'selected':'' }} class="bg-zinc-900">Visitor: Tariffs & Fees</option>
                                 <option value="park-rules" {{ $preSlug==='park-rules'?'selected':'' }} class="bg-zinc-900">Visitor: Park Rules</option>
                                 <option value="permits-visas" {{ $preSlug==='permits-visas'?'selected':'' }} class="bg-zinc-900">Visitor: Permits & Visas</option>
+                                <option value="fee-calculator" {{ $preSlug==='fee-calculator'?'selected':'' }} class="bg-zinc-900">Visitor: Fee Calculator</option>
+                                <option value="plan-visit" {{ $preSlug==='plan-visit'?'selected':'' }} class="bg-zinc-900">Visitor: Plan Your Travel (Master)</option>
                                 <option value="custom" class="bg-zinc-900">Custom (auto from title)</option>
                             </select>
                         </div>

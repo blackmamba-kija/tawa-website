@@ -12,20 +12,22 @@ class NewsletterController extends Controller
      */
     public function subscribe(Request $request)
     {
-        \Illuminate\Support\Facades\Log::info('Newsletter subscription attempt', ['email' => $request->email]);
-
         $request->validate([
-            'email' => 'required|email'
+            'email' => 'required|email:rfc,dns|max:254',
         ]);
 
+        // Extra sanitation: strip any tags and normalize
+        $email = strtolower(strip_tags(trim($request->email)));
+
         $subscriber = Subscriber::firstOrCreate(
-            ['email' => $request->email],
+            ['email' => $email],
             ['is_active' => true]
         );
 
         if (!$subscriber->is_active) {
             $subscriber->update(['is_active' => true]);
         }
+
 
         \Illuminate\Support\Facades\Log::info('Newsletter subscription successful', ['email' => $request->email]);
 
