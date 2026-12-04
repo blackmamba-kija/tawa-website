@@ -128,7 +128,7 @@ const AnnouncementBar = () => {
                         >
                           {/* Image Thumbnail */}
                           <div className="w-16 h-16 rounded-xl overflow-hidden shrink-0 border border-[#c39944]/30 relative z-10 bg-[#1e4d2b]/40">
-                            <img 
+                            <img loading="lazy" decoding="async" 
                               src={announcement.image} 
                               alt={announcement.title}
                               className="w-full h-full object-cover transition-transform duration-700 group-hover/news:scale-125"

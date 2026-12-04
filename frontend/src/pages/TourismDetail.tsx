@@ -200,7 +200,7 @@ const TourismDetail = () => {
                         </div>
                     </div>
                     <div className="relative group/img rounded-3xl overflow-hidden shadow-2xl">
-                         <img src="/images/destinations/general/dest-1.jpg" alt="Adventure" className="w-full h-full object-cover transition-transform duration-700 group-hover/img:scale-110" />
+                         <img loading="lazy" decoding="async" src="/images/destinations/general/dest-1.jpg" alt="Adventure" className="w-full h-full object-cover transition-transform duration-700 group-hover/img:scale-110" />
                          <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
                     </div>
                 </div>

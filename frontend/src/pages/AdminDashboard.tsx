@@ -70,7 +70,7 @@ const AdminDashboard: React.FC = () => {
                 <div className="relative">
                     <div className="w-20 h-20 border-4 border-[#C5A044]/20 border-t-[#C5A044] rounded-full animate-spin"></div>
                     <div className="absolute inset-0 flex items-center justify-center">
-                        <img src="/tawa_logo_transparent.png" className="w-8 h-8 opacity-50" alt="" />
+                        <img loading="lazy" decoding="async" src="/tawa_logo_transparent.png" className="w-8 h-8 opacity-50" alt="" />
                     </div>
                 </div>
             </div>
@@ -96,7 +96,7 @@ const AdminDashboard: React.FC = () => {
             {/* Elegant Sidebar */}
             <aside className="w-full md:w-80 bg-[#0A1A0F] text-white flex flex-col relative z-20 shadow-2xl">
                 <div className="p-8 border-b border-white/5 flex flex-col items-center">
-                    <img src="/tawa_logo_transparent.png" className="w-24 h-24 mb-6 drop-shadow-[0_10px_10px_rgba(0,0,0,0.5)]" alt="TAWA" />
+                    <img loading="lazy" decoding="async" src="/tawa_logo_transparent.png" className="w-24 h-24 mb-6 drop-shadow-[0_10px_10px_rgba(0,0,0,0.5)]" alt="TAWA" />
                     <h2 className="text-2xl font-black font-outfit tracking-tighter">TAWA <span className="text-[#C5A044]">CMS</span></h2>
                     <p className="text-[10px] font-black text-white/30 uppercase tracking-[0.3em] mt-1">Command Centre</p>
                 </div>
@@ -379,7 +379,7 @@ const AdminDashboard: React.FC = () => {
 
                     <footer className="mt-20 pt-10 border-t border-black/[0.03] flex flex-col sm:flex-row items-center justify-between gap-6 opacity-40">
                         <div className="flex items-center gap-4">
-                            <img src="/tawa_logo_transparent.png" className="w-10 h-10 grayscale hover:grayscale-0 transition-all duration-700" alt="" />
+                            <img loading="lazy" decoding="async" src="/tawa_logo_transparent.png" className="w-10 h-10 grayscale hover:grayscale-0 transition-all duration-700" alt="" />
                             <div className="text-left">
                                 <p className="text-[10px] font-black uppercase tracking-[0.2em] text-black">Tanzania Wildlife Management Authority</p>
                                 <p className="text-[9px] font-bold text-black/50 uppercase tracking-widest">Digital Ecosystem Division</p>

@@ -1,0 +1,14 @@
+[
+  {
+    "input": "Ada za kuingia hifadhini",
+    "expectedIntent": "TARIFFS_FEES",
+    "expectedEntities": [],
+    "expectedSupported": true
+  },
+  {
+    "input": "kiingilio ni kiasi gani",
+    "expectedIntent": "TARIFFS_FEES",
+    "expectedEntities": [],
+    "expectedSupported": true
+  }
+]

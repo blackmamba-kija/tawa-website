@@ -1,0 +1,14 @@
+[
+  {
+    "input": "Tofauti kati ya Pande na Selous",
+    "expectedIntent": "COMPARISON",
+    "expectedEntities": ["Pande Game Reserve", "Selous Game Reserve"],
+    "expectedSupported": true
+  },
+  {
+    "input": "tofauti ya wanyama Pande na Selous",
+    "expectedIntent": "COMPARISON_WILDLIFE",
+    "expectedEntities": ["Pande Game Reserve", "Selous Game Reserve"],
+    "expectedSupported": true
+  }
+]

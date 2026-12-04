@@ -105,14 +105,6 @@ const TiltCard = ({ dest, i }: { dest: any; i: number }) => {
                     {dest.category}
                   </span>
                 </motion.div>
-
-                {/* Number badge */}
-                <motion.div
-                  className="absolute top-2.5 right-2.5 z-20 w-6 h-6 rounded-full bg-gradient-to-br from-amber-400 to-emerald-600 text-white font-montserrat font-black text-[9px] flex items-center justify-center shadow-lg border border-white/20"
-                  style={{ translateZ: 24 }}
-                >
-                  {i + 1}
-                </motion.div>
               </div>
 
               {/* Card body */}

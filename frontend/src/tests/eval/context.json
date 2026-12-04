@@ -1,0 +1,16 @@
+[
+  {
+    "sequence": ["Pande", "Nafikaje hapo?"],
+    "targetTurn": 1,
+    "expectedIntent": "DIRECTIONS",
+    "expectedEntities": ["Pande Game Reserve"],
+    "expectedSupported": true
+  },
+  {
+    "sequence": ["Pande", "habaro", "Nafikaje hapo?"],
+    "targetTurn": 2,
+    "expectedIntent": "DIRECTIONS",
+    "expectedEntities": ["Pande Game Reserve"],
+    "expectedSupported": true
+  }
+]

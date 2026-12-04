@@ -1,0 +1,20 @@
+[
+  {
+    "input": "Nahitaji kujua kuhusu utalii",
+    "expectedIntent": "TOURISM",
+    "expectedEntities": [],
+    "expectedSupported": true
+  },
+  {
+    "input": "shughuli za kitalii",
+    "expectedIntent": "TOURISM",
+    "expectedEntities": [],
+    "expectedSupported": true
+  },
+  {
+    "input": "safari za picha",
+    "expectedIntent": "TOURISM",
+    "expectedEntities": [],
+    "expectedSupported": true
+  }
+]

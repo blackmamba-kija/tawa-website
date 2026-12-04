@@ -514,7 +514,7 @@ const ZonePage = () => {
                                 <div key={index} className="flex items-center gap-4 bg-card/40 rounded-2xl p-6 border border-white/10 hover:bg-card/60 transition-colors">
                                     <div className="w-12 h-12 rounded-full bg-card/40 flex items-center justify-center shrink-0 border border-white/10 overflow-hidden relative">
                                         {!acc.image && <ShieldCheck className="w-6 h-6 text-safari-gold relative z-10" />}
-                                        {acc.image && <img src={acc.image} className="w-full h-full object-cover relative z-10" alt={`ACC ${acc.name}`} />}
+                                        {acc.image && <img loading="lazy" decoding="async" src={acc.image} className="w-full h-full object-cover relative z-10" alt={`ACC ${acc.name}`} />}
                                     </div>
                                     <div>
                                         <div className="text-white font-bold text-base mb-1">{acc.name}</div>

@@ -2,9 +2,213 @@
     "system_info": {
         "name": "Tanzania Wildlife Management Authority (TAWA)",
         "tagline": "Guardians of Tanzania's Wild Legacy",
-        "mission": "To conserve and sustainably manage wildlife resources in Game Reserves, Game Controlled Areas, and wildlife corridors through effective partnerships, anti-poaching operations, and community engagement.",
-        "vision": "To become a leading institution in the sustainable management of wildlife resources for the benefit of present and future generations of Tanzanians and the global community.",
-        "history": "Established in 2014 under the Wildlife Conservation Act (Cap. 283), TAWA is an autonomous public institution under the Ministry of Natural Resources and Tourism. It formally commenced operations on July 1, 2016.",
+        "mission": "Conserving biodiversity and cultural heritage for recreation, knowledge, life support and prosperity.",
+        "vision": "Excellence in conservation of wildlife and cultural heritage resources.",
+        "history": "Tanzania Wildlife Management Authority (TAWA) was established as a body corporate with perpetual succession and a common seal, in line with Section 8 of the Wildlife Conservation Act 2009 (Cap 283), through a Government Notice No. 135 published on 9th May 2014. It became operational on the 1st July of 2016 with core responsibilities of biodiversity conservation and sustainable management of wildlife resources outside National Parks and Ngorongoro Conservation Area.",
+        "establishment": {
+            "established_date": "9th May 2014",
+            "operational_date": "1st July 2016",
+            "legal_status": "Body Corporate under Wildlife Conservation Act 2009 (Cap 283)",
+            "government_notice": "Government Notice No. 135",
+            "parent_ministry": "Ministry of Natural Resources and Tourism (MNRT)"
+        },
+        "managed_area": {
+            "total_km2": "163,056.96 km²",
+            "components": "Game Reserves, Game Controlled Areas (GCAs), Ramsar Sites, Open Areas, Wildlife Management Areas (WMAs), Wildlife in Captivity (farms, zoos, ranches, sanctuaries, orphanage centres)"
+        },
+        "core_values": [
+            {
+                "name": "Integrity",
+                "description": "We deliver our services with professionalism, transparency and honesty while upholding highest ethical standards."
+            },
+            {
+                "name": "Accountability",
+                "description": "We are result-oriented, honor our commitments and take responsibility for our actions."
+            },
+            {
+                "name": "Innovation",
+                "description": "We embrace forward-thinking solutions in addressing challenges facing the wildlife sector."
+            },
+            {
+                "name": "Diligence",
+                "description": "We are result-oriented and set high performance expectations for quality service delivery."
+            },
+            {
+                "name": "Collaboration",
+                "description": "We partner with communities and relevant stakeholders in undertaking our duties and delivering our services."
+            }
+        ],
+        "functions": [
+            "Improve the management and administration of Game Reserves and Game Controlled Areas.",
+            "Collect revenue from various sources for the improvement of wildlife management.",
+            "Realize optimal wildlife economic potential through sustainable utilization.",
+            "Conserve wildlife populations more efficiently and effectively.",
+            "Improve human, physical, financial, and information resources required for managing natural resources.",
+            "Improve conditions for field staff with competitive benefits and living standards."
+        ],
+        "conservation_efforts": [
+            {
+                "name": "Anti-Poaching",
+                "description": "Deploying paramilitary ranger patrols, advanced aerial surveillance, and intelligence-led operations to secure Tanzania's extensive game reserves from illegal hunting and logging activities."
+            },
+            {
+                "name": "Community Outreach",
+                "description": "Working hand-in-hand with villages bordering reserves. By returning generated revenue to local communities, we foster a shared responsibility for conservation and mitigate human-wildlife conflict."
+            },
+            {
+                "name": "Ecological Monitoring",
+                "description": "Conducting regular aerial wildlife censuses, habitat assessments, and GIS mapping to make data-driven decisions on animal populations, migration routes, and carrying capacities."
+            }
+        ],
+        "board_of_directors": [
+            {
+                "name": "Major. General (Rtd) Hamis Semfuko",
+                "title": "Board Chairperson"
+            },
+            {
+                "name": "Major. General (Rtd) Amb Salim Milanzi",
+                "title": "Board Member"
+            },
+            {
+                "name": "Major. General Fadhili Nondo",
+                "title": "Board Member"
+            },
+            {
+                "name": "DCP Ahmed Msangi",
+                "title": "Board Member"
+            },
+            {
+                "name": "CC Nassoro Kuji",
+                "title": "Board Member"
+            },
+            {
+                "name": "Prof. Jafari Kideghesho",
+                "title": "Board Member"
+            },
+            {
+                "name": "Prof. Suzan Augustino",
+                "title": "Board Member"
+            },
+            {
+                "name": "Dkt. Simon Mduma",
+                "title": "Board Member"
+            },
+            {
+                "name": "Dkt. Alexander Lobora",
+                "title": "Board Member"
+            },
+            {
+                "name": "Beatrice Kimoleta",
+                "title": "Board Member"
+            },
+            {
+                "name": "Juma Mkabakuli",
+                "title": "Board Member"
+            },
+            {
+                "name": "Ag. CC Mlage Kabange",
+                "title": "Board Secretary"
+            }
+        ],
+        "executive_management": [
+            {
+                "name": "Mlage Yussuf Kabange",
+                "title": "Ag. Conservation Commissioner",
+                "email": "cc@tawa.go.tz"
+            },
+            {
+                "name": "Maarufu Thabit",
+                "title": "Deputy Conservation Commissioner, Corporate Services"
+            },
+            {
+                "name": "Leonard Mayeta",
+                "title": "Ag. Deputy Conservation Commissioner, Conservation"
+            },
+            {
+                "name": "Emmanuel Musamba",
+                "title": "Deputy Conservation Commissioner, Tourism & Business Services"
+            },
+            {
+                "name": "Abdallah Kassim",
+                "title": "Assistant Conservation Commissioner, Protection"
+            },
+            {
+                "name": "Grace Msuya",
+                "title": "Assistant Conservation Commissioner, Tourism"
+            }
+        ],
+        "operational_zones": [
+            {
+                "name": "Northern Zone",
+                "location": "Arusha",
+                "areas": [
+                    "Lake Natron GCA",
+                    "Pololeti GR",
+                    "Longido GCA",
+                    "Kitwai GCA"
+                ]
+            },
+            {
+                "name": "Southern Zone",
+                "location": "Lindi",
+                "areas": [
+                    "Selous Game Reserve",
+                    "Ruhila Zoo",
+                    "Ruins of Kilwa Kisiwani",
+                    "Liparamba Game Reserve"
+                ]
+            },
+            {
+                "name": "Eastern Zone",
+                "location": "Morogoro & Pwani",
+                "areas": [
+                    "Selous GR",
+                    "Liparamba GR",
+                    "Ruvu South FR",
+                    "Msanjesi GR"
+                ]
+            },
+            {
+                "name": "Western Zone",
+                "location": "Kigoma",
+                "areas": [
+                    "Tabora Zoo",
+                    "Ugunda GCA",
+                    "Moyowosi Game Reserve",
+                    "Ugalla GR"
+                ]
+            },
+            {
+                "name": "Lake Zone",
+                "location": "Mwanza",
+                "areas": [
+                    "Maswa GR",
+                    "Kijereshi GR",
+                    "Ikorongo GR",
+                    "Grumeti GR"
+                ]
+            },
+            {
+                "name": "Central Zone",
+                "location": "Dodoma & Singida",
+                "areas": [
+                    "Mkungunero Game Reserve",
+                    "Rungwa Game Reserve",
+                    "Kizigo Game Reserve",
+                    "Muhesi Game Reserve"
+                ]
+            },
+            {
+                "name": "Southern Highlands Zone",
+                "location": "Iringa",
+                "areas": [
+                    "Mpanga-Kipengere Reserve",
+                    "Uwanda Game Reserve",
+                    "Rukwa Game Reserve",
+                    "Lukwati Game Reserve"
+                ]
+            }
+        ],
         "contact": {
             "headquarters": "Morogoro, Tanzania",
             "address": "TAFORI Building, P.O. Box 1351, Morogoro",
@@ -18,36 +222,601 @@
             }
         },
         "statistics": {
-            "game_reserves_count": 13,
-            "total_area": "100,000+ Square Kilometers",
+            "game_reserves_count": 28,
+            "game_controlled_areas_count": 42,
+            "total_area": "163,056.96 km²",
             "wildlife_species": "Over 500 major species including the Big Five",
             "annual_visitors": "250,000+ local and international tourists"
         },
-        "zonal_offices": [
-            { "name": "Central Zone", "location": "Dodoma" },
-            { "name": "Northern Zone", "location": "Arusha" },
-            { "name": "Southern Zone", "location": "Songea" },
-            { "name": "Western Zone", "location": "Tabora" },
-            { "name": "Lake Zone", "location": "Mwanza" },
-            { "name": "Coastal Zone", "location": "Dar es Salaam" }
-        ],
         "how_to_reach": [
-            { "destination": "Selous Game Reserve", "directions": "Can be reached via road from Dar es Salaam (approx 6-8 hours) or via chartered flights to various airstrips like Mtemere or Matambwe." },
-            { "destination": "Maswa Game Reserve", "directions": "Borders Serengeti; accessible via road from Mwanza or Shinyanga, or via light aircraft to Serengeti airstrips." },
-            { "destination": "Pande Game Reserve", "directions": "Located within Dar es Salaam, accessible via Kilwa Road towards the outskirts of the city." },
-            { "destination": "Wami-Mbiki", "directions": "Located between Morogoro and Pwani regions, accessible via the Morogoro-Dar highway." }
+            {
+                "destination": "Selous Game Reserve",
+                "directions": "Can be reached via road from Dar es Salaam (approx 6-8 hours) or via chartered flights to various airstrips like Mtemere or Matambwe."
+            },
+            {
+                "destination": "Maswa Game Reserve",
+                "directions": "Borders Serengeti; accessible via road from Mwanza or Shinyanga, or via light aircraft to Serengeti airstrips."
+            },
+            {
+                "destination": "Pande Game Reserve",
+                "directions": "Located within Dar es Salaam, accessible via Kilwa Road towards the outskirts of the city."
+            },
+            {
+                "destination": "Wami-Mbiki",
+                "directions": "Located between Morogoro and Pwani regions, accessible via the Morogoro-Dar highway."
+            }
         ],
         "faqs": [
-            { 
-                "question": "How do I get a hunting or tourism permit?", 
-                "answer": "Permits must be applied for through the MNRT (Ministry of Natural Resources and Tourism) portal. TAWA monitors compliance but individual permits are processed through the government's centralized system." 
+            {
+                "question": "How do I get a hunting or tourism permit?",
+                "answer": "Permits must be applied for through the MNRT (Ministry of Natural Resources and Tourism) portal. TAWA monitors compliance but individual permits are processed through the government's centralized system."
             },
             {
                 "question": "What are the entry fees?",
                 "answer": "Fees vary by reserve and nationality (Tanzanian, East African, or Foreign). Generally, they range from 10,000 TZS for locals to $20-50 USD for foreigners per day. Please contact the specific reserve office for current rates."
+            },
+            {
+                "question": "TAWA inasimamia nini hasa nchini Tanzania?",
+                "answer": "TAWA inasimamia hifadhi za wanyamapori zikiwemo Mapori ya Akiba (Game Reserves), Maeneo ya Usimamizi wa Wanyamapori (WMAs), na Maeneo Tengefu (Game Controlled Areas) nje ya Hifadhi za Taifa."
+            },
+            {
+                "question": "TAWA inamaanisha nini kwa kirefu?",
+                "answer": "TAWA ni kifupi cha Tanzania Wildlife Management Authority (Mamlaka ya Usimamizi wa Wanyamapori Tanzania)."
+            },
+            {
+                "question": "TAWA ilianzishwa lini rasmi?",
+                "answer": "TAWA ilianzishwa rasmi mwaka 2014 chini ya Utaratibu wa Kisheria wa Tangazo la Serikali (GN No. 135 ya mwaka 2014)."
+            },
+            {
+                "question": "Ni sheria gani iliyozaa au kusimamia uundaji wa TAWA?",
+                "answer": "TAWA ilianzishwa chini ya Sheria ya Kuhifadhi Wanyamapori Na. 5 ya Mwaka 2009 (Wildlife Conservation Act No. 5 of 2009) na Sheria ya Taasisi za Umma (Executive Agencies Act)."
+            },
+            {
+                "question": "Makao makuu ya TAWA yako wapi?",
+                "answer": "Makao Makuu ya TAWA yanapatikana Morogoro Mjini, Tanzania."
+            },
+            {
+                "question": "Nani ni Mkurugenzi Mkuu wa sasa wa TAWA?",
+                "answer": "Uongozi Mkuu wa TAWA unasimamiwa na Mkurugenzi Mkuu (Director General) aliyeteuliwa na Serikali ya Jamhuri ya Muungano wa Tanzania kupitia Wizara ya Maliasili na Utalii."
+            },
+            {
+                "question": "Kuna tofauti gani kati ya TAWA na TANAPA?",
+                "answer": "TANAPA inasimamia Hifadhi za Taifa (National Parks) ambazo ni maeneo ya ulinzi kamili wa utalii wa picha pekee, wakati TAWA inasimamia Mapori ya Akiba na Maeneo Tengefu yanayoruhusu utalii wa picha, uwindaji wa kitalii, na matumizi endelevu ya rasilimali."
+            },
+            {
+                "question": "Kuna tofauti gani kati ya TAWA na Ngorongoro (NCAA)?",
+                "answer": "NCAA inasimamia eneo la Hifadhi ya Ngorongoro lenye utaratibu wa kipekee wa matumizi mseto ya ardhi (binadamu, wanyama, na mifugo), wakati TAWA inasimamia mtandao mpana wa mapori ya akiba nchi nzima."
+            },
+            {
+                "question": "Kuna tofauti gani kati ya TAWA na TAWIRI?",
+                "answer": "TAWIRI ni Taasisi ya Utafiti wa Wanyamapori Tanzania inayojihusisha na tafiti za kisayansi, wakati TAWA ni mamlaka ya usimamizi, ulinzi, na uendeshaji wa hifadhi."
+            },
+            {
+                "question": "Je, TAWA iko chini ya wizara gani?",
+                "answer": "TAWA iko chini ya Wizara ya Maliasili na Utalii ya Tanzania."
+            },
+            {
+                "question": "Nini maono (vision) ya TAWA?",
+                "answer": "Maono ya TAWA ni kuwa taasisi kinara duniani katika uhifadhi endelevu wa wanyamapori na utunzaji wa mfumo wa ikolojia."
+            },
+            {
+                "question": "Nini dhima (mission) ya TAWA?",
+                "answer": "Dhima ya TAWA ni kuhifadhi na kukuza rasilimali za wanyamapori na maeneo tengefu kwa njia endelevu kwa manufaa ya kiuchumi na kijamii ya kizazi cha sasa na kijacho."
+            },
+            {
+                "question": "Malengo makuu ya TAWA ni yapi?",
+                "answer": "Kuzuia ujangili, kukuza utalii wa picha na uwindaji, kudhibiti migogoro ya binadamu na wanyamapori, na kuongeza pato la taifa kupitia rasilimali za wanyamapori."
+            },
+            {
+                "question": "TAWA inajihusisha na nini katika uhifadhi wa wanyamapori nje ya hifadhi za taifa?",
+                "answer": "Inasimamia maeneo yote ya ulinzi wa wanyamapori nje ya hifadhi za taifa, ikiwa ni pamoja na kutoa miongozo ya matumizi bora ya ardhi na kulinda shoroba (wildlife corridors)."
+            },
+            {
+                "question": "Je, TAWA inasimamia mapori ya akiba mangapi Tanzania?",
+                "answer": "TAWA inasimamia zaidi ya Mapori ya Akiba (Game Reserves) 25 na Maeneo Tengefu tele kote nchini."
+            },
+            {
+                "question": "Taja baadhi ya Mapori ya Akiba (Game Reserves) maarufu yaliyo chini ya TAWA.",
+                "answer": "Selous, Pande, Swagaswaga, Moyowosi, Kigosi, Ugalla, Maswa, Rungwa, Mkungunero, na Kijereshi."
+            },
+            {
+                "question": "Je, mapori ya akiba yanatofautianaje na hifadhi za taifa kisheria?",
+                "answer": "Mapori ya Akiba yanaruhusu utalii wa picha na uwindaji wa kitalii ulioidhinishwa, wakati Hifadhi za Taifa zinaruhusu utalii wa picha pekee."
+            },
+            {
+                "question": "Je, TAWA inasimamia wanyamapori wa porini pekee au hata wa kufugwa?",
+                "answer": "TAWA inasimamia wanyamapori wote wa asili na pia inatoa leseni/vibali vya kusimamia wanyamapori wanaofugwa kwenye vitalu binafsi (ranching/farming)."
+            },
+            {
+                "question": "Ninawezaje kuwasiliana na TAWA kupitia simu?",
+                "answer": "Unaweza kuwasiliana na Makao Makuu ya TAWA kupitia namba rasmi za simu zinazopatikana kwenye tovuti rasmi (tawa.go.tz)."
+            },
+            {
+                "question": "Ni barua pepe ipi rasmi ya kutuma malalamiko au maswali TAWA?",
+                "answer": "Barua pepe rasmi ni cc@tawa.go.tz au dg@tawa.go.tz."
+            },
+            {
+                "question": "Je, TAWA ina tovuti rasmi gani?",
+                "answer": "Tovuti rasmi ya TAWA ni https://tawa.go.tz."
+            },
+            {
+                "question": "Je, ofisi za TAWA za kanda (Zonal offices) zinapatikana wapi?",
+                "answer": "TAWA ina ofisi za kanda katika maeneo mbalimbali kama Kanda ya Kati, Kanda ya Kaskazini, Kanda ya Magharibi, Kanda ya Kusini na Kanda ya Ziwa."
+            },
+            {
+                "question": "Je, kuna kurasa gani za mitandao ya kijamii za TAWA?",
+                "answer": "TAWA inapatikana Instagram, X (Twitter), Facebook, na YouTube kupitia jina rasmi la @TawaTanzania."
+            },
+            {
+                "question": "TAWA inafanya kazi vipi na jamii zinazoishi pembezoni mwa hifadhi?",
+                "answer": "Kupitia maeneo ya WMA, TAWA inashiriki mapato, inatoa elimu ya uhifadhi, na kusaidia miradi ya maendeleo ya jamii (ujenzi wa shule, vituo vya afya)."
+            },
+            {
+                "question": "Mfuko wa Wanyamapori wa Taifa unahusishwaje na shughuli za TAWA?",
+                "answer": "Mfuko huu unatumika kufadhili miradi ya ulinzi wa wanyamapori, doria dhidi ya ujangili, na utafiti unaofanywa chini ya TAWA."
+            },
+            {
+                "question": "Je, TAWA inatoa taarifa za mwaka (annual reports) kwa umma?",
+                "answer": "Ndio, TAWA huchapisha taarifa za mwaka za utendaji na fedha kwenye tovuti yao rasmi."
+            },
+            {
+                "question": "Ninawezaje kupata taarifa za takwimu za wanyamapori kutoka TAWA?",
+                "answer": "Unaweza kutuma maombi rasmi ya Maandishi kwenda kwa Mkurugenzi Mkuu wa TAWA ukieleza dhumuni la uhitaji wa takwimu hizo."
+            },
+            {
+                "question": "Je, kuna bodi ya wakurugenzi inayosimamia TAWA?",
+                "answer": "Ndio, TAWA ina Bodi ya Ushauri ya Uendeshaji (Ministerial Advisory Board) inayotoa miongozo ya kisera."
+            },
+            {
+                "question": "Ni nani anayeteua viongozi wakuu wa TAWA?",
+                "answer": "Mkurugenzi Mkuu anateuliwa na Rais wa Jamhuri ya Muungano wa Tanzania, na wakurugenzi wa idara wanateuliwa na Wizara husika."
+            },
+            {
+                "question": "Je, TAWA inajitegemea kifedha au inafadhiliwa na serikali?",
+                "answer": "TAWA inakusanya mapato kupitia ada za utalii na uwindaji, lakini pia inapokea ruzuku na ufadhili wa Serikali."
+            },
+            {
+                "question": "Mikakati ya TAWA ya kulinda wanyamapori walio hatarini kutoweka ni ipi?",
+                "answer": "Kuongeza doria za kijeshi, kutumia teknolojia ya mifumo ya GPS/microchips, na kuimarisha ulinzi wa mazingira yao ya asili."
+            },
+            {
+                "question": "Je, TAWA inashirikiana na taasisi za kimataifa za uhifadhi?",
+                "answer": "Ndio, inashirikiana na taasisi kama WWF, CITES, Frankfurt Zoological Society (FZS), na IUCN."
+            },
+            {
+                "question": "Kuna miradi gani mikubwa ya uhifadhi inayosimamiwa na TAWA kwa sasa?",
+                "answer": "Miradi ya kurejesha shoroba za wanyama, uboreshaji wa miundombinu ya utalii kwenye Mapori ya Akiba, na mradi wa kudhibiti migogoro ya binadamu na wanyama."
+            },
+            {
+                "question": "Je, shughuli za TAWA zinasaidia vipi uchumi wa Tanzania?",
+                "answer": "Zinaleta fedha za kigeni kupitia utalii, zinatengeneza ajira, na kutoa kodi zinazochangia mfuko mkuu wa serikali."
+            },
+            {
+                "question": "Wajibu wa afisa wa wanyamapori wa TAWA ni upi?",
+                "answer": "Kulinda mipaka ya hifadhi, kuzuia ujangili, kuongozana na watalii, na kusimamia usalama wa rasilimali za taifa."
+            },
+            {
+                "question": "Je, raia wa kawaida wanawezaje kusaidia kazi za TAWA?",
+                "answer": "Kwa kutoa taarifa za majangili, kutovamia maeneo ya hifadhi, na kushiriki kikamilifu kwenye elimu ya uhifadhi."
+            },
+            {
+                "question": "Je, TAWA ina mfumo wa kutoa zawadi kwa watoa taarifa za siri za ujangili?",
+                "answer": "Ndio, TAWA ina utaratibu maalum wa kuwazawadia kwa siri raia wanaotoa taarifa zinazosaidia kukamata majangili au nyara."
+            },
+            {
+                "question": "Je, kuna machapisho au jarida lolote linalotolewa na TAWA?",
+                "answer": "Ndio, TAWA hutoa majarida ya habari (newsletters) na miongozo ya utalii mara kwa mara."
+            },
+            {
+                "question": "Jinsi gani naweza kutembelea makao makuu ya TAWA kwa ajili ya biashara rasmi?",
+                "answer": "Unaweza kufika ofisi za Makao Makuu Morogoro wakati wa saa za kazi (Jumatatu - Ijumaa, saa 2:00 asubuhi hadi saa 9:30 alasiri) ukiwa na kitambulisho rasmi."
+            },
+            {
+                "question": "Je, TAWA inatoa mafunzo yoyote ya uhifadhi kwa umma?",
+                "answer": "Ndio, hutoa mafunzo kupitia mikutano ya kijamii na kushirikiana na vyuo vya uhifadhi kama Pasiansi Wildlife Training Institute."
+            },
+            {
+                "question": "Ni hifadhi gani kubwa zaidi inayosimamiwa na TAWA?",
+                "answer": "Pori la Akiba la Selous (Selous Game Reserve) ndilo kubwa zaidi linalosimamiwa na TAWA."
+            },
+            {
+                "question": "Je, ninaweza kufanya mchezo wa kuangalia wanyama (Game Drive) kwenye hifadhi za TAWA?",
+                "answer": "Ndio, maeneo mengi ya TAWA yanaruhusu game drives za mchana na baadhi zinaruhusu za usiku chini ya kibali maalum."
+            },
+            {
+                "question": "Ni mapori gani ya akiba yanafaa zaidi kwa ajili ya kupiga picha za wanyamapori (Photographic Safaris)?",
+                "answer": "Selous, Pande, Kijereshi, na Maswa ni kati ya maeneo bora zaidi kwa utalii wa picha."
+            },
+            {
+                "question": "Je, matembezi ya miguu ya kuongozwa (Guided Walking Safaris) yanaruhusiwa TAWA?",
+                "answer": "Ndio, matembezi ya miguu yanaruhusiwa yakiongozwa na askari wa TAWA wenye silaha kwa ajili ya usalama."
+            },
+            {
+                "question": "Je, naweza kupiga kambi (Camping) ndani ya mapori ya akiba ya TAWA?",
+                "answer": "Ndio, huduma za Public na Special Campsites zinapatikana baada ya kulipia ada husika."
+            },
+            {
+                "question": "Kuna aina gani za makambi (Public na Private campsites) katika hifadhi za TAWA?",
+                "answer": "Kuna Public Campsites (zenye huduma za msingi kama vyoo na jikoni) na Special Campsites (maeneo ya asili kabisa yasiyo na majengo)."
+            },
+            {
+                "question": "Je, kuna nyumba za wageni au hoteli ndani ya hifadhi za TAWA?",
+                "answer": "Ndio, kuna ecolodges na tented camps binafsi zinazofanya kazi ndani ya maeneo ya TAWA."
+            },
+            {
+                "question": "Msimu mzuri zaidi wa kutembelea Selous / Nyerere National Park ni upande upi?",
+                "answer": "Msimu wa kiangazi kuanzia Juni hadi Oktoba ndio bora zaidi kwa kuona wanyama wengi kwa urahisi."
+            },
+            {
+                "question": "Je, Hifadhi ya Pande (Pande Game Reserve) inapatikana wapi na ina nini?",
+                "answer": "Pande iko Wilaya ya Kinondoni, Dar es Salaam. Inasifika kwa uoto wa misitu ya pwani, ndege wa kipekee, na wanyama wadogo."
+            },
+            {
+                "question": "Nawezaje kutembelea Kilombero Game Controlled Area?",
+                "answer": "Unaweza kutembelea kwa kuomba kibali kutoka TAWA au kupitia mawakala wa utalii waliosajiliwa."
+            },
+            {
+                "question": "Je, Swagaswaga Game Reserve inatoa huduma gani za kitalii?",
+                "answer": "Inatoa utalii wa picha, kuangalia wanyama, utafiti, na utalii wa mazingira (ecotourism)."
+            },
+            {
+                "question": "Je, Moyowosi na Malagarasi Game Reserves zinasifika kwa nini?",
+                "answer": "Zinasifika kwa maeneo mevu (wetlands), uvuvi wa michezo, na ndege adimu kama Shoebill Stork."
+            },
+            {
+                "question": "Je, Ugalla Game Reserve inafaa kwa watalii wa aina gani?",
+                "answer": "Inafaa kwa watalii wanaopenda maeneo yasiyo na msongamano, uwindaji wa kitalii, na kuangalia wanyama wakubwa."
+            },
+            {
+                "question": "Je, Rungwa Game Reserve iko wapi na ina wanyama gani?",
+                "answer": "Iko katikati ya Tanzania (Singida/Mbeya/Tabora border). Ina makundi makubwa ya simba, chui, na sahe."
+            },
+            {
+                "question": "Je, Kigosi Game Reserve inaruhusu utalii wa picha?",
+                "answer": "Ndio, utalii wa picha na utafiti unaruhusiwa."
+            },
+            {
+                "question": "Je, inawezekana kufanya safari ya mashua (Boat Safari) kwenye mito ya hifadhi za TAWA?",
+                "answer": "Ndio, mfano katika Mto Rufiji ndani ya Selous Game Reserve."
+            },
+            {
+                "question": "Ni wanyama gani wakubwa (Big Five) ninaoweza kuwaona kwenye maeneo ya TAWA?",
+                "answer": "Simba, Chui, Tembo, na Nyati wanapatikana kwa wingi. Kifaru anapatikana kwenye maeneo maalum yaliyohifadhiwa."
+            },
+            {
+                "question": "Je, kuna ndege wapekee wa kuangalia (Bird watching) kwenye mapori ya TAWA?",
+                "answer": "Ndio, mapori ya TAWA yana mamia ya spishi za ndege wa asili na wa kuhama."
+            },
+            {
+                "question": "Je, ninaweza kukodisha gari la safari kutoka TAWA moja kwa moja?",
+                "answer": "TAWA haikodishi magari ya kibinafsi; unapaswa kukodisha kupitia kampuni za utalii (Tour Operators)."
+            },
+            {
+                "question": "Je, waongozaji watalii (Tour Guides) wa TAWA wanapatikana kwenye kila hifadhi?",
+                "answer": "Ndio, askari/waongoza utalii wa TAWA wanapatikana katika milango yote ya kuingilia hifadhi."
+            },
+            {
+                "question": "Ni marufuku kufanya nini ukiwa ndani ya Pori la Akiba la TAWA?",
+                "answer": "Ni marufuku kutupa taka, kutoka nje ya gari maeneo yasiyoruhusiwa, kupiga kelele, kuwasha moto kiholela, na kuleta wanyama wa nyumbani."
+            },
+            {
+                "question": "Je, kuendesha gari usiku (Night Game Drive) kunaruhusiwa kwenye hifadhi za TAWA?",
+                "answer": "Kunaruhusiwa kwa kibali maalum na chini ya usimamizi wa afisa wa TAWA."
+            },
+            {
+                "question": "Je, kuna vizuizi vya mavazi wakati wa kutembelea mapori ya TAWA?",
+                "answer": "Inashauriwa kuvaa nguo zenye rangi za asili (khaki, kijani, kahawia) na kuepuka rangi za kung'aa sana."
+            },
+            {
+                "question": "Watoto wanaruhusiwa kutembelea hifadhi za TAWA?",
+                "answer": "Ndio, watoto wa umri wote wanaruhusiwa chini ya usimamizi wa wazazi au walezi."
+            },
+            {
+                "question": "Je, watalii wa ndani (Citizen/Resident) wanapata punguzo la bei za kutembelea?",
+                "answer": "Ndio, raia wa Tanzania na Watanzania wa Afrika Mashariki wanalipia ada za chini sana ukilinganishwa na wageni wa kimataifa."
+            },
+            {
+                "question": "Jinsi gani naweza kupata ramani (map) ya hifadhi za TAWA?",
+                "answer": "Ramani zinapatikana katika milango ya kuingilia hifadhi au kupitia tovuti rasmi ya TAWA."
+            },
+            {
+                "question": "Je, ninaweza kuingiza kipenzi changu (k.mf. mbwa) kwenye hifadhi za TAWA?",
+                "answer": "HAPANA. Wanyama wa nyumbani hawaruhusiwi kabisa kuingia hifadhini kuzuia maambukizi ya magonjwa."
+            },
+            {
+                "question": "Je, kuna mtandao wa simu au intaneti ndani ya hifadhi za TAWA?",
+                "answer": "Maeneo mengi ya ndani hayana mtandao imara, lakini langoni na kwenye makambi/lodges huduma hupatikana."
+            },
+            {
+                "question": "Hali ya hewa ikoje katika hifadhi za TAWA kwa ujumla?",
+                "answer": "Hali ya hewa ni ya kitropiki; joto linakuwepo kipindi cha kiangazi na mvua kati ya Novemba na Mei."
+            },
+            {
+                "question": "Ni vifaa gani muhimu vya kubeba ninapokwenda kutembelea pori la akiba?",
+                "answer": "Darubini (binoculars), kamera, nguo nyepesi, mafuta ya kujikinga na mbu, miwani ya jua, na kofia."
+            },
+            {
+                "question": "Je, kuna huduma za kwanza (First Aid) zinapatikana kwa dharura porini?",
+                "answer": "Ndio, vituo vyote vya mageti na makambi vina huduma za kwanza na mifumo ya mawasiliano ya dharura."
+            },
+            {
+                "question": "Je, ninaweza kufanya harusi au sherehe maalum ndani ya hifadhi za TAWA?",
+                "answer": "Ndio, inawezekana kwa kuomba kibali maalum na kulipia ada za matumizi ya eneo."
+            },
+            {
+                "question": "Je, kuna maeneo maalum ya kupumzikia (Picnic sites) ndani ya hifadhi?",
+                "answer": "Ndio, kuna picnic sites zilizotengwa salama kwa ajili ya chakula cha mchana."
+            },
+            {
+                "question": "Ni lini hifadhi zinafungwa au kuwa ngumu kupitika kutokana na mvua?",
+                "answer": "Mwezi Machi hadi Mei wakati wa mvua kubwa baadhi ya barabara za ndani hazipitiki kwa urahisi."
+            },
+            {
+                "question": "Je, ninahitaji kuwa na mlinzi mwenye silaha wakati wa matembezi ya miguu?",
+                "answer": "Ndio, ni lazima na hauruhusiwi kutembea kwa miguu bila askari wa TAWA mwenye silaha."
+            },
+            {
+                "question": "Je, ni salama kupiga kambi porini bila uzio?",
+                "answer": "Ni salama iwapo unafuata maelekezo yote ya usalama yanayotolewa na askari/mwongoza utalii."
+            },
+            {
+                "question": "Nawezaje kupata mwongozo rasmi wa hifadhi (tourist guidebook) za TAWA?",
+                "answer": "Unaweza kuupakua kwenye tovuti ya TAWA au kuununua kwenye milango ya kuingilia hifadhini."
+            },
+            {
+                "question": "Je, kuna kampuni binafsi za kitalii zinazoshirikiana na TAWA?",
+                "answer": "Ndio, mawakala na makampuni yote yaliyosajiliwa ya utalii yanafanya kazi kwa karibu na TAWA."
+            },
+            {
+                "question": "Je, naweza kupiga picha za ndege wasio wa kawaida bila kibali maalum?",
+                "answer": "Kwa picha za kawaida za utalii ndio, lakini kwa biashara au utafiti unahitaji kibali cha filming/research."
+            },
+            {
+                "question": "Je, kuna vituo vya taarifa za watalii (Visitor Information Centers) karibu na hifadhi?",
+                "answer": "Ndio, vituo viko katika lango kuu la kila Pori la Akiba."
+            },
+            {
+                "question": "Utalii wa uwindaji (Tourist Hunting) unasimamiwaje na TAWA?",
+                "answer": "Unasimamiwa kupitia mfumo wa utoaji wa vitalu vya uwindaji (hunting blocks) na leseni maalum kwa kufuata sheria na kiasi cha wanyama walioidhinishwa (quotas)."
+            },
+            {
+                "question": "Msimu wa uwindaji wa kitalii huanza lini na kuisha lini Tanzania?",
+                "answer": "Msimu rasmi wa uwindaji wa kitalii huanza Julai 1 na kuisha Desemba 31 ya kila mwaka."
+            },
+            {
+                "question": "Kampuni za uwindaji zinapataje vitalu vya uwindaji (Hunting Blocks) kutoka TAWA?",
+                "answer": "Zinatolewa kupitia mfumo wa mnada wa kielektroniki (e-auction) unaotangazwa na TAWA."
+            },
+            {
+                "question": "Mnada wa vitalu vya uwindaji unaendeshwaje na TAWA?",
+                "answer": "Unafanyika kwa njia ya mtandao ambapo makampuni yaliyokidhi vigezo yanashindanishwa kwa kutoa zabuni."
+            },
+            {
+                "question": "Ni nani anayeruhusiwa kuomba leseni ya uwindaji wa kitalii?",
+                "answer": "Kampuni za uwindaji zilizosajiliwa kisheria nchini Tanzania na zilizokidhi vigezo vya TAWA."
+            },
+            {
+                "question": "Kuna tofauti gani kati ya uwindaji wa kitalii (Tourist Hunting) na uwindaji wa raia (Resident Hunting)?",
+                "answer": "Uwindaji wa kitalii unafanywa na wageni kupitia kampuni kwa ada za fedha za kigeni, wakati uwindaji wa raia unafanywa na raia wa Tanzania kwa ajili ya kitoweo kwa kibali maalum na viwango vya ndani."
+            },
+            {
+                "question": "Raia wa kawaida anawezaje kupata kibali cha uwindaji wa raia (Resident Hunting)?",
+                "answer": "Kwa kuwasilisha maombi kwenye ofisi za TAWA za wilaya/kanda wakati msimu wa uwindaji wa raia unapofunguliwa."
+            },
+            {
+                "question": "Ni wanyama gani wanaoruhusiwa kuwindwa chini ya leseni ya raia?",
+                "answer": "Wanyama wadogo na wa kati kama swala, pundamilia, na nyumbu kulingana na quota ya eneo husika."
+            },
+            {
+                "question": "Ni wanyama gani ambao ni marufuku kabisa kuwindwa (Protected Species)?",
+                "answer": "Wanyama waliolindwa kikamilifu kama vile Vifaru, Medaye, Twiga, na wengine waliopo kwenye hatari ya kutoweka."
+            },
+            {
+                "question": "Ada za upigaji risasi (Trophy Fees) zinalipwaje kwa TAWA?",
+                "answer": "Zinalipwa kupitia mfumo wa malipo wa Serikali (Control Number) kabla au baada ya mnyama kuwindwa kulingana na kanuni."
+            },
+            {
+                "question": "Je, uvuvi wa michezo (Sport Fishing) unaruhusiwa katika maeneo ya TAWA?",
+                "answer": "Ndio, unaruhusiwa kwenye maeneo maalum ya maji (mito na maziwa) ndani ya mapori ya akiba."
+            },
+            {
+                "question": "Ninahitaji kibali gani ili kufanya uvuvi wa michezo kwenye mito au maziwa ya TAWA?",
+                "answer": "Unahitaji Leseni ya Uvuvi wa Michezo (Sport Fishing Permit) inayotolewa na TAWA."
+            },
+            {
+                "question": "Je, ufyatuaji wa ndege wa kuwinda (Bird Shooting) unaruhusiwa?",
+                "answer": "Ndio, unaruhusiwa kwa msimu maalum na kulingana na idadi ya ndege iliyoruhusiwa kwenye leseni."
+            },
+            {
+                "question": "Silaha za moto zinazotumika kwenye uwindaji zinatakiwa kuwa na usajili gani?",
+                "answer": "Lazima ziwe zimesajiliwa kisheria na Jeshi la Polisi Tanzania na kupewa kibali cha kuingizwa hifadhini na TAWA."
+            },
+            {
+                "question": "Kanuni na sheria za usalama wakati wa uwindaji ni zipi?",
+                "answer": "Ni marufuku kuwinda usiku, kuwinda ukiwa ndani ya gari linalotembea, au kuwinda wanyama makinda/wajawazito."
+            },
+            {
+                "question": "Je, nyara za wanyamapori zinasafirishwaje baada ya uwindaji?",
+                "answer": "Zinasafirishwa zikiwa na nyaraka halali za Umiliki na Kibali cha Kusafirishia (Trophy Export Permit)."
+            },
+            {
+                "question": "Je, TAWA inaweka kikomo (Quotas) cha idadi ya wanyama wa kuwindwa kwa mwaka?",
+                "answer": "Ndio, takwimu za kisayansi kutoka TAWIRI zinatumika kuweka kiwango salama cha wanyama wanaoweza kuwindwa (quota)."
+            },
+            {
+                "question": "Je, watalii wa uwindaji wanatakiwa kuongozwa na Professional Hunters (PHs) waliothibitishwa?",
+                "answer": "Ndio, ni sheria kuwa na PH aliyesajiliwa na TAWA wakati wote wa safari ya uwindaji."
+            },
+            {
+                "question": "Adhabu kwa kampuni ya uwindaji inayokiuka sheria za TAWA ni ipi?",
+                "answer": "Faini kubwa, kufutwa kwa leseni, au kunyang'anywa kitalu cha uwindaji."
+            },
+            {
+                "question": "Je, kuna ushirikishwaji wa jamii katika mapato ya uwindaji (WMA revenue sharing)?",
+                "answer": "Ndio, asilimia kubwa ya mapato ya uwindaji kwenye WMA inarudi kwa vijiji husika kwa ajili ya maendeleo."
+            },
+            {
+                "question": "Viwango vya viingilio (Entry Fees) katika hifadhi za TAWA ni kiasi gani kwa wageni kutoka nje?",
+                "answer": "Ada hutofautiana kulingana na hifadhi, kuanzia USD 20 hadi USD 50 kwa mtu/siku (bila kodi)."
+            },
+            {
+                "question": "Viwango vya viingilio vya hifadhi za TAWA ni kiasi gani kwa raia wa Tanzania?",
+                "answer": "Kwa raia wa Tanzania ada ni kuanzia TZS 5,000 hadi TZS 10,000 kwa mtu/siku kulingana na hifadhi."
+            },
+            {
+                "question": "Je, kuna ada za magari zinazotozwa unapoingiza gari kwenye hifadhi ya TAWA?",
+                "answer": "Ndio, ada inategemea uzito wa gari (tare weight), kuanzia TZS 20,000 kwa magari madogo ya ndani au zaidi kwa magari ya wageni."
+            },
+            {
+                "question": "Ada ya kulala kambini (Camping fees) kwa usiku mmoja ni kiasi gani?",
+                "answer": "Public Camping ni takriban USD 30 (wageni) au TZS 10,000 (raia). Special campsite ada yake ni ya juu zaidi."
+            },
+            {
+                "question": "Nawezaje kupata kibali cha kufanya filamu au picha za kibiashara ndani ya hifadhi za TAWA?",
+                "answer": "Kwa kuwasilisha ombi rasmi la Kibali cha Filamu (Filming Permit) Makao Makuu ya TAWA au kupitia mfumo wa mtandao."
+            },
+            {
+                "question": "Gharama ya kibali cha kufanya filamu au video ya muziki ni kiasi gani?",
+                "answer": "Gharama inategemea siku na aina ya utayarishaji (huanzia USD 300+ kwa siku kulingana na kanuni za Filming)."
+            },
+            {
+                "question": "Je, ninaweza kulipia ada za TAWA kwa njia ya mtandao au kadi ya benki?",
+                "answer": "Ndio, malipo yote yanafanywa kupitia mfumo wa Serikali wa GePG kwa kutumia Namba ya Kumbukumbu ya Malipo (Control Number)."
+            },
+            {
+                "question": "Je, kuna akaunti maalumu za benki za TAWA za kufanya malipo?",
+                "answer": "Malipo hufanywa benki au kwa simu kupitia Control Number pekee."
+            },
+            {
+                "question": "Nawezaje kupata kibali cha kufanya utafiti wa kisayansi (Research Permit) kwenye maeneo ya TAWA?",
+                "answer": "Lazima kwanza upate kibali cha COSTECH na TAWIRI, kisha uwasilishe TAWA kwa ajili ya kibali cha kuingia hifadhini."
+            },
+            {
+                "question": "Masharti ya mtafiti anayetaka kufanya utafiti ndani ya mapori ya akiba ni yapi?",
+                "answer": "Kuwasilisha ripoti ya utafiti, kufuata sheria za hifadhi, na kutovuruga mfumo wa ikolojia."
+            },
+            {
+                "question": "Taratibu za kupata kibali cha ufugaji wa wanyamapori (Wildlife Farming/Ranching) zikoje?",
+                "answer": "Unawasilisha mchanganuo wa mradi (Business Plan), ukaguzi wa eneo unafanywa na TAWA, na kisha unapewa leseni ya ufugaji."
+            },
+            {
+                "question": "Je, naweza kumiliki bustani ya wanyama (Zoo au Sanctuary) binafsi chini ya usimamizi wa TAWA?",
+                "answer": "Ndio, mtu binafsi au taasisi inaweza kumiliki Zoo baada ya kukidhi vigezo vya usalama na ustawi wa wanyama na kupata leseni ya TAWA."
+            },
+            {
+                "question": "Ni nyaraka gani zinahitajika ili kusajili kituo cha kufugia wanyamapori?",
+                "answer": "Hati ya kiwanja/ardhi, Ripoti ya Tathmini ya Athari kwa Mazingira (NEMC/EIA), na maombi rasmi ya leseni ya TAWA."
+            },
+            {
+                "question": "Je, ninahitaji kibali cha TAWA kusafirisha mifupa au bidhaa za wanyama kwa ajili ya mapambo?",
+                "answer": "NDIO. Ni kosa kisheria kusafirisha au kumiliki nyara yoyote bila Trophy Certificate / Permit kutoka TAWA."
+            },
+            {
+                "question": "Taratibu za kulipa fidia au madai ya mali zilizoharibiwa na wanyamapori zikoje?",
+                "answer": "Serikali kupitia TAWA inatoa kifuta jasho/kifuta machozi (Consolation payment) baada ya tathmini kufanywa na Afisa Wanyamapori wa Wilaya."
+            },
+            {
+                "question": "Je, mwananchi hulipwa fidia iwapo amejeruhiwa au kuuawa na mnyama mkali?",
+                "answer": "Ndio, kiasi cha kifuta machozi kimetengwa kisheria kwa ajili ya majeruhi au familia ya marehemu kulingana na Kanuni za Wanyamapori za mwaka 2011 na marekebisho yake."
+            },
+            {
+                "question": "Jinsi gani naweza kufanya ombi la kibali biashara ya mazao ya wanyamapori (Wildlife Products Dealer)?",
+                "answer": "Maombi hufanywa Makao Makuu ya TAWA baada ya ukaguzi wa eneo la biashara na kulipia ada ya leseni ya kila mwaka."
+            },
+            {
+                "question": "Je, kuna vibali maalum vya kukusanya asali au malighafi za misitu ndani ya mapori ya akiba?",
+                "answer": "Ndio, matumizi yote ya rasilimali ndani ya pori la akiba yanahitaji Kibali Maalum (Special Permit) kutoka TAWA."
+            },
+            {
+                "question": "Je, malipo yote ya TAWA yanatoa risiti rasmi ya kielektroniki (EFD)?",
+                "answer": "Ndio, malipo yote yaliyofanywa kwa Control Number yanatoa risiti rasmi ya Serikali."
+            },
+            {
+                "question": "Sera ya kurejesha pesa (Refund policy) ikoje iwapo nimeghairi safari yangu baada ya kulipia ada za TAWA?",
+                "answer": "Marejesho yanafuata kanuni za fedha za Serikali kupitia maombi rasmi yaliyoambatana na ushahidi wa malipo na sababu za kughairi."
+            },
+            {
+                "question": "Nifanye nini endapo tembo au wanyamapori wakali wamevutia mashamba yangu?",
+                "answer": "Toa taarifa mara moja kwa Afisa Wanyamapori wa Wilaya/Kijiji au piga namba ya dharura ya TAWA badala ya kuchukua sheria mkononi."
+            },
+            {
+                "question": "Namba ya dharura ya TAWA ya kupigia endapo mnyama mkali ametokea kijijini ni ipi?",
+                "answer": "Unapaswa kuwasiliana na Kitengo cha Kudhibiti Wanyamapori Wakali (PAC) cha kanda husika au ofisi ya Mkurugenzi wa Halmashauri ya Wilaya."
+            },
+            {
+                "question": "TAWA inachukua hatua gani ya haraka pindi inapopokea taarifa ya wanyamapori waharibifu?",
+                "answer": "TAWA hutuma kikosi cha askari wa PAC eneo la tukio kuwafukuza wanyama hao kwa kutumia mabomu ya moshi, risasi za angani, au kuwahamisha."
+            },
+            {
+                "question": "Je, wananchi wanaruhusiwa kuwaua wanyamapori wakali wanaoingia kwenye makazi yao?",
+                "answer": "HAPANA. Ni marufuku kuua wanyamapori kisheria. Ni askari walioidhinishwa pekee wanaoweza kumua mnyama ikiwa kuna hatari ya moja kwa moja kwa maisha ya insoni (Defense of life)."
+            },
+            {
+                "question": "Kikosi cha kudhibiti wanyamapori wakali (PAC unit) cha TAWA kinafanya kazi vipi?",
+                "answer": "Kinafanya kazi saa 24 kwa kuweka vituo vya dharura (outposts) maeneo yenye migogoro mikubwa kati ya binadamu na wanyama."
+            },
+            {
+                "question": "Je, ni wanyama gani wanaohesabiwa kuwa ni wanyamapori wakali na waharibifu zaidi Tanzania?",
+                "answer": "Tembo, Mamba, Simba, Kiboko, na Chui."
+            },
+            {
+                "question": "TAWA inachukua hatua gani kukabiliana na ujangili wa tembo na vifaru?",
+                "answer": "Matumizi ya doria za anga, mbwa wa ufuatiliaji (K9), kamera za siri, na ushirikiano wa kiintelijensia na vyombo vingine vya ulinzi."
+            },
+            {
+                "question": "Nawezaje kutoa taarifa ya siri kuhusu ujangili au biashara haramu ya nyara bila jina langu kujulikana?",
+                "answer": "Unaweza kutoa taarifa kupitia barua pepe ya siri, simu za mkononi za makao makuu au vituo vya Polisi. Ulinzi wa mtoa taarifa umehakikishwa 100%."
+            },
+            {
+                "question": "Adhabu ya kisheria kwa mtu anayekutwa na nyara za serikali (k.mf. meno ya tembo) bila kibali ni ipi?",
+                "answer": "Ni kosa la Uhujumu Uchumi linaloweza kupelekea kifungo cha miaka 20 hadi kifungo cha maisha jela bila faini."
+            },
+            {
+                "question": "Je, kuna sheria kali zinazotoza kifungo cha maisha kwa majangili sugu nchini Tanzania?",
+                "answer": "Ndio, Sheria ya Uhujumu Uchumi na Makosa ya Panga (Economic and Organised Crimes Act) inatoa adhabu kali sana."
+            },
+            {
+                "question": "TAWA inashirikiana vipi na jeshi la polisi au vyombo vya ulinzi kupambana na uhalifu wa wanyamapori?",
+                "answer": "Kupitia Kikosi Kazi cha Pamoja cha Ulinzi wa Maliasili (National Inter-Agency Task Force) kinachoshirikisha Polisi, Uhamiaji, na Magereza."
+            },
+            {
+                "question": "Je, wananchi wa vijijini wanaelimishwaje kuhusu namna ya kujikinga na wanyamapori wakali?",
+                "answer": "Kupitia mikutano ya vijiji, vipindi vya redio, na elimu ya mbinu mbadala kama vile matumizi ya pilipili duni na uzio wa nyuki."
+            },
+            {
+                "question": "Ni mbinu gani za kiasili au kisasa zinazopendekezwa kufukuza tembo bila kuwadhuru?",
+                "answer": "Matumizi ya uzio wa mafuta ya injini yaliyochanganywa na pilipili kichaa (chilli fences), ulipuzi wa mabomu ya moshi wa pilipili, na uzio wa mizinga ya nyuki."
+            },
+            {
+                "question": "Je, TAWA inajenga uzio au mifumo ya kuzuia wanyamapori kutoka nje ya hifadhi?",
+                "answer": "Ndio, katika maeneo korofi TAWA inajenga Solar Electric Fences (Uzio wa Umeme wa Jua) ili kuzuia wanyama kuingia mitaani/mashambani."
+            },
+            {
+                "question": "Nini kifanyike kama mamba au kiboko amemuua au kumjeruhi mtu mtoni au ziwani?",
+                "answer": "Taarifa inapelekwa TAWA mara moja ambapo utaratibu wa kumvua/kumuua mnyama huyo hatari (Problem Animal Control action) huchukuliwa."
+            },
+            {
+                "question": "Je, kuna mfuko wa maafa au usaidizi kwa waathirika wa mashambulizi ya wanyamapori?",
+                "answer": "Ndio, malipo ya Kifuta Jasho/Machozi yanaratibiwa na Serikali kupitia TAWA kwa mujibu wa kanuni zilizowekwa."
+            },
+            {
+                "question": "Taratibu za kuripoti tukio la wanyamapori kuharibu mazao kwa afisa wa wanyamapori wa wilaya zikoje?",
+                "answer": "Mwananchi anaripoti kwa Serikali ya Kijiji -> Afisa Kilimo/Wanyamapori anafanya tathmini -> Ripoti inawasilishwa TAWA kwa ajili ya mchakato wa malipo."
+            },
+            {
+                "question": "Je, TAWA inaendesha doria za mara kwa mara ndani ya mapori ya akiba na maeneo ya wazi?",
+                "answer": "Ndio, doria za miguu, magari, na anga zinafanyika saa 24 nchi nzima."
+            },
+            {
+                "question": "Je, Mbwa wa doria (K9 units) wanatumika na TAWA kufuatilia majangili?",
+                "answer": "Ndio, TAWA ina mbwa maalum waliofunzwa kunusa meno ya tembo, ngozi, na kufuatilia nyayo za majangili porini."
+            },
+            {
+                "question": "Je, teknolojia ya kisasa (k.mf. ndege zisizo na rubani na rada) inatumika kulinda hifadhi za TAWA?",
+                "answer": "Ndio, TAWA inatumia Drones, kamera za joto (thermal cameras), na mfumo wa SMART kwa ajili ya ulinzi."
             }
         ],
-    "services": [
+        "services": [
             {
                 "name": "Consumptive Wildlife Use",
                 "detail": "Management of tourist hunting and community-based wildlife utilization through sustainable off-take levels."
@@ -90,6 +859,471 @@
         "publications": {
             "types": "Annual reports, Conservation journals, Wildlife census data, and Tourism brochures.",
             "location": "Available in the 'Downloads' section of the TAWA website."
+        },
+        "other_organizations": {
+            "title": "Tofauti kati ya TAWA na Taasisi Nyingine za Hifadhi (TANAPA, NCAA, TFS, TAWIRI)",
+            "tawa": "TAWA (Tanzania Wildlife Management Authority / Mamlaka ya Usimamizi wa Wanyamapori Tanzania): Inasimamia Mapori ya Akiba (Game Reserves), Maeneo Tengefu (Game Controlled Areas), Maeneo ya Usimamizi wa Wanyamapori na Jamii (WMAs), shoroba za wanyamapori, bustani za wanyamapori binafsi (private zoos), uwindaji wa kitalii, na safari za picha katika mapori ya akiba.",
+            "tanapa": "TANAPA (Tanzania National Parks / Hifadhi za Taifa Tanzania): Inasimamia Hifadhi za Taifa (National Parks) kama Serengeti, Kilimanjaro, Ruaha, Mikumi, Nyerere National Park, Tarangire, na Lake Manyara. Hifadhi za Taifa zinalenga utalii usio wa uwindaji (non-consumptive tourism).",
+            "ncaa": "NCAA (Ngorongoro Conservation Area Authority / Mamlaka ya Hifadhi ya Ngorongoro): Inasimamia Eneo la Hifadhi la Ngorongoro, ambalo ni eneo la pekee linaloruhusu matumizi mseto ya ardhi (wamasai, mifugo, na wanyamapori).",
+            "tfs": "TFS (Tanzania Forest Services Agency / Wakala wa Huduma za Misitu Tanzania): Inasimamia Hifadhi za Misitu ya Taifa (National Forest Reserves) na hifadhi za nyuki.",
+            "tawiri": "TAWIRI (Tanzania Wildlife Research Institute / Taasisi ya Utafiti wa Wanyamapori Tanzania): Inafanya utafiti wa kisayansi na sensa za wanyamapori nchini."
         }
+    },
+    "wildlife_species": [
+        {
+            "id": "simba",
+            "name_en": "Lion",
+            "name_sw": "Simba",
+            "scientific": "Panthera leo",
+            "category": "Big Five",
+            "description_en": "The African lion is the largest predator in Africa and the second largest cat in the world. Males are distinguished by their iconic manes. Lions are social cats that live in groups called prides. They are apex predators hunting large prey like zebras, wildebeest, and buffalo.",
+            "description_sw": "Simba wa Afrika ni mwindaji mkubwa zaidi barani Afrika na paka wa pili kwa ukubwa duniani. Madume wanatambulika kwa manyoya yao mazuri kichwani (mane). Simba ni paka wa kijamii wanaoishi katika makundi yanayoitwa pride. Ni wawindaji wakuu wanaowinda wanyama wakubwa kama pundamilia, nyumbu, na nyati.",
+            "habitat": "Savanna, nyika za nyasi, na misitu ya wazi",
+            "conservation_status": "Vulnerable (Hatarini)",
+            "reserves": [
+                "Selous Game Reserve",
+                "Maswa Game Reserve",
+                "Moyowosi Game Reserve",
+                "Rungwa Game Reserve",
+                "Kizigo Game Reserve"
+            ]
+        },
+        {
+            "id": "tembo",
+            "name_en": "African Elephant",
+            "name_sw": "Tembo / Ndovu",
+            "scientific": "Loxodonta africana",
+            "category": "Big Five",
+            "description_en": "The African elephant is the largest land animal on Earth. Adults can weigh up to 6,000 kg and stand 3-4 meters tall. They are highly intelligent, social animals with complex family structures led by matriarchs. Elephants have excellent memory and use their trunks for breathing, drinking, feeding, and communication.",
+            "description_sw": "Tembo wa Afrika ni mnyama mkubwa zaidi duniani anayeishi nchi kavu. Watu wazima wanaweza kufikia uzito wa kilo 6,000 na urefu wa mita 3-4. Ni wanyama wenye akili sana, wa kijamii wenye muundo tata wa familia unaoongozwa na mama mkubwa (matriarch). Tembo wana kumbukumbu nzuri sana na wanatumia mikonga yao kwa kupumua, kunywa, kula, na kuwasiliana.",
+            "habitat": "Savanna, misitu, mabwawa, na kando ya mito",
+            "conservation_status": "Endangered (Hatarini Kutoweka)",
+            "reserves": [
+                "Selous Game Reserve",
+                "Moyowosi Game Reserve",
+                "Rungwa Game Reserve",
+                "Ugalla Game Reserve",
+                "Maswa Game Reserve"
+            ]
+        },
+        {
+            "id": "nyati",
+            "name_en": "African Buffalo",
+            "name_sw": "Nyati / Mbogo",
+            "scientific": "Syncerus caffer",
+            "category": "Big Five",
+            "description_en": "The African buffalo, also known as Cape buffalo, is one of the most dangerous animals in Africa. They are large, powerful bovines that live in herds of hundreds. Males have thick, curved horns that form a continuous shield across the top of the head called a 'boss'. They are known for their unpredictable temperament and collective defense behavior.",
+            "description_sw": "Nyati wa Afrika, pia anajulikana kama mbogo, ni moja ya wanyama hatari zaidi barani Afrika. Ni ng'ombe wakubwa, wenye nguvu wanaoishi katika makundi ya mamia. Madume wana pembe nzito, zilizopinda ambazo zinaunda ngao ya kudumu juu ya kichwa inayoitwa 'boss'. Wanajulikana kwa tabia yao isiyotabirika na ulinzi wao wa pamoja.",
+            "habitat": "Savanna, misitu ya mvua, na maeneo yenye maji",
+            "conservation_status": "Near Threatened (Karibu Hatarini)",
+            "reserves": [
+                "Selous Game Reserve",
+                "Maswa Game Reserve",
+                "Moyowosi Game Reserve",
+                "Rungwa Game Reserve",
+                "Grumeti Game Reserve",
+                "Kizigo Game Reserve"
+            ]
+        },
+        {
+            "id": "chui",
+            "name_en": "Leopard",
+            "name_sw": "Chui",
+            "scientific": "Panthera pardus",
+            "category": "Big Five",
+            "description_en": "The leopard is the most elusive of Africa's big cats. Known for their beautiful rosette-patterned coat, they are solitary, nocturnal hunters with incredible strength — capable of carrying prey heavier than themselves up into trees. Leopards are highly adaptable and can thrive in diverse habitats from forests to mountains.",
+            "description_sw": "Chui ni paka mkubwa anayejificha zaidi kati ya paka wakubwa wa Afrika. Wanajulikana kwa ngozi yao nzuri yenye madoa ya rosette, ni wawindaji wa peke yao, wa usiku wenye nguvu za ajabu — wanaweza kubeba mawindo mazito kuliko wao wenyewe juu ya miti. Chui wanaweza kuishi katika makazi mbalimbali kutoka misitu hadi milima.",
+            "habitat": "Misitu, milima, savanna, na maeneo ya mwambao",
+            "conservation_status": "Vulnerable (Hatarini)",
+            "reserves": [
+                "Selous Game Reserve",
+                "Maswa Game Reserve",
+                "Rungwa Game Reserve",
+                "Pande Game Reserve",
+                "Moyowosi Game Reserve"
+            ]
+        },
+        {
+            "id": "kifaru",
+            "name_en": "Black Rhinoceros",
+            "name_sw": "Kifaru",
+            "scientific": "Diceros bicornis",
+            "category": "Big Five",
+            "description_en": "The black rhinoceros is a critically endangered species in Africa. Despite its name, it is actually grey. They have two horns made of keratin, with the front horn being longer. Black rhinos are solitary browsers with a hooked upper lip adapted for grasping branches and leaves. They are more aggressive and less social than white rhinos.",
+            "description_sw": "Kifaru mweusi ni aina ya wanyama iliyo hatarini sana kutoweka barani Afrika. Licha ya jina lake, rangi yake ni kijivu. Wana pembe mbili zilizoundwa kwa keratini, pembe ya mbele ikiwa ndefu zaidi. Kifaru mweusi ni mnyama anayeishi peke yake, anayekula matawi na majani akitumia mdomo wake uliopinda. Ni mkali zaidi na si wa kijamii kama kifaru mweupe.",
+            "habitat": "Misitu minene, vichaka, na savanna",
+            "conservation_status": "Critically Endangered (Hatarini Sana Kutoweka)",
+            "reserves": [
+                "Selous Game Reserve"
+            ]
+        },
+        {
+            "id": "twiga",
+            "name_en": "Giraffe",
+            "name_sw": "Twiga",
+            "scientific": "Giraffa camelopardalis",
+            "category": "Mamalia Wakubwa",
+            "description_en": "The giraffe is the tallest living animal on Earth, reaching heights of up to 5.5 meters. They have long necks with the same number of vertebrae as humans (seven), distinctive spotted coat patterns unique to each individual, and long purple-blue tongues (up to 50 cm) used for grasping leaves from tall acacia trees.",
+            "description_sw": "Twiga ni mnyama mrefu zaidi duniani, anayefikia urefu wa hadi mita 5.5. Wana shingo ndefu zenye idadi sawa ya viungo vya uti wa mgongo kama binadamu (saba), madoa ya kipekee kwa kila twiga, na ulimi mrefu wa rangi ya zambarau-bluu (hadi sm 50) unaotumika kuchukulia majani kutoka miti mirefu ya migunga (acacia).",
+            "habitat": "Savanna na nyika za miti midogo",
+            "conservation_status": "Vulnerable (Hatarini)",
+            "reserves": [
+                "Selous Game Reserve",
+                "Maswa Game Reserve",
+                "Grumeti Game Reserve",
+                "Ikorongo Game Reserve",
+                "Rungwa Game Reserve",
+                "Pande Game Reserve"
+            ]
+        },
+        {
+            "id": "pundamilia",
+            "name_en": "Zebra",
+            "name_sw": "Pundamilia",
+            "scientific": "Equus quagga",
+            "category": "Mamalia Wakubwa",
+            "description_en": "Zebras are iconic African animals known for their distinctive black-and-white striped coats. Each zebra has a unique stripe pattern, like human fingerprints. They live in herds and are closely related to horses and donkeys. Zebras are key prey for large predators and participate in the Great Migration in the Serengeti ecosystem.",
+            "description_sw": "Pundamilia ni wanyama mashuhuri wa Afrika wanaojulikana kwa ngozi zao za mistari nyeusi na nyeupe. Kila pundamilia ana mfumo wa mistari wa kipekee, kama alama za vidole vya binadamu. Wanaishi katika makundi na ni ndugu wa farasi na punda. Pundamilia ni mawindo muhimu kwa wanyama wakubwa wawindaji na hushiriki katika uhamiaji mkubwa (Great Migration) katika ikolojia ya Serengeti.",
+            "habitat": "Savanna, nyika za nyasi, na milima",
+            "conservation_status": "Near Threatened (Karibu Hatarini)",
+            "reserves": [
+                "Selous Game Reserve",
+                "Maswa Game Reserve",
+                "Grumeti Game Reserve",
+                "Ikorongo Game Reserve",
+                "Pande Game Reserve",
+                "Rungwa Game Reserve"
+            ]
+        },
+        {
+            "id": "kiboko",
+            "name_en": "Hippopotamus",
+            "name_sw": "Kiboko",
+            "scientific": "Hippopotamus amphibius",
+            "category": "Mamalia Wakubwa",
+            "description_en": "The hippopotamus is the third-largest land animal. Despite their bulky appearance, hippos can run faster than humans. They spend most of their day submerged in rivers and lakes to keep cool, emerging at night to graze. Hippos are highly territorial in water and are considered one of Africa's most dangerous animals.",
+            "description_sw": "Kiboko ni mnyama wa tatu kwa ukubwa nchi kavu. Licha ya mwonekano wao mnene, viboko wanaweza kukimbia haraka kuliko binadamu. Wanatumia muda mwingi wa mchana wakiwa ndani ya mito na maziwa ili kupoa, na kutoka usiku ili kula nyasi. Viboko ni wanyama wa eneo lao sana ndani ya maji na wanachukuliwa kama wanyama hatari zaidi barani Afrika.",
+            "habitat": "Mito, maziwa, na mabwawa",
+            "conservation_status": "Vulnerable (Hatarini)",
+            "reserves": [
+                "Selous Game Reserve",
+                "Moyowosi Game Reserve",
+                "Ugalla Game Reserve",
+                "Rungwa Game Reserve"
+            ]
+        },
+        {
+            "id": "mamba",
+            "name_en": "Crocodile",
+            "name_sw": "Mamba",
+            "scientific": "Crocodylus niloticus",
+            "category": "Reptilia",
+            "description_en": "The Nile crocodile is Africa's largest reptile, reaching lengths of up to 6 meters. They are ambush predators with the strongest bite force in the animal kingdom. Crocodiles can live for over 100 years and are excellent swimmers. They play a vital ecological role in maintaining healthy waterways.",
+            "description_sw": "Mamba wa Nile ni reptilia mkubwa zaidi barani Afrika, anayefikia urefu wa hadi mita 6. Ni wawindaji wa kuvizia wenye nguvu kubwa zaidi ya kuuma katika ulimwengu wa wanyama. Mamba wanaweza kuishi zaidi ya miaka 100 na ni waogeaji hodari. Wana jukumu muhimu la kiikolojia katika kutunza afya ya njia za maji.",
+            "habitat": "Mito, maziwa, mabwawa, na delta",
+            "conservation_status": "Least Concern (Hatarini Kidogo)",
+            "reserves": [
+                "Selous Game Reserve",
+                "Moyowosi Game Reserve",
+                "Ugalla Game Reserve",
+                "Rungwa Game Reserve"
+            ]
+        },
+        {
+            "id": "nyumbu",
+            "name_en": "Wildebeest",
+            "name_sw": "Nyumbu",
+            "scientific": "Connochaetes taurinus",
+            "category": "Mamalia Wakubwa",
+            "description_en": "The blue wildebeest is famous for its participation in the Great Migration — one of nature's most spectacular events. They are large antelopes with a distinctive broad head, curved horns, and a beard. Wildebeests live in large herds and are essential prey for Africa's big predators.",
+            "description_sw": "Nyumbu wa bluu wanajulikana sana kwa kushiriki katika Uhamiaji Mkubwa (Great Migration) — moja ya matukio ya ajabu zaidi ya asili duniani. Ni swala wakubwa wenye kichwa kipana, pembe zilizopinda, na ndevu. Nyumbu wanaishi katika makundi makubwa na ni mawindo muhimu kwa wawindaji wakubwa wa Afrika.",
+            "habitat": "Savanna na nyika za nyasi",
+            "conservation_status": "Least Concern (Hatarini Kidogo)",
+            "reserves": [
+                "Maswa Game Reserve",
+                "Grumeti Game Reserve",
+                "Ikorongo Game Reserve",
+                "Selous Game Reserve",
+                "Pande Game Reserve"
+            ]
+        },
+        {
+            "id": "swala_pala",
+            "name_en": "Impala",
+            "name_sw": "Swala Pala",
+            "scientific": "Aepyceros melampus",
+            "category": "Swala",
+            "description_en": "The impala is one of Africa's most graceful antelopes, known for their incredible leaping ability — they can jump up to 3 meters high and 10 meters in distance. Males have elegant, S-shaped lyre horns. Impalas live in large herds and are a primary food source for many predators.",
+            "description_sw": "Swala Pala ni moja ya swala wazuri zaidi barani Afrika, wanaojulikana kwa uwezo wao wa ajabu wa kuruka — wanaweza kuruka hadi mita 3 juu na mita 10 kwa mbali. Madume wana pembe nzuri zenye umbo la S. Swala Pala wanaishi katika makundi makubwa na ni chakula kikuu kwa wawindaji wengi.",
+            "habitat": "Savanna, nyika za nyasi, na misitu ya wazi",
+            "conservation_status": "Least Concern (Hatarini Kidogo)",
+            "reserves": [
+                "Selous Game Reserve",
+                "Maswa Game Reserve",
+                "Rungwa Game Reserve",
+                "Grumeti Game Reserve",
+                "Pande Game Reserve"
+            ]
+        },
+        {
+            "id": "swala_granti",
+            "name_en": "Grant's Gazelle",
+            "name_sw": "Swala Granti",
+            "scientific": "Nanger granti",
+            "category": "Swala",
+            "description_en": "Grant's gazelle is a large, elegant antelope found in the open grasslands and shrublands of East Africa. They can survive without drinking water for extended periods, obtaining moisture from the plants they eat. Males have long, ringed horns that curve backwards.",
+            "description_sw": "Swala Granti ni swala mkubwa, mzuri anayepatikana katika nyika za nyasi na vichaka vya Afrika Mashariki. Wanaweza kuishi bila kunywa maji kwa muda mrefu, wakipata unyevu kutoka mimea wanayokula. Madume wana pembe ndefu zilizo na pete zinazopinda nyuma.",
+            "habitat": "Nyika za nyasi na maeneo ya vichaka",
+            "conservation_status": "Least Concern (Hatarini Kidogo)",
+            "reserves": [
+                "Maswa Game Reserve",
+                "Grumeti Game Reserve",
+                "Ikorongo Game Reserve",
+                "Pande Game Reserve"
+            ]
+        },
+        {
+            "id": "pofu",
+            "name_en": "Eland",
+            "name_sw": "Pofu / Mbunju",
+            "scientific": "Taurotragus oryx",
+            "category": "Swala",
+            "description_en": "The common eland is the largest antelope in the world, with males weighing up to 900 kg. Despite their massive size, elands can jump over 2 meters from a standing position. They have a distinctive dewlap (fold of skin hanging from the throat) and spiral horns.",
+            "description_sw": "Pofu ni swala mkubwa zaidi duniani, madume wakiwa na uzito wa hadi kilo 900. Licha ya ukubwa wao mkubwa, pofu wanaweza kuruka zaidi ya mita 2 kutoka msimamo. Wana ngozi inayoning'inia chini ya shingo (dewlap) na pembe zinazozunguka.",
+            "habitat": "Savanna, nyika za nyasi, na milima",
+            "conservation_status": "Least Concern (Hatarini Kidogo)",
+            "reserves": [
+                "Selous Game Reserve",
+                "Rungwa Game Reserve",
+                "Maswa Game Reserve",
+                "Pande Game Reserve"
+            ]
+        },
+        {
+            "id": "fisi",
+            "name_en": "Spotted Hyena",
+            "name_sw": "Fisi",
+            "scientific": "Crocuta crocuta",
+            "category": "Wanyama Wawindaji",
+            "description_en": "The spotted hyena is Africa's most successful predator with the highest hunting success rate. They live in large clans led by a dominant female. Hyenas have incredibly powerful jaws that can crush bones. They are highly intelligent and have complex social structures rivaling primates.",
+            "description_sw": "Fisi madoa ni mwindaji aliyefanikiwa zaidi barani Afrika wenye kiwango cha juu zaidi cha mafanikio ya uwindaji. Wanaishi katika makundi makubwa yanayoongozwa na jike mkuu. Fisi wana taya zenye nguvu za ajabu zinazoweza kuvunja mifupa. Wana akili sana na muundo tata wa kijamii unaoshindana na nyani.",
+            "habitat": "Savanna, nyika za nyasi, na misitu ya wazi",
+            "conservation_status": "Least Concern (Hatarini Kidogo)",
+            "reserves": [
+                "Selous Game Reserve",
+                "Maswa Game Reserve",
+                "Rungwa Game Reserve",
+                "Moyowosi Game Reserve",
+                "Grumeti Game Reserve"
+            ]
+        },
+        {
+            "id": "mbwa_mwitu",
+            "name_en": "African Wild Dog",
+            "name_sw": "Mbwa Mwitu",
+            "scientific": "Lycaon pictus",
+            "category": "Wanyama Wawindaji",
+            "description_en": "The African wild dog is one of the most endangered carnivores in Africa. They are highly social and live in packs with strict hierarchies. Wild dogs are the most efficient hunters in Africa with a success rate of over 80%. Each individual has a unique coat pattern of brown, black, and white patches.",
+            "description_sw": "Mbwa mwitu wa Afrika ni moja ya wanyama wala nyama walio hatarini zaidi barani Afrika. Ni wanyama wa kijamii sana wanaoishi katika makundi yenye uongozi mkali. Mbwa mwitu ni wawindaji bora zaidi barani Afrika wenye kiwango cha mafanikio cha zaidi ya asilimia 80. Kila mnyama ana mfumo wa rangi wa kipekee wa kahawia, nyeusi, na weupe.",
+            "habitat": "Savanna, nyika za nyasi, na misitu ya wazi",
+            "conservation_status": "Endangered (Hatarini Kutoweka)",
+            "reserves": [
+                "Selous Game Reserve",
+                "Rungwa Game Reserve"
+            ]
+        },
+        {
+            "id": "duma",
+            "name_en": "Cheetah",
+            "name_sw": "Duma",
+            "scientific": "Acinonyx jubatus",
+            "category": "Wanyama Wawindaji",
+            "description_en": "The cheetah is the fastest land animal in the world, capable of reaching speeds up to 120 km/h in short bursts. Unlike other big cats, cheetahs cannot roar but instead chirp and purr. They have distinctive black 'tear marks' running from their eyes to their mouth, which help reduce sun glare while hunting.",
+            "description_sw": "Duma ni mnyama mwenye kasi zaidi duniani nchi kavu, anayeweza kufikia kasi ya hadi km/h 120 kwa muda mfupi. Tofauti na paka wengine wakubwa, duma hawawezi kunguruma bali hutoa sauti za kulia na kupurr. Wana alama nyeusi za kipekee zinazotoka machoni hadi mdomoni ambazo husaidia kupunguza mng'aro wa jua wakati wa kuwinda.",
+            "habitat": "Savanna, nyika za nyasi zilizo wazi",
+            "conservation_status": "Vulnerable (Hatarini)",
+            "reserves": [
+                "Maswa Game Reserve",
+                "Grumeti Game Reserve",
+                "Selous Game Reserve",
+                "Pande Game Reserve"
+            ]
+        },
+        {
+            "id": "tumbili",
+            "name_en": "Vervet Monkey",
+            "name_sw": "Tumbili",
+            "scientific": "Chlorocebus pygerythrus",
+            "category": "Nyani na Tumbili",
+            "description_en": "Vervet monkeys are medium-sized primates common across East Africa. They are highly social, living in groups of 10-70 individuals. Vervets are known for their intelligence and complex alarm call system — they use different calls for different predators. They have black faces, grey fur, and long tails.",
+            "description_sw": "Tumbili ni nyani wa ukubwa wa wastani wanaopatikana kwa wingi Afrika Mashariki. Ni wanyama wa kijamii sana, wanaoishi katika makundi ya wanyama 10-70. Tumbili wanajulikana kwa akili zao na mfumo tata wa kilio cha hatari — wanatumia kilio tofauti kwa wawindaji tofauti. Wana nyuso nyeusi, manyoya ya kijivu, na mikia mirefu.",
+            "habitat": "Misitu ya pwani, misitu ya savanna, na maeneo ya mashamba",
+            "conservation_status": "Least Concern (Hatarini Kidogo)",
+            "reserves": [
+                "Pande Game Reserve",
+                "Selous Game Reserve",
+                "Maswa Game Reserve"
+            ]
+        },
+        {
+            "id": "chatu",
+            "name_en": "Python",
+            "name_sw": "Chatu",
+            "scientific": "Python sebae",
+            "category": "Reptilia",
+            "description_en": "The African rock python is Africa's largest snake, reaching lengths of up to 6 meters. They are non-venomous constrictors that kill prey by squeezing. Pythons can go months without eating after a large meal. They are excellent swimmers and can stay submerged for extended periods.",
+            "description_sw": "Chatu wa mwamba wa Afrika ni nyoka mkubwa zaidi barani Afrika, anayefikia urefu wa hadi mita 6. Ni nyoka wasio na sumu wanaouawa mawindo kwa kubana. Chatu wanaweza kukaa miezi bila kula baada ya mlo mkubwa. Ni waogeaji hodari na wanaweza kukaa chini ya maji kwa muda mrefu.",
+            "habitat": "Misitu, savanna, maeneo ya maji, na miamba",
+            "conservation_status": "Least Concern (Hatarini Kidogo)",
+            "reserves": [
+                "Pande Game Reserve",
+                "Selous Game Reserve"
+            ]
+        },
+        {
+            "id": "kobe",
+            "name_en": "Tortoise",
+            "name_sw": "Kobe",
+            "scientific": "Kinixys spp.",
+            "category": "Reptilia",
+            "description_en": "Several species of tortoises are found in TAWA reserves, including the leopard tortoise — one of Africa's largest. Tortoises are long-lived reptiles with dome-shaped shells that provide protection. They are herbivores, feeding on grasses, succulents, and fallen fruits.",
+            "description_sw": "Aina kadhaa za kobe zinapatikana katika hifadhi za TAWA, ikiwemo kobe wa chui — mmoja wa wakubwa zaidi barani Afrika. Kobe ni reptilia wanaoishi muda mrefu sana wenye gamba la duara linalowapa ulinzi. Ni walaji mimea, wakila nyasi, mimea ya maji, na matunda yaliyoanguka.",
+            "habitat": "Savanna, misitu ya wazi, na maeneo ya vichaka",
+            "conservation_status": "Vulnerable (Hatarini)",
+            "reserves": [
+                "Pande Game Reserve",
+                "Selous Game Reserve",
+                "Maswa Game Reserve"
+            ]
+        },
+        {
+            "id": "tai_marshall",
+            "name_en": "Martial Eagle",
+            "name_sw": "Tai Marshall",
+            "scientific": "Polemaetus bellicosus",
+            "category": "Ndege",
+            "description_en": "The martial eagle is Africa's largest eagle, with a wingspan reaching up to 2.6 meters. It is a powerful raptor that hunts mammals, birds, and reptiles. Known for its piercing eyes and dark brown plumage with a white, spotted belly. It soars at great heights scanning for prey.",
+            "description_sw": "Tai Marshall ni tai mkubwa zaidi barani Afrika, mwenye upeo wa mbawa unaofika hadi mita 2.6. Ni ndege mwindaji mwenye nguvu anayewinda mamalia, ndege, na reptilia. Anajulikana kwa macho yake makali na manyoya ya kahawia iliyokolea na tumbo jeupe lenye madoa. Anaruka kwenye urefu mkubwa akitafuta mawindo.",
+            "habitat": "Savanna, misitu ya wazi, na maeneo ya milima",
+            "conservation_status": "Vulnerable (Hatarini)",
+            "reserves": [
+                "Pande Game Reserve",
+                "Selous Game Reserve",
+                "Maswa Game Reserve"
+            ]
+        },
+        {
+            "id": "broadbill",
+            "name_en": "African Broadbill",
+            "name_sw": "Broadbill wa Afrika",
+            "scientific": "Smithornis capensis",
+            "category": "Ndege",
+            "description_en": "The African broadbill is a small, stocky bird known for its distinctive aerial display flights and unique buzzing sound produced by its wings. Males have a black cap with a broad, flat bill. They are found in dense forest undergrowth and are considered an important indicator species for forest health.",
+            "description_sw": "Broadbill wa Afrika ni ndege mdogo, mnene anayejulikana kwa ndege zake za maonyesho hewani na sauti ya kipekee ya kuvuma inayozalishwa na mbawa zake. Madume wana kofia nyeusi na mdomo mpana, bapa. Wanapatikana katika misitu minene na wanachukuliwa kama spishi muhimu ya kuashiria afya ya msitu.",
+            "habitat": "Misitu minene ya pwani na misitu ya chini",
+            "conservation_status": "Least Concern (Hatarini Kidogo)",
+            "reserves": [
+                "Pande Game Reserve"
+            ]
+        },
+        {
+            "id": "gabon_nightjar",
+            "name_en": "Gabon Nightjar",
+            "name_sw": "Nightjar wa Gabon",
+            "scientific": "Caprimulgus fossii",
+            "category": "Ndege",
+            "description_en": "The Gabon nightjar is a nocturnal bird with cryptic plumage that provides excellent camouflage during the day. They hunt insects in flight at dusk and dawn. Their distinctive churring call is often heard in the evenings across African woodlands.",
+            "description_sw": "Nightjar wa Gabon ni ndege wa usiku wenye manyoya ya kujificha yanayompa uwezo bora wa kuficha wakati wa mchana. Anawinda wadudu wakati wa kuruka jioni na alfajiri. Kilio chake cha kipekee cha kurudi mara kwa mara husikika jioni katika misitu ya Afrika.",
+            "habitat": "Misitu, savanna, na maeneo ya pwani",
+            "conservation_status": "Least Concern (Hatarini Kidogo)",
+            "reserves": [
+                "Pande Game Reserve"
+            ]
+        },
+        {
+            "id": "sunbird",
+            "name_en": "Sunbird",
+            "name_sw": "Chozi / Sunbird",
+            "scientific": "Nectariniidae family",
+            "category": "Ndege",
+            "description_en": "Sunbirds are small, brightly colored nectar-feeding birds found across Africa. Males typically display iridescent plumage in shades of blue, green, purple, and red. They have long, curved bills adapted for extracting nectar from flowers. Sunbirds are important pollinators of many tropical plants.",
+            "description_sw": "Sunbird ni ndege wadogo, wenye rangi nzuri wanaokula nekta wanaopatikana kote Afrika. Madume kwa kawaida wana manyoya yanayong'aa kwa rangi za bluu, kijani, zambarau, na nyekundu. Wana midomo mirefu, iliyopinda inayofaa kutoa nekta kutoka maua. Sunbird ni wachavushaji muhimu wa mimea mingi ya kitropiki.",
+            "habitat": "Misitu, bustani, na maeneo yenye maua",
+            "conservation_status": "Least Concern (Hatarini Kidogo)",
+            "reserves": [
+                "Pande Game Reserve",
+                "Selous Game Reserve"
+            ]
+        }
+    ],
+    "faqs": {
+        "hunting_rules": [
+            {
+                "q": "Utalii wa uwindaji (Tourist Hunting) unasimamiwaje na TAWA?",
+                "a": "Uwindaji wa kitalii unasimamiwa kwa kufuata Sheria ya Uhifadhi wa Wanyamapori ya 2009. TAWA hutoa vitalu (hunting blocks) kwa kampuni kupitia mnada wa kielektroniki, hupanga viwango vya wanyama wanaoruhusiwa (quotas), na askari wa TAWA husimamia kikamilifu wakati wa uwindaji."
+            },
+            {
+                "q": "Msimu wa uwindaji wa kitalii huanza lini na kuisha lini Tanzania?",
+                "a": "Kwa mujibu wa sheria, msimu wa uwindaji wa kitalii nchini Tanzania huanza rasmi tarehe 1 Julai na kumalizika tarehe 31 Desemba kila mwaka."
+            },
+            {
+                "q": "Kuna tofauti gani kati ya uwindaji wa kitalii (Tourist Hunting) na uwindaji wa raia (Resident Hunting)?",
+                "a": "Uwindaji wa Kitalii ni wa kibiashara na hufanywa zaidi na wageni chini ya kampuni zilizopewa vitalu, na hulipiwa kwa Dola za Marekani. Uwindaji wa Raia ni maalum kwa Watanzania na wageni waishio nchini (residents) kwa lengo la kupata kitoweo, na hufanywa kwenye maeneo maalum yaliyotengwa kwa kulipia ada na TZS."
+            },
+            {
+                "q": "Je, usafirishaji wa nyara nje ya nchi (Export of Trophies) unahitaji kibali cha CITES?",
+                "a": "Ndio, nyara zote zinazosafirishwa nje ya nchi baada ya uwindaji wa kitalii lazima zikaguliwe na TAWA na kupewa cheti cha CITES ili kuthibitisha kuwa zilipatikana kihalali."
+            },
+            {
+                "q": "Je, uvuvi wa michezo (Sport Fishing) unaruhusiwa katika maeneo ya TAWA?",
+                "a": "Ndio, uvuvi wa michezo unaruhusiwa katika baadhi ya hifadhi zenye mito na maziwa (k.m. Ruhila, Kilombero). Wavuvi wanatakiwa kulipia kibali maalum cha 'Sport Fishing' (k.m. Ruhila ni 5,000 TZS kwa siku kwa raia)."
+            }
+        ],
+        "problem_animals": [
+            {
+                "q": "Kikosi cha kudhibiti wanyamapori wakali (PAC unit) cha TAWA kinafanya kazi vipi?",
+                "a": "Kikosi cha Problem Animal Control (PAC) hujibu dharura za wanyamapori wakali na waharibifu (k.m. tembo, simba) wanaohatarisha maisha na mali za wananchi. Huwafukuza kwa kutumia mbinu kama risasi za baridi (blanks), milio, au kuwahamisha (translocation)."
+            },
+            {
+                "q": "Je, wananchi wanaruhusiwa kuwaua wanyamapori wakali wanaoingia kwenye makazi yao?",
+                "a": "Hapana. Sheria inakataza mwananchi kujiulia mnyama mkali. Iwapo mnyama anaingia kwenye makazi, taarifa inapaswa kutolewa mara moja kwa ofisi ya kijiji au kwa kikosi cha TAWA (PAC) kilicho karibu."
+            },
+            {
+                "q": "TAWA inachukua hatua gani kukabiliana na ujangili wa tembo na vifaru?",
+                "a": "TAWA hutumia doria za askari wanyamapori (rangers), mbwa wa kufuatilia (K9 units), mitandao ya kiitelijensia, na teknolojia kama drones kuhakikisha usalama. Wanaokamatwa huchukuliwa hatua kali za kisheria chini ya sheria za uhujumu uchumi."
+            },
+            {
+                "q": "Je, kuna mfuko wa maafa au fidia kwa waathirika wa mashambulizi ya wanyamapori?",
+                "a": "Serikali (kupitia Wizara ya Maliasili na Utalii) inatoa 'Kifuta Machozi' au 'Kifuta Jasho' kwa wananchi walioathiriwa (vifo, majeruhi, au uharibifu wa mazao) na wanyamapori wakali na waharibifu baada ya uhakiki kufanywa na maafisa."
+            }
+        ],
+        "tourism_rules": [
+            {
+                "q": "Je, naweza kupiga kambi (Camping) ndani ya mapori ya akiba ya TAWA?",
+                "a": "Ndio, kupiga kambi (camping) kunaruhusiwa katika maeneo maalum yaliyotengwa (Public na Special Campsites) baada ya kulipia ada za kambi kwa kila usiku."
+            },
+            {
+                "q": "Je, kuendesha gari usiku (Night Game Drive) kunaruhusiwa kwenye hifadhi za TAWA?",
+                "a": "Kwa kawaida utalii hufanyika mchana (saa 12 asubuhi hadi saa 12 jioni). Night Game Drive huruhusiwa tu kwa kibali maalum na lazima iwepo chini ya ulinzi/mwongozo wa askari (Ranger) wa TAWA."
+            },
+            {
+                "q": "Je, ninahitaji kuwa na mlinzi mwenye silaha wakati wa matembezi ya miguu?",
+                "a": "Ndio, kwa usalama wako, matembezi yote ya miguu porini (Guided Walking Safaris) ni lazima yaongozwe na Askari Wanyamapori (Ranger) wa TAWA aliye na silaha."
+            },
+            {
+                "q": "Masharti ya kurusha drone ndani ya hifadhi za TAWA ni yapi?",
+                "a": "Ni marufuku kurusha 'Drone' ndani ya hifadhi isipokuwa uwe na kibali maalum cha 'Filming/Drone Permit' kilichotolewa na TAWA baada ya kukidhi masharti ya usalama na uhifadhi."
+            }
+        ],
+        "general_faqs": [
+            {
+                "q": "Je, TAWA inatoa mafunzo yoyote ya uhifadhi kwa umma?",
+                "a": "Ndio, TAWA kupitia kitengo cha elimu kwa umma hutoa mafunzo na semina kwa jamii zinazozunguka hifadhi juu ya uhifadhi, matumizi bora ya ardhi, na mbinu za kujikinga na wanyamapori wakali."
+            },
+            {
+                "q": "Wajibu wa afisa wa wanyamapori wa TAWA ni upi?",
+                "a": "Majukumu makubwa ni pamoja na kufanya doria (anti-poaching), kudhibiti wanyama wakali na waharibifu (PAC), kusimamia uwindaji wa kitalii, kukusanya maduhuli (mapato), na kutoa elimu ya uhifadhi kwa jamii."
+            }
+        ]
     }
 }

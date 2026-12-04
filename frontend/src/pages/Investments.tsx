@@ -79,7 +79,7 @@ const Investments = () => {
                                     className="group bg-card rounded-[2rem] overflow-hidden border border-border hover:border-safari-gold/50 transition-all hover:shadow-2xl"
                                 >
                                     <div className="h-48 overflow-hidden relative">
-                                        <img src={mod.image ? resolveImage(mod.image) : '/images/destinations/general/dest-1.jpg'} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" alt={mod.title} />
+                                        <img loading="lazy" decoding="async" src={mod.image ? resolveImage(mod.image) : '/images/destinations/general/dest-1.jpg'} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" alt={mod.title} />
                                         <div className="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-colors" />
                                     </div>
                                     <div className="p-6">

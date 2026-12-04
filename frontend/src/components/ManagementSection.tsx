@@ -143,7 +143,7 @@ const ManagementSection = ({ management = [] }: ManagementSectionProps) => {
                     className="bg-card p-6 rounded-[32px] border border-white/10 shadow-sm hover:shadow-xl transition-all flex items-center gap-6 group"
                   >
                      <div className="w-16 h-16 bg-muted rounded-full flex items-center justify-center overflow-hidden relative border-2 border-border shrink-0 group-hover:scale-105 transition-all duration-500">
-                        <img 
+                        <img loading="lazy" decoding="async" 
                             src={getFileUrl(acc.image_path) || "https://images.unsplash.com/photo-1544005313-94ddf0286df2"} 
                             alt={acc.name} 
                             className="w-full h-full object-cover relative z-10" 
@@ -176,7 +176,7 @@ const ManagementSection = ({ management = [] }: ManagementSectionProps) => {
                             className="bg-card p-6 rounded-3xl border border-white/10 shadow-sm hover:shadow-lg transition-all flex flex-col items-center text-center group"
                          >
                             <div className="w-14 h-14 bg-muted rounded-full flex items-center justify-center overflow-hidden mb-4 border border-border group-hover:scale-105 transition-all">
-                                <img 
+                                <img loading="lazy" decoding="async" 
                                     src={getFileUrl(dir.image_path) || "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e"} 
                                     alt={dir.name} 
                                     className="w-full h-full object-cover" 

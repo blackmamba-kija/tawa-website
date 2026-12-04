@@ -16,8 +16,10 @@ use App\Models\Announcement;
 use App\Http\Controllers\Auth\ApiAuthController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\Api\SearchController;
+use App\Http\Controllers\Api\ChatbotController;
 
 Route::get('/search', [SearchController::class, 'search']);
+Route::post('/chatbot/log', [ChatbotController::class, 'logInteraction']);
 
 // Public Navbar Settings (must be before auth middleware group to avoid 401 for unauthenticated users)
 Route::get('/navbar-settings', function() {

@@ -1,0 +1,26 @@
+[
+  {
+    "input": "Tofauti kati ya TAWA na TANAPA",
+    "expectedIntent": "ORGANIZATIONS",
+    "expectedEntities": [],
+    "expectedSupported": true
+  },
+  {
+    "input": "Serengeti ni ya TAWA au TANAPA?",
+    "expectedIntent": "ORGANIZATIONS",
+    "expectedEntities": [],
+    "expectedSupported": true
+  },
+  {
+    "input": "Kazi za TANAPA",
+    "expectedIntent": "ORGANIZATIONS",
+    "expectedEntities": [],
+    "expectedSupported": true
+  },
+  {
+    "input": "NCAA inashughulikia nini",
+    "expectedIntent": "ORGANIZATIONS",
+    "expectedEntities": [],
+    "expectedSupported": true
+  }
+]

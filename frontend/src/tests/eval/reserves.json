@@ -1,0 +1,32 @@
+[
+  {
+    "input": "Pande",
+    "expectedIntent": "DETAIL_RESERVE",
+    "expectedEntities": ["Pande Game Reserve"],
+    "expectedSupported": true
+  },
+  {
+    "input": "Selous",
+    "expectedIntent": "DETAIL_RESERVE",
+    "expectedEntities": ["Selous Game Reserve"],
+    "expectedSupported": true
+  },
+  {
+    "input": "pandee",
+    "expectedIntent": "DETAIL_RESERVE",
+    "expectedEntities": ["Pande Game Reserve"],
+    "expectedSupported": true
+  },
+  {
+    "input": "seloos",
+    "expectedIntent": "DETAIL_RESERVE",
+    "expectedEntities": ["Selous Game Reserve"],
+    "expectedSupported": true
+  },
+  {
+    "input": "mapori ya akiba ya tawa ni yapi",
+    "expectedIntent": "LISTING_RESERVES",
+    "expectedEntities": [],
+    "expectedSupported": true
+  }
+]

@@ -86,7 +86,7 @@ const ZoosCategory = () => {
                                     className="group flex flex-col justify-between h-full bg-card rounded-[2rem] border border-border p-6 shadow-sm hover:shadow-2xl hover:border-primary/40 transition-all duration-300 overflow-hidden relative"
                                 >
                                     <div className="absolute inset-x-0 h-1/2 top-0">
-                                        <img src={zoo.image} alt={zoo.name} className="w-full h-full object-cover rounded-t-[1.5rem]" />
+                                        <img loading="lazy" decoding="async" src={zoo.image} alt={zoo.name} className="w-full h-full object-cover rounded-t-[1.5rem]" />
                                         <div className="absolute inset-0 bg-gradient-to-t from-background to-transparent" />
                                     </div>
                                     

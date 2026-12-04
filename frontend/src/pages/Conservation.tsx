@@ -363,7 +363,7 @@ const Conservation = () => {
                                                 </div>
 
                                                 <div className="h-40 rounded-2xl overflow-hidden mb-4 relative">
-                                                    <img src={site.image} alt={site.name} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
+                                                    <img loading="lazy" decoding="async" src={site.image} alt={site.name} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
                                                     <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
                                                     <span className="absolute bottom-3 left-3 text-[10px] font-montserrat font-bold text-white bg-black/40 backdrop-blur-md px-3 py-1 rounded-full border border-white/20">
                                                         {site.highlight || category.name}
@@ -430,7 +430,7 @@ const Conservation = () => {
                                 >
                                     {/* Top Image Banner with Custom Gradient Overlay */}
                                     <div className="h-56 relative overflow-hidden">
-                                        <img 
+                                        <img loading="lazy" decoding="async" 
                                             src={cat.image} 
                                             alt={cat.name} 
                                             className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 filter brightness-90 group-hover:brightness-100" 

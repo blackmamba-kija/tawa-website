@@ -71,28 +71,25 @@ const menuItems = [
     viewAllText: "VIEW ALL PROTECTED AREA",
     dropdownItems: [
       {
-        name: "Game Controlled Area (GCA)",
-        href: "/conservation#gca",
-        subItems: destinations
-          .filter((d) => d.category === "Game Controlled Area")
-          .map((d) => ({ name: shortenName(d.name), href: `/destinations/${d.id}` }))
-          .sort((a, b) => a.name.localeCompare(b.name)),
-      },
-      {
         name: "Game Reserves (GR)",
         href: "/destinations",
         subItems: destinations
           .filter((d) => d.category === "Game Reserve")
-          .map((d) => ({ name: shortenName(d.name), href: `/destinations/${d.id}` }))
-          .sort((a, b) => a.name.localeCompare(b.name)),
+          .map((d) => ({ name: shortenName(d.name), href: `/destinations/${d.id}` })),
       },
       {
-        name: "Historical Sites",
-        href: "/conservation#historical",
-        subItems: [
-          { name: "Kilwa Ruins", href: "/destinations/kilwa" },
-          { name: "Kunduchi Ruins", href: "/destinations/kunduchi" },
-        ].sort((a, b) => a.name.localeCompare(b.name)),
+        name: "Game Controlled Area (GCA)",
+        href: "/conservation#gca",
+        subItems: destinations
+          .filter((d) => d.category === "Game Controlled Area")
+          .map((d) => ({ name: shortenName(d.name), href: `/destinations/${d.id}` })),
+      },
+      {
+        name: "Wildlife Management Area (WMA)",
+        href: "/conservation#wma",
+        subItems: destinations
+          .filter((d) => d.category === "WMA")
+          .map((d) => ({ name: shortenName(d.name), href: `/destinations/${d.id}` })),
       },
       {
         name: "Open Areas",
@@ -102,31 +99,14 @@ const menuItems = [
           { name: "Kisarawe Open Areas", href: "/destinations" },
           { name: "Simbanguru Open Areas", href: "/destinations" },
           { name: "Talamai Open Area", href: "/destinations" },
-        ].sort((a, b) => a.name.localeCompare(b.name)),
-      },
-      {
-        name: "Others",
-        href: "/conservation#others",
-        subItems: [
-          { name: "Lundo Island", href: "/destinations/lundo" },
-          { name: "Makuyuni Wildlife Park", href: "/destinations/makuyuni" },
-        ].sort((a, b) => a.name.localeCompare(b.name)),
+        ],
       },
       {
         name: "Ramsar Site",
         href: "/conservation#ramsar",
         subItems: destinations
           .filter((d) => d.category === "Ramsar Site")
-          .map((d) => ({ name: shortenName(d.name), href: `/destinations/${d.id}` }))
-          .sort((a, b) => a.name.localeCompare(b.name)),
-      },
-      {
-        name: "Wildlife Management Area (WMA)",
-        href: "/conservation#wma",
-        subItems: destinations
-          .filter((d) => d.category === "WMA")
-          .map((d) => ({ name: shortenName(d.name), href: `/destinations/${d.id}` }))
-          .sort((a, b) => a.name.localeCompare(b.name)),
+          .map((d) => ({ name: shortenName(d.name), href: `/destinations/${d.id}` })),
       },
       {
         name: "Zoos",
@@ -152,6 +132,22 @@ const menuItems = [
               { name: "Ruvu JKT", href: "/destinations/ruvu-jkt" },
             ]
           },
+        ],
+      },
+      {
+        name: "Historical Sites",
+        href: "/conservation#historical",
+        subItems: [
+          { name: "Kilwa Ruins", href: "/destinations/kilwa" },
+          { name: "Kunduchi Ruins", href: "/destinations/kunduchi" },
+        ],
+      },
+      {
+        name: "Others",
+        href: "/conservation#others",
+        subItems: [
+          { name: "Lundo Island", href: "/destinations/lundo" },
+          { name: "Makuyuni Wildlife Park", href: "/destinations/makuyuni" },
         ],
       },
     ],
@@ -224,6 +220,8 @@ const menuItems = [
     dropdownItems: [
       { name: "MNRT Portal", href: "https://portal.maliasili.go.tz/" },
       { name: "Staff mail", href: "https://mail.tawa.go.tz/" },
+      { name: "ESS Watumishi", href: "https://ess.utumishi.go.tz/" },
+      { name: "E-Office", href: "https://eoffice.gov.go.tz/" },
       { name: "Utalii Kiganjani", href: "https://utalii.maliasili.go.tz/" },
     ],
   },
@@ -498,41 +496,45 @@ const Navbar = ({ customMenuItems }: NavbarProps) => {
     >
       {/* Utility / Links Bar */}
       <div
-        className={`nav-utility-bar bg-card text-muted-foreground text-[10px] lg:text-xs font-bold uppercase tracking-widest hidden md:block transition-all duration-300 border-b border-border ${isScrolled ? "py-0.5" : "py-1"}`}
+        className={`nav-utility-bar bg-card text-muted-foreground text-[10px] sm:text-[11px] lg:text-xs font-bold uppercase tracking-wider block transition-all duration-300 border-b border-border relative z-[1001] ${isScrolled ? "py-0.5" : "py-1"}`}
       >
-        <div className="px-4 sm:px-6 lg:px-8 flex justify-between items-center gap-6">
+        <div className="px-2 sm:px-6 lg:px-8 flex justify-between items-center gap-2 sm:gap-6 overflow-visible">
           {/* Social Media + Contact - Far Left */}
-          <div className="flex items-center gap-3">
-            <a href="https://www.facebook.com/tawa.tanzania" target="_blank" rel="noopener noreferrer" className="text-[#1877F2] hover:opacity-80 transition-opacity" title="Facebook">
+          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+            <a href="https://www.facebook.com/tawa.tanzania" target="_blank" rel="noopener noreferrer" className="text-[#1877F2] hover:opacity-80 transition-opacity hidden sm:inline-flex" title="Facebook">
               <Facebook className="w-3.5 h-3.5" />
             </a>
-            <a href="https://twitter.com/tawa_tanzania" target="_blank" rel="noopener noreferrer" className="text-[#1DA1F2] hover:opacity-80 transition-opacity" title="Twitter">
+            <a href="https://twitter.com/tawa_tanzania" target="_blank" rel="noopener noreferrer" className="text-[#1DA1F2] hover:opacity-80 transition-opacity hidden sm:inline-flex" title="Twitter">
               <Twitter className="w-3.5 h-3.5" />
             </a>
-            <a href="https://www.instagram.com/tawa_tanzania" target="_blank" rel="noopener noreferrer" className="text-[#E4405F] hover:opacity-80 transition-opacity" title="Instagram">
+            <a href="https://www.instagram.com/tawa_tanzania" target="_blank" rel="noopener noreferrer" className="text-[#E4405F] hover:opacity-80 transition-opacity hidden sm:inline-flex" title="Instagram">
               <Instagram className="w-3.5 h-3.5" />
             </a>
-            <a href="https://www.youtube.com/@tawatanzania3492" target="_blank" rel="noopener noreferrer" className="text-[#FF0000] hover:opacity-80 transition-opacity" title="YouTube">
+            <a href="https://www.youtube.com/@tawatanzania3492" target="_blank" rel="noopener noreferrer" className="text-[#FF0000] hover:opacity-80 transition-opacity hidden sm:inline-flex" title="YouTube">
               <Youtube className="w-3.5 h-3.5" />
             </a>
-            <span className="w-px h-3 bg-border" />
-            <Link to="/contact" className="hover:text-safari-green transition-colors flex items-center gap-1.5 normal-case font-medium tracking-normal text-[11px] lg:text-[13px]">
-              <Phone className="w-3 h-3" /> Contact Us
+            <span className="w-px h-3 bg-border hidden sm:inline-block" />
+            <Link to="/contact" className="hover:text-safari-green transition-colors flex items-center gap-1 normal-case font-semibold tracking-normal text-[10px] sm:text-[11px] lg:text-[13px] whitespace-nowrap">
+              <Phone className="w-3 h-3 text-safari-green" /> Contact Us
             </Link>
           </div>
 
           {/* Portal Links - Far Right */}
-          <div className="flex items-center gap-5 normal-case font-medium tracking-normal text-[11px] lg:text-[13px]">
-            <a href="https://eoffice.gov.go.tz/" target="_blank" rel="noopener noreferrer" className="hover:text-safari-green transition-colors flex items-center gap-1.5">
-              <Globe className="w-3.5 h-3.5" /> E-Office
+          <div className="flex items-center gap-2 sm:gap-4 lg:gap-5 normal-case font-semibold tracking-normal text-[10px] sm:text-[11px] lg:text-[13px] shrink-0 whitespace-nowrap">
+            <a href="https://eoffice.gov.go.tz/" target="_blank" rel="noopener noreferrer" className="hover:text-safari-green transition-colors flex items-center gap-1">
+              <Globe className="w-3 h-3 text-safari-green" /> E-Office
             </a>
             <span className="w-px h-3 bg-border" />
-            <a href="https://mail.tawa.go.tz/" target="_blank" rel="noopener noreferrer" className="hover:text-safari-green transition-colors flex items-center gap-1.5">
-              <Mail className="w-3.5 h-3.5" /> Staff Mail
+            <a href="https://mail.tawa.go.tz/" target="_blank" rel="noopener noreferrer" className="hover:text-safari-green transition-colors flex items-center gap-1">
+              <Mail className="w-3 h-3 text-safari-green" /> Staff Mail
             </a>
             <span className="w-px h-3 bg-border" />
-            <a href="https://portal.maliasili.go.tz/" target="_blank" rel="noopener noreferrer" className="hover:text-safari-green transition-colors flex items-center gap-1.5">
-              <ExternalLink className="w-3.5 h-3.5" /> MNRT Portal
+            <a href="https://ess.utumishi.go.tz/" target="_blank" rel="noopener noreferrer" className="hover:text-safari-green transition-colors flex items-center gap-1">
+              <ShieldCheck className="w-3 h-3 text-safari-green" /> ESS Watumishi
+            </a>
+            <span className="w-px h-3 bg-border" />
+            <a href="https://portal.maliasili.go.tz/" target="_blank" rel="noopener noreferrer" className="hover:text-safari-green transition-colors flex items-center gap-1">
+              <ExternalLink className="w-3 h-3 text-safari-green" /> MNRT Portal
             </a>
             <span className="w-px h-3 bg-border" />
             <LanguageChanger isScrolled={false} variant="light" />
@@ -689,14 +691,14 @@ const Navbar = ({ customMenuItems }: NavbarProps) => {
                               initial="hidden"
                               animate="visible"
                               exit="exit"
-                              className={`nav-dropdown-wrapper absolute top-full pt-4 z-[90] max-w-[calc(100vw-2rem)] ${idx >= currentMenuItems.length - 4 ? 'right-0 w-[42rem]' : 'left-1/2 -translate-x-1/2 w-[42rem]'} ${!item.bgImage ? '!w-[14rem]' : ''}`}
+                              className={`nav-dropdown-wrapper absolute top-full pt-4 z-[90] max-w-[calc(100vw-2rem)] ${idx >= currentMenuItems.length - 4 ? 'right-0 w-[38rem]' : 'left-1/2 -translate-x-1/2 w-[38rem]'} ${!item.bgImage ? '!w-[13rem]' : ''}`}
                               onMouseEnter={keepOpen}
                               onMouseLeave={closeMenuFn}
                             >
                               <div className={`nav-dropdown-container relative rounded-b-3xl flex bg-gradient-to-br from-white/95 via-[#F8FAF5]/95 to-[#E9F0DB]/90 dark:from-[#142914]/98 dark:via-[#0e1f0e]/98 dark:to-[#060c06]/95 backdrop-blur-xl shadow-[0_32px_96px_rgba(27,50,26,0.15)] dark:shadow-[0_48px_128px_rgba(0,0,0,0.6)] border border-[#5F7F2E]/20 dark:border-white/10 w-full`}>
                                 {(dynamicBgImages[item.label] || item.bgImage) && (
                                   <div
-                                    className={`nav-dropdown-image-col relative hidden md:block overflow-hidden border-r border-safari-green/20 shrink-0 z-10 rounded-bl-3xl group/image ${item.label === "Conservation" ? "w-[16rem]" : "w-[20rem]"}`}
+                                    className={`nav-dropdown-image-col relative hidden md:block overflow-hidden border-r border-safari-green/20 shrink-0 z-10 rounded-bl-3xl group/image ${item.label === "Conservation" ? "w-[15rem]" : "w-[17rem]"}`}
                                   >
                                     <motion.img
                                       initial={{ opacity: 0, scale: 1.05 }}
@@ -724,8 +726,8 @@ const Navbar = ({ customMenuItems }: NavbarProps) => {
                                 >
                                   <div className="w-full">
                                     <div className="nav-dropdown-header mb-5 pb-3 border-b border-safari-green/20 dark:border-white/10 flex justify-between items-end">
-                                      <h3 className="text-xs font-black text-safari-green dark:text-safari-gold uppercase tracking-[0.2em]">{item.label} Overview</h3>
-                                      <span className="text-[10px] font-bold text-gray-900/50 dark:text-white/40 uppercase">Explore Features</span>
+                                      <h3 className="text-sm font-black text-safari-green dark:text-safari-gold uppercase tracking-[0.2em]">{item.label} Overview</h3>
+                                      <span className="text-[11px] font-bold text-gray-900/50 dark:text-white/40 uppercase">Explore Features</span>
                                     </div>
                                     <div
                                       className="nav-dropdown-items-grid relative grid grid-cols-2 gap-x-6 gap-y-3"
@@ -745,9 +747,8 @@ const Navbar = ({ customMenuItems }: NavbarProps) => {
                                             >
                                               <Link
                                                 to={`/destinations/${dest.id}`}
-                                                className="nav-dropdown-item-link relative px-3 py-1.5 text-xs font-bold text-gray-900 dark:text-white/80 hover:text-white dark:hover:text-white bg-black/5 dark:bg-white/5 hover:bg-safari-green dark:hover:bg-safari-green rounded-lg transition-all flex items-center gap-2 group/link border border-black/5 dark:border-white/5 hover:shadow-md hover:translate-x-1 duration-300"
+                                                className="nav-dropdown-item-link relative px-3 py-1.5 text-sm font-bold text-gray-900 dark:text-white/80 hover:text-white dark:hover:text-white bg-black/5 dark:bg-white/5 hover:bg-safari-green dark:hover:bg-safari-green rounded-lg transition-all flex items-center gap-2 group/link border border-black/5 dark:border-white/5 hover:shadow-md hover:translate-x-1 duration-300"
                                               >
-                                                <span className="w-5 h-5 rounded-md bg-emerald-500/10 dark:bg-amber-400/15 border border-emerald-500/30 dark:border-amber-400/30 text-emerald-700 dark:text-amber-300 font-montserrat font-black text-[10px] flex items-center justify-center transition-all duration-300 group-hover/link:bg-gradient-to-r group-hover/link:from-amber-400 group-hover/link:to-emerald-500 group-hover/link:border-transparent group-hover/link:text-white group-hover/link:scale-110 group-hover/link:rotate-6 group-hover/link:shadow-md shrink-0">{dIdx + 1}</span>
                                                 <span className="font-outfit tracking-wide">{shortenName(dest.name)}</span>
                                               </Link>
                                             </motion.div>
@@ -777,14 +778,13 @@ const Navbar = ({ customMenuItems }: NavbarProps) => {
                                                   }
                                                 >
                                                   <div
-                                                    className={`nav-dropdown-item-link px-3 py-1.5 text-xs font-bold rounded-lg transition-all duration-300 flex items-center justify-between gap-2 border shadow-sm cursor-default border-black/5 dark:border-white/5 ${openSubMenu ===
+                                                    className={`nav-dropdown-item-link px-3 py-1.5 text-sm font-bold rounded-lg transition-all duration-300 flex items-center justify-between gap-2 border shadow-sm cursor-default border-black/5 dark:border-white/5 ${openSubMenu ===
                                                       dropItem.name
                                                       ? "text-white bg-safari-green shadow-md translate-x-1 border-transparent dark:bg-safari-green"
                                                       : "text-gray-900 dark:text-white/80 hover:text-white dark:hover:text-white bg-black/5 dark:bg-white/5 hover:bg-safari-green dark:hover:bg-safari-green hover:shadow-md hover:translate-x-1"
                                                       }`}
                                                   >
                                                     <div className="flex items-center gap-2">
-                                                      <span className="w-5 h-5 rounded-md bg-emerald-500/10 dark:bg-amber-400/15 border border-emerald-500/30 dark:border-amber-400/30 text-emerald-700 dark:text-amber-300 font-montserrat font-black text-[10px] flex items-center justify-center transition-all duration-300 group-hover/sub:bg-gradient-to-r group-hover/sub:from-amber-400 group-hover/sub:to-emerald-500 group-hover/sub:border-transparent group-hover/sub:text-white group-hover/sub:scale-110 group-hover/sub:rotate-6 group-hover/sub:shadow-md shrink-0">{dIdx + 1}</span>
                                                       <span className="font-outfit tracking-wide">{dropItem.name}</span>
                                                     </div>
                                                     <div
@@ -858,14 +858,13 @@ const Navbar = ({ customMenuItems }: NavbarProps) => {
                                                                         <Link
                                                                           to={sub.href}
                                                                           onClick={closeMenuFn}
-                                                                          className={`px-3 py-1 text-xs font-bold rounded-lg transition-all duration-300 flex items-center justify-between gap-2 group/sub hover:shadow-md hover:translate-x-1 ${openNestedMenu ===
+                                                                          className={`px-3 py-1 text-sm font-bold rounded-lg transition-all duration-300 flex items-center justify-between gap-2 group/sub hover:shadow-md hover:translate-x-1 ${openNestedMenu ===
                                                                             sub.name
                                                                             ? "text-white bg-safari-green"
                                                                             : "text-gray-900 dark:text-white/80 hover:text-white dark:hover:text-white hover:bg-safari-green dark:hover:bg-safari-green"
                                                                             }`}
                                                                         >
                                                                           <div className="flex items-center gap-2">
-                                                                            <span className="w-5 h-5 rounded-md bg-emerald-500/10 dark:bg-amber-400/15 border border-emerald-500/30 dark:border-amber-400/30 text-emerald-700 dark:text-amber-300 font-montserrat font-black text-[10px] flex items-center justify-center transition-all duration-300 group-hover/sub:bg-gradient-to-r group-hover/sub:from-amber-400 group-hover/sub:to-emerald-500 group-hover/sub:border-transparent group-hover/sub:text-white group-hover/sub:scale-110 group-hover/sub:rotate-6 group-hover/sub:shadow-md shrink-0">{sIdx + 1}</span>
                                                                             <span className="font-outfit tracking-wide">{sub.name}</span>
                                                                           </div>
                                                                           <ChevronDown className={`w-3.5 h-3.5 opacity-70 transition-transform ${idx >= currentMenuItems.length - 4 ? "rotate-90" : "-rotate-90"}`} />
@@ -921,9 +920,8 @@ const Navbar = ({ customMenuItems }: NavbarProps) => {
                                                                                           to={
                                                                                             nest.href
                                                                                           }
-                                                                                          className="flex items-center gap-2.5 px-3 py-1 text-xs font-bold text-gray-900 dark:text-white/80 hover:text-white dark:hover:text-white hover:bg-safari-green dark:hover:bg-safari-green rounded-lg transition-all duration-300 group/nest hover:shadow-md hover:translate-x-1"
+                                                                                          className="flex items-center gap-2.5 px-3 py-1 text-sm font-bold text-gray-900 dark:text-white/80 hover:text-white dark:hover:text-white hover:bg-safari-green dark:hover:bg-safari-green rounded-lg transition-all duration-300 group/nest hover:shadow-md hover:translate-x-1"
                                                                                         >
-                                                                                           <span className="w-5 h-5 rounded-md bg-emerald-500/10 dark:bg-amber-400/15 border border-emerald-500/30 dark:border-amber-400/30 text-emerald-700 dark:text-amber-300 font-montserrat font-black text-[10px] flex items-center justify-center transition-all duration-300 group-hover/nest:bg-gradient-to-r group-hover/nest:from-amber-400 group-hover/nest:to-emerald-500 group-hover/nest:border-transparent group-hover/nest:text-white group-hover/nest:scale-110 group-hover/nest:rotate-6 group-hover/nest:shadow-md shrink-0">{nIdx + 1}</span>
                                                                                            <span className="font-outfit tracking-wide">{nest.name}</span>
                                                                                         </Link>
                                                                                       ),
@@ -943,7 +941,7 @@ const Navbar = ({ customMenuItems }: NavbarProps) => {
                                                                                   <div className="mt-2 pt-2 border-t border-black/10">
                                                                                     <Link
                                                                                       to={sub.href}
-                                                                                      className="flex items-center justify-center gap-1.5 px-3 py-1.5 text-[9px] font-black text-white safari-gradient shadow-sm rounded-lg transition-all duration-300 uppercase tracking-widest hover:-translate-y-0.5"
+                                                                                      className="flex items-center justify-center gap-1.5 px-3 py-1.5 text-[11px] font-black text-white safari-gradient shadow-sm rounded-lg transition-all duration-300 uppercase tracking-widest hover:-translate-y-0.5"
                                                                                     >
                                                                                       <span>
                                                                                         Explore
@@ -964,9 +962,11 @@ const Navbar = ({ customMenuItems }: NavbarProps) => {
                                                                         to={
                                                                           sub.href
                                                                         }
-                                                                        className="flex items-center gap-2.5 px-3 py-1 text-xs font-bold text-gray-900 dark:text-white/80 hover:text-white dark:hover:text-white hover:bg-safari-green dark:hover:bg-safari-green rounded-lg transition-all duration-300 group/sub hover:shadow-md hover:translate-x-1"
-                                                                      >
-                                                                         <span className="w-5 h-5 rounded-md bg-emerald-500/10 dark:bg-amber-400/15 border border-emerald-500/30 dark:border-amber-400/30 text-emerald-700 dark:text-amber-300 font-montserrat font-black text-[10px] flex items-center justify-center transition-all duration-300 group-hover/sub:bg-gradient-to-r group-hover/sub:from-amber-400 group-hover/sub:to-emerald-500 group-hover/sub:border-transparent group-hover/sub:text-white group-hover/sub:scale-110 group-hover/sub:rotate-6 group-hover/sub:shadow-md shrink-0">{sIdx + 1}</span>
+                                                                        className="flex items-center gap-2.5 px-3 py-1 text-sm font-bold text-gray-900 dark:text-white/80 hover:text-white dark:hover:text-white hover:bg-safari-green dark:hover:bg-safari-green rounded-lg transition-all duration-300 group/sub hover:shadow-md hover:translate-x-1"
+                                                                        >
+                                                                        {['Game Reserves (GR)', 'Game Controlled Area (GCA)', 'Wildlife Management Area (WMA)'].includes(dropItem.name) && (
+                                                                          <span className="w-5 h-5 rounded-md bg-emerald-500/10 dark:bg-amber-400/15 border border-emerald-500/30 dark:border-amber-400/30 text-emerald-700 dark:text-amber-300 font-montserrat font-black text-[11px] flex items-center justify-center transition-all duration-300 group-hover/sub:bg-gradient-to-r group-hover/sub:from-amber-400 group-hover/sub:to-emerald-500 group-hover/sub:border-transparent group-hover/sub:text-white group-hover/sub:scale-110 group-hover/sub:rotate-6 group-hover/sub:shadow-md shrink-0">{sIdx + 1}</span>
+                                                                        )}
                                                                         <span className="font-outfit tracking-wide">{sub.name}</span>
                                                                       </Link>
                                                                     )}
@@ -979,7 +979,7 @@ const Navbar = ({ customMenuItems }: NavbarProps) => {
                                                                 to={
                                                                   dropItem.href
                                                                 }
-                                                                className="flex items-center justify-center gap-1.5 px-3 py-1.5 text-[9px] font-black text-white safari-gradient shadow-sm rounded-lg transition-all duration-300 uppercase tracking-widest hover:-translate-y-0.5"
+                                                                className="flex items-center justify-center gap-1.5 px-3 py-1.5 text-[11px] font-black text-white safari-gradient shadow-sm rounded-lg transition-all duration-300 uppercase tracking-widest hover:-translate-y-0.5"
                                                               >
                                                                 <span>
                                                                   View All{" "}
@@ -1001,18 +1001,16 @@ const Navbar = ({ customMenuItems }: NavbarProps) => {
                                                   href={dropItem.href}
                                                   target="_blank"
                                                   rel="noopener noreferrer"
-                                                  className="nav-dropdown-item-link relative px-3 py-1.5 text-xs font-bold text-gray-900 dark:text-white/80 hover:text-white dark:hover:text-white bg-black/5 dark:bg-white/5 hover:bg-safari-green dark:hover:bg-safari-green hover:shadow-md rounded-lg transition-all duration-300 flex items-center gap-2 group/link border border-black/5 dark:border-white/5 shadow-sm hover:translate-x-1"
+                                                  className="nav-dropdown-item-link relative px-3 py-1.5 text-sm font-bold text-gray-900 dark:text-white/80 hover:text-white dark:hover:text-white bg-black/5 dark:bg-white/5 hover:bg-safari-green dark:hover:bg-safari-green hover:shadow-md rounded-lg transition-all duration-300 flex items-center gap-2 group/link border border-black/5 dark:border-white/5 shadow-sm hover:translate-x-1"
                                                 >
-                                                  <span className="w-5 h-5 rounded-md bg-emerald-500/10 dark:bg-amber-400/15 border border-emerald-500/30 dark:border-amber-400/30 text-emerald-700 dark:text-amber-300 font-montserrat font-black text-[10px] flex items-center justify-center transition-all duration-300 group-hover/link:bg-gradient-to-r group-hover/link:from-amber-400 group-hover/link:to-emerald-500 group-hover/link:border-transparent group-hover/link:text-white group-hover/link:scale-110 group-hover/link:rotate-6 group-hover/link:shadow-md shrink-0">{dIdx + 1}</span>
                                                   <span className="font-outfit tracking-wide">{dropItem.name}</span>
                                                   <LinkIcon className="w-3 h-3 ml-auto opacity-30" />
                                                 </a>
                                               ) : (
                                                 <Link
                                                   to={dropItem.href}
-                                                  className="nav-dropdown-item-link relative px-3 py-1.5 text-xs font-bold text-gray-900 dark:text-white/80 hover:text-white dark:hover:text-white bg-black/5 dark:bg-white/5 hover:bg-safari-green dark:hover:bg-safari-green hover:shadow-md rounded-lg transition-all duration-300 flex items-center gap-2 group/link border border-black/5 dark:border-white/5 shadow-sm hover:translate-x-1"
+                                                  className="nav-dropdown-item-link relative px-3 py-1.5 text-sm font-bold text-gray-900 dark:text-white/80 hover:text-white dark:hover:text-white bg-black/5 dark:bg-white/5 hover:bg-safari-green dark:hover:bg-safari-green hover:shadow-md rounded-lg transition-all duration-300 flex items-center gap-2 group/link border border-black/5 dark:border-white/5 shadow-sm hover:translate-x-1"
                                                 >
-                                                  <span className="w-5 h-5 rounded-md bg-emerald-500/10 dark:bg-amber-400/15 border border-emerald-500/30 dark:border-amber-400/30 text-emerald-700 dark:text-amber-300 font-montserrat font-black text-[10px] flex items-center justify-center transition-all duration-300 group-hover/link:bg-gradient-to-r group-hover/link:from-amber-400 group-hover/link:to-emerald-500 group-hover/link:border-transparent group-hover/link:text-white group-hover/link:scale-110 group-hover/link:rotate-6 group-hover/link:shadow-md shrink-0">{dIdx + 1}</span>
                                                   <span className="font-outfit tracking-wide">{dropItem.name}</span>
                                                 </Link>
                                               )}
@@ -1038,7 +1036,7 @@ const Navbar = ({ customMenuItems }: NavbarProps) => {
                                             href={item.viewAllHref}
                                             target="_blank"
                                             rel="noopener noreferrer"
-                                            className="nav-dropdown-view-all-btn block px-3 py-1.5 text-[9px] font-black text-white safari-gradient dark:gold-gradient dark:text-black shadow-sm rounded-lg text-center uppercase tracking-widest transition-all duration-300 hover:-translate-y-0.5"
+                                            className="nav-dropdown-view-all-btn block px-3 py-1.5 text-[11px] font-black text-white safari-gradient dark:gold-gradient dark:text-black shadow-sm rounded-lg text-center uppercase tracking-widest transition-all duration-300 hover:-translate-y-0.5"
                                           >
                                             {item.viewAllText}
                                           </a>
@@ -1175,7 +1173,7 @@ const Navbar = ({ customMenuItems }: NavbarProps) => {
             {/* Mobile Menu Header */}
             <div className="flex items-center justify-between px-6 py-6 border-b border-border bg-card/50">
               <div className="flex items-center gap-3">
-                <img src="/tawa_logo_transparent.png" alt="Logo" className="h-10 w-auto" />
+                <img src="/tawa_logo_transparent.png" alt="Logo" className="h-10 w-auto" loading="eager" fetchpriority="high" decoding="async" />
                 <span className="font-black text-tawa-gold text-sm tracking-tighter uppercase font-montserrat">TAWA Portal</span>
               </div>
               <button
@@ -1270,7 +1268,6 @@ const Navbar = ({ customMenuItems }: NavbarProps) => {
                                 onClick={() => setIsMobileOpen(false)}
                                 className="flex items-center gap-3 px-4 py-3 text-sm font-bold text-white/80 hover:text-white hover:bg-white/10 rounded-xl transition-all duration-300 border border-white/5"
                               >
-                                <span className="w-5 h-5 rounded-md bg-gradient-to-br from-amber-400 to-emerald-600 text-white font-montserrat font-black text-[10px] flex items-center justify-center shadow-sm shrink-0 mr-2">{destIdx + 1}</span>
                                 <span className="font-outfit font-medium">{shortenName(dest.name)}</span>
                               </Link>
                             ))
@@ -1292,10 +1289,9 @@ const Navbar = ({ customMenuItems }: NavbarProps) => {
                                   <Link
                                     to={dropItem.href}
                                     onClick={() => setIsMobileOpen(false)}
-                                    className={`flex items-center gap-3 px-4 py-3 text-sm font-black rounded-xl transition-all duration-300 border ${activeMobileSubmenu === item.label ? 'text-white bg-white/5 border-white/10' : 'text-white/80 border-transparent'}`}
+                                    className={`flex items-center gap-3 px-4 py-3 text-sm font-bold rounded-xl transition-all duration-300 border ${activeMobileSubmenu === item.label ? 'text-white bg-white/5 border-white/10' : 'text-white/80 border-transparent'}`}
                                   >
-                                    <span className="w-5 h-5 rounded-md bg-gradient-to-br from-amber-400 to-emerald-600 text-white font-montserrat font-black text-[10px] flex items-center justify-center shadow-sm shrink-0 mr-2">{idx + 1}</span>
-                                    {dropItem.name}
+                                    <span className="font-outfit font-medium">{dropItem.name}</span>
                                     <ChevronDown className="w-3.5 h-3.5 ml-auto opacity-30 -rotate-90" />
                                   </Link>
                                 )}
@@ -1307,9 +1303,12 @@ const Navbar = ({ customMenuItems }: NavbarProps) => {
                                         key={sIdx}
                                         to={sub.href}
                                         onClick={() => setIsMobileOpen(false)}
-                                        className="block py-1 text-[13px] font-bold text-muted-foreground hover:text-safari-green transition-colors"
+                                        className="py-1.5 text-sm font-bold text-muted-foreground hover:text-safari-green transition-colors flex items-center"
                                       >
-                                        <span className="w-5 h-5 rounded-md bg-gradient-to-br from-amber-400 to-emerald-600 text-white font-montserrat font-black text-[10px] flex items-center justify-center shadow-sm shrink-0 mr-2">{sIdx + 1}</span><span className="font-outfit font-medium">{shortenName(sub.name)}</span>
+                                        {['Game Reserves (GR)', 'Game Controlled Area (GCA)', 'Wildlife Management Area (WMA)'].includes(dropItem.name) && (
+                                          <span className="w-5 h-5 rounded-md bg-gradient-to-br from-amber-400 to-emerald-600 text-white font-montserrat font-black text-[10px] flex items-center justify-center shadow-sm shrink-0 mr-2">{sIdx + 1}</span>
+                                        )}
+                                        <span className="font-outfit font-medium">{shortenName(sub.name)}</span>
                                       </Link>
                                     ))}
                                     {dropItem.subItems.length > 8 && (
@@ -1430,7 +1429,7 @@ const Navbar = ({ customMenuItems }: NavbarProps) => {
                               className="flex items-center gap-4 p-4 rounded-2xl bg-white/[0.03] hover:bg-white/[0.08] transition-all border border-white/5 hover:border-white/10 group"
                             >
                               <div className="w-14 h-14 rounded-xl overflow-hidden bg-black/20 shrink-0 border border-white/10">
-                                <img src={resolveImage(d.image)} alt="" className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
+                                <img loading="lazy" decoding="async" src={resolveImage(d.image)} alt="" className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
                               </div>
                               <div className="flex-1 min-w-0">
                                 <h4 className="text-white font-bold group-hover:text-safari-gold transition-colors truncate">{d.name}</h4>
