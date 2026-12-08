@@ -45,3 +45,13 @@ Homestead.yaml
 .nova/
 .zed/
 dist.zip
+
+# Server-managed media and old deployment artifacts
+/frontend/public/images/
+/frontend/public/background video/
+/backend/public/images/
+/public/images/
+/public/background video/
+/backend/node_modules_remote/
+/docs/dist_archive_2.zip
+/dist (2).zip
