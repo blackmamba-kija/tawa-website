@@ -17,7 +17,7 @@ RUN chmod +x /usr/local/bin/start-app && mkdir -p storage/app/public storage/app
 CMD ["start-app"]
 
 FROM nginx:stable-bookworm AS web
-COPY docker/nginx.conf /etc/nginx/conf.d/default.conf
+COPY docker/nginx.container.conf /etc/nginx/conf.d/default.conf
 COPY docker/laravel.conf /etc/nginx/laravel.conf
 COPY --from=frontend /build/dist /srv/frontend
 COPY backend/public/ /app/public/
