@@ -42,8 +42,8 @@ services:
       app:
         condition: service_healthy
     ports:
-      - "127.0.0.1:${FRONTEND_PORT:-8088}:7088"
-      - "127.0.0.1:${CMS_PORT:-8087}:7089"
+      - "127.0.0.1:${FRONTEND_PORT:-7088}:7088"
+      - "127.0.0.1:${CMS_PORT:-7087}:7087"
     volumes:
       - /var/www/website/frontend/public/images:/srv/frontend/images:ro
       - /var/www/website/backend/public/images:/app/public/images:ro
