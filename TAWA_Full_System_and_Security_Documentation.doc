@@ -380,7 +380,7 @@
 
   <h2>6.1 Information Leakage & 404 Route Concealment</h2>
   <ul>
-    <li><strong>Identified Risk:</strong> Entering unmapped URLs on the backend domain (e.g., <code>cms.kija.co.tz/random-url</code>) previously displayed default Laravel exception screens revealing PHP versions, directory paths, and framework signatures.</li>
+    <li><strong>Identified Risk:</strong> Entering unmapped URLs on the backend domain (e.g., <code>press.tawa.go.tz/random-url</code>) previously displayed default Laravel exception screens revealing PHP versions, directory paths, and framework signatures.</li>
     <li><strong>Hardening Applied:</strong>
       <ul>
         <li>Configured a global <code>NotFoundHttpException</code> handler in <code>bootstrap/app.php</code>.</li>

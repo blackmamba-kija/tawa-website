@@ -253,7 +253,7 @@
   </table>
 
   <h3>Option B: Co-Located Server (Frontend + Laravel 12 Backend + MySQL Database)</h3>
-  <p>Used when hosting both the React Frontend and the TAWA Laravel CMS API (<span class="inline-code">https://cms.kija.co.tz</span>) on the same Virtual Private Server (VPS) or Dedicated Server.</p>
+  <p>Used when hosting both the React Frontend and the TAWA Laravel CMS API (<span class="inline-code">https://press.tawa.go.tz</span>) on the same Virtual Private Server (VPS) or Dedicated Server.</p>
 
   <table>
     <thead>
@@ -467,7 +467,7 @@ sudo chmod -R 755 /var/www/tawa-frontend/dist</pre>
     </li>
     <li>
       <strong>Verify Hotline and Regional Metadata:</strong><br>
-      Ensure the emergency hotline <strong>0800 750 440</strong> and API connections (<span class="inline-code">https://cms.kija.co.tz/api/</span>) operate seamlessly over secure HTTPS.
+      Ensure the emergency hotline <strong>0800 750 440</strong> and API connections (<span class="inline-code">https://press.tawa.go.tz/api/</span>) operate seamlessly over secure HTTPS.
     </li>
   </ol>
 

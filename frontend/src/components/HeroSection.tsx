@@ -32,7 +32,7 @@ function extractYouTubeId(url: string): string | null {
 
 const DEFAULT_SLIDE: Slide = {
   type: "video", // default uses local background video
-  video_path: "/background%20video/video%20wamimbiki.mp4#t=13",
+  video_path: "/images/video-wamimbiki.mp4#t=13",
   title: "Discover the Wild Heart of Tanzania",
   subtitle:
     "Explore 13 pristine game reserves spanning over 100,000 km² of untouched African wilderness. Where conservation meets adventure.",

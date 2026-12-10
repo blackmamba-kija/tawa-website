@@ -14,32 +14,32 @@ export default defineConfig(({ mode }) => ({
     },
     proxy: {
       '/api': {
-        target: 'https://cms.kija.co.tz',
+        target: 'https://press.tawa.go.tz',
         changeOrigin: true,
         secure: false,
       },
       '/sanctum': {
-        target: 'https://cms.kija.co.tz',
+        target: 'https://press.tawa.go.tz',
         changeOrigin: true,
         secure: false,
       },
       '/admin': {
-        target: 'https://cms.kija.co.tz',
+        target: 'https://press.tawa.go.tz',
         changeOrigin: true,
         secure: false,
       },
       '/storage': {
-        target: 'https://cms.kija.co.tz',
+        target: 'https://press.tawa.go.tz',
         changeOrigin: true,
         secure: false,
       },
       '/assets-media': {
-        target: 'https://cms.kija.co.tz',
+        target: 'https://press.tawa.go.tz',
         changeOrigin: true,
         secure: false,
       },
       '/images': {
-        target: 'https://cms.kija.co.tz',
+        target: 'https://press.tawa.go.tz',
         changeOrigin: true,
         secure: false,
       },

@@ -47,7 +47,7 @@ The TAWA Web Portal and Content Management System (CMS) serves as the primary di
             ┌────────────────┴────────────────┐
             ▼                                 ▼
    [ Frontend Domain ]               [ Backend CMS Domain ]
-    https://tawa.go.tz                https://cms.kija.co.tz
+    https://tawa.go.tz                https://press.tawa.go.tz
             │                                 │
      Nginx Web Server                  Nginx Web Server
    (Static Assets & SPA)              (Reverse Proxy / PHP-FPM)
@@ -396,7 +396,7 @@ Domain Name                 Record Type    Target IP             Purpose
 ─────────────────────────────────────────────────────────────────────────────────
 tawa.go.tz                  A              [VPS_PUBLIC_IP]       Frontend Public Portal
 www.tawa.go.tz              CNAME          tawa.go.tz            Frontend Alias
-cms.kija.co.tz              A              [VPS_PUBLIC_IP]       Backend API & Admin CMS
+press.tawa.go.tz              A              [VPS_PUBLIC_IP]       Backend API & Admin CMS
 ```
 
 ---
@@ -489,16 +489,16 @@ server {
 ```nginx
 server {
     listen 80;
-    server_name cms.kija.co.tz;
+    server_name press.tawa.go.tz;
     return 301 https://$host$request_uri;
 }
 
 server {
     listen 443 ssl http2;
-    server_name cms.kija.co.tz;
+    server_name press.tawa.go.tz;
 
-    ssl_certificate /etc/letsencrypt/live/cms.kija.co.tz/fullchain.pem;
-    ssl_certificate_key /etc/letsencrypt/live/cms.kija.co.tz/privkey.pem;
+    ssl_certificate /etc/letsencrypt/live/press.tawa.go.tz/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/press.tawa.go.tz/privkey.pem;
     ssl_protocols TLSv1.2 TLSv1.3;
 
     root /var/www/tawa-backend/public;

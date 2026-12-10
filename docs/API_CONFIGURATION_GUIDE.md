@@ -61,7 +61,7 @@ For local development, Vite is configured to proxy API requests to the CMS serve
 ```typescript
 proxy: {
   '/api': {
-    target: 'https://cms.kija.co.tz',
+    target: 'https://press.tawa.go.tz',
     changeOrigin: true,
     secure: false,
   },

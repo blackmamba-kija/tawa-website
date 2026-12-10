@@ -1036,7 +1036,7 @@ export async function searchWebsiteContent(
 
     // ─── Fetch Dynamic Data from Backend ───────────────────────────────────
     try {
-        const res = await fetch(`https://cms.kija.co.tz/api/search?q=${encodeURIComponent(query)}`);
+        const res = await fetch(`https://press.tawa.go.tz/api/search?q=${encodeURIComponent(query)}`);
         if (res.ok) {
             const data = await res.json();
             let dynamicContext = '';
