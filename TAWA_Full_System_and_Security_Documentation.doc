@@ -601,7 +601,7 @@ chmod -R 775 /var/www/tawa-backend/storage /var/www/tawa-backend/bootstrap/cache
   </table>
 
   <div class="footer-note">
-    Tanzania Wildlife Management Authority (TAWA) &bull; Official Web Portal & CMS &bull; System Specification & Security Manual &bull; Confidential &copy; 2026
+    Tanzania Wildlife Management Authority. (TAWA) &bull; Official Web Portal & CMS &bull; System Specification & Security Manual &bull; Confidential &copy; 2026
   </div>
 
 </div>
