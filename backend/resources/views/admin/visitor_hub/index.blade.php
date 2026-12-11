@@ -22,7 +22,7 @@
             </div>
         </div>
         <div class="flex items-center flex-wrap gap-3">
-            <a href="{{ config('app.frontend_url', 'https://tawa.kija.co.tz') }}/plan-visit" target="_blank"
+            <a href="{{ config('app.frontend_url', 'https://tawa.go.tz') }}/plan-visit" target="_blank"
                class="inline-flex items-center gap-2 px-5 py-3 bg-white/5 hover:bg-white/10 text-white font-black text-[10px] uppercase tracking-[0.2em] rounded-2xl border border-white/10 transition-all">
                 <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-tawa-gold" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
                 View Live Portal
@@ -44,7 +44,7 @@
 
     {{-- Quick Portal Summary Bar --}}
     <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <a href="{{ config('app.frontend_url', 'https://tawa.kija.co.tz') }}/tariffs" target="_blank"
+        <a href="{{ config('app.frontend_url', 'https://tawa.go.tz') }}/tariffs" target="_blank"
            class="p-5 rounded-2xl bg-white/[0.02] border border-white/5 hover:border-emerald-500/30 transition-all group flex items-center justify-between">
             <div>
                 <span class="text-[9px] font-black uppercase tracking-widest text-emerald-400 block mb-1">Rates & Fees</span>
@@ -52,7 +52,7 @@
             </div>
             <span class="text-2xl group-hover:scale-110 transition-transform">💵</span>
         </a>
-        <a href="{{ config('app.frontend_url', 'https://tawa.kija.co.tz') }}/rules" target="_blank"
+        <a href="{{ config('app.frontend_url', 'https://tawa.go.tz') }}/rules" target="_blank"
            class="p-5 rounded-2xl bg-white/[0.02] border border-white/5 hover:border-amber-500/30 transition-all group flex items-center justify-between">
             <div>
                 <span class="text-[9px] font-black uppercase tracking-widest text-amber-400 block mb-1">Safety Code</span>
@@ -60,7 +60,7 @@
             </div>
             <span class="text-2xl group-hover:scale-110 transition-transform">📜</span>
         </a>
-        <a href="{{ config('app.frontend_url', 'https://tawa.kija.co.tz') }}/permits" target="_blank"
+        <a href="{{ config('app.frontend_url', 'https://tawa.go.tz') }}/permits" target="_blank"
            class="p-5 rounded-2xl bg-white/[0.02] border border-white/5 hover:border-blue-500/30 transition-all group flex items-center justify-between">
             <div>
                 <span class="text-[9px] font-black uppercase tracking-widest text-blue-400 block mb-1">Entry Documentation</span>
@@ -68,7 +68,7 @@
             </div>
             <span class="text-2xl group-hover:scale-110 transition-transform">🛂</span>
         </a>
-        <a href="{{ config('app.frontend_url', 'https://tawa.kija.co.tz') }}/plan-visit#calculator" target="_blank"
+        <a href="{{ config('app.frontend_url', 'https://tawa.go.tz') }}/plan-visit#calculator" target="_blank"
            class="p-5 rounded-2xl bg-white/[0.02] border border-white/5 hover:border-purple-500/30 transition-all group flex items-center justify-between">
             <div>
                 <span class="text-[9px] font-black uppercase tracking-widest text-purple-400 block mb-1">Instant Estimator</span>
@@ -197,7 +197,7 @@
                         <div class="p-7">
                             <div class="flex items-center justify-between mb-2">
                                 <span class="text-[9px] font-black text-tawa-gold uppercase tracking-[0.2em]">Slug: {{ $section['slug'] }}</span>
-                                <a href="{{ config('app.frontend_url', 'https://tawa.kija.co.tz') }}{{ $section['liveUrl'] }}" target="_blank"
+                                <a href="{{ config('app.frontend_url', 'https://tawa.go.tz') }}{{ $section['liveUrl'] }}" target="_blank"
                                    class="text-[9px] font-bold text-white/40 hover:text-white uppercase tracking-widest flex items-center gap-1 transition-colors">
                                     {{ $section['liveText'] }} ↗
                                 </a>
@@ -236,7 +236,7 @@
                                    class="flex-1 py-3 bg-tawa-gold hover:bg-white text-tawa-green text-[10px] font-black uppercase tracking-[0.2em] rounded-2xl transition-all text-center shadow-lg shadow-tawa-gold/10">
                                     ✏️ Edit Content & Rates
                                 </a>
-                                <a href="{{ config('app.frontend_url', 'https://tawa.kija.co.tz') }}{{ $section['liveUrl'] }}" target="_blank"
+                                <a href="{{ config('app.frontend_url', 'https://tawa.go.tz') }}{{ $section['liveUrl'] }}" target="_blank"
                                    title="Open Live Public Page"
                                    class="w-12 h-12 bg-white/5 hover:bg-white/10 text-white/60 hover:text-white rounded-2xl border border-white/10 transition-all flex items-center justify-center">
                                     <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>

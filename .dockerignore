@@ -1,0 +1,16 @@
+.git
+**/.env*
+**/node_modules
+**/vendor
+frontend/dist
+frontend/dev-dist
+frontend/public/images
+frontend/public/background video
+backend/public/images
+backend/public/storage
+backend/storage/app/public
+backend/storage/app/private
+backend/storage/logs
+backend/database/*.sqlite*
+backend/storage/framework
+backend/bootstrap/cache/*.php

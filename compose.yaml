@@ -1,0 +1,53 @@
+services:
+  app:
+    build:
+      context: .
+      target: app
+    restart: unless-stopped
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    environment:
+      APP_NAME: TAWA
+      APP_ENV: production
+      APP_DEBUG: "false"
+      APP_KEY: "${APP_KEY:?Set APP_KEY in the root .env}"
+      APP_URL: "${CMS_URL:?Set CMS_URL in the root .env}"
+      FRONTEND_URL: "${FRONTEND_URL:?Set FRONTEND_URL in the root .env}"
+      DB_CONNECTION: "${DB_CONNECTION:-pgsql}"
+      DB_DATABASE: "${DB_DATABASE:?Set DB_DATABASE in the root .env}"
+      DB_HOST: "${DB_HOST:-host.docker.internal}"
+      DB_PORT: "${DB_PORT:-5432}"
+      DB_USERNAME: "${DB_USERNAME:-}"
+      DB_PASSWORD: "${DB_PASSWORD:-}"
+      SESSION_SECURE_COOKIE: "${SESSION_SECURE_COOKIE:-true}"
+      LOG_CHANNEL: stderr
+    volumes:
+      - /var/www/website/backend/public/images:/app/public/images:ro
+      - /var/www/website/backend/storage/app/public:/app/storage/app/public
+      - private-storage:/app/storage/app/private
+    healthcheck:
+      test: ["CMD", "php", "-r", "exit(@fsockopen('127.0.0.1', 9000) ? 0 : 1);"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  web:
+    build:
+      context: .
+      target: web
+      args:
+        CMS_URL: "${CMS_URL:?Set CMS_URL in the root .env}"
+    restart: unless-stopped
+    depends_on:
+      app:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${FRONTEND_PORT:-7088}:7088"
+      - "127.0.0.1:${CMS_PORT:-7087}:7087"
+    volumes:
+      - /var/www/website/frontend/public/images:/srv/frontend/images:ro
+      - /var/www/website/backend/public/images:/app/public/images:ro
+      - /var/www/website/backend/storage/app/public:/app/storage/app/public:ro
+
+volumes:
+  private-storage:

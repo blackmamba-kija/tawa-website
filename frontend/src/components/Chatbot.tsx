@@ -1008,7 +1008,7 @@ const Chatbot: React.FC = () => {
             setConvState(newState);
 
             // Asynchronously log the interaction to the backend for learning
-            fetch('https://cms.kija.co.tz/api/chatbot/log', {
+            fetch('https://press.tawa.go.tz/api/chatbot/log', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
                 body: JSON.stringify({

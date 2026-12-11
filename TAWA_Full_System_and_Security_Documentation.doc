@@ -380,7 +380,7 @@
 
   <h2>6.1 Information Leakage & 404 Route Concealment</h2>
   <ul>
-    <li><strong>Identified Risk:</strong> Entering unmapped URLs on the backend domain (e.g., <code>cms.kija.co.tz/random-url</code>) previously displayed default Laravel exception screens revealing PHP versions, directory paths, and framework signatures.</li>
+    <li><strong>Identified Risk:</strong> Entering unmapped URLs on the backend domain (e.g., <code>press.tawa.go.tz/random-url</code>) previously displayed default Laravel exception screens revealing PHP versions, directory paths, and framework signatures.</li>
     <li><strong>Hardening Applied:</strong>
       <ul>
         <li>Configured a global <code>NotFoundHttpException</code> handler in <code>bootstrap/app.php</code>.</li>
@@ -601,7 +601,7 @@ chmod -R 775 /var/www/tawa-backend/storage /var/www/tawa-backend/bootstrap/cache
   </table>
 
   <div class="footer-note">
-    Tanzania Wildlife Management Authority. (TAWA) &bull; Official Web Portal & CMS &bull; System Specification & Security Manual &bull; Confidential &copy; 2026
+    Tanzania Wildlife Management Authority (TAWA) &bull; Official Web Portal & CMS &bull; System Specification & Security Manual &bull; Confidential &copy; 2026
   </div>
 
 </div>

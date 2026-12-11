@@ -42,7 +42,8 @@ const Login: React.FC = () => {
 
             // Brief pause for the user to see the success state
             setTimeout(() => {
-                window.location.href = `https://cms.kija.co.tz/magic-login?token=${token}`;
+                const cmsUrl = (import.meta.env.VITE_CMS_URL || 'https://press.tawa.go.tz').replace(/\/$/, '');
+                window.location.href = `${cmsUrl}/magic-login?token=${encodeURIComponent(token)}`;
             }, 800);
 
         } catch (err: any) {

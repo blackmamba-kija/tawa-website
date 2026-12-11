@@ -159,12 +159,10 @@ export const getFileUrl = (path: string | null | undefined) => {
     
     // Domain stripping for known domains
     const KNOWN_DOMAINS = [
-        'https://tawa.kija',
-        'http://tawa.kija',
-        'https://tawa.kija.co.tz',
-        'http://tawa.kija.co.tz',
-        'https://cms.kija.co.tz',
-        'http://cms.kija.co.tz',
+        'https://tawa.go.tz',
+        'http://tawa.go.tz',
+        'https://press.tawa.go.tz',
+        'http://press.tawa.go.tz',
     ];
 
     if (clean.startsWith('http')) {
