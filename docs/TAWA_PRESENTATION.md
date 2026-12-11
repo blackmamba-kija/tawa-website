@@ -1271,7 +1271,7 @@ SLIDE 26: CONTACT & NEXT STEPS
 
 WEBSITE INFORMATION:
 
-Repository: https://github.com/blackmamba-kija/tawa-website
+Repository: https://github.com/tawaict/tawa_web_v3
 Status: Active Development (Production Ready)
 Version: 1.0
 Last Updated: March 10, 2026
@@ -1446,7 +1446,7 @@ Future Updates:
   → User feedback integration
 
 CONTACT FOR UPDATES:
-  GitHub Repository: https://github.com/blackmamba-kija/tawa-website
+  GitHub Repository: https://github.com/tawaict/tawa_web_v3
   Project Documentation: REPORT.md
   Presentation File: TAWA_PRESENTATION.md
 
@@ -1457,7 +1457,7 @@ CONTACT FOR UPDATES:
                     Thank you for your attention!
 
             For more information, visit:
-         https://github.com/blackmamba-kija/tawa-website
+         https://github.com/tawaict/tawa_web_v3
 
              © 2026 Tanzania Wildlife Management Authority
                         All rights reserved
