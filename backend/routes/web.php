@@ -11,7 +11,7 @@ use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
-    return redirect(config('app.frontend_url', env('FRONTEND_URL', 'http://localhost:8080')));
+    return redirect()->route(auth()->check() ? 'admin.dashboard' : 'login');
 });
 
 // Magic login for Single Sign On from frontend React app (Rate limited)
